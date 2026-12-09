@@ -1279,10 +1279,10 @@ function shareFallback(txt) {
 }
 /* 分享键：把当前棋盘直接画成一张图（含昨日路径与一句金句） */
 function yesterdayPath() {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const s = POOL[hash32(key) % POOL.length];
+  const key = yesterdayKey();
+  const t = dayOffsetOf(key);
+  if (t < 0) return { key: key, path: null };
+  const s = wordIndexForDay(key);
   return { key: key, path: shortestPath(s).map(i => WORDS[i]) };
 }
 
@@ -1719,10 +1719,9 @@ function shortestPath(from) {
 }
 
 function showYesterday() {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const s = POOL[hash32(key) % POOL.length];
+  const key = yesterdayKey();
+  if (dayOffsetOf(key) < 0) { toast('第 1 期是起点，还没有昨日路径'); return; }
+  const s = wordIndexForDay(key);
   const path = shortestPath(s).map(i => WORDS[i]);
   const steps = path.length - 1;
   $('card').className = 'card';
@@ -1738,14 +1737,19 @@ function showYesterday() {
 }
 
 /* 每日起始词：按日期在词表里顺序取，走过的不再回头，1538 天一轮 */
-function dailyWordIndex() {
+function dayOffsetOf(key) {
+  return Math.round((new Date(key + 'T00:00:00') - new Date(ISSUE_START + 'T00:00:00')) / 86400000);
+}
+function wordIndexForOffset(t) {
   const N = POOL.length;
-  let t = Math.round((new Date(todayKey() + 'T00:00:00') - new Date(ISSUE_START + 'T00:00:00')) / 86400000);
   t = ((t % N) + N) % N;
   const pos0 = POOL.indexOf(IDX.get(DAILY_FIRST));
   const p = (pos0 + DAILY_STRIDE * t) % N;
   return POOL[p < 0 ? p + N : p];
 }
+function wordIndexForDay(key) { return wordIndexForOffset(dayOffsetOf(key)); }
+function yesterdayKey() { return beijingKey(Date.now() + T_OFFSET - 86400000); }
+function dailyWordIndex() { return wordIndexForDay(todayKey()); }
 
 function dailyGame() {
   const i = dailyWordIndex();
