@@ -460,6 +460,7 @@ function startGame(wordI, daily) {
   G.t0 = Date.now();
   plateKey = '';
   if (daily) {
+    G.dayKey = todayKey();
     G.issue = Math.floor((new Date(todayKey() + 'T00:00:00') - new Date(ISSUE_START + 'T00:00:00')) / 86400000) + 1;
     const st = loadStats();
     if (st.lastPlayed !== todayKey()) { st.played = (st.played || 0) + 1; st.lastPlayed = todayKey(); saveStats(st); }
@@ -573,6 +574,13 @@ function keepTail(par, box, avail) {
   par.classList.toggle('ovf', ovf);
   if (ovf) par.scrollTop = par.scrollHeight;   // 万一超出，自动跟到最新一行，不用手动下拉
 }
+let fitQueued = false;
+function scheduleFit() {
+  if (fitQueued) return;
+  if (typeof requestAnimationFrame !== 'function') { fitBoard(); return; }
+  fitQueued = true;
+  requestAnimationFrame(function () { fitQueued = false; fitBoard(); });
+}
 function fitBoard() {
   const box = $('rows');
   if (!box || !box.parentElement) return;
@@ -665,7 +673,7 @@ function render() {
   // 保留字数
   $('btnUndo').disabled = (G.rows.length <= 1 || G.done);
 
-  fitBoard();
+  scheduleFit();
 
   const bh = $('btnHint');
   if (bh) bh.textContent = (loadStats().hintDay === todayKey()) ? '今日已解锁' : '解锁提示';
@@ -1314,13 +1322,12 @@ function boardShotCanvas() {
   const gLH = 34;
   const mc = document.createElement('canvas').getContext('2d');
 
-  const lastIdx = G.rows.length - 1;
-  const blocks = G.rows.map((wi, idx) => {
-    const live = (idx === lastIdx) && !G.done && lastIdx > 0;
-    return { wi: wi, idx: idx, live: live, lines: live ? 0 : (DERIV[wi] ? 2 : 1) };
-  });
-  // 还没走出第一步：第一行固定显示当日起始成语，下面另起一行待填
-  if (!G.done && lastIdx === 0) blocks.push({ wi: G.rows[0], idx: 1, live: true, lines: 0 });
+  /* 分享卡固定只画两行：当日起始成语 + 一行空白待填，与玩到第几步无关 */
+  const firstWi = G.rows[0];
+  const blocks = [
+    { wi: firstWi, idx: 0, live: false, lines: DERIV[firstWi] ? 2 : 1, prevWord: null },
+    { wi: firstWi, idx: 1, live: true, blank: true, lines: 0, prevWord: WORDS[firstWi] }
+  ];
   const rowsTop = 318;
   let y = rowsTop;
   blocks.forEach(b => { y += b.lines * gLH + (b.lines ? 8 : 0) + chh + 18; });
@@ -1392,7 +1399,7 @@ function boardShotCanvas() {
       }
       y += 8;
     }
-    const prev = b.idx > 0 ? WORDS[G.rows[b.idx - 1]] : null;
+    const prev = b.prevWord || null;
     for (let k = 0; k < 4; k++) {
       const bx = M + k * (cw + GAP), by = y;
       const isChg = !b.live && prev && prev[k] !== word[k];
@@ -1407,7 +1414,7 @@ function boardShotCanvas() {
         x.fillStyle = '#f5eee1'; x.fill();
         x.lineWidth = 2; x.strokeStyle = '#ded6c8'; x.stroke();
       }
-      const chr = b.live ? (G.cur[k] || '') : word[k];
+      const chr = b.live ? (b.blank ? '' : (G.cur[k] || '')) : word[k];
       const fs = Math.round(chh * 0.46);
       x.font = '600 ' + fs + 'px ' + SER;
       x.textAlign = 'center';
@@ -1756,11 +1763,24 @@ $('btnHint').onclick = () => {
 };
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 
-syncChinaTime(dailyGame);
-// 首帧页脚可能还没排完，等布局稳定后再定一次尺寸（一局仍只定一次，定完就不再变）
+/* 先用本机时间立刻开局，页面不再等网络；服务器时间回来后只在日期不同时才换题 */
+function bootDaily() {
+  dailyGame();
+  syncChinaTime(function () {
+    if (G.daily && G.dayKey && G.dayKey !== todayKey()) dailyGame();
+  });
+}
+bootDaily();
+
+/* 字格尺寸只跟容器有关，跟字体无关；但字体加载会改变行高，所以字体就绪后再定一次，保证每次加载结果一致 */
 const refit = () => { fitCache = { key: '', w: '', fs: '' }; if (!G.done) fitBoard(); };
 if (window.addEventListener) window.addEventListener('load', refit);
+if (document.fonts) {
+  if (document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(refit);
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+}
 setTimeout(refit, 400);
+setTimeout(refit, 1200);
 </script>
 </body>
 </html>
