@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="101games —— 边玩边学，快乐加倍的小游戏合集。成语填字、贪吃蛇、钓鱼、俄罗斯方块、消消乐……更多好玩的持续上线中。">
+  <title>101games — 玩着玩着，知识就跑进脑子里了</title>
+  <style>
+    /* ========== 设计变量 ========== */
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #1c2333;
+      --ink-2: #4b5565;
+      --muted: #8a91a0;
+      --line: #eae7e0;
+      --brand: #5b5bd6;
+      --brand-dark: #4646b8;
+      --brand-tint: #eeeefe;
+      --accent: #ff8a4c;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(28, 35, 51, 0.04);
+      --shadow-md: 0 8px 24px rgba(28, 35, 51, 0.07);
+      --shadow-lg: 0 18px 46px rgba(28, 35, 51, 0.12);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ========== 基础 ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid rgba(91, 91, 214, 0.45); outline-offset: 3px; border-radius: 6px; }
+    .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* ========== 按钮 ========== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(91, 91, 214, 0.22); }
+    .btn-primary:hover { background: var(--brand-dark); box-shadow: 0 10px 24px rgba(91, 91, 214, 0.3); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: #cbc7bd; box-shadow: var(--shadow-sm); }
+    .btn-sm { padding: 0.6rem 1.1rem; font-size: 0.875rem; border-radius: 10px; }
+
+    /* ========== 导航 ========== */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 250, 247, 0.88);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid rgba(234, 231, 224, 0.9);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 74px; gap: 1.5rem;
+    }
+    .brand { display: inline-flex; align-items: baseline; gap: 0.18rem; font-weight: 800; letter-spacing: -0.04em; }
+    .brand-mark {
+      font-size: 1.65rem; line-height: 1;
+      background: linear-gradient(135deg, var(--brand) 0%, #8b5cf6 55%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-name { font-size: 1.35rem; letter-spacing: -0.03em; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .menu-toggle { display: none; background: none; border: 0; padding: 0.5rem; cursor: pointer; }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; transition: 0.3s; }
+
+    /* ========== Hero ========== */
+    .hero { position: relative; padding: 5.5rem 0 6.5rem; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -30% -10% auto auto; width: 780px; height: 780px;
+      background: radial-gradient(circle, rgba(91, 91, 214, 0.11) 0%, rgba(91, 91, 214, 0) 68%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto auto -55% -12%; width: 620px; height: 620px;
+      background: radial-gradient(circle, rgba(255, 138, 76, 0.12) 0%, rgba(255, 138, 76, 0) 68%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 3.5rem;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.85rem; margin-bottom: 1.5rem;
+      background: var(--brand-tint); color: var(--brand);
+      border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 700;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      line-height: 1.2; font-weight: 800; letter-spacing: -0.045em;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 .hl { position: relative; z-index: 0; color: var(--brand); white-space: nowrap; }
+    .hero h1 .hl::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.24em;
+      background: rgba(255, 138, 76, 0.28); border-radius: 4px; z-index: -1;
+    }
+    .hero-lead { font-size: 1.05rem; color: var(--ink-2); line-height: 1.85; max-width: 540px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .mini-stats { display: flex; gap: 2.4rem; margin-top: 3rem; }
+    .mini-stats div { display: flex; flex-direction: column; }
+    .mini-stats strong { font-size: 1.5rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+    .mini-stats span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    /* Hero 装饰插画 — 游戏界面轮播 */
+    .hero-art { position: relative; min-height: 420px; display: flex; align-items: center; justify-content: center; }
+    .art-ring {
+      position: absolute; width: 360px; height: 360px; border-radius: 50%;
+      border: 2px dashed rgba(91, 91, 214, 0.18);
+    }
+    .art-ring::before {
+      content: ""; position: absolute; inset: 34px; border-radius: 50%;
+      border: 2px dashed rgba(255, 138, 76, 0.2);
+    }
+    .badge-float {
+      position: absolute; z-index: 3; width: 62px; height: 62px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      background: var(--surface); box-shadow: var(--shadow-md); border: 1px solid var(--line);
+      animation: bob 5s ease-in-out infinite;
+    }
+    .badge-float.one { top: 6%; left: 4%; transform: rotate(-12deg); }
+    .badge-float.two { top: 14%; right: 2%; animation-delay: -1.4s; transform: rotate(10deg); }
+    .badge-float.three { bottom: 8%; right: 8%; animation-delay: -2.8s; transform: rotate(8deg); }
+    .badge-float.four { bottom: 4%; left: 8%; animation-delay: -0.8s; transform: rotate(-8deg); }
+
+    .showcase { position: relative; z-index: 2; width: min(300px, 78%); height: 306px; }
+    .float-card {
+      position: absolute; inset: 0;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(14px) scale(0.95) rotate(-5deg);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      pointer-events: none;
+    }
+    .float-card.active {
+      opacity: 1; transform: translateY(0) scale(1) rotate(-4deg);
+      animation: bob 6s ease-in-out infinite;
+    }
+    .float-card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .float-card .level { font-size: 0.72rem; font-weight: 800; color: var(--brand); letter-spacing: 0.08em; }
+    .float-card .score { font-size: 0.78rem; font-weight: 800; color: var(--card-dark); }
+    .mini-screen {
+      width: 100%; height: 132px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.9rem; overflow: hidden;
+    }
+    .float-card .word { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .float-card .hint { font-size: 0.78rem; color: var(--muted); }
+    .progress { height: 6px; border-radius: 99px; background: #f0eee9; margin-top: 1rem; overflow: hidden; }
+    .progress i { display: block; height: 100%; border-radius: inherit; background: var(--card-color); }
+
+    .screen-idiom { background: linear-gradient(135deg, #fff3e9, #ffe4d3); }
+    .idiom-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; padding: 0 14px; }
+    .idiom-grid span { height: 40px; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+    .idiom-grid span.blank { background: #ffd9bd; }
+
+    .screen-snake { background: linear-gradient(135deg, #e7f8f0, #d4f3e4); }
+    .snake-row { display: flex; align-items: center; }
+    .snake-row i { width: 26px; height: 26px; border-radius: 6px; background: #21b573; }
+    .snake-row i:first-child { background: #15855a; border-radius: 50% 6px 6px 50%; }
+    .snake-row b { width: 14px; height: 14px; border-radius: 50%; background: #ff6b6b; margin-left: 14px; }
+
+    .screen-fish { background: linear-gradient(135deg, #eaf1ff, #d9e7ff); gap: 14px; font-size: 2rem; }
+    .screen-fish .hook { font-size: 2.4rem; }
+
+    .screen-block { background: linear-gradient(135deg, #f2ecff, #e8dcff); }
+    .block-shape { display: grid; grid-template-columns: repeat(3, 26px); grid-template-rows: repeat(2, 26px); gap: 3px; }
+    .block-shape i { width: 26px; height: 26px; border-radius: 4px; background: #8b5cf6; }
+    .block-shape i:nth-child(1) { grid-area: 1 / 2; }
+    .block-shape i:nth-child(2) { grid-area: 2 / 1; }
+    .block-shape i:nth-child(3) { grid-area: 2 / 2; }
+    .block-shape i:nth-child(4) { grid-area: 2 / 3; }
+
+    .screen-match { background: linear-gradient(135deg, #ffedf3, #ffdfeb); gap: 16px; font-size: 2.2rem; }
+
+    .showcase-dots {
+      position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px; z-index: 4;
+    }
+    .showcase-dots i { width: 6px; height: 6px; border-radius: 99px; background: #d8d4ca; transition: all 0.3s ease; }
+    .showcase-dots i.active { width: 18px; background: var(--brand); }
+    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+
+    /* ========== 游戏列表 ========== */
+    .games { padding: 3rem 0 6rem; }
+    .section-head { max-width: 620px; margin-bottom: 2.4rem; }
+    .kicker {
+      display: inline-block; font-size: 0.75rem; font-weight: 800;
+      letter-spacing: 0.16em; color: var(--accent); margin-bottom: 0.65rem;
+    }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.3; font-weight: 800; letter-spacing: -0.035em; margin-bottom: 0.65rem; }
+    .section-head p { color: var(--ink-2); font-size: 1rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .filter {
+      padding: 0.55rem 1.05rem; border-radius: var(--radius-full);
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink-2); font-size: 0.87rem; font-weight: 700; cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .filter:hover { border-color: #c9c5bb; color: var(--ink); }
+    .filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .filter span { opacity: 0.6; font-size: 0.78rem; margin-left: 0.25rem; }
+
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .game-card {
+      position: relative; display: flex; flex-direction: column;
+      min-height: auto; padding: 1.15rem;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s ease;
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+      background: var(--card-color);
+    }
+    .game-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .game-card.is-hidden { display: none; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.9rem; }
+    .game-icon {
+      width: 46px; height: 46px; border-radius: 15px;
+      background: var(--card-tint); display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; transition: transform 0.35s var(--ease);
+    }
+    .game-card:hover .game-icon { transform: rotate(-8deg) scale(1.06); }
+    .card-tag {
+      padding: 0.25rem 0.65rem; border-radius: var(--radius-full);
+      background: var(--card-tint); color: var(--card-dark);
+      font-size: 0.72rem; font-weight: 800;
+    }
+    .game-card h3 { font-size: 1.02rem; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .game-card p { font-size: 0.82rem; color: var(--ink-2); line-height: 1.65; margin-bottom: 1rem; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: auto; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tags em {
+      font-style: normal; font-size: 0.72rem; font-weight: 600;
+      color: var(--muted); background: #f6f5f1; padding: 0.2rem 0.55rem; border-radius: 6px;
+    }
+    .play-link { font-size: 0.83rem; font-weight: 800; color: var(--card-dark); white-space: nowrap; }
+    .play-link span { display: inline-block; transition: transform 0.25s var(--ease); }
+    .game-card:hover .play-link span { transform: translateX(4px); }
+
+    /* 预留位 */
+    .game-card.coming {
+      border-style: dashed; border-color: #d8d4ca; background: rgba(255, 255, 255, 0.5);
+      box-shadow: none; align-items: flex-start;
+    }
+    .game-card.coming:hover { background: rgba(255, 255, 255, 0.85); }
+    .game-card.coming::before { display: none; }
+    .coming-icon {
+      width: 56px; height: 56px; border-radius: 18px; margin-bottom: 1.3rem;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      background: #f4f2ed; color: var(--muted);
+    }
+    .game-card.coming h3 { color: var(--ink-2); }
+    .game-card.coming p { font-size: 0.85rem; }
+    .coming-note { margin-top: auto; font-size: 0.76rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+
+    /* ========== 亮点条 ========== */
+    .perks { padding: 0 0 6rem; }
+    .perks-inner {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .perk { background: var(--bg); padding: 2rem 1.8rem; }
+    .perk-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+    .perk h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .perk p { font-size: 0.86rem; color: var(--ink-2); line-height: 1.7; }
+
+    /* ========== 页脚 ========== */
+    .site-footer { border-top: 1px solid var(--line); padding: 2.2rem 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-brand { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; }
+    .footer-brand span { color: var(--brand); }
+    .footer-inner p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1000px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-art { min-height: 330px; order: -1; }
+      .hero { padding: 3rem 0 4.5rem; }
+      .hero-copy { text-align: center; }
+      .hero-lead { margin-inline: auto; }
+      .hero-actions, .mini-stats { justify-content: center; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 32px, 1180px); }
+      .nav-links, .nav-actions { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem;
+        position: absolute; top: 100%; left: 0; right: 0;
+        padding: 1.25rem 1rem 1.5rem;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+      }
+      .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+      .game-grid { gap: 0.7rem; }
+      .game-card { padding: 0.9rem; }
+      .game-icon { width: 38px; height: 38px; font-size: 1.2rem; border-radius: 12px; }
+      .game-card h3 { font-size: 0.9rem; }
+      .game-card p { font-size: 0.75rem; line-height: 1.55; }
+      .tags { display: none; }
+      .card-tag { font-size: 0.65rem; padding: 0.2rem 0.45rem; }
+      .play-link { font-size: 0.75rem; }
+      .perks-inner { grid-template-columns: 1fr; }
+      .badge-float { width: 52px; height: 52px; font-size: 1.5rem; }
+      .art-ring { width: 290px; height: 290px; }
+      .showcase { width: min(280px, 82%); height: 306px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a href="#top" class="brand" aria-label="101games 首页">
+        <span class="brand-mark">101</span><span class="brand-name">games</span>
+      </a>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#games">游戏库</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#games" class="btn btn-primary btn-sm">开始玩 →</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> 学习本身就是一个游戏</div>
+          <h1>玩着玩着，<br><span class="hl">知识就跑进脑子里了</span></h1>
+          <p class="hero-lead">成语、单词、语法、时态、拼读，还有更多好玩的主题……在 101games，知识都藏进了小游戏里。每天几分钟，轻轻松松玩进去，记下来。</p>
+          <div class="hero-actions">
+            <a href="#games" class="btn btn-primary">挑一个开玩 <span aria-hidden="true">→</span></a>
+            <a href="#about" class="btn btn-ghost">了解 101games</a>
+          </div>
+          <div class="mini-stats" aria-label="网站数据">
+            <div><strong>5</strong><span>款正在开放</span></div>
+            <div><strong>∞</strong><span>持续上新</span></div>
+            <div><strong id="visitCount">0</strong><span>与你同行</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring"></div>
+          <div class="badge-float one">🐍</div>
+          <div class="badge-float two">🎣</div>
+          <div class="badge-float three">🧩</div>
+          <div class="badge-float four">✏️</div>
+
+          <div class="showcase" id="showcase">
+            <div class="float-card active" style="--card-color:#ff8a4c; --card-dark:#d9672c;">
+              <div class="top"><span class="level">LEVEL 03</span><span class="score">成语填字</span></div>
+              <div class="mini-screen screen-idiom">
+                <div class="idiom-grid"><span>一</span><span class="blank">?</span><span>一</span><span>世</span></div>
+              </div>
+              <div class="word">续写一生</div>
+              <div class="hint">猜出成语，填空格 →</div>
+              <div class="progress"><i style="width:62%"></i></div>
+            </div>
+
+            <div class="float-card" style="--card-color:#21b573; --card-dark:#15855a;">
+              <div class="top"><span class="level">LEVEL 05</span><span class="score">SCORE 120</span></div>
+              <div class="mini-screen screen-snake">
+                <div class="snake-row"><i></i><i></i><i></i><b></b></div>
+              </div>
+              <div class="word">大懒蛇吃吃吃</div>
+              <div class="hint">吃对方向，继续长大 →</div>
+              <div class="progress"><i style="width:75%"></i></div>
+            </div>
+
+            <div class="float-card" style="--card-color:#4a7dff; --card-dark:#3560d6;">
+              <div class="top"><span class="level">LEVEL 02</span><span class="score">正确 +1</span></div>
+              <div class="mini-screen screen-fish"><span>🐟</span><span class="hook">🎣</span><span>🐠</span></div>
+              <div class="word">钓鱼执法</div>
+              <div class="hint">看准再下钩 →</div>
+              <div class="progress"><i style="width:48%"></i></div>
+            </div>
+
+            <div class="float-card" style="--card-color:#8b5cf6; --card-dark:#6d3fd1;">
+              <div class="top"><span class="level">LEVEL 04</span><span class="score">消行 +100</span></div>
+              <div class="mini-screen screen-block">
+                <div class="block-shape"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="word">俄罗斯方块</div>
+              <div class="hint">选对位置消一行 →</div>
+              <div class="progress"><i style="width:56%"></i></div>
+            </div>
+
+            <div class="float-card" style="--card-color:#ff6b9a; --card-dark:#d94778;">
+              <div class="top"><span class="level">LEVEL 06</span><span class="score">连击 x3</span></div>
+              <div class="mini-screen screen-match"><span>🧩</span><span>✨</span><span>🧩</span></div>
+              <div class="word">拼读消消乐</div>
+              <div class="hint">配对成功，再消一组 →</div>
+              <div class="progress"><i style="width:84%"></i></div>
+            </div>
+          </div>
+
+          <div class="showcase-dots" id="showcaseDots">
+            <i class="active"></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏库 -->
+    <section class="games" id="games">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">GAME LIBRARY</span>
+          <h2>今天玩哪一个？</h2>
+          <p>挑一款喜欢的点进去，闯关、得分、顺便把知识装进脑子。新游戏会不定期上架。</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="游戏分类筛选">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">全部 <span>5</span></button>
+          <button class="filter" type="button" data-filter="word" aria-pressed="false">文字游戏 <span>2</span></button>
+          <button class="filter" type="button" data-filter="brain" aria-pressed="false">脑力挑战 <span>2</span></button>
+          <button class="filter" type="button" data-filter="match" aria-pressed="false">配对消除 <span>1</span></button>
+        </div>
+
+        <!-- 新增游戏：复制一个 .game-card，改文案与 data-cat，并在对应筛选按钮的计数 +1 -->
+        <div class="game-grid" id="gameGrid">
+
+          <!-- 1. 续写一生 -->
+          <a class="game-card" href="forever-love/" data-game="续写一生" data-cat="word"
+             style="--card-color:#ff8a4c; --card-tint:#fff1e8; --card-dark:#d9672c;">
+            <div class="card-head">
+              <div class="game-icon" aria-hidden="true">📜</div>
+              <span class="card-tag">成语</span>
+            </div>
+            <h3>续写一生</h3>
+            <p>看提示、猜成语，一格一格把谜底拼出来。越填越上头，脑力悄悄涨。</p>
+            <div class="card-foot">
+              <div class="tags"><em>成语</em><em>填字</em></div>
+              <span class="play-link">开始玩 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- 2. 大懒蛇吃吃吃 -->
+          <a class="game-card" href="snake-word/" data-game="大懒蛇吃吃吃" data-cat="word"
+             style="--card-color:#21b573; --card-tint:#e7f8f0; --card-dark:#15855a;">
+            <div class="card-head">
+              <div class="game-icon" aria-hidden="true">🐍</div>
+              <span class="card-tag">贪吃蛇</span>
+            </div>
+            <h3>大懒蛇吃吃吃</h3>
+            <p>操控贪吃蛇一路吃吃吃，吃对才能长大。边躲边想，越玩越上头。</p>
+            <div class="card-foot">
+              <div class="tags"><em>反应力</em><em>休闲</em></div>
+              <span class="play-link">开始玩 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- 3. 钓鱼执法 -->
+          <a class="game-card" href="fishing-grammar/" data-game="钓鱼执法" data-cat="brain"
+             style="--card-color:#4a7dff; --card-tint:#eaf1ff; --card-dark:#3560d6;">
+            <div class="card-head">
+              <div class="game-icon" aria-hidden="true">🎣</div>
+              <span class="card-tag">判断</span>
+            </div>
+            <h3>钓鱼执法</h3>
+            <p>看准目标下钩，钓起正确的那条，把错误答案统统放生。手稳，脑子更要稳。</p>
+            <div class="card-foot">
+              <div class="tags"><em>眼力</em><em>判断</em></div>
+              <span class="play-link">开始玩 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- 4. 俄罗斯方块 -->
+          <a class="game-card" href="tetris-tense/" data-game="俄罗斯方块" data-cat="brain"
+             style="--card-color:#8b5cf6; --card-tint:#f2ecff; --card-dark:#6d3fd1;">
+            <div class="card-head">
+              <div class="game-icon" aria-hidden="true">🧱</div>
+              <span class="card-tag">方块</span>
+            </div>
+            <h3>俄罗斯方块</h3>
+            <p>落下的方块藏着答案，选对位置才能消掉一整行。手速和脑力一起练。</p>
+            <div class="card-foot">
+              <div class="tags"><em>经典玩法</em><em>策略</em></div>
+              <span class="play-link">开始玩 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- 5. 拼读消消乐 -->
+          <a class="game-card" href="phonics-match/" data-game="拼读消消乐" data-cat="match"
+             style="--card-color:#ff6b9a; --card-tint:#ffedf3; --card-dark:#d94778;">
+            <div class="card-head">
+              <div class="game-icon" aria-hidden="true">🧩</div>
+              <span class="card-tag">配对</span>
+            </div>
+            <h3>拼读消消乐</h3>
+            <p>把对应的元素配成一对，连击消出你的配对直觉。越玩越顺手，越消越上头。</p>
+            <div class="card-foot">
+              <div class="tags"><em>配对</em><em>消除</em></div>
+              <span class="play-link">开始玩 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- 预留位：新游戏上线时把这块替换成新的 .game-card，再复制一份留作预留 -->
+          <div class="game-card coming" data-coming="true">
+            <div class="coming-icon" aria-hidden="true">✦</div>
+            <h3>更多游戏，正在路上</h3>
+            <p>新点子正在变成游戏。想玩什么类型？也许下一个就是你提的那个。</p>
+            <span class="coming-note">COMING SOON · 预留位置</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 亮点 -->
+    <section class="perks" id="about">
+      <div class="container">
+        <div class="perks-inner">
+          <div class="perk">
+            <div class="perk-icon" aria-hidden="true">⚡</div>
+            <h3>一局几分钟</h3>
+            <p>碎片时间也能玩，通勤路上、课间休息，随时开一局。</p>
+          </div>
+          <div class="perk">
+            <div class="perk-icon" aria-hidden="true">🎮</div>
+            <h3>边玩边学，记得牢</h3>
+            <p>把知识点变成关卡和得分，压力小了，注意力反而更集中。</p>
+          </div>
+          <div class="perk">
+            <div class="perk-icon" aria-hidden="true">🌱</div>
+            <h3>持续更新</h3>
+            <p>5 款游戏只是开始，更多好玩的小游戏会陆续加入。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">101<span>games</span></div>
+      <p>边玩边学，快乐加倍 · © 2026 101games</p>
+    </div>
+  </footer>
+
+  <script>
+    // 首屏游戏界面轮播
+    (function () {
+      const slides = document.querySelectorAll('.float-card');
+      const dots = document.querySelectorAll('.showcase-dots i');
+      if (!slides.length) return;
+      let current = 0;
+      function show(index) {
+        current = index;
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      }
+      setInterval(() => show((current + 1) % slides.length), 3200);
+      dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    })();
+
+    // 浏览量统计：本地演示用 localStorage 计数，接入后端时用接口返回的浏览量替换即可
+    (function () {
+      const el = document.getElementById('visitCount');
+      if (!el) return;
+      const KEY = '101games_visit_count';
+      let count = 1;
+      try {
+        count = (parseInt(localStorage.getItem(KEY), 10) || 0) + 1;
+        localStorage.setItem(KEY, String(count));
+      } catch (e) { /* 隐私模式下无法写入，仍显示 1 */ }
+      el.textContent = count.toLocaleString('zh-CN');
+    })();
+
+    // 移动端菜单
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
+    navMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        navMenu.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 分类筛选
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.game-card');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(card => {
+          if (card.hasAttribute('data-coming')) {
+            card.classList.toggle('is-hidden', filter !== 'all');
+          } else {
+            card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.cat !== filter);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
