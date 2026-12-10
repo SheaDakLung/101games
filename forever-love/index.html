@@ -25,7 +25,7 @@ body{
 /* 顶栏 */
 .hd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 9px;border-bottom:1px solid #e6dfd1;flex:0 0 auto}
 .brand{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;letter-spacing:10px;text-indent:10px;color:#bd4231;line-height:1.12}
-.meta{margin-top:0;font-size:11px;line-height:1.12;color:var(--dim);letter-spacing:1.5px;font-variant-numeric:tabular-nums}
+.meta{margin-top:0;min-height:13px;font-size:11px;line-height:1.12;color:var(--dim);letter-spacing:1.5px;font-variant-numeric:tabular-nums}
 .tag{margin-top:5px;font-size:11px;line-height:1.12;color:#857c6e;letter-spacing:1.2px}
 .meta .dot{margin:0 5px;color:var(--dim2)}
 
@@ -166,6 +166,7 @@ body.compact .gl .gline:nth-child(2){display:none}
 @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
 .card h3{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;letter-spacing:2px;margin-bottom:4px}
 .card .sub{font-size:11px;color:var(--dim);margin-bottom:16px;letter-spacing:.5px}
+.card .adhint{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:1px;color:#5b5348;margin-bottom:14px}
 
 /* 结算卡 */
 .card.poster{max-width:352px;padding:22px 20px 16px}
@@ -239,7 +240,7 @@ body.compact .gl .gline:nth-child(2){display:none}
   <header class="hd">
     <div class="brand">一生一世</div>
     <div class="tag">一行换两字，直到「一生一世」</div>
-    <div class="meta"><span id="issue">第 1 期</span></div>
+    <div class="meta"><span id="issue"></span></div>
   </header>
 
   <section class="boardbox"><div id="rows" class="rows"></div></section>
@@ -490,7 +491,7 @@ const T_KEY = 'cst-offset-v1';
 let T_OFFSET = 0;
 try {
   const ck = JSON.parse(localStorage.getItem(T_KEY) || 'null');
-  if (ck && isFinite(ck.off)) T_OFFSET = ck.off;
+  if (ck && isFinite(ck.off) && Math.abs(ck.off) < 5 * 3600 * 1000) T_OFFSET = ck.off;
 } catch (e) { }
 
 function beijingKey(ms) {
@@ -509,7 +510,7 @@ function syncChinaTime(cb) {
       .then(function (r) {
         const h = r && r.headers && r.headers.get('date');
         const t = h ? Date.parse(h) : NaN;
-        if (isFinite(t)) {
+        if (isFinite(t) && Math.abs(t - Date.now()) < 5 * 3600 * 1000) {
           T_OFFSET = t - Date.now();
           try { localStorage.setItem(T_KEY, JSON.stringify({ off: T_OFFSET, at: Date.now() })); } catch (e) { }
         }
@@ -1802,28 +1803,6 @@ function hintState() {
   return st;
 }
 
-function showHintChoice() {
-  $('card').className = 'card';
-  $('card').innerHTML = `
-    <h3>提示已就绪</h3>
-    <div class="sub">这一行会替你锁住该留的两个字</div>
-    <div class="act" style="margin-top:18px;display:flex;gap:10px">
-      <button class="btn" id="hNow" style="flex:1">马上提示</button>
-      <button class="btn sec" id="hLater" style="flex:1">稍后提示</button>
-    </div>`;
-  $('modal').classList.add('show');
-  $('hNow').onclick = () => {
-    const st = loadStats();
-    st.hintPaid = false;
-    st.hintUsed = (st.hintUsed || 0) + 1;
-    st.hintDay = todayKey();
-    saveStats(st);
-    closeModal();
-    grantHint();
-  };
-  $('hLater').onclick = () => { closeModal(); toast('提示给你留着，随时来领'); };
-}
-
 function grantHint() {
   if (G.done) { toast('这局已经结束了'); return; }
   const ci = G.rows[G.rows.length - 1];
@@ -1847,8 +1826,7 @@ function showAd() {
   let left = 5;
   $('card').className = 'card';
   $('card').innerHTML = `
-    <h3>广告位</h3>
-    <div class="sub">看完这段，换一次提示</div>
+    <div class="adhint">看广告支持，得提示前行</div>
     <div class="adbox" id="adbox">广告</div>
     <div class="act" style="margin-top:14px"><button class="btn sec" id="adclose" disabled>还剩 ${left} 秒</button></div>`;
   $('modal').classList.add('show');
@@ -1865,11 +1843,11 @@ function showAd() {
       btn.onclick = () => {
         const st = loadStats();
         st.hintDay = todayKey();
-        st.hintPaid = true;
-        st.hintUsed = st.hintUsed || 0;
+        st.hintPaid = false;
+        st.hintUsed = (st.hintUsed || 0) + 1;
         saveStats(st);
         closeModal();
-        showHintChoice();
+        grantHint();
       };
     }
   }, 1000);
@@ -1961,7 +1939,6 @@ $('btnShare').onclick = shareGame;
 $('btnHint').onclick = () => {
   if (G.done) { toast('这局已经结束了'); return; }
   const st = hintState();
-  if (st.hintPaid) { showHintChoice(); return; }
   if (st.hintUsed >= 2) { toast('今天的两次提示都用完了，明天再来'); return; }
   showAd();
 };
