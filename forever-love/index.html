@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#fbf7ef">
-<title>成语阶梯 · 每日一词梯</title>
+<title>续写一生 · 每日一词</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
 :root{
@@ -119,6 +119,12 @@ body.compact .gl .gline:nth-child(2){display:none}
 }
 .ghost:active{background:#f0e9db;color:var(--ink)}
 .ghost:disabled{opacity:.45}
+.ghost.hintbtn{position:relative}
+.ghost .hbadge{
+  position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:17px;
+  letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg);
+}
 .adbox{
   aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
   background:#fffdf7;border:1px dashed #ded6c8;border-radius:2px;
@@ -291,6 +297,113 @@ function withPair(cb) {
   if (pairImg.complete && pairImg.naturalWidth) go();
 }
 const TARGET_I = IDX.get(TARGET);
+
+/* 分享图底部那句「挑衅」：按日期固定，当天分享出去的都是同一句 */
+const TAUNTS = [
+  '我就差一步，你敢来试吗？',
+  '这也太难了！！！我不行了，你快来帮帮我吧！',
+  '卡了半小时，就等你来收场。',
+  '我不信你能比我少走一步。',
+  '别光看，你也不一定解得出来。',
+  '四步之内解出来的，我认你当哥。',
+  '我承认我菜，换你来。',
+  '解不出来别硬撑，喊个人来一起想。',
+  '这题把我按在地上摩擦，你敢试试？',
+  '输了别哭，赢了算你的。',
+  '我卡在第三个字上，你呢？',
+  '别问难不难，你就说敢不敢。',
+  '一分钟能出来的，我请你喝奶茶。',
+  '我已经改了十遍，全都不是词。',
+  '脑子转得快的都在这了，就缺你。',
+  '敢点进来的，都是勇士。',
+  '看着简单，走着上头。',
+  '我怀疑这题出错了，你来证明我错了。',
+  '走过路过，别错过这道送命题。',
+  '你行你上，不行就一起卡着。',
+  '我这边已经山穷水尽，看你的了。',
+  '三个字好凑，第四个字要命。',
+  '我把字典翻烂了，还没凑出来。',
+  '你要是两分钟解出来，我服。',
+  '别刷手机了，来这儿动动脑。',
+  '这局结束前，谁也别想睡。',
+  '今天这期有点狠，我先撤了。',
+  '我投降了，交给你。',
+  '这题不讲道理，只讲手速和脑速。',
+  '解出来的都是隐藏高手。',
+  '我盯着这四个字，它们盯着我。',
+  '就差你这一下，别装没看见。',
+  '我赌你也卡住。',
+  '没有比这更上头的四个字了。',
+  '来嘛，输赢都是乐子。',
+  '我朋友说三分钟能解，我信他个鬼。',
+  '这题专治嘴硬。',
+  '谁先走到「一生一世」，谁先说晚安。',
+  '我卡在这儿，风都凉了。',
+  '别说没提醒你，带脑子来。',
+  '我以为是脑筋急转弯，结果是耐力赛。',
+  '一起卡着也算缘分。',
+  '我这边已经改了七遍，还是死局。',
+  '敢不敢用一个字换两个字？',
+  '我在终点等你，别太慢。',
+  '这期的题有点坏，像在笑我。',
+  '解出来那一刻，比中彩票还爽。',
+  '我认输，但我还想看你解。',
+  '别谦虚了，你肯定比我会。',
+  '字数不多，心气要足。',
+  '这一期，专门用来分手。',
+  '我试了所有组合，只落下我的尊严。',
+  '这题像在考语文，也像在考耐心。',
+  '谁解出来谁是本期王。',
+  '我卡得连句完整的话都说不出来。',
+  '来，证明这题不难。',
+  '我把话放这：你也得卡半小时。',
+  '不服就点进来。',
+  '别划走，划走就认输。',
+  '四字成语，两字一换，够狠吧。',
+  '我已经开始怀疑人生了。',
+  '手快有，手慢也有，脑子得有。',
+  '今天的难度，是昨天的两倍。',
+  '我卡在这儿，等你来救。',
+  '解不出来不丢人，装没看见才丢人。',
+  '这题我打包票，你也会卡。',
+  '走一步算一步，走到最后算英雄。',
+  '我身边的聪明人全军覆没。',
+  '你要是十秒解出来，我倒立喝水。',
+  '别问我答案，我也在找。',
+  '这一期，专挑硬骨头。',
+  '我怀疑出题的人在笑。',
+  '卡住的时候，记得还有我陪你卡。',
+  '这题让我想起了高考。',
+  '来吧，输的人发红包。',
+  '我卡在第二个字，一动不敢动。',
+  '别看了，看了也解不出来。',
+  '三分钟解出来，算你今天运气好。',
+  '我劝你善良，这题不善良。',
+  '解出来，今晚你睡得香。',
+  '我把最后一口气留给你。',
+  '这题不给人活路，但给人乐趣。',
+  '别看字数少，坑比路多。',
+  '我在原地等你，一步都走不动。'
+];
+function shareTaunt() {
+  return TAUNTS[hash32('taunt|' + todayKey()) % TAUNTS.length];
+}
+/* 不能发图时用的复制话术：每日换一句，带着挑衅把人拽进来 */
+function inviteText() {
+  const who = G.daily ? ('第 ' + G.issue + ' 期') : '随机一局';
+  return '续写一生 · ' + who + '\n'
+    + '一行换两字，直到「一生一世」，' + shareTaunt() + '今天这一期，换你来。\n'
+    + location.href;
+}
+function canShareImage() {
+  try {
+    if (/MicroMessenger|QQ\//i.test(navigator.userAgent || '')) return false;
+  } catch (e) { }
+  return true;
+}
+function copyInvite() {
+  copyText(inviteText(), '话术和链接已复制，粘给朋友就行');
+}
 const ISSUE_START = '2026-12-09'; /* 第 1 期从这一天算起 */
 const DAILY_FIRST = '说短道长';      /* 第 1 期的起始词 */
 const DAILY_STRIDE = 617;            /* 每日在后备词表里前进 617 位，与 1538 互质，走完一轮才回头 */
@@ -448,7 +561,45 @@ function myName(st) {
 }
 
 /* ================= 开局 ================= */
+const DAY_SAVE = 'chengyu-day-v2';
+function saveDay() {
+  if (!G.daily || !G.dayKey) return;
+  try {
+    localStorage.setItem(DAY_SAVE, JSON.stringify({
+      d: G.dayKey, rows: G.rows, cur: G.cur, lock: G.lock,
+      hintNext: G.hintNext, hintRow: G.hintRow, done: G.done, t0: G.t0
+    }));
+  } catch (e) { }
+}
+function loadDay() {
+  try {
+    const o = JSON.parse(localStorage.getItem(DAY_SAVE) || 'null');
+    if (o && o.d === todayKey() && o.rows && o.rows.length) return o;
+  } catch (e) { }
+  return null;
+}
+
 function startGame(wordI, daily) {
+  if (daily) {
+    const sv = loadDay();
+    if (sv) {                       // 今天已经开过一局：接着玩，不再重开
+      G.rows = sv.rows;
+      G.cur = sv.cur || [null, null, null, null];
+      G.lock = sv.lock == null ? null : sv.lock;
+      G.hintNext = sv.hintNext;
+      G.hintRow = sv.hintRow;
+      G.done = !!sv.done;
+      G.daily = true;
+      G.dayKey = sv.d;
+      G.par = PAR[sv.rows[0]];
+      G.seed = hash32(WORDS[sv.rows[0]] + '|' + sv.d);
+      G.t0 = sv.t0 || Date.now();
+      G.issue = Math.floor((new Date(sv.d + 'T00:00:00') - new Date(ISSUE_START + 'T00:00:00')) / 86400000) + 1;
+      plateKey = '';
+      render();
+      return;
+    }
+  }
   G.rows = [wordI];
   G.cur = [null, null, null, null];
   G.sel = [null, null, null, null];
@@ -673,10 +824,18 @@ function render() {
   // 保留字数
   $('btnUndo').disabled = (G.rows.length <= 1 || G.done);
 
+  saveDay();
   scheduleFit();
 
   const bh = $('btnHint');
-  if (bh) bh.textContent = (loadStats().hintDay === todayKey()) ? '今日已解锁' : '解锁提示';
+  if (bh) {
+    const hs = hintState();
+    const left = 2 - (hs.hintUsed || 0);
+    bh.className = 'ghost hintbtn';
+    bh.innerHTML = left > 0
+      ? ('解锁提示<span class="hbadge">' + left + '</span>')
+      : '提示已用完';
+  }
 
   // 字盘（结束后仍照常显示，只是不能再选）
   const plate = $('plate');
@@ -1132,7 +1291,7 @@ function showWin(steps, st) {
         + w.split('').map(c => '<i>' + c + '</i>').join('') + '</span></div>';
     }).join('')}</div>
     <div class="rowstat">
-      <div><b>${st.bestSteps || steps}</b><span>最优步数</span></div>
+      <div><b>${G.par || steps}</b><span>最优步数</span></div>
       <div><b>${steps}</b><span>我的步数</span></div>
       <div><b>${st.streak || 0}</b><span>连续天数</span></div>
       <div><b>${st.best || 0}</b><span>连击纪录</span></div>
@@ -1227,7 +1386,7 @@ function drawPoster() {
 function savePoster() {
   try {
     const a = document.createElement('a');
-    a.download = '成语阶梯-' + (G.daily ? '第' + G.issue + '期' : '战绩') + '.png';
+    a.download = (G.daily ? '续写一生-第' + G.issue + '期' : '续写一生-随机') + '.png';
     a.href = drawPoster().toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -1559,7 +1718,7 @@ function winShotCanvas() {
   // 四项统计
   y += 46;
   const stats = [
-    [st.bestSteps || steps, '最优步数'],
+    [G.par || steps, '最优步数'],
     [steps, '我的步数'],
     [st.streak || 0, '连续天数'],
     [st.best || 0, '连击纪录']
@@ -1586,7 +1745,8 @@ function winShotCanvas() {
 }
 
 function exportWinShot() {
-  const name = '成语阶梯-结算-' + (G.daily ? '第' + G.issue + '期' : '随机') + '.png';
+  const name = (G.daily ? '续写一生-结算-第' + G.issue + '期' : '续写一生-结算-随机') + '.png';
+  if (!canShareImage()) { copyInvite(); return; }
   try {
     const c = winShotCanvas();
     const a = document.createElement('a');
@@ -1604,7 +1764,8 @@ function shareGame() {
 }
 
 function exportBoardShot() {
-  const name = '成语阶梯-' + (G.daily ? '第' + G.issue + '期' : '战绩') + '.png';
+  const name = (G.daily ? '续写一生-第' + G.issue + '期' : '续写一生-随机') + '.png';
+  if (!canShareImage()) { copyInvite(); return; }
   try {
     const c = boardShotCanvas();
     const a = document.createElement('a');
@@ -1613,8 +1774,7 @@ function exportBoardShot() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     toast('已生成截图，发出去吧');
   } catch (e) {
-    const who = G.daily ? ('第 ' + G.issue + ' 期') : '随机练习';
-    copyText(who + ' · 一行换两字，直到「一生一世」' + '\n' + location.href, '已复制，发给朋友一起玩');
+    copyInvite();
   }
 }
 
@@ -1627,8 +1787,42 @@ function closeModal() {
   render();          // 回到棋盘时字盘照常显示
 }
 
-/* ================= 提示（每日一次，看广告解锁） ================= */
+/* ================= 提示（每期两次，每次看 5 秒广告后选「马上 / 稍后」） ================= */
 let adTimer = null;
+
+function hintState() {
+  const st = loadStats();
+  if (st.hintDay !== todayKey()) {
+    st.hintDay = todayKey();
+    st.hintUsed = 0;
+    st.hintPaid = false;
+    saveStats(st);
+  }
+  st.hintUsed = st.hintUsed || 0;
+  return st;
+}
+
+function showHintChoice() {
+  $('card').className = 'card';
+  $('card').innerHTML = `
+    <h3>提示已就绪</h3>
+    <div class="sub">这一行会替你锁住该留的两个字</div>
+    <div class="act" style="margin-top:18px;display:flex;gap:10px">
+      <button class="btn" id="hNow" style="flex:1">马上提示</button>
+      <button class="btn sec" id="hLater" style="flex:1">稍后提示</button>
+    </div>`;
+  $('modal').classList.add('show');
+  $('hNow').onclick = () => {
+    const st = loadStats();
+    st.hintPaid = false;
+    st.hintUsed = (st.hintUsed || 0) + 1;
+    st.hintDay = todayKey();
+    saveStats(st);
+    closeModal();
+    grantHint();
+  };
+  $('hLater').onclick = () => { closeModal(); toast('提示给你留着，随时来领'); };
+}
 
 function grantHint() {
   if (G.done) { toast('这局已经结束了'); return; }
@@ -1646,11 +1840,7 @@ function grantHint() {
   G.cur = [null, null, null, null];
   G.sel = [null, null, null, null];
   for (const k of locks) G.cur[k] = w[k];
-  const st = loadStats();
-  st.hintDay = todayKey();
-  saveStats(st);
   render();
-  toast('锁定了要留的两个字，这一行的释义在上方');
 }
 
 function showAd() {
@@ -1672,7 +1862,15 @@ function showAd() {
       btn.disabled = false;
       btn.textContent = '领取提示';
       box.textContent = '✓ 已完成';
-      btn.onclick = () => { closeModal(); grantHint(); };
+      btn.onclick = () => {
+        const st = loadStats();
+        st.hintDay = todayKey();
+        st.hintPaid = true;
+        st.hintUsed = st.hintUsed || 0;
+        saveStats(st);
+        closeModal();
+        showHintChoice();
+      };
     }
   }, 1000);
 }
@@ -1762,7 +1960,9 @@ $('btnUndo').onclick = undo;
 $('btnShare').onclick = shareGame;
 $('btnHint').onclick = () => {
   if (G.done) { toast('这局已经结束了'); return; }
-  if (loadStats().hintDay === todayKey()) { toast('今天的提示已经用完了，明天再来'); return; }
+  const st = hintState();
+  if (st.hintPaid) { showHintChoice(); return; }
+  if (st.hintUsed >= 2) { toast('今天的两次提示都用完了，明天再来'); return; }
   showAd();
 };
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
