@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>随机游戏按钮 · Random Picker 组件演示</title>
+<!-- 字体走自托管镜像，失败时自动回退系统字体 -->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Orbitron:wght@500;700;900&family=Josefin+Slab:wght@400;700&display=swap" />
+<style>
+  /* ============================================================
+     随机按钮组件样式（可整段复制到你的网页）
+     所有类名以 rp- 开头，避免和你现有样式冲突
+     ============================================================ */
+  :root{
+    --rp-bg:#0b0e1a;
+    --rp-cyan:#22d3ee;
+    --rp-pink:#f472b6;
+    --rp-purple:#a78bfa;
+    --rp-text:#e5e7eb;
+    --rp-muted:#94a3b8;
+    --rp-card:rgba(255,255,255,.04);
+    --rp-border:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Orbitron","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--rp-text);
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(34,211,238,.16), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(244,114,182,.14), transparent 60%),
+      var(--rp-bg);
+    min-height:100vh;
+    line-height:1.7;
+  }
+  .page{max-width:960px;margin:0 auto;padding:56px 20px 80px;}
+
+  /* ---------- 演示页排版（接入时不需要复制） ---------- */
+  .hero{text-align:center;}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.35em;color:var(--rp-cyan);
+    border:1px solid var(--rp-border);border-radius:999px;padding:6px 16px;margin:0 0 22px;
+    background:rgba(34,211,238,.06);
+  }
+  .hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 14px;font-weight:900;letter-spacing:.04em;}
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--rp-cyan),var(--rp-pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--rp-muted);max-width:560px;margin:0 auto 38px;font-size:15px;}
+
+  .stage{
+    background:var(--rp-card);border:1px solid var(--rp-border);border-radius:20px;
+    padding:44px 24px;margin:0 auto 28px;backdrop-filter:blur(6px);
+  }
+  .stage-label{font-size:12px;letter-spacing:.25em;color:var(--rp-muted);margin:0 0 26px;}
+
+  .guide{margin-top:56px;}
+  .guide h2{font-size:22px;margin:34px 0 14px;color:#fff;}
+  .guide ol,.guide ul{padding-left:22px;color:var(--rp-muted);}
+  .guide li{margin:8px 0;}
+  .guide code{
+    background:rgba(34,211,238,.1);color:#a5f3fc;padding:2px 7px;border-radius:6px;
+    font-family:ui-monospace,Consolas,monospace;font-size:.88em;
+  }
+  .guide pre{
+    background:#060814;border:1px solid var(--rp-border);border-radius:12px;
+    padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.7;color:#cbd5e1;
+  }
+  .guide pre code{background:none;color:inherit;padding:0;}
+  .note{
+    border-left:3px solid var(--rp-pink);background:rgba(244,114,182,.07);
+    padding:12px 16px;border-radius:0 10px 10px 0;color:#fbcfe8;font-size:14px;margin:16px 0;
+  }
+
+  /* ============================================================
+     组件本体：霓虹游戏风（默认主题 rp--neon）
+     ============================================================ */
+  .rp{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .rp-btn{
+    position:relative;border:0;cursor:pointer;color:#06121a;font-weight:900;
+    font-family:inherit;letter-spacing:.08em;
+    font-size:clamp(18px,3vw,24px);
+    padding:18px 52px;border-radius:14px;
+    background:linear-gradient(135deg,#67e8f9,#22d3ee 45%,#a78bfa);
+    box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 30px -8px rgba(34,211,238,.55),0 4px 0 #0e7490;
+    transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+    user-select:none;
+  }
+  .rp-btn:hover{filter:brightness(1.08);transform:translateY(-2px);
+    box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 16px 38px -8px rgba(34,211,238,.7),0 6px 0 #0e7490;}
+  .rp-btn:active{transform:translateY(3px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 4px 14px -6px rgba(34,211,238,.5),0 1px 0 #0e7490;}
+  .rp-btn:focus-visible{outline:3px solid var(--rp-pink);outline-offset:3px;}
+  .rp-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .rp-counter{font-size:13px;color:var(--rp-muted);letter-spacing:.05em;}
+  .rp-reset{
+    background:transparent;border:1px solid var(--rp-border);color:var(--rp-muted);
+    border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;
+    transition:color .15s,border-color .15s;
+  }
+  .rp-reset:hover{color:var(--rp-cyan);border-color:var(--rp-cyan);}
+  .rp-last{margin:0;min-height:24px;font-size:14px;color:var(--rp-muted);text-align:center;}
+  .rp-name{color:var(--rp-cyan);font-weight:700;}
+  .rp-done{color:var(--rp-pink);}
+
+  /* ============================================================
+     组件本体：原版复刻风（rp--classic，对应 theuselessweb.com）
+     ============================================================ */
+  .rp--classic{gap:10px;}
+  .rp--classic .rp-btn{
+    font-family:"Josefin Slab",Georgia,serif;font-weight:400;
+    font-size:40px;letter-spacing:0;color:#fff;padding:10px 22px 4px;border-radius:0;
+    background:deeppink;
+    box-shadow:
+      1px 0 1px #be3077,0 1px 1px hotpink,2px 1px 1px #be3077,1px 2px 1px hotpink,
+      3px 2px 1px #be3077,2px 3px 1px hotpink,4px 3px 1px #be3077,3px 4px 1px hotpink,
+      5px 4px 1px #be3077,4px 5px 1px hotpink,6px 5px 1px #be3077;
+  }
+  .rp--classic .rp-btn:hover{background:#e21a62;transform:none;}
+  .rp--classic .rp-btn:active{
+    transform:translate(3px,2px);
+    box-shadow:1px 0 1px #be3077,0 1px 1px hotpink,2px 1px 1px #be3077,1px 2px 1px hotpink,3px 2px 1px #be3077;
+  }
+  .rp--classic .rp-counter,.rp--classic .rp-reset,.rp--classic .rp-last{display:none;}
+
+  .classic-head{text-align:center;color:#333;}
+  .classic-head h1,.classic-head h2,.classic-head h3,.classic-head h4{
+    text-shadow:2px 2px 4px #999;margin:0;font-family:"Josefin Slab",Georgia,serif;
+  }
+  .classic-head h1{font-size:52px;}
+  .classic-head h2{font-size:26px;margin-bottom:6px;}
+  .classic-head h3{font-size:58px;}
+  .classic-head h4{font-size:54px;}
+  .classic-head h5{font-size:34px;margin:14px 0 0;}
+  @media (max-width:650px){
+    .classic-head h1,.classic-head h3,.classic-head h4{font-size:40px;}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ 演示 1：游戏霓虹风（推荐用于 101games.cn） ============ -->
+  <section class="hero">
+    <span class="kicker">RANDOM GAME PICKER</span>
+    <h1>不知道玩什么？<span>交给运气</span></h1>
+    <p class="sub">点一下随机送出一个游戏，本轮不重复；全部玩过后自动重新开始。名单、存储键、打开方式都可在配置里改。</p>
+
+    <div class="stage">
+      <p class="stage-label">THEME · NEON 游戏风</p>
+      <div id="pickerNeon"></div>
+    </div>
+  </section>
+
+  <!-- ============ 演示 2：忠实复刻 The Useless Web ============ -->
+  <section class="stage" style="background:radial-gradient(ellipse at center,#fff 0%,#f2f2f2 100%);">
+    <p class="stage-label" style="color:#888;">THEME · CLASSIC 原版复刻</p>
+    <div class="classic-head">
+      <h1>TAKE ME</h1>
+      <h2 id="joint">TO A</h2>
+      <h3>USELESS</h3>
+      <h4>WEBSITE</h4>
+      <h5>&rarr; <span id="pickerClassic"></span> &larr;</h5>
+    </div>
+  </section>
+
+  <!-- ============ 接入说明 ============ -->
+  <section class="guide">
+    <h2>三步放进你的网页</h2>
+    <ol>
+      <li>把下面 <code>ITEMS</code> 里的示例换成你自己的游戏：<code>name</code> 是显示名，<code>url</code> 是游戏地址。</li>
+      <li>复制组件的 HTML 容器、<code>.rp-*</code> 样式和 <code>RandomPicker</code> 脚本到你的页面（本文件即是完整范例）。</li>
+      <li>每次大改游戏名单时，把 <code>storageKey</code> 末尾的版本号（如 <code>v1</code> 改成 <code>v2</code>）+1，老访客会自动重开一轮，避免旧缓存里残留已下线的链接。</li>
+    </ol>
+
+    <h2>它的工作原理（对应 theuselessweb.com 源码）</h2>
+    <ul>
+      <li><b>名单写死在前端数组</b>：原版约 130 个网址，点击时从「剩余未访问」数组里随机抽一个，用 <code>window.open()</code> 新标签打开。</li>
+      <li><b>不重复抽取</b>：抽中后用 <code>splice</code> 从剩余数组删除，并把剩余列表存进 <code>localStorage</code>；刷新页面也不会重复。</li>
+      <li><b>一轮结束自动重置</b>：剩余为空时恢复完整名单，开始下一轮。</li>
+      <li><b>名单更新兼容</b>：读取缓存时会过滤掉已不在当前名单的 URL（防止失效/脏数据），新增的 URL 自动补入。</li>
+      <li><b>移动端适配</b>：原版用 <code>matchMedia('(hover:hover) and (pointer:fine)')</code> 识别触屏，过滤掉需要鼠标键盘的站点。</li>
+      <li><b>首次点击文案变化</b>：标题 <code>TO A</code> 变成 <code>TO ANOTHER</code>。</li>
+    </ul>
+
+    <div class="note">
+      关键坑：<code>window.open()</code> 必须在点击事件的<b>同步调用栈</b>里执行，否则会被浏览器当成弹窗拦截。如果要先请求后端接口再跳转，请先同步打开一个空白标签 <code>const w = window.open('','_blank')</code>，拿到地址后再 <code>w.location.href = url</code>。
+    </div>
+
+    <h2>想做成服务端随机 / 统计点击 / 按权重推荐？</h2>
+    <p style="color:var(--rp-muted);">纯前端方案的缺点是：名单任何人查看源码都能看到，也无法统计每个游戏的点击量。若需要隐藏名单、埋点、按分类或用户偏好推荐，把「随机选取」改成请求你的接口即可：</p>
+    <pre><code>// 点击后先同步开空白页，再请求接口，避免被拦截
+btn.addEventListener('click', async () =&gt; {
+  const win = window.open('', '_blank');   // 同步占位
+  const res = await fetch('/api/random-game').then(r =&gt; r.json());
+  win.location.href = res.url;              // 接口返回后跳转
+});</code></pre>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   随机选择器组件（原生 JS，无依赖，可直接复制）
+   ============================================================ */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+class RandomPicker {
+  /**
+   * @param {string|HTMLElement} mount 挂载容器（选择器或元素）
+   * @param {object} config
+   *   items       [{name, url}] 游戏/网站名单
+   *   storageKey  localStorage 键名（改名单后改版本号）
+   *   openMode    'newTab' 新标签打开 | 'sameTab' 当前页跳转
+   *   noRepeat    true=一轮内不重复；false=每次完全随机（可能重复）
+   *   theme       'neon' | 'classic'
+   *   buttonText / anotherText / resetText / emptyText
+   *   onPick      每次抽中后的回调 (item, state)
+   */
+  constructor(mount, config){
+    this.root = typeof mount === 'string' ? document.querySelector(mount) : mount;
+    if(!this.root) throw new Error('RandomPicker: 找不到挂载容器 ' + mount);
+
+    this.cfg = Object.assign({
+      items: [],
+      storageKey: 'random-picker-v1',
+      openMode: 'newTab',
+      noRepeat: true,
+      theme: 'neon',
+      showCounter: true,
+      showLast: true,
+      buttonText: '随机来一个',
+      anotherText: '再来一个',
+      resetText: '重置本轮',
+      emptyText: '还没有配置游戏链接',
+      onPick: null
+    }, config);
+
+    this.state = { remaining: [], used: 0, round: 1 };
+    this._load();
+    this._render();
+  }
+
+  _allUrls(){ return this.cfg.items.map(i => i.url); }
+
+  _load(){
+    const all = this._allUrls();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(this.cfg.storageKey) || 'null'); }
+    catch(e){ saved = null; }
+
+    // 兼容两种缓存格式：纯数组（旧版）或 {remaining, used, round}
+    let remaining = [], used = 0;
+    if(Array.isArray(saved)){
+      remaining = saved;
+    } else if(saved && Array.isArray(saved.remaining)){
+      remaining = saved.remaining;
+      used = saved.used || 0;
+    }
+
+    if(!this.cfg.noRepeat){
+      this.state.remaining = all.slice();
+      this.state.used = 0;
+      return;
+    }
+
+    // 过滤已从名单删除的 URL；新增的 URL 追加到队尾（视为未抽）
+    const valid = remaining.filter(u => all.indexOf(u) !== -1);
+    const known = {};
+    valid.forEach(u => known[u] = true);
+    all.forEach(u => { if(!known[u]) valid.push(u); });
+
+    this.state.remaining = valid;
+    this.state.used = Math.min(used, all.length);
+
+    // 边界：缓存为空（上一轮刚好抽完）时直接开新一轮
+    if(all.length && valid.length === 0){
+      this.state.remaining = all.slice();
+      this.state.used = 0;
+    }
+  }
+
+  _save(){
+    if(!this.cfg.noRepeat) return;
+    try{
+      localStorage.setItem(this.cfg.storageKey, JSON.stringify({
+        remaining: this.state.remaining,
+        used: this.state.used,
+        round: this.state.round
+      }));
+    }catch(e){ /* 隐私模式等场景下静默失败 */ }
+  }
+
+  _pick(){
+    const items = this.cfg.items;
+    if(!items.length) return null;
+
+    if(!this.cfg.noRepeat){
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    if(this.state.remaining.length === 0){
+      this.state.remaining = this._allUrls();
+      this.state.used = 0;
+      this.state.round++;
+    }
+
+    const idx = Math.floor(Math.random() * this.state.remaining.length);
+    const url = this.state.remaining.splice(idx, 1)[0];
+    const item = items.find(i => i.url === url) || { name: url, url: url };
+    this.state.used++;
+    this._save();
+    return item;
+  }
+
+  _open(url){
+    if(this.cfg.openMode === 'sameTab'){
+      window.location.href = url;
+    }else{
+      // 必须在点击的同步调用栈内，否则可能被弹窗拦截
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  _render(){
+    const c = this.cfg;
+    this.root.innerHTML =
+      '<div class="rp rp--' + c.theme + '">' +
+        '<button type="button" class="rp-btn" aria-live="polite">' +
+          '<span class="rp-btn-text">' + escapeHtml(c.buttonText) + '</span>' +
+        '</button>' +
+        '<div class="rp-meta">' +
+          (c.showCounter ? '<span class="rp-counter"></span>' : '') +
+          (c.noRepeat ? '<button type="button" class="rp-reset"><span>' + escapeHtml(c.resetText) + '</span></button>' : '') +
+        '</div>' +
+        (c.showLast ? '<p class="rp-last" aria-live="polite"></p>' : '') +
+      '</div>';
+
+    this.btn       = this.root.querySelector('.rp-btn');
+    this.btnText  = this.root.querySelector('.rp-btn-text');
+    this.counterEl= this.root.querySelector('.rp-counter');
+    this.lastEl   = this.root.querySelector('.rp-last');
+    this.resetBtn = this.root.querySelector('.rp-reset');
+
+    this.btn.addEventListener('click', () => this._onClick());
+    if(this.resetBtn) this.resetBtn.addEventListener('click', () => this.reset());
+    this._updateMeta();
+  }
+
+  _updateMeta(){
+    const total = this.cfg.items.length;
+    if(this.counterEl){
+      if(!this.cfg.noRepeat){
+        this.counterEl.textContent = '共 ' + total + ' 个 · 每次完全随机';
+      }else{
+        this.counterEl.textContent =
+          '本轮已抽 ' + this.state.used + '/' + total +
+          ' · 还剩 ' + this.state.remaining.length;
+      }
+    }
+    if(this.btnText){
+      this.btnText.textContent = this.state.used > 0 ? this.cfg.anotherText : this.cfg.buttonText;
+    }
+  }
+
+  _onClick(){
+    const item = this._pick();
+    if(!item){
+      if(this.lastEl) this.lastEl.textContent = this.cfg.emptyText;
+      return;
+    }
+
+    this._open(item.url);
+
+    if(this.lastEl){
+      this.lastEl.innerHTML =
+        '本次前往：<span class="rp-name">' + escapeHtml(item.name || item.url) + '</span>';
+    }
+
+    // 最后一个抽完：提示并立即重置名单（与原版行为一致）
+    if(this.cfg.noRepeat && this.state.remaining.length === 0){
+      if(this.lastEl){
+        this.lastEl.innerHTML += ' <span class="rp-done">本轮已全部玩过，已自动开始新一轮 🎉</span>';
+      }
+      this.state.remaining = this._allUrls();
+      this.state.used = 0;
+      this.state.round++;
+      this._save();
+    }
+
+    this._updateMeta();
+    if(typeof this.cfg.onPick === 'function') this.cfg.onPick(item, this.state);
+  }
+
+  reset(){
+    this.state.remaining = this._allUrls();
+    this.state.used = 0;
+    this.state.round = 1;
+    this._save();
+    if(this.lastEl) this.lastEl.textContent = '';
+    this._updateMeta();
+  }
+}
+
+/* ============================================================
+   演示数据：替换成你自己的游戏地址即可
+   （这里先用几个稳定的趣味站点演示随机跳转机制）
+   ============================================================ */
+const DEMO_ITEMS = [
+  { name: 'Pointer Pointer', url: 'https://pointerpointer.com/' },
+  { name: 'Hacker Typer',   url: 'https://hackertyper.com/' },
+  { name: 'Cat Bounce',     url: 'https://cat-bounce.com/' },
+  { name: 'Jackson Pollock',url: 'https://jacksonpollock.org/' },
+  { name: 'Drawing Garden',  url: 'https://drawing.garden/' },
+  { name: 'RGB',             url: 'https://www.rrrgggbbb.com/' },
+  { name: "That's The Finger", url: 'https://thatsthefinger.com/' },
+  { name: 'Can Not Tweet This', url: 'https://cant-not-tweet-this.com/' }
+];
+
+// 实例 1：霓虹游戏风
+new RandomPicker('#pickerNeon', {
+  items: DEMO_ITEMS,
+  storageKey: 'random-picker-neon-v1', // 改名单后把 v1 改成 v2
+  openMode: 'newTab',                  // 新标签打开；想当前页跳转用 'sameTab'
+  noRepeat: true,                      // 一轮内不重复
+  theme: 'neon',
+  buttonText: '随机来一个',
+  anotherText: '再来一个'
+});
+
+// 实例 2：原版复刻风（首次点击把 TO A 改成 TO ANOTHER）
+new RandomPicker('#pickerClassic', {
+  items: DEMO_ITEMS,
+  storageKey: 'random-picker-classic-v1',
+  theme: 'classic',
+  buttonText: 'PLEASE',
+  anotherText: 'PLEASE',
+  showCounter: false,
+  showLast: false,
+  onPick: function(item, state){
+    if(state.used === 1){
+      const joint = document.getElementById('joint');
+      if(joint) joint.textContent = 'TO ANOTHER';
+    }
+  }
+});
+</script>
+</body>
+</html>

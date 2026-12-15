@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>隐私政策 · 游戏盲盒</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Josefin+Slab:wght@400;700&family=Noto+Serif+SC:wght@600;900&display=swap" />
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Josefin Slab","Noto Serif SC","Songti SC","PingFang SC","Microsoft YaHei",serif;
+    color:#333;
+    line-height:1.9;
+    background:#fff;
+    background:radial-gradient(ellipse at center,#ffffff 0%,#f3f3f3 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:44px 22px 60px;}
+  .back{
+    display:inline-block;margin-bottom:26px;
+    color:#e21a62;text-decoration:none;font-weight:700;font-size:15px;
+  }
+  .back:hover{text-decoration:underline;}
+  h1{
+    font-size:34px;margin:0 0 6px;color:#222;
+    text-shadow:1px 1px 2px rgba(0,0,0,.12);
+  }
+  .updated{color:#999;font-size:13px;margin:0 0 26px;}
+  h2{
+    font-size:19px;margin:28px 0 8px;color:#222;
+    border-left:4px solid deeppink;padding-left:12px;
+  }
+  p,li{font-size:15.5px;color:#444;}
+  ul{padding-left:24px;}
+  a{color:#e21a62;}
+  footer{
+    margin-top:44px;padding-top:20px;border-top:1px solid #e5e5e5;
+    text-align:center;font-size:13px;color:#999;
+  }
+  footer a{color:#777;text-decoration:none;margin:0 8px;}
+  footer a:hover{color:#e21a62;}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">&larr; 返回游戏盲盒</a>
+
+    <h1>隐私政策</h1>
+    <p class="updated">最近更新：<span id="date"></span></p>
+
+    <p>
+      本页面说明“游戏盲盒”（以下简称“本站”）如何处理访问者的信息。本站为纯静态页面，
+      不提供注册登录，也不建立用户数据库。
+    </p>
+
+    <h2>1. 我们收集的信息</h2>
+    <p>本站不会主动要求你提供姓名、手机号、身份证等个人身份信息。</p>
+
+    <h2>2. 本地存储（localStorage）</h2>
+    <p>
+      为了实现“本轮不重复推荐”，本站会在你的浏览器本地存储（localStorage）中保存
+      已浏览过的游戏链接。这些数据仅保存在你的设备上，不会上传到服务器，
+      也不会用于识别你的身份。清除浏览器数据或点击重置即可删除。
+    </p>
+
+    <h2>3. 第三方游戏与跳转</h2>
+    <p>
+      点击 PLAY 后，你将离开本站并访问第三方游戏网站。第三方网站的内容、
+      隐私政策和数据处理方式由其自身负责，本站不对其行为承担责任。
+      建议你在访问第三方网站前阅读其隐私说明。
+    </p>
+
+    <h2>4. 访问统计</h2>
+    <p>
+      若本站启用了 Cloudflare Web Analytics、Google Analytics 等统计工具，
+      这些工具可能会收集访问量、浏览器类型、设备信息、大致地区等匿名或汇总数据，
+      用于了解访问情况并改进体验。你可以通过浏览器设置或相关工具的退出机制
+      限制此类统计。
+    </p>
+
+    <h2>5. 投稿表单</h2>
+    <p>
+      如果你通过第三方表单（如飞书表单、腾讯问卷、Web3Forms 等）提交游戏推荐，
+      你填写的内容（如联系方式）将由该表单服务提供商按照其隐私政策处理。
+      本站仅将投稿内容用于审核与收录。
+    </p>
+
+    <h2>6. 儿童隐私</h2>
+    <p>
+      本站不专门面向儿童，也不会故意收集儿童的个人信息。如果发现误收集了相关信息，
+      我们会尽快删除。
+    </p>
+
+    <h2>7. 政策更新</h2>
+    <p>
+      本站可能根据功能变化更新本政策，更新后将在本页面公布并更新日期。
+      继续使用即表示你同意更新后的政策。
+    </p>
+
+    <h2>8. 联系我们</h2>
+    <!-- 正式上线前可替换为真实邮箱，例如：
+         <p>如有隐私相关问题，可发送邮件至 <a href="mailto:service@101games.cn">service@101games.cn</a>。</p> -->
+    <p>如有隐私相关问题，可通过首页的投稿/联系入口与我们联系。</p>
+
+    <footer>
+      © <span id="year"></span> 101Games
+      <span style="margin:0 6px;">·</span>
+      <a href="about.html">关于我们</a>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("date").textContent = new Date().toLocaleDateString("zh-CN");
+  </script>
+</body>
+</html>
