@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="101games —— 学习本身就是游戏。成语填字、贪吃蛇、钓鱼、俄罗斯方块、消消乐……更多好玩的持续上线中。">
-  <title>101games — 学习本身就是游戏</title>
+  <title>101games ◆ 学习即游戏</title>
   <style>
     :root {
       --cream: #f5f6e9;
@@ -83,20 +83,20 @@
       box-shadow: 4px 4px 0 var(--ink);
       transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .game-card:hover { background: var(--lime); transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
+    .game-card:hover, .game-card.is-spotlight { background: var(--lime); transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
     .game-icon {
       width: 40px; height: 40px; border-radius: 4px;
       background: var(--lime); border: 2px solid var(--ink);
       display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
       transition: transform 0.22s ease, background 0.18s ease;
     }
-    .game-card:hover .game-icon { background: var(--paper); transform: rotate(-9deg); }
+    .game-card:hover .game-icon, .game-card.is-spotlight .game-icon { background: var(--paper); transform: rotate(-9deg); }
     .game-card h3 { font-size: 0.9rem; line-height: 1.3; font-weight: 900; letter-spacing: -0.01em; }
     .game-card p { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: auto; }
-    .game-card:hover p { color: var(--ink); }
+    .game-card:hover p, .game-card.is-spotlight p { color: var(--ink); }
     .game-card .no { position: absolute; top: 0.5rem; right: 0.6rem; font-size: 0.64rem; font-weight: 900; color: var(--pink); }
     .game-card.coming { border-style: dashed; background: var(--paper); }
-    .game-card.coming:hover { background: var(--lime); transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
+    .game-card.coming:hover, .game-card.coming.is-spotlight { background: var(--lime); transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
     .game-card.coming .game-icon { background: transparent; border-style: dashed; border-color: var(--pink); color: var(--pink); font-size: 1.4rem; }
     .game-card.coming .game-icon .spin { display: inline-block; animation: starspin 4s linear infinite; }
     @keyframes starspin { to { transform: rotate(360deg); } }
@@ -219,6 +219,42 @@
       <p class="fine">© 2026 <b>101GAMES</b> · 隐私政策</p>
     </div>
   </footer>
+
+  <script>
+    // 游戏卡片自动依次点亮：鼠标移入游戏区时暂停，移开后恢复循环
+    (function () {
+      const grid = document.getElementById('gameGrid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll('.game-card'));
+      if (cards.length < 2) return;
+
+      const INTERVAL = 900; // 每张卡片停留时长（毫秒）
+      let current = 0;
+      let timer = null;
+
+      function show(index) {
+        cards.forEach((card, i) => card.classList.toggle('is-spotlight', i === index));
+      }
+      function next() {
+        current = (current + 1) % cards.length;
+        show(current);
+      }
+      function start() {
+        if (timer) return;
+        timer = setInterval(next, INTERVAL);
+      }
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        cards.forEach(card => card.classList.remove('is-spotlight'));
+      }
+
+      grid.addEventListener('mouseenter', stop);
+      grid.addEventListener('mouseleave', start);
+
+      show(0);
+      start();
+    })();
+  </script>
 
 </body>
 </html>
