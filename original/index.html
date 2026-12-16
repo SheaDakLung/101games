@@ -38,7 +38,7 @@
     .stage-inner { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
 
     /* 大字标志 */
-    .logo-mark { position: relative; display: inline-block; margin-bottom: 1.3rem; }
+    .logo-mark { position: relative; display: inline-block; margin-bottom: 0.9rem; }
     .logo-word {
       font-size: clamp(3.4rem, 8.4vw, 6.2rem);
       font-weight: 900; letter-spacing: -0.075em; line-height: 0.84;
@@ -68,18 +68,18 @@
     }
 
     /* ========== 游戏入口 ========== */
-    .games { margin-top: 1.7rem; width: 100%; }
+    .games { margin-top: 1.1rem; width: 100%; }
     .games-label {
       display: flex; align-items: center; justify-content: center; gap: 0.55rem;
-      font-size: 0.8rem; font-weight: 900; letter-spacing: 0.08em; margin-bottom: 0.8rem;
+      font-size: 0.8rem; font-weight: 900; letter-spacing: 0.08em; margin-bottom: 0.6rem;
     }
     .games-label::before, .games-label::after { content: ""; width: 28px; height: 3px; background: var(--pink); }
-    .game-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.7rem; }
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; width: 100%; max-width: 720px; margin-inline: auto; }
     .game-card {
       position: relative;
-      display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
       background: var(--paper); border: 2px solid var(--ink); border-radius: 3px;
-      padding: 0.8rem; min-height: 128px; text-align: left;
+      padding: 0.65rem 0.75rem; min-height: 104px; text-align: left;
       box-shadow: 4px 4px 0 var(--ink);
       transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
@@ -137,10 +137,12 @@
       .site-footer { padding: 0.55rem 0 0.45rem; }
     }
     @media (max-height: 720px) {
-      .logo-word { font-size: clamp(2.5rem, 7.5vw, 4rem); }
-      .logo-mark { margin-bottom: 0.8rem; }
-      .games { margin-top: 1rem; }
-      .game-card { min-height: 102px; }
+      .logo-word { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+      .logo-mark { margin-bottom: 0.55rem; }
+      .games { margin-top: 0.7rem; }
+      .game-card { min-height: 82px; padding: 0.5rem 0.65rem; gap: 0.25rem; }
+      .game-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .site-footer { padding: 0.5rem 0 0.4rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -209,7 +211,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="pills">
-        <a class="pill" href="./">101games.cn</a>
+        <a class="pill" href="https://101games.cn/">101games.cn</a>
         <a class="pill" href="#">关于我们</a>
       </div>
       <p class="fine">© 2026 <b>101GAMES</b> · 隐私政策</p>
