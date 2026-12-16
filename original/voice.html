@@ -1,0 +1,3806 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="BVO1nx3jhoYpyv84l4T3Q6">
+<head data-page-node-id="rofMy1jA5PSDIo18hiKsmu">
+<meta charset="utf-8" data-page-node-id="DIMo8tMijCQHVJNLWvndH1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="IH3I9wRBwTXLDFNDHUZXfV" />
+<title>星语漂流 · 冷色深空版</title>
+<meta name="description" content="把一段声音交给宇宙，让它在这里漂流。谁都可以听见，但没有人知道它来自谁。" data-page-node-id="vO25bIfQ6ALCW8YWzzR2QH" />
+<meta name="theme-color" content="#05060d" data-page-node-id="QOiwxY5xO187HeFsfITJ5M" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23eaf6ff'/%3E%3Cstop offset='.45' stop-color='%237fe7ff'/%3E%3Cstop offset='1' stop-color='%237c4dff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E" data-page-node-id="paQxxMjjxGROKilNgalXgX" />
+<style>
+/* ══════════════════════════════════════════
+   星语漂流 · Stellar Drift
+   ══════════════════════════════════════════ */
+
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --ink: #eaeeff;
+  --ink-soft: #c3caea;
+  --dim: #8b93b8;
+  --dimmer: #5d6486;
+  --line: rgba(255, 255, 255, .085);
+  --line-strong: rgba(255, 255, 255, .16);
+  --glass: rgba(10, 13, 26, .72);
+  --glass-2: rgba(16, 20, 38, .58);
+  --cyan: #8ecfff;
+  --violet: #a78bfa;
+  --amber: #c7dcff;
+  --rose: #b8a5ff;
+
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --ease: cubic-bezier(.22, .68, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #020309;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* ─── 天空 ─────────────────────────────── */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 50% 118%, #12142e 0%, rgba(6, 7, 16, 0) 62%),
+    radial-gradient(90% 70% at 12% 4%, #171335 0%, rgba(6, 7, 16, 0) 58%),
+    #04050b;
+  overflow: hidden;
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: .08;
+  will-change: transform, opacity;
+}
+
+.nebula-a {
+  width: 62vw; height: 62vw;
+  left: -12vw; top: -18vw;
+  background: radial-gradient(circle, rgba(96, 66, 205, .5) 0%, rgba(60, 40, 140, .17) 45%, transparent 70%);
+  animation: drift-a 46s ease-in-out infinite;
+}
+
+.nebula-b {
+  width: 54vw; height: 54vw;
+  right: -14vw; top: 12vh;
+  background: radial-gradient(circle, rgba(30, 130, 165, .44) 0%, rgba(20, 70, 120, .15) 48%, transparent 72%);
+  animation: drift-b 58s ease-in-out infinite;
+}
+
+.nebula-c {
+  width: 70vw; height: 46vw;
+  left: 22vw; bottom: -26vw;
+  background: radial-gradient(circle, rgba(158, 62, 138, .28) 0%, rgba(80, 30, 90, .12) 50%, transparent 72%);
+  animation: drift-c 64s ease-in-out infinite;
+}
+
+.nebula-d {
+  width: 40vw; height: 40vw;
+  left: 30vw; top: 26vh;
+  background: radial-gradient(circle, rgba(52, 172, 200, .28) 0%, rgba(30, 90, 150, .1) 50%, transparent 72%);
+  animation: drift-d 38s ease-in-out infinite;
+}
+
+/* 整片天空的色温也在极慢地摆动，星云因此像活的一样 */
+.sky-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(40, 30, 90, .12) 0%, rgba(10, 40, 80, .1) 48%, rgba(70, 20, 70, .1) 100%);
+  mix-blend-mode: screen;
+  animation: sky-tint 96s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sky-tint {
+  0%, 100% { opacity: .5; transform: scale(1) rotate(0deg); }
+  33%      { opacity: .9; transform: scale(1.06) rotate(1.4deg); }
+  66%      { opacity: .35; transform: scale(1.02) rotate(-1.2deg); }
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .62; }
+  50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); opacity: .86; }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); opacity: .8; }
+  50% { transform: translate3d(-3vw, 4vh, 0) scale(.96); opacity: .55; }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.98); opacity: .58; }
+  50% { transform: translate3d(3vw, -3vh, 0) scale(1.06); opacity: .82; }
+}
+@keyframes drift-d {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .4; }
+  50% { transform: translate3d(-5vw, 3vh, 0) scale(1.12); opacity: .68; }
+}
+
+.grain {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: .22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  animation: grain-drift 26s steps(6) infinite;
+}
+
+@keyframes grain-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-1.2%, .8%, 0); }
+  40% { transform: translate3d(.9%, -1%, 0); }
+  60% { transform: translate3d(-.6%, -.9%, 0); }
+  80% { transform: translate3d(1%, .7%, 0); }
+}
+
+/* ─── 背景音乐开关 ─────────────────────── */
+.music-btn {
+  position: fixed;
+  z-index: 75;
+  top: max(20px, env(safe-area-inset-top));
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 13, 28, .55);
+  border: 1px solid rgba(158, 200, 255, .16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(198, 206, 238, .68);
+  transition: color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease);
+}
+
+.music-btn:hover {
+  color: #eaf4ff;
+  border-color: rgba(158, 200, 255, .34);
+  transform: translateY(-1px);
+}
+
+.music-btn:active { transform: scale(.94); }
+
+.mb-bars {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+}
+
+.mb-bars i {
+  width: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  height: 5px;
+  opacity: .5;
+  transition: opacity .3s;
+}
+
+.music-btn.is-on { color: #8fe8ff; border-color: rgba(127, 231, 255, .4); }
+.music-btn.is-on .mb-bars i { opacity: 1; animation: mb-dance 1.6s ease-in-out infinite; }
+.music-btn.is-on .mb-bars i:nth-child(2) { animation-delay: .28s; }
+.music-btn.is-on .mb-bars i:nth-child(3) { animation-delay: .56s; }
+
+@keyframes mb-dance {
+  0%, 100% { height: 5px; }
+  30% { height: 14px; }
+  55% { height: 7px; }
+  75% { height: 12px; }
+}
+
+.space-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: block;
+  touch-action: manipulation;
+}
+
+.cursor-glow {
+  position: fixed;
+  left: 0; top: 0;
+  width: 460px; height: 460px;
+  margin: -230px 0 0 -230px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+  background: radial-gradient(circle, rgba(127, 231, 255, .085) 0%, rgba(183, 156, 255, .05) 38%, transparent 66%);
+  will-change: transform;
+}
+
+body.has-pointer .cursor-glow { opacity: 1; }
+
+/* ─── HUD ──────────────────────────────── */
+.hud {
+  position: fixed;
+  z-index: 30;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 78px 30px 36px; /* 右侧留出音乐按钮的位置 */
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  pointer-events: auto;
+}
+
+.brand-mark {
+  position: relative;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff, var(--cyan) 42%, rgba(124, 77, 255, .9) 78%);
+  box-shadow: 0 0 18px rgba(127, 231, 255, .75), 0 0 40px rgba(124, 77, 255, .4);
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 231, 255, .22);
+  animation: mark-pulse 4.4s var(--ease) infinite;
+}
+
+@keyframes mark-pulse {
+  0% { transform: scale(.72); opacity: 0; }
+  35% { opacity: .9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  color: #f2f5ff;
+}
+
+.brand-text p {
+  margin: 5px 0 0;
+  font-size: 8.5px;
+  letter-spacing: .34em;
+  color: var(--dimmer);
+  font-family: var(--mono);
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgba(8, 10, 22, .42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  pointer-events: auto;
+  transition: opacity .6s var(--ease);
+}
+
+.meter-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.meter-item b {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: #f6f8ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-item span {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.meter-item .m-short { display: none; }
+
+.meter-line {
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+}
+
+/* ─── 提示语 ───────────────────────────── */
+.whisper {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 178px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: rgba(167, 176, 214, .62);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+
+.whisper.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+/* ─── 底部操作 ─────────────────────────── */
+.dock {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: max(40px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 42px;
+  padding-bottom: 22px;
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 4px 2px;
+  color: rgba(198, 206, 238, .62);
+  transition: color .35s var(--ease), transform .35s var(--ease);
+  min-width: 56px;
+}
+
+.dock-btn svg {
+  width: 21px;
+  height: 21px;
+  transition: transform .5s var(--ease-out);
+}
+
+.dock-btn span {
+  font-size: 10px;
+  letter-spacing: .2em;
+  padding-left: .2em;
+}
+
+.dock-btn:hover { color: #eaf4ff; }
+.dock-btn:hover svg { transform: translateY(-2px) rotate(8deg); }
+.dock-btn:active { transform: scale(.95); }
+
+/* 录音按钮 */
+.record {
+  position: relative;
+  width: 92px; height: 92px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.record-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 231, 255, .22) 0%, rgba(124, 77, 255, .12) 46%, transparent 70%);
+  filter: blur(6px);
+  animation: halo 5s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes halo {
+  0%, 100% { transform: scale(.92); opacity: .55; }
+  50% { transform: scale(1.1); opacity: .95; }
+}
+
+.record-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(158, 200, 255, .22);
+}
+
+.record-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(127, 231, 255, .55) 40deg, transparent 120deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.4px));
+  animation: spin 14s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.record-core {
+  position: relative;
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #eaf6ff;
+  background: linear-gradient(150deg, rgba(66, 82, 140, .95), rgba(24, 28, 54, .96));
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .4),
+    0 10px 30px -8px rgba(60, 120, 255, .55),
+    inset 0 1px 2px rgba(255, 255, 255, .22),
+    inset 0 -8px 20px rgba(10, 12, 30, .8);
+  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease);
+}
+
+.record-core svg { width: 26px; height: 26px; }
+
+.record:hover .record-core {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .4),
+    0 14px 44px -8px rgba(90, 160, 255, .8),
+    inset 0 1px 2px rgba(255, 255, 255, .3),
+    inset 0 -8px 20px rgba(10, 12, 30, .8);
+}
+
+.record:active .record-core { transform: scale(.97); }
+
+.record-label {
+  position: absolute;
+  bottom: -26px;
+  font-size: 10px;
+  letter-spacing: .24em;
+  color: rgba(198, 206, 238, .55);
+  padding-left: .24em;
+  white-space: nowrap;
+}
+
+body.is-recording .record-core {
+  background: linear-gradient(150deg, rgba(150, 40, 70, .95), rgba(50, 14, 32, .96));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 12px 40px -6px rgba(255, 60, 110, .8);
+}
+
+/* ─── 录音室 ───────────────────────────── */
+.studio {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 46%, rgba(12, 16, 34, .72) 0%, rgba(4, 5, 11, .93) 66%);
+  backdrop-filter: blur(10px) saturate(.85);
+  -webkit-backdrop-filter: blur(10px) saturate(.85);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--ease), visibility .5s;
+}
+
+.studio.is-open { opacity: 1; visibility: visible; }
+
+/* 关闭时彻底摘掉高斯模糊，避免整页被压暗 */
+.studio:not(.is-open),
+.intro:not(.is-open) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.studio-inner {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(18px) scale(.985);
+  transition: transform .6s var(--ease-out);
+}
+
+.studio.is-open .studio-inner { transform: none; }
+
+.studio-kicker {
+  margin: 0 0 26px;
+  font-size: 10.5px;
+  letter-spacing: .26em;
+  color: var(--dim);
+  padding-left: .26em;
+}
+
+.studio-timer {
+  font-family: var(--mono);
+  font-size: clamp(46px, 9vw, 66px);
+  font-weight: 300;
+  letter-spacing: .06em;
+  color: #f4f7ff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(127, 231, 255, .35);
+}
+
+.studio-timer.is-recording { animation: timer-breathe 1.6s ease-in-out infinite; }
+
+@keyframes timer-breathe {
+  0%, 100% { opacity: .82; }
+  50% { opacity: 1; }
+}
+
+.studio-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 92px;
+  margin: 30px 0 12px;
+  width: 100%;
+}
+
+.studio-wave i {
+  display: block;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet));
+  opacity: .55;
+  transform-origin: center;
+  transition: height .09s linear, opacity .3s;
+  box-shadow: 0 0 12px rgba(127, 231, 255, .35);
+}
+
+.studio-wave.is-preview i {
+  opacity: .38;
+  transition: height .25s var(--ease), opacity .3s, background .3s;
+}
+
+.studio-tip {
+  margin: 0 0 38px;
+  max-width: 400px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  letter-spacing: .06em;
+  color: rgba(160, 170, 206, .8);
+  transition: opacity .3s;
+}
+
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ghost-btn {
+  padding: 12px 26px;
+  border-radius: 100px;
+  border: 1px solid var(--line-strong);
+  color: rgba(214, 221, 246, .8);
+  font-size: 12px;
+  letter-spacing: .16em;
+  transition: border-color .3s, color .3s, background .3s;
+}
+
+.ghost-btn:hover {
+  border-color: rgba(255, 255, 255, .34);
+  color: #fff;
+  background: rgba(255, 255, 255, .04);
+}
+
+.ghost-btn--listen { border-color: rgba(127, 231, 255, .3); color: rgba(180, 236, 255, .9); }
+
+.send-btn {
+  padding: 13px 34px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  letter-spacing: .18em;
+  padding-left: calc(34px + .18em);
+  color: #06080f;
+  font-weight: 600;
+  background: linear-gradient(120deg, #b9f0ff, #c9bcff 60%, #ffd9c9);
+  box-shadow: 0 12px 40px -12px rgba(150, 200, 255, .8);
+  transition: transform .35s var(--ease-out), box-shadow .35s, filter .3s;
+}
+
+.send-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 50px -14px rgba(170, 210, 255, .95);
+  filter: brightness(1.05);
+}
+
+.send-btn:active { transform: translateY(0) scale(.98); }
+.send-btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+.studio-foot {
+  margin: 30px 0 0;
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--dimmer);
+}
+
+/* ─── 面板通用 ─────────────────────────── */
+.panel {
+  position: fixed;
+  z-index: 40;
+  right: 28px;
+  top: 100px;
+  bottom: 152px;
+  width: min(392px, calc(100vw - 40px));
+  padding: 34px 32px 26px;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: linear-gradient(170deg, rgba(19, 23, 44, .86) 0%, rgba(9, 11, 24, .92) 100%);
+  backdrop-filter: blur(26px) saturate(130%);
+  -webkit-backdrop-filter: blur(26px) saturate(130%);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, .9),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(24px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s var(--ease), transform .55s var(--ease-out), visibility .45s;
+}
+
+.panel.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 4px; }
+.panel::-webkit-scrollbar-track { background: transparent; }
+
+.panel-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--dim);
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid transparent;
+  transition: color .3s, background .3s, border-color .3s, transform .3s;
+}
+
+.panel-close svg { width: 15px; height: 15px; }
+.panel-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border-color: var(--line);
+  transform: rotate(90deg);
+}
+
+.panel-kicker {
+  margin: 0 0 8px;
+  font-size: 9.5px;
+  letter-spacing: .3em;
+  color: var(--dimmer);
+  text-transform: uppercase;
+}
+
+.panel-code {
+  margin: 0 0 26px;
+  font-family: var(--mono);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: #f5f8ff;
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: .1em;
+}
+
+.panel-sub {
+  margin: 0 0 26px;
+  font-size: 11.5px;
+  line-height: 1.85;
+  letter-spacing: .04em;
+  color: var(--dim);
+}
+
+/* 面板里的发光小星 */
+.panel-orb {
+  position: relative;
+  align-self: center;
+  width: 132px; height: 132px;
+  margin: 4px 0 22px;
+  display: grid;
+  place-items: center;
+}
+
+.panel-orb-core {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff, var(--orb-bright, #9fe9ff) 40%, var(--orb, #4d7cff) 78%);
+  box-shadow: 0 0 30px var(--orb-glow, rgba(120, 190, 255, .6)), 0 0 70px var(--orb-glow, rgba(120, 190, 255, .35));
+  animation: core-breathe 4.6s ease-in-out infinite;
+}
+
+@keyframes core-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.panel-orb-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+
+.panel-orb-ring::before,
+.panel-orb-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--orb-glow, rgba(120, 190, 255, .3));
+  opacity: 0;
+  animation: ring-out 4.6s var(--ease) infinite;
+}
+
+.panel-orb-ring::after { animation-delay: 2.3s; }
+
+@keyframes ring-out {
+  0% { transform: scale(.86); opacity: 0; }
+  25% { opacity: .55; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--dim);
+  margin-bottom: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta-row i {
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: var(--dimmer);
+}
+
+.meta-row b { color: var(--ink-soft); font-weight: 500; }
+
+/* 波形 */
+.wavebox {
+  position: relative;
+  height: 84px;
+  margin-bottom: 22px;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.wave i {
+  flex: 1 1 0;
+  min-width: 1px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .16);
+  transition: background .25s, transform .25s var(--ease);
+  transform-origin: center;
+}
+
+.wave i.is-lit {
+  background: linear-gradient(180deg, var(--orb-bright, #c9f3ff), var(--orb, #7f9dff));
+  box-shadow: 0 0 10px var(--orb-glow, rgba(140, 190, 255, .5));
+}
+
+.wave i.is-head {
+  transform: scaleY(1.16);
+  background: #fff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, .8);
+}
+
+.wave:hover i { background: rgba(255, 255, 255, .26); }
+.wave:hover i.is-lit { background: linear-gradient(180deg, #e6faff, #a9b8ff); }
+
+.wave-scan {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  pointer-events: none;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .015) 72%, rgba(255, 255, 255, .1) 100%);
+  transition: width .18s linear;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .022);
+}
+
+.play-btn {
+  position: relative;
+  width: 50px; height: 50px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #06080f;
+  background: linear-gradient(140deg, #d6f6ff, #cfc3ff);
+  box-shadow: 0 8px 26px -8px rgba(160, 200, 255, .8);
+  transition: transform .35s var(--ease-out), filter .3s;
+}
+
+.play-btn svg { width: 22px; height: 22px; grid-area: 1 / 1; }
+.play-btn .icon-pause { display: none; }
+.play-btn.is-playing .icon-play { display: none; }
+.play-btn.is-playing .icon-pause { display: block; }
+.play-btn:hover { transform: scale(1.06); filter: brightness(1.06); }
+.play-btn:active { transform: scale(.96); }
+
+.play-btn.is-loading {
+  color: transparent;
+}
+
+.play-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(10, 14, 30, .25);
+  border-top-color: #0a0e1e;
+  animation: spin .8s linear infinite;
+}
+
+.player-status {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.player-status b {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+}
+
+.player-status span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--dimmer);
+  font-variant-numeric: tabular-nums;
+}
+
+.player-foot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.player-foot p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--dim);
+}
+
+.player-foot p b { color: var(--ink-soft); font-weight: 500; }
+
+.player-foot .dim {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.8;
+  letter-spacing: .04em;
+  color: var(--dimmer);
+}
+
+.next-btn {
+  margin-top: 18px;
+  padding: 13px;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 11.5px;
+  letter-spacing: .16em;
+  transition: color .3s, border-color .3s, background .3s;
+}
+
+.next-btn span {
+  display: inline-block;
+  transition: transform .35s var(--ease-out);
+}
+
+.next-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .24);
+  background: rgba(255, 255, 255, .03);
+}
+
+.next-btn:hover span { transform: translateX(4px); }
+
+/* ─── 我的漂流 ─────────────────────────── */
+.mine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.mine-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 14px 14px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  text-align: left;
+  transition: background .3s, border-color .3s, transform .3s var(--ease-out);
+}
+
+.mine-item:hover {
+  background: rgba(255, 255, 255, .035);
+  border-color: var(--line);
+  transform: translateX(2px);
+}
+
+.mine-dot {
+  width: 26px; height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--c, #9fe9ff) 45%, transparent 78%);
+  box-shadow: 0 0 16px var(--c, #9fe9ff);
+}
+
+.mine-body { flex: 1; min-width: 0; }
+
+.mine-body b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+}
+
+.mine-body span {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--dimmer);
+}
+
+.mine-count {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mine-count em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--dimmer);
+  margin-left: 3px;
+  font-family: var(--sans);
+}
+
+.mine-empty {
+  margin: 40px 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: .1em;
+  color: var(--dimmer);
+}
+
+/* ─── 入场 ─────────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse 66% 62% at 50% 46%, rgba(4, 5, 13, .76) 0%, rgba(3, 4, 10, .44) 56%, rgba(3, 4, 10, .2) 100%);
+  backdrop-filter: blur(9px) saturate(.9);
+  -webkit-backdrop-filter: blur(9px) saturate(.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s var(--ease), visibility .9s;
+}
+
+.intro.is-open { opacity: 1; visibility: visible; }
+
+.intro.is-leaving { opacity: 0; }
+
+.intro-card {
+  width: min(508px, 100%);
+  padding: 8px 4px;
+  transform: translateY(22px);
+  transition: transform 1s var(--ease-out);
+}
+
+.intro.is-open .intro-card { transform: none; }
+
+.intro-kicker {
+  margin: 0 0 22px;
+  font-size: 10px;
+  letter-spacing: .34em;
+  color: var(--dimmer);
+  padding-left: .34em;
+}
+
+.intro-card h2 {
+  margin: 0 0 38px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: .06em;
+  color: #f7f9ff;
+  text-shadow: 0 0 70px rgba(150, 190, 255, .22);
+}
+
+.intro-list {
+  list-style: none;
+  margin: 0 0 42px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.intro-list li {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.intro-list b {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: #dce6ff;
+}
+
+.intro-list span {
+  font-size: 12.5px;
+  line-height: 1.95;
+  letter-spacing: .03em;
+  color: #8f97bb;
+}
+
+.enter-btn {
+  padding: 14px 40px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  letter-spacing: .22em;
+  padding-left: calc(40px + .22em);
+  color: #06080f;
+  font-weight: 600;
+  background: linear-gradient(120deg, #c4f2ff, #cbc0ff 58%, #ffdfcb);
+  box-shadow: 0 16px 50px -16px rgba(170, 210, 255, .9);
+  transition: transform .35s var(--ease-out), box-shadow .35s;
+}
+
+.enter-btn:hover { transform: translateY(-2px); box-shadow: 0 22px 60px -18px rgba(180, 215, 255, 1); }
+
+.intro-foot {
+  margin: 22px 0 0;
+  font-size: 9.5px;
+  letter-spacing: .28em;
+  color: var(--dimmer);
+  padding-left: .28em;
+}
+
+/* ─── Toast ────────────────────────────── */
+.toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 150px;
+  transform: translate(-50%, 12px);
+  padding: 12px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--line-strong);
+  background: rgba(12, 15, 30, .92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: #e9eeff;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--ease), transform .5s var(--ease-out);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9);
+  max-width: calc(100vw - 40px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ─── 响应式 ───────────────────────────── */
+@media (max-width: 760px) {
+  .hud { padding: 20px 64px 20px 18px; }
+  .music-btn { top: max(16px, env(safe-area-inset-top)); right: 14px; width: 38px; height: 38px; }
+  /* 手机端降低模糊成本，保证星云动画仍然顺滑 */
+  .nebula { filter: blur(38px); }
+  .brand-text h1 { font-size: 15px; letter-spacing: .18em; }
+  .meter { padding: 8px 14px; gap: 10px; }
+  .meter-item { gap: 4px; }
+  .meter-item .m-long { display: none; }
+  .meter-item .m-short { display: inline; font-size: 10px; }
+  .meter-item b { font-size: 13px; }
+  .whisper { bottom: 158px; font-size: 11px; letter-spacing: .12em; }
+  .dock { gap: 30px; bottom: max(30px, env(safe-area-inset-bottom)); padding-bottom: 18px; }
+  .record { width: 84px; height: 84px; }
+  .record-core { width: 62px; height: 62px; }
+  .panel {
+    right: 10px;
+    left: 10px;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 82vh;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 22px calc(22px + env(safe-area-inset-bottom));
+    transform: translateY(30px);
+  }
+  .panel.is-open { transform: none; }
+  .panel-code { font-size: 23px; }
+  .panel-orb { width: 104px; height: 104px; margin-bottom: 16px; }
+  .panel-orb-core { width: 44px; height: 44px; }
+  .wavebox { height: 68px; }
+  .studio-wave { height: 76px; margin: 24px 0 10px; }
+  .intro-card h2 { font-size: 32px; }
+  .intro-list li { grid-template-columns: 54px 1fr; gap: 12px; }
+  .toast { bottom: 132px; }
+}
+
+@media (max-height: 700px) {
+  .panel { top: 84px; bottom: 124px; }
+  .panel-orb { width: 96px; height: 96px; margin: 0 0 14px; }
+  .panel-orb-core { width: 40px; height: 40px; }
+  .wavebox { height: 62px; margin-bottom: 16px; }
+  .player-foot { padding-top: 16px; }
+  .intro-list { gap: 14px; margin-bottom: 30px; }
+  .intro-card h2 { font-size: 32px; margin-bottom: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+<body data-page-node-id="PuGSpXwGRUcC7ldbSpge1s">
+
+<div class="sky" aria-hidden="true" data-page-node-id="tGuu0qoxBCDrSoyPkQvZpI">
+  <div class="nebula nebula-a" data-page-node-id="LHY9S2LMQ6q4Nmp1GocXT7"></div>
+  <div class="nebula nebula-b" data-page-node-id="ZV4oxypHlAKfE0XxynD7bN"></div>
+  <div class="nebula nebula-c" data-page-node-id="7PaoQniFGwAne7vRWvN066"></div>
+  <div class="nebula nebula-d" data-page-node-id="e2ebJvYgz3FQ0msDNjix5C"></div>
+  <div class="sky-tint" data-page-node-id="hKDXkwkzpWxvBPOQQAsG8A"></div>
+  <div class="grain" data-page-node-id="yhd34AeeqH2Ney6vW1sU9N"></div>
+</div>
+
+<canvas id="space" class="space-canvas" aria-label="星海中的声音" data-page-node-id="dhNtgfZHBcZvYgjZaXIfYG"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true" data-page-node-id="J3dC1mfChGygXfMw2hEuBm"></div>
+
+<header class="hud" data-page-node-id="1LgiWboFjkrFC1Y5X3jUUj">
+  <div class="brand" data-page-node-id="8lVBxDUw3tGAXGm95wod6b">
+    <span class="brand-mark" aria-hidden="true" data-page-node-id="ViEiWuikiXU40NwWgW6yBe"></span>
+    <div class="brand-text" data-page-node-id="IxhiHNe1I2sSou2zWuE5Ca">
+      <h1 data-page-node-id="juSwV0cb275lv4aE9ZMZJR">星语漂流</h1>
+      <p data-page-node-id="FHCdlDejhQ6hwVZhicU6bb">STELLAR&nbsp;DRIFT</p>
+    </div>
+  </div>
+
+  <div class="meter" id="meter" data-page-node-id="AAkHkvxhGLxw0wb1IZvjpL">
+    <div class="meter-item" data-page-node-id="zLCIv2vTDutVGEyjVid43o">
+      <b id="statVoices" data-page-node-id="jjny2mqjkZnbpcWnlEXupl">—</b>
+      <span class="m-long" data-page-node-id="1z4MpwaAFV7CnH73UZ6TIe">段声音在漂流</span>
+      <span class="m-short" data-page-node-id="9pXeyw2jywg59jMjB9d78k">段</span>
+    </div>
+    <i class="meter-line" aria-hidden="true" data-page-node-id="F6jf8Xw0e8v3lqlpYp0Ebh"></i>
+    <div class="meter-item" data-page-node-id="MDLRubCOhFxgZ6LHXRRgRv">
+      <b id="statPlays" data-page-node-id="aHNOANRQIvGFVC6VZErzfW">—</b>
+      <span class="m-long" data-page-node-id="WcPiOHWlvXdBDa8lOTzvV6">次被听见</span>
+      <span class="m-short" data-page-node-id="7IEUNTnyRFjczH2GVH2X85">次</span>
+    </div>
+  </div>
+</header>
+
+<button class="music-btn" id="btnMusic" type="button" aria-label="背景音乐" aria-pressed="false" title="宇宙背景音" data-page-node-id="ukpZHa4TE93RdrDMqy4ScD">
+  <span class="mb-bars" aria-hidden="true" data-page-node-id="Kk1TJovOjqXpjO7pfFl5uN"><i data-page-node-id="imQQXDMevbGX0E5q6prVj3"></i><i data-page-node-id="hLWF7YLOUq4QtV3LPBaTks"></i><i data-page-node-id="vJXITGD3ZKEY8GLy1KeoMV"></i></span>
+</button>
+
+<p class="whisper" id="whisper" data-page-node-id="VIRXUk2DKllOPfLYO9mf0Q">正在接收星海信号…</p>
+
+<nav class="dock" aria-label="主操作" data-page-node-id="XzC2NxdDQVZX7PDM0QlDTG">
+  <button class="dock-btn" id="btnWander" type="button" data-page-node-id="JNDsQxDsnPHO6pE0bn4FID">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="I6fkcvTFjytiHlVUvkwAZ2">
+      <path d="M12 3.2v3.1M12 17.7v3.1M3.2 12h3.1M17.7 12h3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" data-page-node-id="itX0KccA37mYZPHtKRDSq6"/>
+      <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.4" data-page-node-id="QRJLw8lBhVqN6c42Bh2hOI"/>
+      <circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1" stroke-dasharray="1 4" opacity=".7" data-page-node-id="Wv0nwHaTBgAS3U79GSsR09"/>
+    </svg>
+    <span data-page-node-id="0uSkpGVIPdS1JTTGP94bnO">漫游</span>
+  </button>
+
+  <button class="record" id="btnRecord" type="button" aria-label="录下我的声音" data-page-node-id="hFK4kEqfM762Esq6wvrQuW">
+    <span class="record-halo" aria-hidden="true" data-page-node-id="hNgGAftlavPKipi1HP4Dxd"></span>
+    <span class="record-ring" aria-hidden="true" data-page-node-id="qUbNPIoowCZdwx6853hnmj"></span>
+    <span class="record-core" aria-hidden="true" data-page-node-id="NcenE4qiF1IHR3OoYAP9A4">
+      <svg viewBox="0 0 24 24" fill="none" data-page-node-id="hS7RcTOXMOkpEwFoSKMnrD">
+        <path d="M12 3.6a2.7 2.7 0 0 1 2.7 2.7v5.5a2.7 2.7 0 1 1-5.4 0V6.3A2.7 2.7 0 0 1 12 3.6Z" stroke="currentColor" stroke-width="1.5" data-page-node-id="PoSZeNT1bwn6IWbu53nHhp"/>
+        <path d="M6.4 11.4a5.6 5.6 0 0 0 11.2 0M12 17v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" data-page-node-id="2mhezxLomoL8E2n4ekChfm"/>
+      </svg>
+    </span>
+    <span class="record-label" data-page-node-id="A1SkqWu4Zdq48xRuYc6fBT">释放声音</span>
+  </button>
+
+  <button class="dock-btn" id="btnArchive" type="button" data-page-node-id="BaohTWaSiYe0rpYEVAli3C">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="cJzn5238RxKXQDFTCHBIEA">
+      <path d="M4.6 8.4h14.8M6.2 8.4v10.2a1 1 0 0 0 1 1h9.6a1 1 0 0 0 1-1V8.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" data-page-node-id="vzQ4GOBbqWynuSyZVGLJmR"/>
+      <path d="M5 4.4h14a1 1 0 0 1 1 1v3H4v-3a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" data-page-node-id="H6G2qRMAklJJK2L00vh4wl"/>
+      <path d="M10 12.4h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" data-page-node-id="VBiw8H3MH2e0zJUm6X87D9"/>
+    </svg>
+    <span data-page-node-id="bQOIEOGwCY5YBQCtwNOtrd">我的</span>
+  </button>
+</nav>
+
+<!-- ══ 录音室 ══ -->
+<section class="studio" id="studio" aria-hidden="true" data-page-node-id="M1ZLDBiR0qAHqhCpK8ofWQ">
+  <div class="studio-inner" data-page-node-id="hGtZniS76bGkY2LqxrVOly">
+    <p class="studio-kicker" id="studioKicker" data-page-node-id="8eMAquDm6AxJ9RdCQSLNe0">正在录制 · 不留名，不留账号</p>
+    <div class="studio-timer" id="studioTimer" data-page-node-id="0luvyNWZTACO35i0Q3z6ua">00:00</div>
+
+    <div class="studio-wave" id="studioWave" aria-hidden="true" data-page-node-id="zc9L7USBD2WOp32bm5MF6G"></div>
+
+    <p class="studio-tip" id="studioTip" data-page-node-id="EfnSuh3HhObHqMveI7BfrU">不用组织语言。停顿、叹气、只说一句「你好」都可以。</p>
+
+    <div class="studio-actions" data-page-node-id="QN34nPpMI6WSJ3WGNGAETx">
+      <button class="ghost-btn" id="btnCancel" type="button" data-page-node-id="Hn3bvAWXAZ0ruu3Xy1uD6B">放弃</button>
+      <button class="ghost-btn ghost-btn--listen" id="btnPreview" type="button" hidden data-page-node-id="kxDs49hh3dWfFfz4iEhGNR">试听</button>
+      <button class="send-btn" id="btnPrimary" type="button" data-page-node-id="VoHVP3KbadMQEIA9fwEXJO">结束</button>
+    </div>
+
+    <p class="studio-foot" data-page-node-id="8DFtqxQ8J91eZhBzPyth33">最长 45 秒 · 声音不会与你的身份产生任何关联</p>
+  </div>
+</section>
+
+<!-- ══ 收听面板 ══ -->
+<aside class="panel player" id="player" aria-hidden="true" aria-label="声音详情" data-page-node-id="0Zh9L81TTzI8Zux9NPeisg">
+  <button class="panel-close" id="playerClose" type="button" aria-label="关闭" data-page-node-id="UGRXw2YMdIli47NRifKvdX">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="Nxi1GaFFw5hy9qnuabvlJp"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-page-node-id="tvr3QQTlGpFdbBoOOn9UUA"/></svg>
+  </button>
+
+  <p class="panel-kicker" data-page-node-id="VaHHpNF1aooUNmvb5f1wHd">漂流信号</p>
+  <h2 class="panel-code" id="playerCode" data-page-node-id="kLALdbD5Tf6cNlOi4y7gqU">#————</h2>
+
+  <div class="panel-orb" id="panelOrb" aria-hidden="true" data-page-node-id="eEXiWBHEqBW9l0xhEHAwGA">
+    <span class="panel-orb-core" data-page-node-id="NGLQpjdhmkdupGZuEIxlQ8"></span>
+    <span class="panel-orb-ring" data-page-node-id="qerVfPxe6Ua8VxENfK8GDo"></span>
+  </div>
+
+  <div class="meta-row" id="playerMeta" data-page-node-id="YEu6H1PJERQ1Plwvu4myG6">
+    <span data-page-node-id="nS4DDqP3Ke3qR55F4T4c3l">漂流中</span><i data-page-node-id="oydEgBZ3nCWH4hWLwoVxA1"></i><span data-page-node-id="KvGT3LcHLu3LEEEuFbVzJR">—</span><i data-page-node-id="zfUHAB6dF78vD6bsP8ptsU"></i><span data-page-node-id="lE5plVo92PWnexUKWuWsiG">—</span>
+  </div>
+
+  <div class="wavebox" data-page-node-id="F1fJgj0DJo7GQb8236EQkE">
+    <div class="wave" id="playerWave" aria-hidden="true" data-page-node-id="sD19dTRlGAAjTCIqHlauks"></div>
+    <div class="wave-scan" id="waveScan" aria-hidden="true" data-page-node-id="oX1ig3SBAvc0E2miLYj6rk"></div>
+  </div>
+
+  <div class="player-controls" data-page-node-id="kd0wSXCfBh9HpGOwE938x5">
+    <button class="play-btn" id="btnPlay" type="button" aria-label="播放这段声音" data-page-node-id="iDJYjEppqnPGX2PoDFyEFe">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="DhlFcqjjT3E00O3g7CoUi1"><path d="M9 5.4 18 12l-9 6.6V5.4Z" fill="currentColor" data-page-node-id="WiB4j5js1rMDbHxcFOgTHJ"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="4MTjwHpBP1tmIHKuc7WLdh"><path d="M9.4 5.6v12.8M14.6 5.6v12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="9FFd2YGOaPklnaHen3fFXB"/></svg>
+    </button>
+    <div class="player-status" data-page-node-id="YBkGochXcFf1N6Js92j6yk">
+      <b id="playState" data-page-node-id="BdkVREHetzLJe7hB9eAb0l">尚未播放</b>
+      <span id="playTime" data-page-node-id="0n3IKH0iBmAS8Yb8CHWGMO">00:00 / 00:00</span>
+    </div>
+  </div>
+
+  <div class="player-foot" data-page-node-id="okEc9zWzWv8dscoIJeIzwz">
+    <p data-page-node-id="VKYpa6uVFIx8VdNbwty8Yv">发送者 · <b data-page-node-id="q8zwahHxb7Z85rsEiDODy2">未知</b></p>
+    <p class="dim" id="playerDist" data-page-node-id="25vU2msUqx5mVZbfTEkZC3">没有账号，没有名字，没有头像。这里只有一段波形。</p>
+  </div>
+
+  <button class="next-btn" id="btnNext" type="button" data-page-node-id="GKiulf7aC7WsyH68Qr4tnr">听下一段 <span aria-hidden="true" data-page-node-id="UAANz6zKXb3Zioq3EmqMC8">→</span></button>
+</aside>
+
+<!-- ══ 我的漂流 ══ -->
+<aside class="panel archive" id="archive" aria-hidden="true" aria-label="我放逐的声音" data-page-node-id="AS58bBxFVyHfMHm0xTOWCT">
+  <button class="panel-close" id="archiveClose" type="button" aria-label="关闭" data-page-node-id="pZtuGQZ2lnc5SA3uMPPFiP">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-page-node-id="joVGtmnaQgMJ0cDBDfX65p"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-page-node-id="5NhpUFhHn07W2IHJXOiICN"/></svg>
+  </button>
+
+  <p class="panel-kicker" data-page-node-id="nFxTzaqsviPmp9i6AmnMbK">只在这台设备上可见</p>
+  <h2 class="panel-title" data-page-node-id="RNyh5S66VpOVUfWSgBswPJ">我放逐的声音</h2>
+  <p class="panel-sub" data-page-node-id="NlFcf01KAXbEjerTTkvdPN">这些声音在星海里对所有人匿名。只有你，能在这里看见它们被听过多少次。</p>
+
+  <div class="mine-list" id="mineList" data-page-node-id="fx6D2KFGkCqWL4GpSz1yKK"></div>
+
+  <p class="mine-empty" id="mineEmpty" data-page-node-id="Jwi5IABWwooroZUdGLjUXH">你还没有放出过声音。<br  data-page-node-id="Asko32uwG12yBvJNwY1yUp"/>星海在等第一句。</p>
+</aside>
+
+<!-- ══ 入场 ══ -->
+<div class="intro" id="intro" data-page-node-id="KXCpUIhuf00plALgmtee2Y">
+  <div class="intro-card" data-page-node-id="k2FAqPczARTjICQ8XFdZNK">
+    <p class="intro-kicker" data-page-node-id="cdG5PlWTbG0bCydPkLrKaA">一颗没有名字的星球</p>
+    <h2 data-page-node-id="6NEJBGhr5fcxAWWRPnEy69">把话说完，<br  data-page-node-id="vF9w1DWV48QtVxBlZZGACs"/>交给宇宙。</h2>
+    <ul class="intro-list" data-page-node-id="Pn5Ax2iJOPP1MHcMWNUmG4">
+      <li data-page-node-id="SoWxsXkMMUWHYnxLclNELP"><b data-page-node-id="ZXSrgmlX0i6BrsfFmq34Tb">不留名</b><span data-page-node-id="2QPVz7MQhsbTUbACunD4O6">不上传账号，不记录身份。留下的只有一段波形。</span></li>
+      <li data-page-node-id="N0nXppIReFCjwh0Gi8pCsH"><b data-page-node-id="AwrRtl0u114iRit0idD44W">会漂流</b><span data-page-node-id="9KgreWt9ilhO19JhGaY3qY">声音化成星点，在星海里缓慢移动，越漂越远。</span></li>
+      <li data-page-node-id="B9SeqWssF58uiIC5BD1WXj"><b data-page-node-id="APqV0InDQ915qQ7z7VzZ5V">被数过</b><span data-page-node-id="dyNsLJ3AnZmopbmB2xo20m">每被听见一次，就记下一次。没人点赞，只有次数。</span></li>
+    </ul>
+    <button class="enter-btn" id="btnEnter" type="button" data-page-node-id="XOPoa5Hw1AX7AgodqGrs14">进入星海</button>
+    <p class="intro-foot" data-page-node-id="UnCmG08gLzZSmQkUpoIrhr">建议戴上耳机</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-page-node-id="3RHd8yUkHQ1aOOPDEgCQBX"></div>
+
+<script>
+/* 星语漂流 · 前端公共配置（由云服务 publicConfig 提供） */
+window.APP_CONFIG = {
+  endpoint: 'https://stellar-drift.app.workbuddy.host',
+  oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+  publishableKey: 'wbpk_7TDcU1jhrCjlR6eV9zTVWs_SAnyEErdMnWNQxWzuq6tbg1kL2DPm61I',
+
+  table: 'voices',
+  maxRecordMs: 45000,      // 单段最长 45 秒
+  maxAudioBase64: 400000,  // 单段声音体积上限（base64 长度）
+  listLimit: 150
+};
+
+
+/* 星语漂流 · 云服务接入层
+   只用公开的 publishableKey 初始化；所有读写都走 SDK。 */
+window.Cloud = (function () {
+  const cfg = window.APP_CONFIG;
+  const PRIMARY_SDK = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+  const FALLBACK_SDK = 'https://unpkg.com/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+
+  let client = null;
+  let sdkPromise = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.onload = resolve;
+      el.onerror = () => reject(new Error('sdk-load-failed'));
+      document.head.appendChild(el);
+    });
+  }
+
+  /* SDK 后置加载：星海不必等远端脚本就能先亮起来 */
+  function ensureSdk() {
+    if (window.WorkBuddyCloud) return Promise.resolve();
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = loadScript(PRIMARY_SDK)
+      .catch(function () { return loadScript(FALLBACK_SDK); })
+      .then(function () {
+        if (!window.WorkBuddyCloud) throw new Error('星海的连接组件没能加载，检查一下网络？');
+      });
+    return sdkPromise;
+  }
+
+  async function getClient() {
+    if (client) return client;
+    await ensureSdk();
+    if (!window.WorkBuddyCloud) throw new Error('sdk-load-failed');
+    client = window.WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: cfg.endpoint,
+      oauthRelayBaseUrl: cfg.oauthRelayBaseUrl,
+      publishableKey: cfg.publishableKey
+    });
+    return client;
+  }
+
+  const COLUMNS = 'id, code, duration_ms, plays, hue, pos_x, pos_y, depth, drift_seed, created_at';
+
+  function message(err) {
+    if (!err) return '信号中断了，请稍后再试。';
+    const code = err.code || '';
+    if (code === '42501') return '星海暂时关闭了接收通道。';
+    if (code === '42P01') return '星海还没有准备好，请稍后再试。';
+    if (err.message && /fetch|network|Failed/i.test(err.message)) return '信号中断了，检查一下网络？';
+    return err.message || '信号中断了，请稍后再试。';
+  }
+
+  /** 拉取全部漂流中的声音（不含音频本体） */
+  async function listVoices() {
+    const c = await getClient();
+    const { data, error } = await c.database
+      .from(cfg.table)
+      .select(COLUMNS)
+      .order('created_at', { ascending: false })
+      .limit(cfg.listLimit);
+    if (error) throw new Error(message(error));
+    return data || [];
+  }
+
+  /** 放出一段声音；返回新行 */
+  async function releaseVoice(payload) {
+    const c = await getClient();
+    const { data, error } = await c.database
+      .from(cfg.table)
+      .insert(payload)
+      .select(COLUMNS);
+    if (error) {
+      const err = new Error(message(error));
+      err.code = error.code || '';
+      throw err;
+    }
+    if (!data || !data.length) throw new Error('这段声音没能留住，请再试一次。');
+    return data[0];
+  }
+
+  /** 按下播放时才取音频本体，避免列表被大字段拖慢 */
+  async function fetchAudio(id) {
+    const c = await getClient();
+    const { data, error } = await c.database
+      .from(cfg.table)
+      .select('audio, mime, duration_ms')
+      .eq('id', id)
+      .maybeSingle();
+    if (error) throw new Error(message(error));
+    if (!data || !data.audio) throw new Error('这段信号已经散开了。');
+    return data;
+  }
+
+  /** 记一次「被听见」，返回最新次数 */
+  async function hear(id) {
+    const c = await getClient();
+    const { data, error } = await c.database.rpc('hear_voice', { voice_id: id });
+    if (error) throw new Error(message(error));
+    const value = Array.isArray(data) ? data[0] : data;
+    return typeof value === 'number' ? value : null;
+  }
+
+  /** 按 id 批量取元信息（用于「我的漂流」） */
+  async function voicesByIds(ids) {
+    if (!ids.length) return [];
+    const c = await getClient();
+    const { data, error } = await c.database
+      .from(cfg.table)
+      .select(COLUMNS)
+      .in('id', ids);
+    if (error) throw new Error(message(error));
+    return data || [];
+  }
+
+  function isReady() { return !!client; }
+
+  return { listVoices, releaseVoice, fetchAudio, hear, voicesByIds, message, ensureSdk, isReady };
+})();
+
+
+/* 星语漂流 · 星海渲染引擎
+   画布只负责「看」：星尘、声音星点、漂移、悬停、选中、跃迁。 */
+/* 星语漂流 · 星海渲染引擎
+   画布只负责「看」：星尘、声音星点、漂移、悬停、选中、跃迁。 */
+/* 星语漂流 · 星海渲染引擎
+   画布只负责「看」：星尘、声音星点、漂移、悬停、选中、跃迁。 */
+/* 星语漂流 · 星海渲染引擎
+   画布只负责「看」：星尘、声音星点、漂移、悬停、选中、跃迁。 */
+window.Space = (function () {
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const S = {
+    canvas: null,
+    ctx: null,
+    W: 0, H: 0, dpr: 1,
+    voices: [],
+    orbs: [],
+    bg: [],
+    pointer: { x: -9999, y: -9999, nx: 0, ny: 0, inside: false },
+    hoverId: null,
+    activeId: null,
+    onSelect: null,
+    offsetX: 0,
+    offsetTarget: 0,
+    t: 0,
+    last: 0,
+    energy: 0,
+    energyTarget: 0,
+    warpAt: -1e9,
+    shoots: [],
+    nextShoot: 2600,
+    wind: [],
+    sprites: new Map(),
+    galaxy: null,
+    galaxySpecks: [],
+    particles: [],
+    raf: 0,
+    started: false,
+    empty: 0
+  };
+
+  const FONT = '"SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+
+  /* ── 工具 ─────────────────────────────── */
+  function hash(n) {
+    let x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  function glowSprite(hue) {
+    const key = Math.round(hue / 8) * 8;
+    if (S.sprites.has(key)) return S.sprites.get(key);
+    const size = 160;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, 'hsla(' + key + ', 100%, 82%, .85)');
+    grad.addColorStop(0.14, 'hsla(' + key + ', 100%, 70%, .55)');
+    grad.addColorStop(0.4, 'hsla(' + key + ', 95%, 60%, .18)');
+    grad.addColorStop(1, 'hsla(' + key + ', 95%, 55%, 0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    S.sprites.set(key, c);
+    return c;
+  }
+
+  /* ── 弥散星野：没有核球，只有被撕开的星流、星尘与暗裂谷 ── */
+  function buildGalaxy() {
+    const c = document.createElement('canvas');
+    c.width = 1600; c.height = 1000;
+    const g = c.getContext('2d');
+    let seed = 91427;
+    function rnd() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const COOL = /冷色/.test(document.title);
+    const cx = 800, cy = 500;
+    const band = function (x) { return cy - 0.27 * (x - cx); };
+
+    function cloud(x, y, radius, color, alpha, squash, rot) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(rot == null ? -0.27 : rot);
+      g.scale(1, squash || 0.56);
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, radius);
+      grad.addColorStop(0, 'rgba(' + color + ',' + alpha + ')');
+      grad.addColorStop(0.34, 'rgba(' + color + ',' + alpha * 0.48 + ')');
+      grad.addColorStop(0.72, 'rgba(' + color + ',' + alpha * 0.13 + ')');
+      grad.addColorStop(1, 'rgba(' + color + ',0)');
+      g.fillStyle = grad;
+      g.fillRect(-radius, -radius, radius * 2, radius * 2);
+      g.restore();
+    }
+
+    /* 大尺度、低密度的底雾：分散成几片，不在中央堆出亮团 */
+    g.globalCompositeOperation = 'screen';
+    const haze = COOL ? ['54,88,148', '78,91,163', '63,119,150'] : ['95,103,150', '120,105,154', '128,124,142'];
+    cloud(260, 650, 520, haze[0], 0.045, 0.62, -0.27);
+    cloud(710, band(710) - 145, 470, haze[1], 0.035, 0.64, -0.27);
+    cloud(1110, band(1110) + 120, 520, haze[2], 0.035, 0.60, -0.27);
+    cloud(1450, band(1450) - 90, 450, haze[0], 0.03, 0.64, -0.27);
+
+    /* 被扯断的星流：若干条互不相连的弧段，宽度和方向各不相同 */
+    const streams = [];
+    const streamCount = 13;
+    for (let i = 0; i < streamCount; i++) {
+      const x0 = -180 + rnd() * 560;
+      const x1 = 1030 + rnd() * 710;
+      const y0 = band(x0) + (rnd() - 0.5) * 430;
+      const y1 = band(x1) + (rnd() - 0.5) * 430;
+      const lift = (rnd() - 0.5) * 330;
+      streams.push({
+        x0: x0, y0: y0,
+        x1: x0 + (x1 - x0) * (0.25 + rnd() * 0.2), y1: y0 + lift,
+        x2: x0 + (x1 - x0) * (0.6 + rnd() * 0.25), y2: y1 - lift * (0.4 + rnd() * 0.6),
+        x3: x1, y3: y1,
+        spread: 12 + rnd() * 42
+      });
+    }
+    function curve(st, t) {
+      const u = 1 - t;
+      const a = u * u * u, b = 3 * u * u * t, c2 = 3 * u * t * t, d = t * t * t;
+      return {
+        x: a * st.x0 + b * st.x1 + c2 * st.x2 + d * st.x3,
+        y: a * st.y0 + b * st.y1 + c2 * st.y2 + d * st.y3
+      };
+    }
+
+    /* 星流气体：极淡且带缺口，只留若隐若现的丝缕 */
+    g.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 290; i++) {
+      const st = streams[Math.floor(rnd() * streams.length)];
+      if (rnd() < 0.24) continue;
+      const pt = curve(st, rnd());
+      const ox = (rnd() + rnd() - 1) * st.spread * 2.2;
+      const col = rnd() > 0.8 ? (COOL ? '110,104,178' : '155,111,135') : (rnd() > 0.5 ? haze[1] : haze[2]);
+      cloud(pt.x + ox, pt.y + ox * -0.24, 16 + rnd() * 46, col, 0.014 + rnd() * 0.022, 0.42 + rnd() * 0.2, -0.27 + (rnd() - 0.5) * 0.7);
+    }
+
+    /* 弥散气体：均匀抛洒在整条斜向星野带里 */
+    for (let i = 0; i < 760; i++) {
+      const x = rnd() * 1600;
+      const y = band(x) + (rnd() + rnd() + rnd() - 1.5) * 390;
+      const col = rnd() > 0.86 ? (COOL ? '108,99,180' : '156,109,132') : (rnd() > 0.5 ? haze[0] : haze[2]);
+      cloud(x, y, 14 + rnd() * 52, col, 0.010 + rnd() * 0.022, 0.38 + rnd() * 0.3, rnd() * 3.14);
+    }
+
+    /* 暗裂谷：不规则地切断星流，打破连续的“条带感” */
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 460; i++) {
+      const x = 40 + rnd() * 1520;
+      const y = band(x) + (rnd() + rnd() - 1) * 300;
+      cloud(x, y, 9 + rnd() * 34, '1,3,10', 0.07 + rnd() * 0.16, 0.25 + rnd() * 0.22, -0.27 + (rnd() - 0.5) * 1.2);
+    }
+
+    /* 恒星：沿星流与整片星野共同撒开，不向任何一点汇聚 */
+    S.galaxySpecks = [];
+    g.globalCompositeOperation = 'screen';
+    const fieldColors = COOL ? ['188,211,255', '137,176,240', '214,224,255'] : ['230,223,213', '177,199,241', '244,230,206'];
+    for (let i = 0; i < 24000; i++) {
+      let x, y, fade;
+      if (i < 7200) {
+        const st = streams[Math.floor(rnd() * streams.length)];
+        const pt = curve(st, rnd());
+        x = pt.x + (rnd() + rnd() + rnd() - 1.5) * st.spread * 2.3;
+        y = pt.y + (rnd() + rnd() + rnd() - 1.5) * st.spread * 1.5;
+        fade = 0.55 + rnd() * 0.45;
+      } else {
+        x = rnd() * 1600;
+        y = band(x) + (rnd() + rnd() + rnd() + rnd() - 2) * 285;
+        fade = 0.5 + 0.5 * Math.sin(Math.PI * clamp((y - (band(x) - 520)) / 1040, 0, 1));
+      }
+      if (x < 10 || x > 1590 || y < 10 || y > 990) continue;
+      const t = rnd();
+      const size = t > 0.986 ? 1.35 + rnd() * 1.05 : 0.28 + rnd() * 0.72;
+      const alpha = (0.09 + rnd() * 0.36) * fade;
+      g.fillStyle = 'rgba(' + fieldColors[Math.floor(rnd() * 3)] + ',' + alpha + ')';
+      g.fillRect(x, y, size, size);
+      if (t > 0.988) S.galaxySpecks.push({ x: x, y: y, phase: rnd() * 6.283, size: size, warm: rnd() > 0.55 });
+    }
+
+    /* 更远、更小的微星，把空处也填成有层次的深空 */
+    for (let i = 0; i < 2300; i++) {
+      const x = rnd() * 1600, y = rnd() * 1000;
+      g.fillStyle = 'rgba(170,191,231,' + (0.06 + rnd() * 0.16) + ')';
+      g.fillRect(x, y, 0.55 + rnd() * 0.55, 0.55 + rnd() * 0.55);
+    }
+
+    /* 少量散落的致密星团，大小不一、不共享同一个中心 */
+    for (let i = 0; i < 16; i++) {
+      const x = 80 + rnd() * 1440;
+      const y = band(x) + (rnd() - 0.5) * 520;
+      cloud(x, y, 15 + rnd() * 26, COOL ? '112,151,220' : '172,169,201', 0.04 + rnd() * 0.045, 0.48 + rnd() * 0.25, rnd() * 3.14);
+    }
+    S.galaxy = c;
+  }
+
+  function drawGalaxy() {
+    if (!S.galaxy) return;
+    const ctx = S.ctx;
+    const mobile = S.W < 700;
+    const scale = Math.max(S.W / 1580, S.H / 1020) * (mobile ? 1.06 : 1.0);
+    const px = S.pointer.nx * (mobile ? 5 : 13);
+    const py = S.pointer.ny * (mobile ? 4 : 9);
+    ctx.save();
+    ctx.translate(S.W * 0.5 + px, S.H * 0.49 + py);
+    ctx.rotate(-0.025 + Math.sin(S.t * 0.00006) * 0.012);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = 0.84 + S.energy * 0.04;
+    ctx.drawImage(S.galaxy, -800, -500);
+
+    /* 散星闪烁：每次只点亮一小部分，像在极远处呼吸 */
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < S.galaxySpecks.length; i += 2) {
+      const s = S.galaxySpecks[i];
+      const a = 0.14 + Math.max(0, Math.sin(S.t * 0.0011 + s.phase)) * 0.52;
+      ctx.fillStyle = s.warm ? 'rgba(227,232,255,' + a + ')' : 'rgba(164,202,255,' + a + ')';
+      ctx.fillRect(s.x - 800, s.y - 500, s.size * 1.45, s.size * 1.45);
+    }
+    ctx.restore();
+
+    /* 深空压暗：只压边缘，不聚拢中心 */
+    const vg = ctx.createRadialGradient(S.W * 0.5, S.H * 0.49, Math.min(S.W, S.H) * 0.24, S.W * 0.5, S.H * 0.49, Math.max(S.W, S.H) * 0.76);
+    vg.addColorStop(0, 'rgba(1,2,7,0)');
+    vg.addColorStop(0.55, 'rgba(1,2,7,.20)');
+    vg.addColorStop(1, 'rgba(1,2,7,.80)');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, S.W, S.H);
+
+    /* 近景暗尘：只遮住边角，制造穿越深空的层次 */
+    const near = ctx.createRadialGradient(S.W * 0.9, S.H * 0.06, 0, S.W * 0.9, S.H * 0.06, Math.max(S.W, S.H) * 0.40);
+    near.addColorStop(0, 'rgba(0,1,5,.3)');
+    near.addColorStop(0.6, 'rgba(0,1,5,.10)');
+    near.addColorStop(1, 'rgba(0,1,5,0)');
+    ctx.fillStyle = near;
+    ctx.fillRect(0, 0, S.W, S.H);
+    const near2 = ctx.createRadialGradient(S.W * 0.05, S.H * 0.95, 0, S.W * 0.05, S.H * 0.95, Math.max(S.W, S.H) * 0.42);
+    near2.addColorStop(0, 'rgba(0,1,5,.34)');
+    near2.addColorStop(0.58, 'rgba(0,1,5,.11)');
+    near2.addColorStop(1, 'rgba(0,1,5,0)');
+    ctx.fillStyle = near2;
+    ctx.fillRect(0, 0, S.W, S.H);
+  }
+
+  /* ── 漂浮粒子：让深空有近、中、远的呼吸感 ── */
+  function buildParticles() {
+    const count = Math.round(clamp((S.W * S.H) / 10500, 58, 150));
+    const warm = !/冷色/.test(document.title);
+    S.particles = [];
+    for (let i = 0; i < count; i++) {
+      const d = hash(i * 4.73 + 1.2);
+      const bright = d > 0.82;
+      S.particles.push({
+        nx: hash(i * 8.31 + 2),
+        ny: hash(i * 12.97 + 5),
+        depth: 0.18 + hash(i * 6.17) * 0.82,
+        r: bright ? 1.05 + hash(i * 9.11) * 0.75 : 0.4 + hash(i * 9.11) * 0.65,
+        alpha: bright ? 0.30 + hash(i * 15.3) * 0.26 : 0.10 + hash(i * 15.3) * 0.22,
+        phase: hash(i * 19.7) * 6.283,
+        tw: 0.55 + hash(i * 23.1) * 1.35,
+        vx: (hash(i * 29.9) - 0.5) * 0.0055,
+        vy: -(0.0022 + hash(i * 33.3) * 0.0048),
+        color: warm && hash(i * 37.7) > 0.68 ? '244,229,207' : (hash(i * 41.9) > 0.78 ? '177,169,255' : '171,207,255'),
+        bright: bright
+      });
+    }
+  }
+
+  function drawParticles(now, dt) {
+    const ctx = S.ctx;
+    const step = (dt || 16) / 1000;
+    const moveScale = REDUCED ? 0.2 : 1;
+    const px = S.pointer.nx * 16;
+    const py = S.pointer.ny * 12;
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < S.particles.length; i++) {
+      const p = S.particles[i];
+      p.nx = (p.nx + p.vx * step * moveScale + 1) % 1;
+      p.ny = (p.ny + p.vy * step * (0.5 + p.depth) * moveScale + 1) % 1;
+      const x = p.nx * S.W + px * p.depth;
+      const y = p.ny * S.H + py * p.depth;
+      const shimmer = 0.6 + 0.4 * Math.sin(S.t * 0.001 * p.tw + p.phase);
+      ctx.globalAlpha = p.alpha * shimmer;
+      if (p.bright) {
+        const sz = p.r * (10 + shimmer * 4);
+        ctx.drawImage(glowSprite(214), x - sz / 2, y - sz / 2, sz, sz);
+        ctx.globalAlpha = p.alpha * shimmer * 0.8;
+        ctx.fillStyle = 'rgba(' + p.color + ',1)';
+        ctx.beginPath();
+        ctx.arc(x, y, p.r * 0.62, 0, 6.2832);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(' + p.color + ',1)';
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ── 背景星尘 ─────────────────────────── */
+  function buildBackground() {
+    const count = Math.round(clamp((S.W * S.H) / 2600, 260, 900));
+    S.bg = [];
+    for (let i = 0; i < count; i++) {
+      const d = hash(i * 3.1);
+      const bright = d > 0.955;
+      const depth = 0.15 + hash(i * 5.9) * 0.85;
+      S.bg.push({
+        nx: hash(i * 7.7 + 1),
+        ny: hash(i * 11.3 + 5),
+        r: bright ? 1.0 + d * 0.85 : 0.22 + d * 0.72,
+        depth: depth,
+        phase: hash(i * 13.7) * Math.PI * 2,
+        speed: 0.4 + hash(i * 17.3) * 1.6,
+        alpha: (bright ? 0.42 : 0.08) + d * 0.26,
+        bright: bright,
+        /* 每颗星都有自己的巡航速度，越近的星漂得越快 */
+        vx: (hash(i * 23.7) - 0.5) * 0.0026 * (0.25 + depth),
+        vy: (hash(i * 29.3) - 0.5) * 0.0019 * (0.25 + depth),
+        flareOff: hash(i * 31.9) * 40
+      });
+    }
+
+    /* 太阳风：一层斜向缓缓流过的尘埃 */
+    S.wind = [];
+    const wn = Math.round(clamp((S.W + S.H) / 34, 26, 70));
+    for (let i = 0; i < wn; i++) {
+      S.wind.push({
+        nx: hash(i * 41.3 + 7),
+        ny: hash(i * 47.9 + 3),
+        sp: 0.008 + hash(i * 53.1) * 0.02,
+        len: 8 + hash(i * 59.7) * 26,
+        alpha: 0.04 + hash(i * 61.3) * 0.09,
+        bob: hash(i * 67.1) * Math.PI * 2,
+        depth: 0.3 + hash(i * 71.9) * 0.7
+      });
+    }
+  }
+
+  /* ── 声音星点布局 ─────────────────────── */
+  function layout() {
+    const padX = Math.min(S.W * 0.07, 80);
+    const top = Math.max(S.H * 0.12, 84);
+    const bottom = S.H - Math.max(S.H * 0.17, 132);
+
+    /* 刷新列表时保住老星点的位置，别让整片星海跳一下 */
+    const prev = {};
+    S.orbs.forEach(function (o) { prev[o.id] = { x: o.x, y: o.y }; });
+
+    const orbs = S.voices.map(function (v, i) {
+      const nx = typeof v.pos_x === 'number' ? v.pos_x : hash(i + 2);
+      const ny = typeof v.pos_y === 'number' ? v.pos_y : hash(i + 9);
+      const depth = typeof v.depth === 'number' ? v.depth : 0.5;
+      const seed = typeof v.drift_seed === 'number' ? v.drift_seed : hash(i + 4);
+      const r = 2.4 + Math.pow(depth, 1.5) * 8.4 + Math.min(2.8, Math.log10((v.plays || 0) + 1) * 2.1);
+
+      return {
+        v: v,
+        id: v.id,
+        bx: padX + nx * (S.W - padX * 2),
+        by: top + ny * (bottom - top),
+        x: prev[v.id] ? prev[v.id].x : padX + nx * (S.W - padX * 2),
+        y: prev[v.id] ? prev[v.id].y : top + ny * (bottom - top),
+        r: r,
+        depth: depth,
+        seed: seed,
+        hue: typeof v.hue === 'number' ? v.hue : 200,
+        plays: v.plays || 0,
+        hueTicks: new Array(26).fill(0).map(function (_, k) { return hash(seed * 91 + k * 3.3); }),
+        born: performance.now(),
+        focus: 0
+      };
+    });
+
+    /* 简单斥力松弛：留出呼吸感，但允许成团 */
+    for (let iter = 0; iter < 46; iter++) {
+      for (let i = 0; i < orbs.length; i++) {
+        for (let j = i + 1; j < orbs.length; j++) {
+          const a = orbs[i], b = orbs[j];
+          let dx = b.bx - a.bx, dy = b.by - a.by;
+          let dist = Math.hypot(dx, dy) || 0.01;
+          const min = (a.r + b.r) * 2.1 + 14;
+          if (dist < min) {
+            const push = (min - dist) / 2;
+            dx /= dist; dy /= dist;
+            a.bx -= dx * push; a.by -= dy * push;
+            b.bx += dx * push; b.by += dy * push;
+          }
+        }
+      }
+      for (let i = 0; i < orbs.length; i++) {
+        orbs[i].bx = clamp(orbs[i].bx, padX, S.W - padX);
+        orbs[i].by = clamp(orbs[i].by, top, bottom);
+      }
+    }
+
+    orbs.forEach(function (o) {
+      if (!prev[o.id]) { o.x = o.bx; o.y = o.by; }
+    });
+
+    /* 最近的邻居，用来连出极淡的星链 */
+    orbs.forEach(function (o, i) {
+      let best = null, bestD = 1e9;
+      for (let j = 0; j < orbs.length; j++) {
+        if (i === j) continue;
+        const d = Math.hypot(orbs[j].bx - o.bx, orbs[j].by - o.by);
+        if (d < bestD) { bestD = d; best = orbs[j]; }
+      }
+      o.link = best && bestD < Math.min(S.W, S.H) * 0.24 ? best : null;
+    });
+
+    S.orbs = orbs;
+  }
+
+  /* ── 尺寸 ─────────────────────────────── */
+  function resize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    S.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    S.W = w; S.H = h;
+    S.canvas.width = Math.round(w * S.dpr);
+    S.canvas.height = Math.round(h * S.dpr);
+    S.ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    buildBackground();
+    buildGalaxy();
+    buildParticles();
+    layout();
+  }
+
+  /* ── 绘制 ─────────────────────────────── */
+  function drawBackground(dt) {
+    const ctx = S.ctx;
+    const px = S.pointer.nx * 10;
+    const py = S.pointer.ny * 8;
+    const moveScale = REDUCED ? 0.25 : 1;
+    const step = (dt || 16) / 1000;
+    /* 环境音的能量让星尘轻轻呼吸 */
+    const breath = 1 + S.energy * 0.55;
+
+    for (let i = 0; i < S.bg.length; i++) {
+      const s = S.bg[i];
+
+      /* 巡游：星海整体在极缓慢地流动 */
+      s.nx += s.vx * step * moveScale;
+      s.ny += s.vy * step * moveScale;
+      if (s.nx < 0) s.nx += 1; else if (s.nx > 1) s.nx -= 1;
+      if (s.ny < 0) s.ny += 1; else if (s.ny > 1) s.ny -= 1;
+
+      const tw = 0.55 + 0.45 * Math.sin(S.t * 0.0011 * s.speed + s.phase);
+      const x = ((s.nx * S.W + px * s.depth) % S.W + S.W) % S.W;
+      const y = ((s.ny * S.H + py * s.depth) % S.H + S.H) % S.H;
+      ctx.globalAlpha = Math.min(1, s.alpha * tw * (0.45 + s.depth * 0.55) * breath);
+      ctx.fillStyle = s.depth > 0.75 ? '#e6efff' : '#a9b8e8';
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, 6.2832);
+      ctx.fill();
+
+      if (s.bright) {
+        const fl = s.r * 4.5;
+        ctx.globalAlpha = s.alpha * tw * 0.3;
+        ctx.strokeStyle = '#cfe2ff';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x - fl, y); ctx.lineTo(x + fl, y);
+        ctx.moveTo(x, y - fl * 0.55); ctx.lineTo(x, y + fl * 0.55);
+        ctx.stroke();
+
+        /* 偶尔的星光迸发：亮星在某个瞬间突然亮一下 */
+        const burst = Math.sin(S.t * 0.00042 * s.speed + s.phase * 3 + s.flareOff);
+        if (burst > 0.9965 && !REDUCED) {
+          const f = (burst - 0.9965) / 0.0035; /* 0 → 1 的迸发强度 */
+          const sz = s.r * (11 + f * 16);
+          ctx.globalAlpha = 0.32 * f;
+          ctx.drawImage(glowSprite(214), x - sz / 2, y - sz / 2, sz, sz);
+
+          ctx.globalAlpha = 0.42 * f;
+          ctx.strokeStyle = '#eaf4ff';
+          ctx.lineWidth = 0.8;
+          const lfl = s.r * (4 + f * 5);
+          ctx.beginPath();
+          ctx.moveTo(x - lfl, y); ctx.lineTo(x + lfl, y);
+          ctx.moveTo(x, y - lfl * 0.6); ctx.lineTo(x, y + lfl * 0.6);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* 太阳风尘埃流 */
+  function drawWind(now, dt) {
+    if (REDUCED) return;
+    const ctx = S.ctx;
+    const step = (dt || 16) / 1000;
+    ctx.lineWidth = 0.8;
+    ctx.lineCap = 'round';
+
+    for (let i = 0; i < S.wind.length; i++) {
+      const w = S.wind[i];
+      w.nx += w.sp * step;
+      if (w.nx > 1.08) { w.nx = -0.08; w.ny = Math.random(); }
+
+      const bobY = Math.sin(now * 0.0004 + w.bob) * 7;
+      const x = w.nx * S.W;
+      const y = ((w.ny * S.H + bobY) % S.H + S.H) % S.H;
+      const a = w.alpha * (0.6 + 0.4 * Math.sin(now * 0.0008 + w.bob * 2)) * w.depth;
+
+      const grad = ctx.createLinearGradient(x - w.len, y - w.len * 0.12, x, y);
+      grad.addColorStop(0, 'rgba(150, 190, 255, 0)');
+      grad.addColorStop(1, 'rgba(180, 214, 255, ' + a.toFixed(3) + ')');
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(x - w.len, y - w.len * 0.12);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawShootingStar(now) {
+    /* 更活跃的流星：时而单颗，时而一小阵 */
+    if (now > S.nextShoot) {
+      const n = Math.random() < 0.28 ? 2 : 1;
+      for (let k = 0; k < n && S.shoots.length < 3; k++) {
+        const fromLeft = Math.random() > 0.5;
+        const big = Math.random() < 0.2;
+        S.shoots.push({
+          x: fromLeft ? -60 : S.W + 60,
+          y: Math.random() * S.H * 0.6,
+          vx: (fromLeft ? 1 : -1) * (9 + Math.random() * 8) * (big ? 1.35 : 1),
+          vy: (3.5 + Math.random() * 3.5) * (big ? 1.3 : 1),
+          life: 1,
+          decay: 0.0055 + Math.random() * 0.004,
+          width: big ? 1.9 : 1.1
+        });
+      }
+      S.nextShoot = now + 4200 + Math.random() * 8000;
+    }
+
+    const ctx = S.ctx;
+    for (let i = S.shoots.length - 1; i >= 0; i--) {
+      const s = S.shoots[i];
+      s.x += s.vx; s.y += s.vy; s.life -= s.decay;
+      if (s.life <= 0 || s.x < -220 || s.x > S.W + 220) {
+        S.shoots.splice(i, 1);
+        continue;
+      }
+
+      const grad = ctx.createLinearGradient(s.x - s.vx * 13, s.y - s.vy * 13, s.x, s.y);
+      grad.addColorStop(0, 'rgba(180, 220, 255, 0)');
+      grad.addColorStop(0.7, 'rgba(200, 232, 255, ' + (0.5 * s.life).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(255, 255, 255, ' + (0.92 * s.life).toFixed(3) + ')');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = s.width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(s.x - s.vx * 13, s.y - s.vy * 13);
+      ctx.lineTo(s.x, s.y);
+      ctx.stroke();
+
+      /* 流星头部的一点亮斑 */
+      ctx.globalAlpha = 0.55 * s.life;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.width * 0.9, 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function drawOrbs(now, dt) {
+    const ctx = S.ctx;
+    const focusId = S.activeId;
+
+    /* 星链 */
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i < S.orbs.length; i++) {
+      const o = S.orbs[i];
+      if (!o.link) continue;
+      const dist = Math.hypot(o.link.x - o.x, o.link.y - o.y);
+      const a = clamp(1 - dist / (Math.min(S.W, S.H) * 0.26), 0, 1) * 0.1;
+      if (a <= 0.002) continue;
+      ctx.strokeStyle = 'rgba(150, 190, 255, ' + a + ')';
+      ctx.beginPath();
+      ctx.moveTo(o.x, o.y);
+      ctx.lineTo(o.link.x, o.link.y);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < S.orbs.length; i++) {
+      const o = S.orbs[i];
+      const isActive = focusId === o.id;
+      const isHover = S.hoverId === o.id;
+      const dim = focusId && !isActive ? 0.42 : 1;
+
+      /* 漂移 */
+      const amp = REDUCED ? 0.25 : 1;
+      const driftX = Math.sin(S.t * 0.00016 * (0.6 + o.depth) + o.seed * 6.28) * 13 * amp;
+      const driftY = Math.cos(S.t * 0.00012 * (0.5 + o.depth) + o.seed * 4.1) * 10 * amp;
+      const parX = S.pointer.nx * 22 * o.depth;
+      const parY = S.pointer.ny * 16 * o.depth;
+      const targetX = o.bx + driftX + parX + S.offsetX * (0.35 + o.depth * 0.65);
+      const targetY = o.by + driftY + parY;
+
+      if (isActive) {
+        /* 被选中的星，会向听者靠近一点 */
+        const fox = S.W * (S.W > 760 ? 0.32 : 0.5);
+        const foy = S.H * 0.46;
+        o.x += (fox - o.x) * 0.045;
+        o.y += (foy - o.y) * 0.045;
+      } else {
+        o.x += (targetX - o.x) * 0.09;
+        o.y += (targetY - o.y) * 0.09;
+      }
+
+      const age = (now - o.born) / 900;
+      const spawnScale = age < 1 ? 0.2 + Math.pow(age, 0.45) * 0.8 : 1;
+      const hoverScale = isHover ? 1.22 : 1;
+      const r = o.r * spawnScale * hoverScale;
+
+      /* 光晕 */
+      const sprite = glowSprite(o.hue);
+      const glowSize = r * (isActive ? 10 : isHover ? 7.5 : 5.4);
+      ctx.globalAlpha = (isActive ? 0.9 : isHover ? 0.7 : 0.46) * dim;
+      ctx.drawImage(sprite, o.x - glowSize / 2, o.y - glowSize / 2, glowSize, glowSize);
+
+      /* 星核 */
+      ctx.globalAlpha = dim;
+      const coreGrad = ctx.createRadialGradient(o.x - r * 0.3, o.y - r * 0.34, 0, o.x, o.y, r);
+      coreGrad.addColorStop(0, '#ffffff');
+      coreGrad.addColorStop(0.45, 'hsl(' + o.hue + ', 100%, 78%)');
+      coreGrad.addColorStop(1, 'hsla(' + o.hue + ', 95%, 58%, .5)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, r, 0, 6.2832);
+      ctx.fill();
+
+      /* 声音指纹环：远星更淡，近星才看得清刻度 */
+      const ringR = r + 6 + o.depth * 6;
+      if (o.depth > 0.32) {
+        ctx.globalAlpha = (isActive ? 0.26 : 0.08) * dim;
+        ctx.strokeStyle = 'hsl(' + o.hue + ', 90%, 76%)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, ringR, 0, 6.2832);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = (isActive ? 0.5 : 0.15) * dim * (0.45 + o.depth * 0.55);
+      ctx.strokeStyle = 'hsl(' + o.hue + ', 92%, 78%)';
+      ctx.lineWidth = 0.65;
+      for (let k = 0; k < o.hueTicks.length; k++) {
+        const t = o.hueTicks[k];
+        if (t < 0.44) continue;
+        const ang = (k / o.hueTicks.length) * 6.2832 + S.t * 0.00012 * (o.seed > 0.5 ? 1 : -1);
+        const len = 1 + t * (isActive ? 4.6 : 2.1);
+        ctx.beginPath();
+        ctx.moveTo(o.x + Math.cos(ang) * ringR, o.y + Math.sin(ang) * ringR);
+        ctx.lineTo(o.x + Math.cos(ang) * (ringR + len), o.y + Math.sin(ang) * (ringR + len));
+        ctx.stroke();
+      }
+
+      /* 选中的呼吸圈 */
+      if (isActive) {
+        for (let p = 0; p < 2; p++) {
+          const ph = ((now * 0.00034 + p * 0.5) % 1);
+          const rr = ringR + 6 + ph * (S.W > 760 ? 70 : 46);
+          ctx.globalAlpha = (1 - ph) * 0.36;
+          ctx.strokeStyle = 'hsl(' + o.hue + ', 100%, 82%)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, rr, 0, 6.2832);
+          ctx.stroke();
+        }
+      }
+
+      /* 悬停时浮出标签（选中后信息已经在面板里了） */
+      if (isHover && !isActive) {
+        drawLabel(o, now);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawLabel(o, now) {
+    const ctx = S.ctx;
+    const sec = Math.max(1, Math.round((o.v.duration_ms || 0) / 1000));
+    const text = '#' + o.v.code + '  ·  ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') + '  ·  ' + o.plays + ' 次';
+    ctx.font = '500 10.5px ' + FONT;
+    const w = ctx.measureText(text).width + 22;
+    const h = 25;
+    const x = o.x - w / 2;
+    const y = o.y - o.r - 13 - h - 6;
+    const fade = S.hoverFade == null ? 1 : S.hoverFade;
+
+    ctx.globalAlpha = 0.92 * fade;
+    ctx.fillStyle = 'rgba(10, 13, 26, .9)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, .12)';
+    ctx.lineWidth = 1;
+    const rr = 8;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(x, y, w, h, rr);
+    } else {
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.96 * fade;
+    ctx.fillStyle = 'rgba(226, 236, 255, .92)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, o.x, y + h / 2 + 0.5);
+    ctx.textAlign = 'left';
+    ctx.globalAlpha = 1;
+  }
+
+  function drawWarp(now) {
+    const age = now - S.warpAt;
+    if (age < 0 || age > 720) return;
+    const p = age / 720;
+    const ctx = S.ctx;
+    const cx = S.W / 2, cy = S.H / 2;
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 46; i++) {
+      const ang = hash(i * 3.7) * 6.2832;
+      const start = 80 + hash(i * 5.1) * 220;
+      const len = (60 + hash(i * 9.3) * 260) * (0.4 + p * 1.6);
+      const alpha = (1 - p) * (0.1 + hash(i * 2.2) * 0.3);
+      ctx.strokeStyle = 'rgba(180, 220, 255, ' + alpha + ')';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * start, cy + Math.sin(ang) * start);
+      ctx.lineTo(cx + Math.cos(ang) * (start + len), cy + Math.sin(ang) * (start + len));
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function frame(now) {
+    const dt = Math.min(48, now - (S.last || now));
+    S.last = now;
+    S.t += dt;
+
+    S.ctx.clearRect(0, 0, S.W, S.H);
+
+    S.offsetX += (S.offsetTarget - S.offsetX) * 0.08;
+    S.energy += (S.energyTarget - S.energy) * 0.045;
+
+    drawBackground(dt);
+    drawGalaxy();
+    drawParticles(now, dt);
+    drawWind(now, dt);
+    drawShootingStar(now);
+    drawOrbs(now, dt);
+    drawWarp(now);
+
+    S.raf = requestAnimationFrame(frame);
+  }
+
+  /* ── 指针 ─────────────────────────────── */
+  function hit(x, y) {
+    let best = null, bestD = 1e9;
+    for (let i = 0; i < S.orbs.length; i++) {
+      const o = S.orbs[i];
+      const d = Math.hypot(o.x - x, o.y - y);
+      const reach = o.r + 18;
+      if (d < reach && d < bestD) { bestD = d; best = o; }
+    }
+    return best;
+  }
+
+  function bind() {
+    const c = S.canvas;
+
+    c.addEventListener('pointermove', function (e) {
+      S.pointer.x = e.clientX;
+      S.pointer.y = e.clientY;
+      S.pointer.nx = (e.clientX / S.W) * 2 - 1;
+      S.pointer.ny = (e.clientY / S.H) * 2 - 1;
+      S.pointer.inside = true;
+      const o = hit(e.clientX, e.clientY);
+      const id = o ? o.id : null;
+      if (id !== S.hoverId) {
+        S.hoverId = id;
+        c.style.cursor = id ? 'pointer' : 'default';
+        if (id && S.onHover) S.onHover(o.v);
+      }
+    });
+
+    c.addEventListener('pointerleave', function () {
+      S.pointer.inside = false;
+      S.hoverId = null;
+      c.style.cursor = 'default';
+    });
+
+    let downX = 0, downY = 0, downT = 0;
+    c.addEventListener('pointerdown', function (e) {
+      downX = e.clientX; downY = e.clientY; downT = performance.now();
+    });
+
+    c.addEventListener('pointerup', function (e) {
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (moved > 12 || performance.now() - downT > 900) return;
+      const o = hit(e.clientX, e.clientY);
+      if (o && S.onSelect) S.onSelect(o.v, o);
+    });
+  }
+
+  function mount(canvas, opts) {
+    S.canvas = canvas;
+    S.ctx = canvas.getContext('2d');
+    S.onSelect = opts && opts.onSelect;
+    S.onHover = opts && opts.onHover;
+    resize();
+    bind();
+    window.addEventListener('resize', debounce(resize, 180));
+    if (!S.started) {
+      S.started = true;
+      S.last = performance.now();
+      S.raf = requestAnimationFrame(frame);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        cancelAnimationFrame(S.raf);
+      } else {
+        S.last = performance.now();
+        cancelAnimationFrame(S.raf);
+        S.raf = requestAnimationFrame(frame);
+      }
+    });
+  }
+
+  function debounce(fn, ms) {
+    let t = 0;
+    return function () {
+      clearTimeout(t);
+      t = setTimeout(fn, ms);
+    };
+  }
+
+  /* ── 对外 ─────────────────────────────── */
+  return {
+    mount: mount,
+    setVoices: function (list) {
+      S.voices = list.slice();
+      layout();
+      if (!S.orbs.length) S.empty = performance.now();
+    },
+    setActive: function (id) {
+      S.activeId = id;
+      const o = S.orbs.find(function (x) { return x.id === id; });
+      if (o) { o.x = o.bx; o.y = o.by; }
+    },
+    setOffset: function (px) { S.offsetTarget = px; },
+    /* 0~1：环境音的能量，用来让星海轻轻呼吸 */
+    setEnergy: function (v) { S.energyTarget = clamp(v || 0, 0, 1); },
+    warp: function () { S.warpAt = performance.now(); },
+    bump: function (id, plays) {
+      const o = S.orbs.find(function (x) { return x.id === id; });
+      if (!o) return;
+      o.plays = plays;
+      o.r = 4.4 + o.depth * 6.4 + Math.min(3.6, Math.log10(plays + 1) * 2.6);
+    },
+    findOrb: function (id) { return S.orbs.find(function (x) { return x.id === id; }); },
+    refresh: function () { layout(); }
+  };
+})();
+
+window.Ambient = (function () {
+  const STORE_KEY = 'sd.amb';
+
+  let ctx = null;
+  let master = null;   // 总音量（淡入淡出）
+  let duck = null;     // 让路给语音时的压低
+  let dry = null;      // 干声总线
+  let send = null;     // 送进回声的总线
+  let probe = null;    // 串在链路里，用来确认真的有声音
+  let probeBuf = null;
+  let built = false;
+  let running = false;
+  let sparkTimer = 0;
+  let muted = false;
+  try { muted = localStorage.getItem(STORE_KEY) === 'muted'; } catch (e) { /* ignore */ }
+
+  const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+
+      master = ctx.createGain();
+      master.gain.value = 0;
+
+      duck = ctx.createGain();
+      duck.gain.value = 1;
+
+      /* 分析器串在最终输出上：星尘呼吸跟随你实际听到的音量，也让压低/静音可被验证 */
+      probe = ctx.createAnalyser();
+      probe.fftSize = 1024;
+      probe.smoothingTimeConstant = 0.85;
+      probeBuf = new Uint8Array(probe.fftSize);
+
+      master.connect(duck);
+      duck.connect(probe);
+      probe.connect(ctx.destination);
+
+      /* 太空回声：一条带低通滤波的反馈延迟 */
+      dry = ctx.createGain();
+      dry.gain.value = 1;
+      dry.connect(master);
+
+      send = ctx.createGain();
+      send.gain.value = 0.65;
+
+      const delay = ctx.createDelay(2.5);
+      delay.delayTime.value = 0.48;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.46;
+      const fbFilter = ctx.createBiquadFilter();
+      fbFilter.type = 'lowpass';
+      fbFilter.frequency.value = 1500;
+
+      send.connect(delay);
+      delay.connect(fbFilter);
+      fbFilter.connect(fb);
+      fb.connect(delay);
+      fbFilter.connect(master);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  /* ── 声部搭建（只建一次）────────────── */
+  function build() {
+    if (built) return;
+    built = true;
+    const ac = ctx;
+
+    /* 1) 低频嗡鸣：两个轻微失谐的深音 */
+    [[55, 'sine', 0.055], [82.41, 'sine', 0.034], [110, 'triangle', 0.014]].forEach(function (cfg, i) {
+      const osc = ac.createOscillator();
+      osc.type = cfg[1];
+      osc.frequency.value = cfg[0];
+      osc.detune.value = (i - 1) * 4;
+
+      const g = ac.createGain();
+      g.gain.value = cfg[2];
+
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 300;
+
+      /* 让嗡鸣的亮度极慢地呼吸 */
+      const lfo = ac.createOscillator();
+      lfo.frequency.value = 0.03 + i * 0.017;
+      const lfoGain = ac.createGain();
+      lfoGain.gain.value = 90;
+      lfo.connect(lfoGain);
+      lfoGain.connect(lp.frequency);
+      lfo.start();
+
+      osc.connect(g);
+      g.connect(lp);
+      lp.connect(dry);
+      osc.start();
+    });
+
+    /* 2) 太阳风：循环噪声穿过缓慢游移的带通 */
+    const len = ac.sampleRate * 4;
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.035 * white) / 1.035; // 棕色化，更柔
+      data[i] = last * 4.2;
+    }
+    const noise = ac.createBufferSource();
+    noise.buffer = buf;
+    noise.loop = true;
+
+    const bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 520;
+    bp.Q.value = 0.55;
+
+    const ng = ac.createGain();
+    ng.gain.value = 0.016;
+
+    const nlfo = ac.createOscillator();
+    nlfo.frequency.value = 0.021;
+    const nlfoGain = ac.createGain();
+    nlfoGain.gain.value = 260;
+    nlfo.connect(nlfoGain);
+    nlfoGain.connect(bp.frequency);
+    nlfo.start();
+
+    noise.connect(bp);
+    bp.connect(ng);
+    ng.connect(dry);
+    noise.start();
+  }
+
+  /* ── 星尘音符：随机时刻飘来一颗 ──────── */
+  function sparkle() {
+    if (!running) return;
+    if (ctx && ctx.state === 'running' && !document.hidden) {
+      const f = SCALE[Math.floor(Math.random() * SCALE.length)];
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f * (Math.random() < 0.22 ? 0.5 : 1);
+
+      const g = ctx.createGain();
+      const peak = 0.016 + Math.random() * 0.03;
+      const dur = 2.6 + Math.random() * 3.4;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(peak, t + 0.06 + Math.random() * 0.1);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      osc.connect(g);
+      g.connect(dry);
+      g.connect(send);
+      osc.start(t);
+      osc.stop(t + dur + 0.1);
+
+      /* 偶尔成对出现，像两颗星在应答 */
+      if (Math.random() < 0.3) {
+        setTimeout(function () {
+          if (!running || document.hidden) return;
+          const o2 = ctx.createOscillator();
+          o2.type = 'sine';
+          o2.frequency.value = f * (Math.random() < 0.5 ? 1.5 : 0.75);
+          const g2 = ctx.createGain();
+          const t2 = ctx.currentTime;
+          g2.gain.setValueAtTime(0, t2);
+          g2.gain.linearRampToValueAtTime(peak * 0.5, t2 + 0.08);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t2 + dur * 0.7);
+          o2.connect(g2);
+          g2.connect(dry);
+          g2.connect(send);
+          o2.start(t2);
+          o2.stop(t2 + dur);
+        }, 420 + Math.random() * 700);
+      }
+    }
+    sparkTimer = setTimeout(sparkle, 6500 + Math.random() * 9500);
+  }
+
+  /* ── 淡入淡出 ────────────────────────── */
+  function fade(to, secs) {
+    if (!ctx) return;
+    const g = master.gain;
+    const now = ctx.currentTime;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(Math.max(0.0001, g.value), now);
+    g.linearRampToValueAtTime(to, now + secs);
+  }
+
+  function start() {
+    if (muted) return false;
+    if (!ensure()) return false;
+    build();
+    if (!running) {
+      running = true;
+      clearTimeout(sparkTimer);
+      sparkTimer = setTimeout(sparkle, 2200 + Math.random() * 3000);
+    }
+    fade(0.85, 3.2);
+    return true;
+  }
+
+  function stop(fadeSecs) {
+    if (!ctx || !running) return;
+    fade(0.0001, fadeSecs || 1.4);
+    clearTimeout(sparkTimer);
+    running = false;
+  }
+
+  /* ── 对外 ────────────────────────────── */
+  return {
+    /* 用户第一次交互（点「进入星海」/ 任意点击）时调用 */
+    start: start,
+    toggle: function () {
+      muted = !muted;
+      try { localStorage.setItem(STORE_KEY, muted ? 'muted' : 'on'); } catch (e) { /* ignore */ }
+      if (muted) stop(1.2);
+      else start();
+      return !muted;
+    },
+    /* 一段陌生人的语音正在播放时，宇宙要安静一点；
+       录音时更要几乎全静，免得背景音被麦克风收进去 */
+    duck: function (on, level) {
+      if (!ctx || !duck) return;
+      const target = on ? (typeof level === 'number' ? level : 0.28) : 1;
+      const g = duck.gain;
+      const now = ctx.currentTime;
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(g.value, now);
+      g.linearRampToValueAtTime(target, now + 0.7);
+    },
+    isMuted: function () { return muted; },
+    isOn: function () { return running; },
+    /* 当前环境音的能量（0~1），给星海做呼吸用，也用于自检 */
+    level: function () {
+      if (!probe || !probeBuf) return 0;
+      probe.getByteTimeDomainData(probeBuf);
+      let sum = 0;
+      for (let i = 0; i < probeBuf.length; i++) {
+        const v = (probeBuf[i] - 128) / 128;
+        sum += v * v;
+      }
+      return Math.sqrt(sum / probeBuf.length);
+    },
+    _state: function () { return { ctx: ctx, running: running, muted: muted }; }
+  };
+})();
+
+/* 页面藏到后台时宇宙也休息，回来再继续 */
+document.addEventListener('visibilitychange', function () {
+  const A = window.Ambient;
+  if (!A || !A._state) return;
+  const st = A._state();
+  if (!st.ctx) return;
+  if (document.hidden) {
+    if (st.running && st.ctx.state === 'running') st.ctx.suspend();
+  } else if (st.running && !st.muted && st.ctx.state === 'suspended') {
+    st.ctx.resume();
+  }
+});
+
+
+/* 星语漂流 · 麦克风与音频工具 */
+window.AudioKit = (function () {
+  const MIMES = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4;codecs=mp4a.40.2',
+    'audio/mp4',
+    'audio/ogg;codecs=opus'
+  ];
+
+  let ctx = null;
+  let stream = null;
+  let analyser = null;
+  let buf = null;
+  let rec = null;
+  let chunks = [];
+  let startedAt = 0;
+  let rafId = 0;
+  let mime = '';
+  let resolving = null;
+  let active = false;
+
+  function pickMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    for (let i = 0; i < MIMES.length; i++) {
+      if (MediaRecorder.isTypeSupported(MIMES[i])) return MIMES[i];
+    }
+    return '';
+  }
+
+  function supported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
+  }
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('no-audio-context');
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  /**
+   * 开始录音
+   * opts: { maxMs, onFrame(levels, elapsed), onLimit() }
+   */
+  async function start(opts) {
+    if (active) throw new Error('already-recording');
+    if (!supported()) throw new Error('unsupported');
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+        channelCount: 1
+      }
+    });
+
+    const ac = ensureCtx();
+    const src = ac.createMediaStreamSource(stream);
+    analyser = ac.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.72;
+    src.connect(analyser);
+    buf = new Uint8Array(analyser.fftSize);
+
+    mime = pickMime();
+    const options = { audioBitsPerSecond: 32000 };
+    if (mime) options.mimeType = mime;
+
+    rec = new MediaRecorder(stream, options);
+    if (!mime && rec.mimeType) mime = rec.mimeType;
+
+    chunks = [];
+    rec.ondataavailable = function (e) {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    rec.start(200);
+    startedAt = performance.now();
+    active = true;
+
+    const maxMs = opts.maxMs || 45000;
+
+    function tick() {
+      if (!active) return;
+      analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      const step = Math.floor(buf.length / 48);
+      const levels = [];
+      for (let i = 0; i < 48; i++) {
+        let s = 0;
+        for (let k = 0; k < step; k++) {
+          const v = (buf[i * step + k] - 128) / 128;
+          s += v * v;
+        }
+        const rms = Math.sqrt(s / step);
+        levels.push(Math.min(1, Math.pow(rms * 3.4, 0.72)));
+      }
+      const elapsed = performance.now() - startedAt;
+      if (opts.onFrame) opts.onFrame(levels, elapsed);
+      if (elapsed >= maxMs) {
+        if (opts.onLimit) opts.onLimit();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function elapsed() {
+    return active ? performance.now() - startedAt : 0;
+  }
+
+  function stop() {
+    return new Promise(function (resolve) {
+      if (!rec || !active) { resolve(null); return; }
+      active = false;
+      cancelAnimationFrame(rafId);
+      const duration = performance.now() - startedAt;
+      resolving = function () {
+        const type = mime || 'audio/webm';
+        const blob = new Blob(chunks, { type: type });
+        release();
+        resolve({ blob: blob, mime: type, durationMs: Math.round(duration) });
+      };
+      if (rec.state === 'inactive') { resolving(); return; }
+      rec.onstop = resolving;
+      try { rec.stop(); } catch (e) { resolving(); }
+    });
+  }
+
+  function cancel() {
+    active = false;
+    cancelAnimationFrame(rafId);
+    try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ }
+    chunks = [];
+    release();
+    resolving = null;
+  }
+
+  function release() {
+    if (stream) {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null;
+    }
+    rec = null;
+    analyser = null;
+    buf = null;
+  }
+
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      const fr = new FileReader();
+      fr.onload = function () {
+        const s = String(fr.result || '');
+        const i = s.indexOf(',');
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      fr.onerror = function () { reject(new Error('read-failed')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function base64ToBlob(b64, type) {
+    const bin = atob(b64);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: type || 'audio/webm' });
+  }
+
+  return {
+    start: start,
+    stop: stop,
+    cancel: cancel,
+    elapsed: elapsed,
+    supported: supported,
+    blobToBase64: blobToBase64,
+    base64ToBlob: base64ToBlob
+  };
+})();
+
+/* 极轻量的界面音效，全部由振荡器实时合成 */
+window.Chime = (function () {
+  let ctx = null;
+  let muted = false;
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function tone(freq, dur, gain, type) {
+    if (muted) return;
+    const ac = ensure();
+    if (!ac) return;
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, ac.currentTime);
+    g.gain.linearRampToValueAtTime(gain, ac.currentTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + dur + 0.02);
+  }
+
+  return {
+    ping: function () { tone(880, 0.5, 0.05); },
+    select: function () { tone(660, 0.35, 0.035); tone(990, 0.22, 0.02); },
+    release: function () {
+      tone(392, 1.4, 0.05);
+      setTimeout(function () { tone(587.3, 1.6, 0.04); }, 130);
+      setTimeout(function () { tone(880, 2.0, 0.028); }, 280);
+    },
+    warn: function () { tone(220, 0.3, 0.05, 'triangle'); },
+    setMuted: function (v) { muted = !!v; },
+    isMuted: function () { return muted; }
+  };
+})();
+
+
+/* 星语漂流 · 主逻辑 */
+(function () {
+  const CFG = window.APP_CONFIG;
+  const $ = function (id) { return document.getElementById(id); };
+
+  const el = {};
+  const state = {
+    voices: [],
+    selected: null,
+    playing: false,
+    currentId: null,
+    audio: null,
+    url: null,
+    heard: new Set(),
+    mine: readMine(),
+    fetched: {},
+    studio: { open: false, phase: 'idle', blob: null, mime: '', durationMs: 0, levels: null },
+    previewAudio: null,
+    previewUrl: null,
+    toastTimer: 0,
+    introOpen: false
+  };
+
+  const WAVE_BARS = 54;
+  const HUE_POOL = [188, 200, 214, 262, 280, 300, 322, 42, 18];
+
+  /* ── 小工具 ───────────────────────────── */
+  function fmtDur(ms) {
+    const s = Math.max(0, Math.round((ms || 0) / 1000));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function fmtTimer(ms) {
+    const t = Math.max(0, ms || 0);
+    const s = Math.floor(t / 1000);
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function relTime(iso) {
+    const t = new Date(iso).getTime();
+    if (!t) return '刚刚';
+    const d = Math.max(0, Date.now() - t);
+    const m = Math.floor(d / 60000);
+    if (m < 1) return '刚刚漂过来';
+    if (m < 60) return '漂流了 ' + m + ' 分钟';
+    const h = Math.floor(m / 60);
+    if (h < 24) return '漂流了 ' + h + ' 小时';
+    const day = Math.floor(h / 24);
+    if (day < 30) return '漂流了 ' + day + ' 天';
+    const mo = Math.floor(day / 30);
+    if (mo < 12) return '漂流了 ' + mo + ' 个月';
+    return '漂流了 ' + Math.floor(mo / 12) + ' 年';
+  }
+
+  /* 一个纯装饰性的「漂流距离」：由 id 与漂流时长推出，读起来像真的 */
+  function driftDistance(v) {
+    const hours = Math.max(0, (Date.now() - new Date(v.created_at).getTime()) / 3600000) || 0;
+    const base = ((v.id * 37) % 87) / 10 + 1.4;
+    const d = base + hours * 0.017;
+    return d.toFixed(1);
+  }
+
+  function makeCode() {
+    const alphabet = 'ACDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+    return out;
+  }
+
+  function pickHue() {
+    const base = HUE_POOL[Math.floor(Math.random() * HUE_POOL.length)];
+    return Math.round(base + (Math.random() * 14 - 7) + 360) % 360;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function seedFrom(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function waveHeights(code, n) {
+    const rnd = mulberry32(seedFrom(code || 'x'));
+    const p1 = rnd() * 6.28;
+    const p2 = rnd() * 6.28;
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const x = i / n;
+      const env = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(x * Math.PI * 2.6 + p1)) * (0.6 + 0.4 * Math.sin(x * Math.PI * 6.2 + p2));
+      const grain = 0.28 + rnd() * 0.72;
+      out.push(Math.max(0.08, Math.min(1, env * grain)));
+    }
+    return out;
+  }
+
+  function toast(msg, ms) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-show');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () {
+      el.toast.classList.remove('is-show');
+    }, ms || 3200);
+  }
+
+  function readMine() {
+    try {
+      const v = JSON.parse(localStorage.getItem('sd.mine') || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+
+  function writeMine() {
+    try { localStorage.setItem('sd.mine', JSON.stringify(state.mine.slice(0, 200))); } catch (e) { /* ignore */ }
+  }
+
+  function applyHue(node, hue) {
+    node.style.setProperty('--orb', 'hsl(' + hue + ' 90% 62%)');
+    node.style.setProperty('--orb-bright', 'hsl(' + hue + ' 100% 82%)');
+    node.style.setProperty('--orb-glow', 'hsla(' + hue + ', 95%, 68%, .55)');
+  }
+
+  /* ── 星海数据 ─────────────────────────── */
+  function applyVoices(list) {
+    state.voices = list;
+    Space.setVoices(list);
+    updateStats();
+    updateWhisper();
+  }
+
+  function updateStats() {
+    const plays = state.voices.reduce(function (s, v) { return s + (v.plays || 0); }, 0);
+    el.statVoices.textContent = state.voices.length;
+    el.statPlays.textContent = plays;
+  }
+
+  function updateWhisper() {
+    if (state.introOpen || state.selected || state.studio.open || el.archive.classList.contains('is-open')) {
+      el.whisper.classList.add('is-hidden');
+      return;
+    }
+    el.whisper.classList.remove('is-hidden');
+    el.whisper.textContent = state.voices.length
+      ? '点击一颗星 · 听一段没有人认领的声音'
+      : '星海还是空的 · 第一段声音可以由你发出';
+  }
+
+  async function loadVoices() {
+    try {
+      const list = await Cloud.listVoices();
+      applyVoices(list);
+    } catch (err) {
+      console.warn('[starvoice] load failed', err);
+      el.whisper.classList.remove('is-hidden');
+      el.whisper.textContent = '星海信号很弱 · 暂时只连着这台设备';
+      toast(err.message || '星海信号中断了', 4200);
+    }
+  }
+
+  /* ── 收听 ─────────────────────────────── */
+  function renderWave(code) {
+    const heights = waveHeights(code, WAVE_BARS);
+    el.playerWave.innerHTML = '';
+    heights.forEach(function (h) {
+      const i = document.createElement('i');
+      i.style.height = Math.round(h * 100) + '%';
+      el.playerWave.appendChild(i);
+    });
+  }
+
+  function renderMeta(v) {
+    el.playerMeta.innerHTML = '';
+    const parts = [relTime(v.created_at), fmtDur(v.duration_ms), '被听见 ' + (v.plays || 0) + ' 次'];
+    parts.forEach(function (txt, idx) {
+      if (idx) {
+        const dot = document.createElement('i');
+        el.playerMeta.appendChild(dot);
+      }
+      const span = document.createElement('span');
+      span.textContent = txt;
+      el.playerMeta.appendChild(span);
+    });
+  }
+
+  function resetPlayerUI() {
+    el.btnPlay.classList.remove('is-playing', 'is-loading');
+    el.playState.textContent = '尚未播放';
+    el.playTime.textContent = '00:00 / ' + (state.selected ? fmtDur(state.selected.duration_ms) : '00:00');
+    el.waveScan.style.width = '0%';
+    Array.prototype.forEach.call(el.playerWave.children, function (b) {
+      b.classList.remove('is-lit', 'is-head');
+    });
+  }
+
+  function openPlayer(voice) {
+    if (!voice) return;
+    closeArchive();
+    if (state.audio) state.audio.pause();
+    state.selected = voice;
+    Space.setActive(voice.id);
+    Space.setOffset(window.innerWidth > 900 ? -150 : 0);
+
+    const hue = voice.hue || 200;
+    el.playerCode.textContent = '#' + voice.code;
+    applyHue(el.panelOrb, hue);
+    renderMeta(voice);
+    if (el.playerDist) {
+      el.playerDist.textContent = '已从 ' + driftDistance(voice) + ' 光年外漂来。没有账号，没有名字，只有这段波形。';
+    }
+    renderWave(voice.code);
+    resetPlayerUI();
+
+    el.player.classList.add('is-open');
+    el.player.setAttribute('aria-hidden', 'false');
+    el.whisper.classList.add('is-hidden');
+    Chime.select();
+  }
+
+  function closePlayer() {
+    el.player.classList.remove('is-open');
+    el.player.setAttribute('aria-hidden', 'true');
+    state.selected = null;
+    Space.setActive(null);
+    Space.setOffset(0);
+    if (state.audio) { state.audio.pause(); }
+    updateWhisper();
+  }
+
+  async function loadAudio(v) {
+    el.btnPlay.classList.add('is-loading');
+    try {
+      const res = await Cloud.fetchAudio(v.id);
+      const blob = AudioKit.base64ToBlob(res.audio, res.mime);
+      if (state.url) URL.revokeObjectURL(state.url);
+      state.url = URL.createObjectURL(blob);
+      const a = new Audio();
+      a.preload = 'auto';
+      a.src = state.url;
+      a.addEventListener('timeupdate', onTimeUpdate);
+      a.addEventListener('ended', onEnded);
+      a.addEventListener('play', onPlay);
+      a.addEventListener('pause', onPause);
+      state.audio = a;
+      state.currentId = v.id;
+      return a;
+    } catch (err) {
+      toast(err.message || '这段信号在传输里散开了', 3600);
+      return null;
+    } finally {
+      el.btnPlay.classList.remove('is-loading');
+    }
+  }
+
+  async function togglePlay() {
+    const v = state.selected;
+    if (!v) return;
+    if (state.audio && state.currentId === v.id && !state.audio.paused) {
+      state.audio.pause();
+      return;
+    }
+    let a = state.audio;
+    if (!a || state.currentId !== v.id) {
+      a = await loadAudio(v);
+      if (!a) return;
+    }
+    try {
+      await a.play();
+    } catch (err) {
+      toast('浏览器拦下了这段声音，再点一次试试', 3000);
+    }
+  }
+
+  function onPlay() {
+    el.btnPlay.classList.add('is-playing');
+    el.playState.textContent = '正在听';
+    Ambient.duck(true); /* 宇宙替这段声音让路 */
+    const v = state.selected;
+    if (v) countHear(v);
+  }
+
+  function onPause() {
+    el.btnPlay.classList.remove('is-playing');
+    if (el.playState.textContent === '正在听') el.playState.textContent = '已暂停';
+    Ambient.duck(false);
+  }
+
+  function onEnded() {
+    el.btnPlay.classList.remove('is-playing');
+    el.playState.textContent = '已听完 · 它又漂远了一点';
+    paintProgress(1);
+    Ambient.duck(false);
+  }
+
+  function onTimeUpdate() {
+    const a = state.audio;
+    if (!a) return;
+    const dur = a.duration && isFinite(a.duration) ? a.duration : 0;
+    const cur = a.currentTime || 0;
+    el.playTime.textContent = fmtDur(cur * 1000) + ' / ' + fmtDur((dur || (state.selected ? state.selected.duration_ms / 1000 : 0)) * 1000);
+    paintProgress(dur ? cur / dur : 0);
+  }
+
+  function paintProgress(ratio) {
+    const bars = el.playerWave.children;
+    const head = Math.floor(ratio * bars.length);
+    for (let i = 0; i < bars.length; i++) {
+      bars[i].classList.toggle('is-lit', i < head);
+      bars[i].classList.toggle('is-head', i === head && ratio > 0 && ratio < 1);
+    }
+    el.waveScan.style.width = Math.round(ratio * 100) + '%';
+  }
+
+  async function countHear(v) {
+    if (state.heard.has(v.id)) return;
+    state.heard.add(v.id);
+    try {
+      const n = await Cloud.hear(v.id);
+      if (typeof n === 'number') {
+        v.plays = n;
+        if (state.selected && state.selected.id === v.id) renderMeta(v);
+        Space.bump(v.id, n);
+        renderArchive();
+      }
+    } catch (err) {
+      state.heard.delete(v.id);
+      console.warn('[starvoice] hear failed', err);
+    }
+  }
+
+  /* ── 漫游 ─────────────────────────────── */
+  function wander() {
+    if (!state.voices.length) {
+      toast('星海还没有声音，先放出第一段？', 3000);
+      return;
+    }
+    const pool = state.voices.filter(function (v) {
+      return !state.selected || v.id !== state.selected.id;
+    });
+    const unheard = pool.filter(function (v) { return !state.heard.has(v.id); });
+    const pick = (unheard.length ? unheard : pool)[Math.floor(Math.random() * (unheard.length ? unheard.length : pool.length))];
+    if (!pick) return;
+    Space.warp();
+    clearTimeout(state.warpTimer);
+    state.warpTimer = setTimeout(function () { openPlayer(pick); }, 380);
+  }
+
+  /* ── 我的漂流 ─────────────────────────── */
+  async function openArchive() {
+    closePlayer();
+    el.archive.classList.add('is-open');
+    el.archive.setAttribute('aria-hidden', 'false');
+    renderArchive();
+    el.whisper.classList.add('is-hidden');
+
+    const missing = state.mine
+      .map(function (m) { return m.id; })
+      .filter(function (id) {
+        return !state.voices.some(function (v) { return v.id === id; }) && !state.fetched[id];
+      });
+    if (missing.length) {
+      try {
+        const rows = await Cloud.voicesByIds(missing);
+        rows.forEach(function (r) { state.fetched[r.id] = r; });
+      } catch (err) { /* 静默，列表仍可显示占位 */ }
+    }
+    renderArchive();
+  }
+
+  function closeArchive() {
+    el.archive.classList.remove('is-open');
+    el.archive.setAttribute('aria-hidden', 'true');
+    updateWhisper();
+  }
+
+  function renderArchive() {
+    el.mineList.innerHTML = '';
+    if (!state.mine.length) {
+      el.mineEmpty.hidden = false;
+      return;
+    }
+    el.mineEmpty.hidden = true;
+
+    state.mine.forEach(function (entry) {
+      const v = state.voices.find(function (x) { return x.id === entry.id; }) || state.fetched[entry.id];
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'mine-item';
+
+      const dot = document.createElement('span');
+      dot.className = 'mine-dot';
+      dot.style.setProperty('--c', v ? 'hsl(' + (v.hue || 200) + ' 100% 72%)' : 'rgba(140,150,190,.6)');
+
+      const body = document.createElement('span');
+      body.className = 'mine-body';
+      const b = document.createElement('b');
+      b.textContent = v ? '#' + v.code : '#' + (entry.code || '————');
+      const s = document.createElement('span');
+      s.textContent = v ? relTime(v.created_at) + ' · ' + fmtDur(v.duration_ms) : '已从星海漂走';
+      body.appendChild(b);
+      body.appendChild(s);
+
+      const count = document.createElement('span');
+      count.className = 'mine-count';
+      count.textContent = v ? String(v.plays || 0) : '—';
+      const em = document.createElement('em');
+      em.textContent = '次';
+      count.appendChild(em);
+
+      row.appendChild(dot);
+      row.appendChild(body);
+      row.appendChild(count);
+
+      row.addEventListener('click', function () {
+        if (!v) { toast('这段声音已经漂出了可听范围。'); return; }
+        openPlayer(v);
+      });
+
+      el.mineList.appendChild(row);
+    });
+  }
+
+  /* ── 录音室 ───────────────────────────── */
+  function buildStudioBars() {
+    el.studioWave.innerHTML = '';
+    for (let i = 0; i < 48; i++) {
+      const bar = document.createElement('i');
+      bar.style.height = '3px';
+      el.studioWave.appendChild(bar);
+    }
+  }
+
+  function paintLevels(levels) {
+    state.studio.levels = levels;
+    const bars = el.studioWave.children;
+    for (let i = 0; i < bars.length; i++) {
+      const v = levels[i] || 0;
+      bars[i].style.height = Math.round(3 + v * 88) + 'px';
+      bars[i].style.opacity = String(0.35 + v * 0.6);
+    }
+  }
+
+  async function openStudio() {
+    if (state.studio.open) return;
+    if (!AudioKit.supported()) {
+      toast('这个浏览器好像没有麦克风权限，换一个试试？', 4200);
+      return;
+    }
+    closePlayer();
+    closeArchive();
+
+    state.studio.open = true;
+    el.studio.classList.add('is-open');
+    el.studio.setAttribute('aria-hidden', 'false');
+    el.whisper.classList.add('is-hidden');
+    buildStudioBars();
+    await beginRecording();
+  }
+
+  async function beginRecording() {
+    Ambient.duck(true, 0.05); /* 录音时宇宙屏息 */
+    state.studio.phase = 'recording';
+    el.studioKicker.textContent = '正在录制 · 不留名，不留账号';
+    el.studioTip.textContent = '不用组织语言。停顿、叹气、只说一句「你好」都可以。';
+    el.studioTimer.textContent = '00:00';
+    el.studioTimer.classList.add('is-recording');
+    el.btnPreview.hidden = true;
+    el.btnCancel.textContent = '放弃';
+    el.btnPrimary.textContent = '结束';
+    el.btnPrimary.disabled = false;
+    document.body.classList.add('is-recording');
+    el.studioWave.classList.remove('is-preview');
+
+    try {
+      await AudioKit.start({
+        maxMs: CFG.maxRecordMs,
+        onFrame: function (levels, elapsed) {
+          el.studioTimer.textContent = fmtTimer(elapsed);
+          paintLevels(levels);
+        },
+        onLimit: function () { finishRecording(true); }
+      });
+      if (!state.studio.open) { AudioKit.cancel(); return; }
+    } catch (err) {
+      console.warn('[starvoice] mic', err);
+      let msg = '没有拿到麦克风。检查一下浏览器的权限设置？';
+      if (err && err.name === 'NotAllowedError') msg = '麦克风被拒绝了。允许之后，再说给宇宙听。';
+      if (err && err.name === 'NotFoundError') msg = '没有找到麦克风。';
+      el.studioKicker.textContent = '录音没有开始';
+      el.studioTip.textContent = msg;
+      el.btnPrimary.textContent = '关闭';
+      state.studio.phase = 'error';
+      document.body.classList.remove('is-recording');
+      el.studioTimer.classList.remove('is-recording');
+    }
+  }
+
+  async function finishRecording(auto) {
+    if (state.studio.phase !== 'recording') return;
+    state.studio.phase = 'stopping';
+    document.body.classList.remove('is-recording');
+    el.studioTimer.classList.remove('is-recording');
+
+    const res = await AudioKit.stop();
+    Ambient.duck(false);
+    if (!state.studio.open) return;
+    if (!res || !res.blob || res.blob.size < 400) {
+      toast('这一段几乎没录到声音，再来一次？', 3200);
+      state.studio.phase = 'recorded-empty';
+      el.btnPrimary.textContent = '重录';
+      el.studioKicker.textContent = '没有捕捉到声音';
+      el.studioTip.textContent = '也许是麦克风离得有点远。';
+      return;
+    }
+
+    state.studio.blob = res.blob;
+    state.studio.mime = res.mime;
+    state.studio.durationMs = res.durationMs;
+    state.studio.phase = 'review';
+
+    el.studioTimer.textContent = fmtTimer(res.durationMs);
+    el.studioKicker.textContent = auto ? '已到 45 秒 · 宇宙收下了这些' : '录好了 · 听一遍，或者直接交给星海';
+    el.studioTip.textContent = '放出去之后，它就不再属于你。没有人会知道是谁说的。';
+    el.btnPrimary.textContent = '放逐到星海';
+    el.btnPrimary.disabled = false;
+    el.btnPreview.hidden = false;
+    el.btnCancel.textContent = '重录';
+    el.studioWave.classList.add('is-preview');
+
+    if (state.studio.levels) {
+      const bars = el.studioWave.children;
+      for (let i = 0; i < bars.length; i++) {
+        bars[i].style.height = Math.round(3 + (state.studio.levels[i] || 0.15) * 80) + 'px';
+        bars[i].style.opacity = '0.32';
+      }
+    }
+  }
+
+  function closeStudio() {
+    AudioKit.cancel();
+    stopPreview();
+    Ambient.duck(false);
+    state.studio.open = false;
+    state.studio.phase = 'idle';
+    state.studio.blob = null;
+    el.studio.classList.remove('is-open');
+    el.studio.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-recording');
+    updateWhisper();
+  }
+
+  function stopPreview() {
+    if (state.previewAudio) {
+      state.previewAudio.pause();
+      state.previewAudio = null;
+    }
+    if (state.previewUrl) {
+      URL.revokeObjectURL(state.previewUrl);
+      state.previewUrl = null;
+    }
+    Ambient.duck(false);
+    el.btnPreview.textContent = '试听';
+  }
+
+  function togglePreview() {
+    if (state.previewAudio) {
+      stopPreview();
+      return;
+    }
+    if (!state.studio.blob) return;
+    state.previewUrl = URL.createObjectURL(state.studio.blob);
+    const a = new Audio(state.previewUrl);
+    state.previewAudio = a;
+    el.btnPreview.textContent = '停止试听';
+    a.addEventListener('ended', stopPreview);
+    Ambient.duck(true);
+    a.play().catch(function () { stopPreview(); });
+  }
+
+  function buildPayload(b64) {
+    return {
+      code: makeCode(),
+      mime: state.studio.mime,
+      duration_ms: Math.max(600, Math.round(state.studio.durationMs)),
+      audio: b64,
+      hue: pickHue(),
+      pos_x: Math.random(),
+      pos_y: Math.random(),
+      depth: 0.18 + Math.random() * 0.78,
+      drift_seed: Math.random()
+    };
+  }
+
+  async function release() {
+    if (state.studio.phase !== 'review' || !state.studio.blob) return;
+    el.btnPrimary.disabled = true;
+    const original = el.btnPrimary.textContent;
+    el.btnPrimary.textContent = '正在放逐…';
+
+    try {
+      const b64 = await AudioKit.blobToBase64(state.studio.blob);
+      if (b64.length > CFG.maxAudioBase64) {
+        throw new Error('这段声音有点重，宇宙的带宽装不下，试试短一点。');
+      }
+      const payload = buildPayload(b64);
+      let row;
+      try {
+        row = await Cloud.releaseVoice(payload);
+      } catch (dup) {
+        if (dup && dup.code === '23505') {
+          row = await Cloud.releaseVoice(buildPayload(b64));
+        } else {
+          throw dup;
+        }
+      }
+
+      state.mine.unshift({ id: row.id, code: row.code, t: Date.now() });
+      writeMine();
+
+      closeStudio();
+      Space.warp();
+      Chime.release();
+
+      const list = state.voices.slice();
+      list.unshift(row);
+      applyVoices(list);
+
+      toast('它已经开始漂流 · #' + row.code, 4200);
+      renderArchive();
+    } catch (err) {
+      console.warn('[starvoice] release failed', err);
+      toast(err.message || '没能放出去，再试一次？', 4400);
+      el.btnPrimary.disabled = false;
+      el.btnPrimary.textContent = original;
+    }
+  }
+
+  /* ── 面板开关 ─────────────────────────── */
+  function closeAll() {
+    closePlayer();
+    closeArchive();
+  }
+
+  /* ── 事件绑定 ─────────────────────────── */
+  function bind() {
+    el.btnRecord.addEventListener('click', openStudio);
+    el.btnWander.addEventListener('click', wander);
+    el.btnArchive.addEventListener('click', function () {
+      if (el.archive.classList.contains('is-open')) closeArchive();
+      else openArchive();
+    });
+
+    el.btnEnter.addEventListener('click', function () {
+      el.intro.classList.add('is-leaving');
+      state.introOpen = false;
+      localStorage.setItem('sd.entered', '1');
+      setTimeout(function () {
+        el.intro.classList.remove('is-open', 'is-leaving');
+        updateWhisper();
+      }, 700);
+      Chime.ping();
+    });
+
+    el.playerClose.addEventListener('click', closePlayer);
+    el.archiveClose.addEventListener('click', closeArchive);
+    el.btnPlay.addEventListener('click', togglePlay);
+    el.btnNext.addEventListener('click', wander);
+
+    el.btnMusic.addEventListener('click', function () {
+      Ambient.toggle();
+      syncMusicBtn();
+      if (!Ambient.isMuted()) Chime.ping();
+    });
+
+    el.playerWave.addEventListener('click', function (e) {
+      const rect = el.playerWave.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      if (!state.audio || state.currentId !== (state.selected && state.selected.id)) {
+        togglePlay().then(function () {
+          if (state.audio && state.audio.duration) state.audio.currentTime = ratio * state.audio.duration;
+        });
+        return;
+      }
+      if (state.audio.duration) state.audio.currentTime = ratio * state.audio.duration;
+    });
+
+    el.btnCancel.addEventListener('click', function () {
+      if (state.studio.phase === 'review' || state.studio.phase === 'recorded-empty') {
+        stopPreview();
+        state.studio.blob = null;
+        beginRecording();
+        return;
+      }
+      if (state.studio.phase === 'error' || state.studio.phase === 'stopping') {
+        closeStudio();
+        return;
+      }
+      closeStudio();
+    });
+
+    el.btnPreview.addEventListener('click', togglePreview);
+
+    el.btnPrimary.addEventListener('click', function () {
+      if (state.studio.phase === 'recording') {
+        finishRecording(false);
+      } else if (state.studio.phase === 'review') {
+        release();
+      } else if (state.studio.phase === 'recorded-empty') {
+        beginRecording();
+      } else if (state.studio.phase === 'error') {
+        closeStudio();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (state.studio.open) { closeStudio(); return; }
+        if (el.player.classList.contains('is-open')) { closePlayer(); return; }
+        if (el.archive.classList.contains('is-open')) { closeArchive(); }
+      }
+      if (e.key === ' ' && state.selected && !state.studio.open) {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'BUTTON') return;
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    document.addEventListener('pointermove', function (e) {
+      document.body.classList.add('has-pointer');
+      el.cursorGlow.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (state.audio) state.audio.pause();
+        stopPreview();
+      }
+    });
+  }
+
+  /* ── 启动 ─────────────────────────────── */
+  function cacheDom() {
+    el.statVoices = $('statVoices');
+    el.statPlays = $('statPlays');
+    el.whisper = $('whisper');
+    el.canvas = $('space');
+    el.cursorGlow = $('cursorGlow');
+
+    el.btnRecord = $('btnRecord');
+    el.btnWander = $('btnWander');
+    el.btnArchive = $('btnArchive');
+
+    el.studio = $('studio');
+    el.studioKicker = $('studioKicker');
+    el.studioTimer = $('studioTimer');
+    el.studioWave = $('studioWave');
+    el.studioTip = $('studioTip');
+    el.btnCancel = $('btnCancel');
+    el.btnPreview = $('btnPreview');
+    el.btnPrimary = $('btnPrimary');
+
+    el.player = $('player');
+    el.playerClose = $('playerClose');
+    el.playerCode = $('playerCode');
+    el.playerMeta = $('playerMeta');
+    el.playerWave = $('playerWave');
+    el.waveScan = $('waveScan');
+    el.panelOrb = $('panelOrb');
+    el.btnPlay = $('btnPlay');
+    el.playState = $('playState');
+    el.playTime = $('playTime');
+    el.playerDist = $('playerDist');
+    el.btnNext = $('btnNext');
+
+    el.archive = $('archive');
+    el.archiveClose = $('archiveClose');
+    el.mineList = $('mineList');
+    el.mineEmpty = $('mineEmpty');
+
+    el.intro = $('intro');
+    el.btnEnter = $('btnEnter');
+    el.toast = $('toast');
+    el.btnMusic = $('btnMusic');
+  }
+
+  /* ── 背景音乐 ─────────────────────────── */
+  function syncMusicBtn() {
+    const on = !Ambient.isMuted();
+    el.btnMusic.classList.toggle('is-on', on);
+    el.btnMusic.setAttribute('aria-pressed', String(on));
+    el.btnMusic.title = on ? '关掉宇宙背景音' : '打开宇宙背景音';
+  }
+
+  function armAmbient() {
+    /* 浏览器要求首次交互后才能出声：任何第一次点击/按键都算「进入宇宙」 */
+    const kick = function () {
+      Ambient.start();
+      syncMusicBtn();
+      document.removeEventListener('pointerdown', kick);
+      document.removeEventListener('keydown', kick);
+    };
+    document.addEventListener('pointerdown', kick, { once: true });
+    document.addEventListener('keydown', kick, { once: true });
+  }
+
+  function init() {
+    cacheDom();
+    bind();
+    syncMusicBtn();
+    armAmbient();
+
+    Space.mount(el.canvas, {
+      onSelect: function (voice) { openPlayer(voice); }
+    });
+
+    if (localStorage.getItem('sd.entered') === '1') {
+      state.introOpen = false;
+    } else {
+      state.introOpen = true;
+      requestAnimationFrame(function () { el.intro.classList.add('is-open'); });
+    }
+    el.whisper.textContent = '正在接收星海信号…';
+
+    /* 让星尘跟着环境音轻轻呼吸 */
+    setInterval(function () {
+      if (document.hidden) return;
+      Space.setEnergy(Math.min(1, Ambient.level() * 18));
+    }, 180);
+
+    renderArchive();
+    loadVoices();
+
+    window.addEventListener('resize', function () {
+      Space.setOffset(el.player.classList.contains('is-open') && window.innerWidth > 900 ? -150 : 0);
+    });
+
+    /* 每隔一段时间，静默接收新漂来的声音 */
+    setInterval(function () {
+      if (document.hidden || state.introOpen) return;
+      loadVoices();
+    }, 180000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
