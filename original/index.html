@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="101games —— 学习本身就是游戏。成语填字、贪吃蛇、钓鱼、俄罗斯方块、消消乐……更多好玩的持续上线中。">
-  <title>101games ● 学习即游戏</title>
+  <title>101games — 学习本身就是游戏</title>
   <style>
     :root {
       --cream: #f5f6e9;
@@ -95,9 +95,11 @@
     .game-card p { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: auto; }
     .game-card:hover p { color: var(--ink); }
     .game-card .no { position: absolute; top: 0.5rem; right: 0.6rem; font-size: 0.64rem; font-weight: 900; color: var(--pink); }
-    .game-card.coming { border-style: dashed; box-shadow: none; background: transparent; }
-    .game-card.coming:hover { background: rgba(245, 35, 140, 0.07); transform: none; box-shadow: none; }
+    .game-card.coming { border-style: dashed; background: var(--paper); }
+    .game-card.coming:hover { background: var(--lime); transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
     .game-card.coming .game-icon { background: transparent; border-style: dashed; border-color: var(--pink); color: var(--pink); font-size: 1.4rem; }
+    .game-card.coming .game-icon .spin { display: inline-block; animation: starspin 4s linear infinite; }
+    @keyframes starspin { to { transform: rotate(360deg); } }
     .game-card.coming h3 { color: #555747; }
 
     /* ========== 黑色底栏 ========== */
@@ -161,12 +163,12 @@
       </div>
 
       <span class="subtitle">学习本身就是游戏</span>
-      <p class="lead">每天几分钟，玩着玩着，就学会了</p>
+      <p class="lead">每天几分钟，玩着玩着，就学会了。</p>
 
       <section class="games">
         <div class="games-label">随便选，尽情玩</div>
         <div class="game-grid" id="gameGrid">
-          <a class="game-card" href="forever-love/">
+          <a class="game-card" href="https://101games.cn/original/love/">
             <span class="no">01</span>
             <div class="game-icon" aria-hidden="true">📜</div>
             <h3>续写一生</h3>
