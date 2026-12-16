@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#eef7f0">
+  <title>大懒蛇吃吃吃 · 网页体验版</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell" tabindex="-1">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="logo.svg" alt="大懒蛇"></div>
+        <div>
+          <h1>大懒蛇吃吃吃</h1>
+          <p>按序吃字母 · 边吃边发音</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn auto-btn" id="autoBtn" type="button" title="自动模式：蛇自己按序吃字母" aria-label="自动模式">🤖</button>
+        <button class="icon-btn speed-btn" id="speedBtn" type="button" title="自动速度：2 倍（点按切换 1-5 倍）" aria-label="自动速度 2 倍" style="display:none">2×</button>
+        <button class="icon-btn" id="soundBtn" type="button" title="开关声音" aria-label="开关声音">🔊</button>
+        <button class="icon-btn" id="pauseBtn" type="button" title="暂停" aria-label="暂停">⏸️</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hud">
+        <div class="hud-left">
+          <button class="pill-btn" id="sceneBtn" type="button">场景词汇 ▾</button>
+          <span class="scene-progress" id="sceneProgress">美食厨房 0/100</span>
+          <span class="rank-title" id="rankTitle">Lv.1 单词萌新</span>
+        </div>
+      </section>
+
+      <section class="word-panel">
+        <div class="slots" id="slots" aria-label="字母槽"></div>
+        <div class="word-mean">
+          <span class="phonetic" id="phonetic"></span>
+          <span id="meaning">先听一遍，再按顺序吃字母</span>
+        </div>
+        <div class="word-sentence">
+          <span class="ws-en" id="wordSentence"></span>
+          <span class="ws-zh" id="wordSentenceZh"></span>
+        </div>
+      </section>
+
+      <section class="board-shell" id="boardShell">
+        <div class="board scene-beach" id="board">
+          <div class="grid-layer"></div>
+          <div class="letter-layer" id="letterLayer"></div>
+          <div class="snake-layer" id="snakeLayer"></div>
+
+          <div class="wordcard" id="introCard">
+            <strong class="wc-word" id="wcWord">apple</strong>
+            <span class="wc-phonetic" id="wcPhonetic"></span>
+            <span class="wc-pos" id="wcPos"></span>
+            <span class="wc-forms" id="wcForms"></span>
+            <span class="wc-mean" id="wcMean">苹果</span>
+            <span class="wc-sentence" id="wcSentence"></span>
+            <span class="wc-sentence-zh" id="wcSentenceZh"></span>
+            <span class="wc-count"><b id="countdown">5</b> 秒后自动开始</span>
+            <div class="wc-btns">
+              <button class="btn btn-ghost" id="replayBtn" type="button">🔊 再听一遍</button>
+              <button class="btn btn-primary" id="startBtn" type="button">立即开始 →</button>
+            </div>
+          </div>
+
+          <div class="wordcard" id="doneCard">
+            <span class="wc-label">拼对啦</span>
+            <strong class="wc-word" id="doneWord">cat</strong>
+            <span class="wc-mean" id="doneMean">猫</span>
+            <span class="wc-sentence" id="doneSentence"></span>
+            <span class="wc-upgrade" id="doneUpgrade"></span>
+            <span class="wc-count" id="doneNext">继续下一个单词…</span>
+          </div>
+
+          <div class="overlay" id="pauseOverlay">
+            <strong class="ov-big">大懒蛇趴窝了</strong>
+            <button class="btn btn-primary" id="resumeBtn" type="button">继续</button>
+          </div>
+
+          <div class="overlay" id="endOverlay">
+            <strong class="ov-big" id="endTitle">第 1 关通过</strong>
+            <span class="ov-small" id="endDesc">本场景 0/100</span>
+            <div class="ov-unlock" id="unlockText"></div>
+            <button class="btn btn-primary" id="endBtn" type="button">再来一次 →</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal" id="sceneModal">
+    <div class="modal-card scene-modal-card">
+      <div class="scene-modal-head">
+        <h2>选择场景</h2>
+        <button class="modal-x" id="closeSceneBtn" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="scene-modal-sub">自由选择，随时切换。每个场景 100 个单词。</p>
+      <div class="scene-grid" id="sceneGrid"></div>
+      <div class="scene-rank-line" id="sceneRankLine">累计学会 0 词 · Lv.1 单词萌新</div>
+    </div>
+  </div>
+
+  <script src="game-data.js"></script>
+  <script src="pronunciation-data.js"></script>
+  <script src="sound-groups.js"></script>
+  <script src="speech.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
