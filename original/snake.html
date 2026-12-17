@@ -712,7 +712,7 @@ button { font: inherit; }
         <div class="hud-left">
           <button class="pill-btn" id="sceneBtn" type="button">场景词汇 ▾</button>
           <span class="scene-progress" id="sceneProgress">美食厨房 0/100</span>
-          <span class="rank-title" id="rankTitle">Lv.1 单词萌新</span>
+          <span class="rank-title" id="rankTitle">Lv.1 炼气初期</span>
         </div>
       </section>
 
@@ -783,7 +783,7 @@ button { font: inherit; }
       </div>
       <p class="scene-modal-sub">自由选择，随时切换。每个场景 100 个单词。</p>
       <div class="scene-grid" id="sceneGrid"></div>
-      <div class="scene-rank-line" id="sceneRankLine">累计学会 0 词 · Lv.1 单词萌新</div>
+      <div class="scene-rank-line" id="sceneRankLine">累计学会 0 词 · Lv.1 炼气初期</div>
     </div>
   </div>
 
@@ -1816,18 +1816,36 @@ const SKINS = [
     { id: 'rainbow', name: '七彩森林之王', emoji: '🌈', tag: '传说', bodyBg: 'linear-gradient(90deg,#ff5f6d,#ffc371,#8ede74,#5bc0eb,#a06cd5,#ff5f6d)', head: '#b13b8f', belly: '#fff2fb', desc: '累计吃掉 500 只单词怪兽解锁', need: { totalEaten: 500 }, needText: '累计吃掉 500 只单词怪兽' },
 ];
 
-// 每级一个专属颜色：从清新绿逐步过渡到青、蓝、紫、赤、金，白底上均清晰可读
+// 修仙境界体系（凡人修仙传）：13 大境界 × 初期/后期 = 26 级，
+// 炼气 → 筑基 → 结丹 → 元婴 → 化神 → 炼虚 → 合体 → 大乘 → 真仙 → 金仙 → 太乙玉仙 → 大罗金仙 → 道祖。
+// 每个境界一个色系，初期浅、后期深；26 级颜色互不相同且白底可读。
 const RANKS = [
-    { level: 1, name: '单词萌新', need: 0, color: '#4a9e7a' },
-    { level: 2, name: '单词爱好者', need: 100, color: '#229b57' },
-    { level: 3, name: '单词达人', need: 200, color: '#0d9c96' },
-    { level: 4, name: '单词高手', need: 300, color: '#2b8fd6' },
-    { level: 5, name: '单词大师', need: 400, color: '#5b6ee1' },
-    { level: 6, name: '单词王者', need: 500, color: '#8e5bd6' },
-    { level: 7, name: '单词超人', need: 600, color: '#c74ba6' },
-    { level: 8, name: '单词传奇', need: 700, color: '#e0503f' },
-    { level: 9, name: '单词之神', need: 800, color: '#e07a18' },
-    { level: 10, name: '单词星河之王', need: 900, color: '#b8860b' },
+    { level: 1, name: '炼气初期', need: 0, color: '#2fbc75' },
+    { level: 2, name: '炼气后期', need: 100, color: '#248f59' },
+    { level: 3, name: '筑基初期', need: 200, color: '#2fb0bc' },
+    { level: 4, name: '筑基后期', need: 300, color: '#24868f' },
+    { level: 5, name: '结丹初期', need: 400, color: '#2f6abc' },
+    { level: 6, name: '结丹后期', need: 500, color: '#24508f' },
+    { level: 7, name: '元婴初期', need: 600, color: '#3b2fbc' },
+    { level: 8, name: '元婴后期', need: 700, color: '#2d248f' },
+    { level: 9, name: '化神初期', need: 800, color: '#812fbc' },
+    { level: 10, name: '化神后期', need: 900, color: '#62248f' },
+    { level: 11, name: '炼虚初期', need: 1000, color: '#bc2fb0' },
+    { level: 12, name: '炼虚后期', need: 1100, color: '#8f2486' },
+    { level: 13, name: '合体初期', need: 1200, color: '#bc2f6a' },
+    { level: 14, name: '合体后期', need: 1300, color: '#8f2450' },
+    { level: 15, name: '大乘初期', need: 1400, color: '#bc3b2f' },
+    { level: 16, name: '大乘后期', need: 1500, color: '#8f2d24' },
+    { level: 17, name: '真仙初期', need: 1600, color: '#bc6a2f' },
+    { level: 18, name: '真仙后期', need: 1700, color: '#8f5024' },
+    { level: 19, name: '金仙初期', need: 1800, color: '#bc982f' },
+    { level: 20, name: '金仙后期', need: 1900, color: '#8f7424' },
+    { level: 21, name: '太乙玉仙初期', need: 2000, color: '#98bc2f' },
+    { level: 22, name: '太乙玉仙后期', need: 2100, color: '#748f24' },
+    { level: 23, name: '大罗金仙初期', need: 2200, color: '#52bc2f' },
+    { level: 24, name: '大罗金仙后期', need: 2300, color: '#3e8f24' },
+    { level: 25, name: '道祖初期', need: 2400, color: '#2fbc52' },
+    { level: 26, name: '道祖后期', need: 2500, color: '#248f3e' },
 ];
 
 function getLevel(level) {
@@ -1835,7 +1853,7 @@ function getLevel(level) {
 }
 
 function getRank(words) {
-    // 每学会 100 个单词升一级，封顶 10 级
+    // 每学会 100 个单词升一级，封顶 26 级（道祖后期）
     var lv = Math.min(Math.floor((words || 0) / 100) + 1, RANKS.length);
     return RANKS[lv - 1];
 }
