@@ -1804,11 +1804,11 @@ function hintState() {
 }
 
 function grantHint() {
-  if (G.done) { toast('这局已经结束了'); return; }
+  if (G.done) { toast('这局已经结束了'); return false; }
   const ci = G.rows[G.rows.length - 1];
   const w = WORDS[ci];
   const nb = neighbors(ci);
-  if (!nb.length) { toast('这一步没有可走的路'); return; }
+  if (!nb.length) { toast('这一步没有可走的路'); return false; }
   const best = nb.slice().sort((a, b) => PAR[a] - PAR[b])[0];
   const bw = WORDS[best];
   const locks = [];
@@ -1820,37 +1820,32 @@ function grantHint() {
   G.sel = [null, null, null, null];
   for (const k of locks) G.cur[k] = w[k];
   render();
+  return true;
 }
 
+function useHint() {
+  if (G.done) { toast('这局已经结束了'); return; }
+  const st = hintState();
+  if (st.hintUsed >= 2) { toast('今天的两次提示都用完了，明天再来'); return; }
+  // 先占额度并落盘，再发提示，保证界面剩余次数同步
+  st.hintDay = todayKey();
+  st.hintUsed = (st.hintUsed || 0) + 1;
+  saveStats(st);
+  grantHint();
+}
+
+/* ===== 广告位预留 =====
+   以后接入广告时，在 showAd() 里播放广告（5 秒倒计时 / 广告位），看完后回调 useHint()。
+   当前版本不看广告：点击「解锁提示」直接发提示，弹窗结构先不渲染。
+   恢复广告弹窗时沿用这套结构：
+   <div class="adhint">看广告支持，得提示前行</div>
+   <div class="adbox" id="adbox">广告</div>
+   <div class="act" style="margin-top:14px">
+     <button class="btn sec" id="adclose" disabled>还剩 5 秒</button>
+   </div>
+   按钮领取提示时：closeModal(); useHint();  */
 function showAd() {
-  let left = 5;
-  $('card').className = 'card';
-  $('card').innerHTML = `
-    <div class="adhint">看广告支持，得提示前行</div>
-    <div class="adbox" id="adbox">广告</div>
-    <div class="act" style="margin-top:14px"><button class="btn sec" id="adclose" disabled>还剩 ${left} 秒</button></div>`;
-  $('modal').classList.add('show');
-  const btn = $('adclose'), box = $('adbox');
-  adTimer = setInterval(() => {
-    left--;
-    if (left > 0) {
-      btn.textContent = '还剩 ' + left + ' 秒';
-    } else {
-      clearInterval(adTimer); adTimer = null;
-      btn.disabled = false;
-      btn.textContent = '领取提示';
-      box.textContent = '✓ 已完成';
-      btn.onclick = () => {
-        const st = loadStats();
-        st.hintDay = todayKey();
-        st.hintPaid = false;
-        st.hintUsed = (st.hintUsed || 0) + 1;
-        saveStats(st);
-        closeModal();
-        grantHint();
-      };
-    }
-  }, 1000);
+  useHint();
 }
 
 function showBoard() {
@@ -1936,12 +1931,7 @@ $('btnHow').onclick = showBoard;
 $('btnYest').onclick = showYesterday;
 $('btnUndo').onclick = undo;
 $('btnShare').onclick = shareGame;
-$('btnHint').onclick = () => {
-  if (G.done) { toast('这局已经结束了'); return; }
-  const st = hintState();
-  if (st.hintUsed >= 2) { toast('今天的两次提示都用完了，明天再来'); return; }
-  showAd();
-};
+$('btnHint').onclick = () => { useHint(); };
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 
 /* 先用本机时间立刻开局，页面不再等网络；服务器时间回来后只在日期不同时才换题 */
