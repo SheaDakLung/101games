@@ -1246,16 +1246,16 @@ $('retryBtn').addEventListener('click',()=>{
   else startLevel(state.levelIndex);
 });
 $('levelsBtn').addEventListener('click',()=>{
-  renderLevelSelect();
   endOverlay.classList.add('hidden');
   document.body.style.overflow='hidden';
   startOverlay.classList.remove('hidden');
+  renderLevelSelect();
 });
 $('homeBtn').addEventListener('click',()=>{
-  renderLevelSelect();
   endOverlay.classList.add('hidden');
   document.body.style.overflow='hidden';
   startOverlay.classList.remove('hidden');
+  renderLevelSelect();
 });
 $('continueBtn').addEventListener('click',()=>{ startLevel(0); });
 $('quizBtn').addEventListener('click',()=>{ startQuiz(); });
@@ -1267,7 +1267,7 @@ finishBtn.addEventListener('click',()=>{ finishQuiz(); });
 function balanceGrid(grid){
   const n=grid.children.length;
   if(!n)return;
-  const avail=grid.clientWidth||360, gap=5, minW=92;
+  const avail=grid.clientWidth||window.innerWidth||360, gap=5, minW=92;
   const C=Math.max(1,Math.floor((avail+gap)/(minW+gap)));
   let bestC=Math.min(n,C), best=null;
   for(let cand=Math.min(n,C);cand>=1;cand--){
