@@ -22,11 +22,11 @@
   .app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:10px 14px 12px}
   .topbar{display:flex;align-items:center;justify-content:center;gap:8px}
   .logo{font-size:20px;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(60,110,190,.35);white-space:nowrap}
-  .level-title{text-align:center;margin:12px 0 6px;font-size:15px;font-weight:600;color:#3f6fb5}
+  .level-title{text-align:center;margin:8px 0 4px;font-size:15px;font-weight:600;color:#3f6fb5}
 
-  .sound-card{background:linear-gradient(135deg,#74c0fc 0%,#5f3dc4 100%);border-radius:24px;padding:12px 16px 10px;color:#fff;text-align:center;box-shadow:0 8px 0 rgba(70,60,150,.35),0 14px 28px rgba(70,90,180,.3)}
+  .sound-card{background:linear-gradient(135deg,#74c0fc 0%,#5f3dc4 100%);border-radius:24px;padding:8px 13px 7px;color:#fff;text-align:center;box-shadow:0 8px 0 rgba(70,60,150,.35),0 14px 28px rgba(70,90,180,.3)}
   .sc-label{font-size:13px;opacity:.95;font-weight:500}
-  .sc-main{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 4px;min-height:52px}
+  .sc-main{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 2px;min-height:40px}
   .sc-ipa{font-size:44px;font-weight:700;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.18)}
   .sc-word{font-size:42px;font-weight:700;letter-spacing:2px;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.18)}
   .sc-word .hl{color:#ffd43b;border-bottom:4px solid #ffd43b;border-radius:3px}
@@ -38,21 +38,21 @@
   .sc-example .cn{opacity:.85;margin-left:4px}
   .sc-example .pos{display:inline-block;font-size:12px;font-weight:700;color:#ffe066;background:rgba(0,0,0,.2);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:middle;letter-spacing:.3px}
 
-  .options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 10px}
-  .sound-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 10px}
-  .opt-card{position:relative;border:3px solid #e0ecff;background:#fff;border-radius:20px;padding:10px 10px 9px;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 4px 0 #d3e2ff;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+  .options{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:2px 0}
+  .sound-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 10px}
+  .opt-card{position:relative;border:3px solid #e0ecff;background:#fff;border-radius:20px;padding:7px 8px 6px;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 4px 0 #d3e2ff;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
   .opt-card:active{transform:translateY(2px)}
-  .opt-card .sp-tag{display:inline-block;font-size:11px;font-weight:700;color:#5f3dc4;background:#f1edff;border-radius:999px;padding:2px 10px;margin-bottom:5px;letter-spacing:.5px}
+  .opt-card .sp-tag{display:inline-block;font-size:11px;font-weight:700;color:#5f3dc4;background:#f1edff;border-radius:999px;padding:2px 10px;margin-bottom:3px;letter-spacing:.5px}
   .opt-card .speak-mini{position:absolute;top:7px;right:8px;border:0;background:#eef4ff;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;line-height:1}
   .opt-word{display:block;font-size:26px;font-weight:700;color:#343a5e;letter-spacing:1px;line-height:1.15}
   .opt-word .hl{color:#e64980;border-bottom:3px solid #ffc9de;border-radius:3px;padding:0 1px}
-  .opt-sp{display:block;font-size:28px;font-weight:700;color:#5f3dc4;letter-spacing:1px;line-height:1.1}
+  .opt-sp{display:block;font-size:26px;font-weight:700;color:#5f3dc4;letter-spacing:1px;line-height:1}
   .opt-ipa{display:none;font-size:12.5px;color:#868e96;margin-top:3px}
   .options.revealed .opt-ipa{display:block;animation:popIn .3s}
   .opt-cn{display:block;font-size:12px;color:#adb5bd;margin-top:1px}
-  .ex-list{display:flex;flex-direction:column;gap:4px;margin-top:5px;width:100%}
-  .ex-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:#f4f8ff;border-radius:11px;padding:3px 8px}
-  .ex-word{font-size:17px;font-weight:700;color:#343a5e;letter-spacing:.5px}
+  .ex-list{display:flex;flex-direction:column;gap:2px;margin-top:3px;width:100%}
+  .ex-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:#f4f8ff;border-radius:11px;padding:1px 5px}
+  .ex-word{font-size:15px;font-weight:700;color:#343a5e;letter-spacing:.5px}
   .ex-word .hl{color:#e64980;border-bottom:2px solid #ffc9de;border-radius:2px}
   .ex-ipa{display:none;font-size:11.5px;color:#868e96}
   .ex-cn{font-size:11.5px;color:#adb5bd}
@@ -72,17 +72,18 @@
   @keyframes missPulse{0%,100%{box-shadow:0 4px 0 #b2f2bb}50%{box-shadow:0 0 0 5px rgba(81,207,102,.35),0 4px 0 #b2f2bb;transform:scale(1.04)}}
   @keyframes hintGlow{0%,100%{box-shadow:0 4px 0 #d3e2ff}50%{box-shadow:0 0 0 5px rgba(255,212,59,.55),0 4px 0 #d3e2ff;transform:scale(1.04)}}
 
-  .sound-option{border:3px solid #e0ecff;background:#fff;border-radius:20px;padding:20px 6px;cursor:pointer;font-family:inherit;font-size:24px;font-weight:700;color:#4a3b8c;box-shadow:0 4px 0 #d3e2ff;transition:transform .12s,border-color .15s,background .15s}
+  .sound-option{position:relative;border:3px solid #e0ecff;background:#fff;border-radius:20px;padding:20px 6px;cursor:pointer;font-family:inherit;font-size:24px;font-weight:700;color:#4a3b8c;box-shadow:0 4px 0 #d3e2ff;transition:transform .12s,border-color .15s,background .15s}
+  .sound-option .speak-mini{position:absolute;top:7px;right:8px;border:0;background:#eef4ff;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;line-height:1}
   .sound-option:active{transform:translateY(2px)}
   .sound-option.selected{border-color:#4dabf7;background:#e7f5ff}
   .sound-option.correct{border-color:#51cf66;background:#ebfbee;color:#2b8a3e;animation:popIn .3s}
   .sound-option.wrong{border-color:#ff6b6b;background:#fff0f0;color:#c92a2a;animation:shakeX .3s}
 
-  .explain{display:none;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.7}
+  .explain{display:none;border-radius:18px;padding:8px 12px;margin-bottom:6px;font-size:13px;line-height:1.5}
   .explain.show{display:block;animation:popIn .3s}
   .explain.ok{background:#ebfbee;border:2px solid #b2f2bb;color:#2b8a3e}
   .explain.no{background:#fff9db;border:2px solid #ffe08a;color:#8a6d00}
-  .explain .ex-title{font-weight:700;margin-bottom:6px;font-size:14px}
+  .explain .ex-title{font-weight:700;margin-bottom:2px;font-size:13px}
   .ex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px}
   .ex-item{font-size:12.5px;color:#55608a}
   .ex-item.yes{color:#2b8a3e;font-weight:600}
@@ -90,7 +91,7 @@
   .ex-item b{font-weight:700}
   .ex-contrast{margin-top:6px;font-size:12.5px;color:#55608a}
 
-  .main-btn{width:100%;border:0;border-radius:18px;padding:15px;font-size:18px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ffd43b,#fab005);box-shadow:0 5px 0 #e89500;cursor:pointer;transition:transform .1s,opacity .2s}
+  .main-btn{width:100%;border:0;border-radius:18px;padding:11px;font-size:18px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ffd43b,#fab005);box-shadow:0 5px 0 #e89500;cursor:pointer;transition:transform .1s,opacity .2s}
   .main-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #e89500}
   .main-btn:disabled{opacity:.5;cursor:not-allowed}
   .main-btn.green{background:linear-gradient(145deg,#69db7c,#37b24d);box-shadow:0 5px 0 #2b8a3e}
@@ -100,7 +101,7 @@
   .sub-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d3e0ff}
   .sub-btn:disabled{opacity:.45;cursor:not-allowed}
   .hidden{display:none !important}
-  .home-btn{display:block;width:100%;border:0;border-radius:18px;padding:15px;font-size:18px;font-weight:700;font-family:inherit;color:#4a3b8c;background:#fff;box-shadow:0 5px 0 #d3e0ff;cursor:pointer;margin-top:10px}
+  .home-btn{display:block;width:100%;border:0;border-radius:18px;padding:11px;font-size:18px;font-weight:700;font-family:inherit;color:#4a3b8c;background:#fff;box-shadow:0 5px 0 #d3e0ff;cursor:pointer;margin-top:6px}
   .home-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d3e0ff}
   .quiz-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
   .quiz-nav{display:flex;gap:10px}
@@ -150,10 +151,14 @@
   .level-btn.sub-lateral{background:linear-gradient(145deg,#c0eb75,#74b816);box-shadow:0 4px 0 #5c940d}
   .level-btn.sub-semivowel{background:linear-gradient(145deg,#f0c080,#e8933a);box-shadow:0 4px 0 #c2731f}
   .big-btn-wrap{display:flex;gap:10px;margin-top:4px}
-  .big-btn{flex:1;width:auto;border:0;border-radius:18px;padding:9px 18px;font-size:16px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ffd43b,#fab005);box-shadow:0 5px 0 #e89500;cursor:pointer}
+  .big-btn{flex:1;width:auto;border:0;border-radius:18px;padding:9px 14px;font-size:16px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ffd43b,#fab005);box-shadow:0 5px 0 #e89500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
   .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #e89500}
   .quiz-btn{background:linear-gradient(145deg,#748ffc,#4263eb);box-shadow:0 5px 0 #3550c4}
   .quiz-btn:active{box-shadow:0 2px 0 #3550c4}
+  .wrong-book-btn{background:linear-gradient(145deg,#ff8787,#e03131);box-shadow:0 5px 0 #c92a2a}
+  .wrong-book-btn:active{box-shadow:0 2px 0 #c92a2a}
+  .wb-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.28);font-size:12px;font-weight:700}
+  .wb-count:empty{display:none}
   .modal-actions{display:flex;gap:10px;margin-top:10px}
   .modal-actions button{flex:1;border:0;border-radius:16px;padding:12px 8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
   .btn-primary{color:#fff;background:linear-gradient(145deg,#69db7c,#37b24d);box-shadow:0 4px 0 #2b8a3e}
@@ -165,8 +170,6 @@
   .end-stars .star:nth-child(2){animation-delay:.15s}
   .end-stars .star:nth-child(3){animation-delay:.3s}
   @keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-  .end-score{font-size:15px;color:#868e96;margin-bottom:6px}
-  .end-score b{font-size:26px;color:#ff922b}
   .end-detail{font-size:13.5px;color:#55608a;margin-bottom:14px}
 
   .confetti{position:fixed;top:-24px;width:10px;height:15px;z-index:30;pointer-events:none;border-radius:2px;animation:fall linear forwards}
@@ -178,6 +181,7 @@
     .logo{font-size:17px}
     .sc-ipa{font-size:38px}.sc-word{font-size:34px}.opt-word{font-size:22px}.opt-sp{font-size:24px}
     .sound-option{font-size:20px;padding:18px 4px}
+    .big-btn{font-size:13px;padding:9px 6px;gap:3px}
   }
 </style>
 </head>
@@ -217,8 +221,9 @@
       <div class="sub">元音 20 个 · 辅音 28 个，按国内教材分类</div>
       <div id="levelSections"></div>
       <div class="big-btn-wrap">
-        <button class="big-btn" id="continueBtn">▶ 开始练习</button>
-        <button class="big-btn quiz-btn" id="quizBtn">🧪 综合测验</button>
+        <button class="big-btn" id="continueBtn">✏️ 开始练习</button>
+        <button class="big-btn quiz-btn" id="quizBtn">📝 综合测验</button>
+        <button class="big-btn wrong-book-btn" id="wrongBookBtn">📕 答错题库<span class="wb-count" id="wrongCount"></span></button>
       </div>
     </div>
   </div>
@@ -227,12 +232,11 @@
     <div class="modal">
       <h1 id="endTitle">🎉 完成！</h1>
       <div class="end-stars" id="endStars"></div>
-      <div class="end-score">本关得分 <b id="endScore">0</b></div>
       <div class="end-detail" id="endDetail"></div>
       <div class="modal-actions">
         <button class="btn-ghost" id="levelsBtn">选关</button>
         <button class="btn-ghost" id="retryBtn">再玩一次</button>
-        <button class="btn-primary" id="nextBtn">下一关 →</button>
+        <button class="btn-primary" id="nextBtn">下一关</button>
       </div>
     </div>
   </div>
@@ -403,32 +407,46 @@ const GROUPS = RAW_GROUPS.map(g=>({
 
 /* 为只有 1 个代表词的字母组合补充常见例词（按组 id 与组合 sp 聚合） */
 const EXTRA_WORDS = {
-  'v-e':[['ea','head','/hed/','头',[1,2]]],
-  'v-ʊ':[['u','full','/fʊl/','满的',[1]]],
-  'v-ʌ':[['o','come','/kʌm/','来',[1]],['ou','country','/ˈkʌntri/','国家',[1,2]]],
-  'v-iː':[['ea','eat','/iːt/','吃',[0,1]],['e-e','eve','/iːv/','前夕',[0,2]],['ie','piece','/piːs/','一块',[1,2]]],
-  'v-ɜː':[['er','term','/tɜːm/','学期',[1,2]]],
-  'v-ɑː':[['a','class','/klɑːs/','班级',[2]]],
-  'v-ɔː':[['oor','floor','/flɔː/','地板',[2,3,4]],['our','your','/jɔː/','你的',[1,2,3]],['al','talk','/tɔːk/','说话',[1,2]]],
-  'v-uː':[['ue','true','/truː/','真的',[2,3]],['u','June','/dʒuːn/','六月',[1]],['oe','canoe','/kəˈnuː/','独木舟',[3,4]]],
-  'd-eɪ':[['a-e','name','/neɪm/','名字',[1,3]],['ai','wait','/weɪt/','等待',[1,2]],['ay','play','/pleɪ/','玩',[2,3]],['ei','weigh','/weɪ/','称重',[1,2]],['ey','grey','/ɡreɪ/','灰色的',[2,3]]],
-  'd-aɪ':[['igh','light','/laɪt/','灯',[1,2,3]],['y','sky','/skaɪ/','天空',[2]],['ie','tie','/taɪ/','领带',[1,2]]],
+  'v-ɪ':[['y','city','/ˈsɪti/','城市',[1]],['e','pretty','/ˈprɪti/','漂亮的',[2]],['ui','biscuit','/ˈbɪskɪt/','饼干',[4,5]]],
+  'v-e':[['ea','head','/hed/','头',[1,2]],['a','many','/ˈmeni/','许多',[1]],['ie','friend','/frend/','朋友',[2,3]]],
+  'v-ɒ':[['a','watch','/wɒtʃ/','手表',[1]]],
+  'v-ʊ':[['u','full','/fʊl/','满的',[1]],['ou','could','/kʊd/','能',[1,2]],['ou','would','/wʊd/','将',[1,2]],['o','woman','/ˈwʊmən/','女人',[1]]],
+  'v-ʌ':[['o','come','/kʌm/','来',[1]],['ou','country','/ˈkʌntri/','国家',[1,2]],['oo','blood','/blʌd/','血',[2,3]],['oo','flood','/flʌd/','洪水',[2,3]]],
+  'v-ə':[['or','doctor','/ˈdɒktə/','医生',[4,5]],['i','pencil','/ˈpensl/','铅笔',[4]],['o','polite','/pəˈlaɪt/','有礼貌的',[1]],['ar','dollar','/ˈdɒlə/','美元',[4,5]],['e','taken','/ˈteɪkən/','拿走（过去分词）',[3]],['u','support','/səˈpɔːt/','支持',[1]]],
+  'v-iː':[['ea','eat','/iːt/','吃',[0,1]],['e-e','eve','/iːv/','前夕',[0,2]],['ie','piece','/piːs/','一块',[1,2]],['i','police','/pəˈliːs/','警察',[3]],['ei','ceiling','/ˈsiːlɪŋ/','天花板',[1,2]]],
+  'v-ɜː':[['er','term','/tɜːm/','学期',[1,2]],['or','work','/wɜːk/','工作',[1,2]],['or','word','/wɜːd/','单词',[1,2]]],
+  'v-ɑː':[['a','class','/klɑːs/','班级',[2]],['al','calm','/kɑːm/','平静的',[1,2]],['au','laugh','/lɑːf/','笑',[1,2]]],
+  'v-ɔː':[['oor','floor','/flɔː/','地板',[2,3,4]],['our','your','/jɔː/','你的',[1,2,3]],['al','talk','/tɔːk/','说话',[1,2]],['ar','warm','/wɔːm/','温暖的',[1,2]],['aw','saw','/sɔː/','看见（过去式）',[1,2]],['aw','draw','/drɔː/','画',[2,3]]],
+  'v-uː':[['ue','true','/truː/','真的',[2,3]],['u','June','/dʒuːn/','六月',[1]],['oe','canoe','/kəˈnuː/','独木舟',[3,4]],['ui','fruit','/fruːt/','水果',[2,3]],['ou','group','/ɡruːp/','组',[2,3]],['ew','flew','/fluː/','飞（过去式）',[2,3]]],
+  'd-eɪ':[['a-e','name','/neɪm/','名字',[1,3]],['ai','wait','/weɪt/','等待',[1,2]],['ay','play','/pleɪ/','玩',[2,3]],['ei','weigh','/weɪ/','称重',[1,2]],['ey','grey','/ɡreɪ/','灰色的',[2,3]],['ea','great','/ɡreɪt/','伟大的',[2,3]]],
+  'd-aɪ':[['igh','light','/laɪt/','灯',[1,2,3]],['y','sky','/skaɪ/','天空',[2]],['ie','tie','/taɪ/','领带',[1,2]],['ei','height','/haɪt/','高度',[1,2]]],
   'd-əʊ':[['oa','coat','/kəʊt/','外套',[1,2]],['ow','grow','/ɡrəʊ/','生长',[2,3]],['oe','goes','/ɡəʊz/','去（三单）',[1,2]]],
-  'd-ɪə':[['ere','mere','/mɪə/','仅仅的',[1,2,3]]],
-  'd-eə':[['ere','there','/ðeə/','那里',[2,3,4]]],
+  'd-ɪə':[['ere','mere','/mɪə/','仅仅的',[1,2,3]],['ea','idea','/aɪˈdɪə/','主意',[2,3]]],
+  'd-eə':[['ere','there','/ðeə/','那里',[2,3,4]],['are','care','/keə/','关心',[1,2,3]]],
   'd-ʊə':[['oor','moor','/mʊə/','荒野',[1,2,3]],['our','tourist','/ˈtʊərɪst/','游客',[1,2,3]]],
   'p-p':[['pp','happy','/ˈhæpi/','快乐的',[2,3]]],
   'p-b':[['bb','rubber','/ˈrʌbə/','橡皮',[2,3]]],
+  'p-t':[['tt','letter','/ˈletə/','信',[2,3]],['tt','little','/ˈlɪtl/','小的',[2,3]]],
+  'p-d':[['dd','add','/æd/','加',[1,2]]],
+  'p-k':[['ck','duck','/dʌk/','鸭子',[2,3]],['ck','sock','/sɒk/','袜子',[2,3]],['ch','school','/skuːl/','学校',[1,2]],['cc','accept','/əkˈsept/','接受',[1,2]]],
   'p-g':[['gg','bigger','/ˈbɪɡə/','更大的',[2,3]]],
-  'f-f':[['ph','photo','/ˈfəʊtəʊ/','照片',[0,1]]],
-  'f-s':[['c','nice','/naɪs/','好的',[2]]],
-  'f-ʃ':[['ti','action','/ˈækʃn/','行动',[2,3]]],
+  'f-f':[['ph','photo','/ˈfəʊtəʊ/','照片',[0,1]],['ff','off','/ɒf/','离开',[1,2]],['gh','cough','/kɒf/','咳嗽',[3,4]]],
+  'f-v':[['f','of','/ɒv/','……的',[1]]],
+  'f-s':[['c','nice','/naɪs/','好的',[2]],['ss','class','/klɑːs/','班级',[3,4]]],
+  'f-z':[['zz','buzz','/bʌz/','嗡嗡声',[2,3]],['ss','is','/ɪz/','是',[1]]],
+  'f-ʃ':[['ti','action','/ˈækʃn/','行动',[2,3]],['ch','machine','/məˈʃiːn/','机器',[2,3]],['s','sugar','/ˈʃʊɡə/','糖',[0]],['ci','special','/ˈspeʃl/','特别的',[3,4]]],
   'f-ʒ':[['g','massage','/ˈmæsɑːʒ/','按摩',[5]]],
-  'a-tʃ':[['tch','catch','/kætʃ/','抓住',[2,3,4]]],
+  'f-h':[['wh','who','/huː/','谁',[0,1]],['wh','whole','/həʊl/','整个的',[0,1]]],
+  'f-r':[['wr','write','/raɪt/','写',[0,1]],['rr','carry','/ˈkæri/','携带',[2,3]],['rh','rhino','/ˈraɪnəʊ/','犀牛',[0,1]]],
+  'a-tʃ':[['tch','catch','/kætʃ/','抓住',[2,3,4]],['t','question','/ˈkwestʃən/','问题',[4]]],
   'a-dʒ':[['j','jacket','/ˈdʒækɪt/','夹克',[0]],['dge','fridge','/frɪdʒ/','冰箱',[3,4,5]],['g','giant','/ˈdʒaɪənt/','巨人',[0]]],
-  'n-n':[['kn','know','/nəʊ/','知道',[0,1]]],
+  'a-ts':[['tes','kites','/kaɪts/','风筝（复数）',[2,3,4]]],
+  'a-dz':[['des','words','/wɜːdz/','单词（复数）',[2,3,4]]],
+  'n-m':[['mm','summer','/ˈsʌmə/','夏天',[2,3]],['mb','bomb','/bɒm/','炸弹',[2,3]],['mn','autumn','/ˈɔːtəm/','秋天',[4,5]]],
+  'n-n':[['kn','know','/nəʊ/','知道',[0,1]],['nn','sunny','/ˈsʌni/','晴朗的',[2,3]],['gn','sign','/saɪn/','标志',[2,3]]],
   'n-ŋ':[['n','uncle','/ˈʌŋkl/','叔叔',[1]]],
-  'l-l':[['ll','tall','/tɔːl/','高的',[2,3]]]
+  'l-l':[['ll','tall','/tɔːl/','高的',[2,3]]],
+  'w-w':[['wh','what','/wɒt/','什么',[0,1]],['wh','white','/waɪt/','白色',[0,1]],['u','quiet','/ˈkwaɪət/','安静的',[1]]]
 };
 GROUPS.forEach(g=>{
   (EXTRA_WORDS[g.id]||[]).forEach(([sp,word,ipa,cn,hl])=>{
@@ -487,7 +505,7 @@ GROUPS.forEach(g=>g.words.forEach(w=>{
 
 const state = {
   levelIndex:0, review:false, reviewType:null,
-  mode:'level', round:0, roundTypes:[], score:0, combo:0, firstCorrect:0, hintsLeft:3,
+  mode:'level', round:0, roundTypes:[], score:0, combo:0, firstCorrect:0, passed:0, hintsLeft:3,
   question:null, selected:new Set(), disabledWords:new Set(),
   phase:'answer', wrongThisRound:false, everWrong:false,
   quizList:[], answers:[]
@@ -738,12 +756,13 @@ function buildComboQuestion(group){
     g.words.forEach(w=>{
       if(chosenSp.includes(w.sp))return;
       if(pool.some(p=>p.w.sp===w.sp))return;
-      pool.push({w:{...w,examples:(SP_EX[g.id][w.sp]||[w]).slice(0,3)}, symbol:g.symbol, sub:g.sub});
+      pool.push({w:{...w,examples:(SP_EX[g.id][w.sp]||[w]).slice(0,2)}, symbol:g.symbol, sub:g.sub});
     });
   });
-  const distractors=pickNear(group,pool,3).map(x=>x.w);
+  const dCount=6-n;
+  const distractors=pickNear(group,pool,dCount).map(x=>x.w);
   const options=shuffleArr([
-    ...chosenSp.map(sp=>({...spMap.get(sp),correct:true,examples:(SP_EX[group.id][sp]||[spMap.get(sp)]).slice(0,3)})),
+    ...chosenSp.map(sp=>({...spMap.get(sp),correct:true,examples:(SP_EX[group.id][sp]||[spMap.get(sp)]).slice(0,2)})),
     ...distractors.map(w=>({...w,correct:false}))
   ]);
   return {type:'combo',group,options,correctIds:new Set(chosenSp),answerKey:'sp'};
@@ -753,7 +772,7 @@ function buildLetterQuestion(group){
   const w=shuffleArr(group.words.slice())[0];
   const correct=group.symbol;
   const candidates=GROUPS.filter(g=>g.id!==group.id).map(g=>({symbol:g.symbol, sub:g.sub}));
-  const picked=pickNear(group,candidates,2).map(x=>x.symbol);
+  const picked=pickNear(group,candidates,5).map(x=>x.symbol);
   const options=shuffleArr([correct,...picked]).map(ipa=>({ipa,correct:ipa===correct}));
   return {type:'letter',group,word:w,focus:w.sp,answer:correct,options,correctIds:new Set([correct]),answerKey:'ipa'};
 }
@@ -820,7 +839,7 @@ function finishQuiz(){
   $('endTitle').textContent='📝 测试完成！';
   $('endStars').innerHTML=[1,2,3].map(n=>
     `<span class="star">${n<=stars?'⭐':'☆'}</span>`).join('');
-  $('endScore').textContent=state.score;
+  const es=$('endScore'); if(es) es.textContent=state.score;
   $('endDetail').textContent=`答对 ${right}/${QUIZ_TOTAL} 题 · 每题 5 分 · 满分 100`;
   $('nextBtn').style.display='none';
   $('retryBtn').textContent='再做一次';
@@ -850,7 +869,7 @@ function renderTarget(q){
     main.innerHTML=`<span class="sc-word">${renderWord(q.word)}</span>
       <button class="sc-speak" id="speakTarget" aria-label="朗读">🔊</button>`;
     example.innerHTML=`<b>${posTag(q.word.word)}${q.word.cn||''}</b>`;
-    $('speakTarget').addEventListener('click',()=>{ if(state.mode==='quiz')return; playPhoneme(q.answer); });
+    $('speakTarget').addEventListener('click',()=>{ if(state.mode==='quiz')return; playWord(q.word.word); });
   }else{
     label.textContent=q.type==='combo'
       ?'听一听，选出所有发这个音的字母组合'
@@ -875,7 +894,12 @@ function renderQuestion(resetWrong=true){
       b.type='button';
       b.className='sound-option';
       b.dataset.ipa=o.ipa;
-      b.textContent=o.ipa;
+      b.innerHTML=`<span>${o.ipa}</span><span class="speak-mini" title="朗读">🔊</span>`;
+      b.querySelector('.speak-mini').addEventListener('click',ev=>{
+        ev.stopPropagation();
+        if(state.mode==='quiz')return;
+        playPhoneme(o.ipa);
+      });
       optionsEl.appendChild(b);
     });
   }else{
@@ -891,7 +915,6 @@ function renderQuestion(resetWrong=true){
         const exs=o.examples&&o.examples.length?o.examples:[o];
         card.innerHTML=`
           <span class="sp-tag">字母组合</span>
-          <span class="speak-mini" title="朗读该组合">🔊</span>
           <span class="opt-sp">${o.sp}</span>
           <div class="ex-list">
             ${exs.map(ex=>`
@@ -903,11 +926,6 @@ function renderQuestion(resetWrong=true){
               </div>`).join('')}
           </div>
           <span class="opt-check">✓</span>`;
-        card.querySelector('.speak-mini').addEventListener('click',ev=>{
-          ev.stopPropagation();
-          if(state.mode==='quiz')return;
-          playPhoneme(q.group.symbol);
-        });
         card.querySelectorAll('.ex-speak').forEach((b,i)=>{
           b.addEventListener('click',ev=>{
             ev.stopPropagation();
@@ -1067,6 +1085,11 @@ function judgeAnswer(){
   if(isRight){
     state.phase='revealed';
     state.wrongThisRound=false;
+    if(state.review){
+      save.wrong=save.wrong.filter(w=>!(w.gid===q.group.id&&w.type===q.type));
+      persist();
+    }
+    state.passed++;
     if(!state.everWrong){
       state.firstCorrect++;
       state.combo++;
@@ -1136,17 +1159,8 @@ function showExplain(isRight){
       <div>字母组合 <b>${f}</b> 在 <b>${w.word}</b> 中发 <b>${q.answer}</b>（${w.ipa}）。</div>
       ${contrast}`;
   }else{
-    const items=q.options.map(o=>{
-      const cls=o.correct?'yes':'no';
-      const mark=o.correct?'✓':'✗';
-      if(q.type==='combo'){
-        return `<span class="ex-item ${cls}">${mark} <b>${o.sp}</b> → ${o.word} ${o.ipa}</span>`;
-      }
-      return `<span class="ex-item ${cls}">${mark} <b>${o.word}</b> ${o.ipa}（${o.sp}）</span>`;
-    }).join('');
     html=`
-      <div class="ex-title">${isRight?'🎉 完全正确！':'💡 对照每个组合的发音：'}</div>
-      <div class="ex-grid">${items}</div>`;
+      <div class="ex-title">${isRight?'🎉 完全正确！':'💡 正确答案见上方选项'}</div>`;
   }
   explainEl.className='explain show '+(isRight?'ok':'no');
   explainEl.innerHTML=html;
@@ -1193,6 +1207,7 @@ function startLevel(i,review=false,reviewType=null){
   state.score=0;
   state.combo=0;
   state.firstCorrect=0;
+  state.passed=0;
   state.hintsLeft=3;
   state.disabledWords=new Set();
   const group=GROUPS[i];
@@ -1208,6 +1223,12 @@ function startLevel(i,review=false,reviewType=null){
   renderQuestion();
 }
 
+function updateWrongCount(){
+  const el=$('wrongCount');
+  if(!el)return;
+  el.textContent=save.wrong.length?String(save.wrong.length):'';
+}
+
 function startReview(){
   if(!save.wrong.length){ toast('还没有错题，先去闯关吧～'); return; }
   const item=save.wrong[Math.floor(Math.random()*save.wrong.length)];
@@ -1217,7 +1238,8 @@ function startReview(){
 }
 
 function finishLevel(){
-  const stars=state.firstCorrect>=TOTAL_ROUNDS?3:state.firstCorrect>=TOTAL_ROUNDS-1?2:1;
+  const passed=state.passed;
+  const stars=passed>=TOTAL_ROUNDS?3:passed>=TOTAL_ROUNDS-1?2:1;
   if(!state.review){
     save.stars[state.levelIndex]=Math.max(save.stars[state.levelIndex]||0,stars);
     persist();
@@ -1227,9 +1249,8 @@ function finishLevel(){
   $('endTitle').textContent=state.review?'📕 复习完成！':'🎉 过关啦！';
   $('endStars').innerHTML=[1,2,3].map(n=>
     `<span class="star">${n<=stars?'⭐':'☆'}</span>`).join('');
-  $('endScore').textContent=state.score;
   $('endDetail').textContent=
-    `首次答对 ${state.firstCorrect}/${TOTAL_ROUNDS} 题`+
+    `答对 ${passed}/${TOTAL_ROUNDS} 题`+
     (state.review?'':' · 错题已自动收录');
   $('nextBtn').style.display=(!state.review&&state.levelIndex<GROUPS.length-1)?'':'none';
   $('retryBtn').textContent=state.review?'再练一组':'再玩一次';
@@ -1259,6 +1280,7 @@ $('homeBtn').addEventListener('click',()=>{
 });
 $('continueBtn').addEventListener('click',()=>{ startLevel(0); });
 $('quizBtn').addEventListener('click',()=>{ startQuiz(); });
+$('wrongBookBtn').addEventListener('click',()=>{ startReview(); });
 prevBtn.addEventListener('click',goPrevQuiz);
 nextQuizBtn.addEventListener('click',goNextQuiz);
 finishBtn.addEventListener('click',()=>{ finishQuiz(); });
@@ -1324,6 +1346,7 @@ function renderLevelSelect(){
       balanceGrid(grid);
     });
   });
+  updateWrongCount();
 }
 
 (function buildDeco(){
