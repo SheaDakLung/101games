@@ -159,6 +159,60 @@
   .wrong-book-btn:active{box-shadow:0 2px 0 #c92a2a}
   .wb-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.28);font-size:12px;font-weight:700}
   .wb-count:empty{display:none}
+  .split-btn{background:linear-gradient(145deg,#66d9e8,#15aabf);box-shadow:0 5px 0 #0c8599}
+  .split-btn:active{box-shadow:0 2px 0 #0c8599}
+
+  .split-word-card{background:linear-gradient(135deg,#66d9e8,#15aabf);border-radius:22px;padding:14px 12px;color:#fff;text-align:center;margin:6px 0 10px;box-shadow:0 8px 0 rgba(12,133,153,.3)}
+  .split-head{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+  .split-word-block{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .split-word{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;font-size:40px;font-weight:700;letter-spacing:2px}
+  .sw-dot{color:rgba(255,255,255,.55);font-size:28px}
+  .split-word u{text-decoration:underline;text-decoration-color:#ff6b6b;text-underline-offset:5px;text-decoration-thickness:3px;color:#ff6b6b}
+  .split-ipa{font-size:22px;opacity:.95}
+  .split-cn{font-size:16px;opacity:.95}
+  .split-cn .pos{font-style:italic;opacity:.75;font-size:13px;margin-right:4px}
+  .split-speak{flex:none;align-self:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.22);font-size:20px;cursor:pointer}
+  .split-speak:active{transform:scale(.88)}
+  .split-steps{text-align:left;background:#f3f8ff;border-radius:14px;padding:9px 13px;font-size:12.5px;line-height:1.85;color:#55608a;margin-bottom:8px}
+  .split-steps b{color:#4a3b8c}
+  .split-steps .n{display:inline-block;min-width:18px;color:#15aabf;font-weight:700}
+  .scissors{display:inline-block;transform:rotate(-45deg)}
+  .split-inline{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:7px;font-size:12px}
+  .inline-syll{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .sw-syll{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+  .sw-text{line-height:1}
+  .sw-badge{font-size:10px;font-weight:700;white-space:nowrap}
+  .sw-badge.closed{color:#ffe3e3}
+  .sw-badge.open{color:#d3f9d8}
+  .sw-badge.syl{color:#d0ebff}
+  .inline-sound{color:rgba(255,255,255,.92);font-size:17px}
+  .inline-sound b{color:#ff6b6b;font-size:18px}
+  .inline-sound .mini-spk{border:0;background:rgba(255,255,255,.22);border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;margin-left:3px;line-height:1;padding:0}
+  .split-rule{text-align:left;background:#f3f8ff;border-radius:16px;padding:10px 14px;font-size:12.5px;line-height:1.7;color:#55608a}
+  .split-rule b{color:#4a3b8c}
+  .split-exception{text-align:left;background:#fff9db;border:2px solid #ffe08a;border-radius:16px;padding:9px 13px;font-size:12px;line-height:1.65;color:#8a6d00;margin-top:8px}
+  .split-exception b{color:#8a6d00}
+  .split-caution{text-align:left;background:#fff4f4;border:2px solid #ffc9c9;border-radius:16px;padding:9px 13px;font-size:12px;line-height:1.65;color:#a61e1e;margin-top:8px}
+  .split-caution b{color:#c92a2a}
+  .split-caution div{margin-top:2px}
+  .split-guide{margin-top:8px;text-align:left;border:2px solid #d0ebff;background:#fff;border-radius:16px;overflow:hidden}
+  .split-guide summary{padding:10px 13px;font-weight:700;color:#1971c2;font-size:13.5px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+  .split-guide summary::before{content:'▸';transition:transform .2s;display:inline-block}
+  .split-guide[open] summary::before{transform:rotate(90deg)}
+  .guide-body{padding:0 13px 11px;font-size:12px;line-height:1.7;color:#55608a}
+  .guide-mantra{background:#f3f8ff;border-radius:11px;padding:8px 10px;color:#4a3b8c;font-weight:600;margin:2px 0 8px}
+  .guide-sec{margin-bottom:7px}
+  .guide-h{font-weight:700;color:#4a3b8c;margin:3px 0 2px}
+  .guide-body ul{margin:0;padding-left:16px}
+  .guide-body li{margin:2px 0}
+  .guide-body b{color:#4a3b8c}
+  .guide-note{background:#fff9db;border-radius:10px;padding:7px 10px;color:#8a6d00}
+  .split-actions{display:flex;gap:10px;margin-top:12px}
+  .split-actions button{flex:1;border:0;border-radius:18px;padding:9px 12px;font-size:15px;font-weight:700;font-family:inherit;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+  .split-actions #splitPrev{background:linear-gradient(145deg,#748ffc,#4263eb);box-shadow:0 5px 0 #3550c4}
+  .split-actions #splitNext{background:linear-gradient(145deg,#69db7c,#37b24d);box-shadow:0 5px 0 #2b8a3e}
+  .split-actions #splitHome{background:linear-gradient(145deg,#66d9e8,#15aabf);box-shadow:0 5px 0 #0c8599}
+  .split-actions button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
   .modal-actions{display:flex;gap:10px;margin-top:10px}
   .modal-actions button{flex:1;border:0;border-radius:16px;padding:12px 8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
   .btn-primary{color:#fff;background:linear-gradient(145deg,#69db7c,#37b24d);box-shadow:0 4px 0 #2b8a3e}
@@ -222,6 +276,7 @@
       <div id="levelSections"></div>
       <div class="big-btn-wrap">
         <button class="big-btn" id="continueBtn">✏️ 开始练习</button>
+        <button class="big-btn split-btn" id="splitBtn"><span class="scissors">✂️</span> 拆分单词</button>
         <button class="big-btn quiz-btn" id="quizBtn">📝 综合测验</button>
         <button class="big-btn wrong-book-btn" id="wrongBookBtn">📕 答错题库<span class="wb-count" id="wrongCount"></span></button>
       </div>
@@ -234,9 +289,79 @@
       <div class="end-stars" id="endStars"></div>
       <div class="end-detail" id="endDetail"></div>
       <div class="modal-actions">
+        <button class="btn-ghost" id="reviewWrongBtn" style="display:none">📕 查看错题</button>
         <button class="btn-ghost" id="levelsBtn">选关</button>
         <button class="btn-ghost" id="retryBtn">再玩一次</button>
         <button class="btn-primary" id="nextBtn">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="splitOverlay">
+    <div class="modal">
+      <h1><span class="scissors">✂️</span> 单词拆分</h1>
+      <div class="split-steps">
+        <div><span class="n">1.</span> <b>找出元音</b>：<b>a</b> /eɪ/、<b>e</b> /iː/、<b>i</b> /aɪ/、<b>o</b> /əʊ/、<b>u</b> /juː/，词尾 <b>y</b> /ɪ/</div>
+        <div><span class="n">2.</span> <b>判断开闭音节</b>：开音节以元音字母结尾，闭音节以辅音字母结尾</div>
+        <div><span class="n">3.</span> <b>确定元音字母发音</b></div>
+      </div>
+      <details class="split-guide" id="splitGuide">
+        <summary>音节划分口诀与规则</summary>
+        <div class="guide-body">
+          <div class="guide-mantra">先找元音去尾 e，一个元音一音节；一靠后，二分手，多个中间偏左右；组合字母算一个。</div>
+          <div class="guide-sec">
+            <div class="guide-h">口诀拆解</div>
+            <ul>
+              <li><b>先找元音去尾 e</b>：先数元音字母，不发音的尾 e 不算。</li>
+              <li><b>一靠后</b>：两元音间 1 个辅音，归后一音节，如 a-go、chi-na。</li>
+              <li><b>二分手</b>：两元音间 2 个辅音，前后各一个，如 let-ter、win-ter。</li>
+              <li><b>多个中间偏左右</b>：3 个以上辅音，中间的分给前或后，如 in-stead。</li>
+              <li><b>组合字母算一个</b>：th、sh、ch、ph 等只发一个音，不拆开。</li>
+            </ul>
+          </div>
+          <div class="guide-sec">
+            <div class="guide-h">特殊情形</div>
+            <ul>
+              <li><b>辅音连缀不分手</b>：pr、tr、fl、sp 等整体归后，如 a-gree。</li>
+              <li><b>前缀后缀单独走</b>：dis-like、happi-ness 各自成节。</li>
+              <li><b>双字相连不拉手</b>：合成词按原词分，如 how-ever。</li>
+              <li><b>词尾 -le 前切</b>：辅音+le 在辅音前划，如 ta-ble。</li>
+            </ul>
+          </div>
+          <div class="guide-sec">
+            <div class="guide-h">记忆小窍门</div>
+            <ul>
+              <li><b>先数元音</b>：元音个数 ≈ 音节数，尾 e 除外。</li>
+              <li><b>再看辅音</b>：1 个靠后、2 个对半分、3 个以上看习惯。</li>
+              <li><b>最后查组合</b>：字母组合、连缀、词缀都不拆。</li>
+            </ul>
+          </div>
+          <div class="guide-sec">
+            <div class="guide-h">字母 o 的发音规律</div>
+            <div class="guide-note">o 本音为 /əʊ/，在 m、n、v、th 前常发 /ʌ/：mother、love、come、monkey；相似词 brother、other 的 o 也发 /ʌ/，可一起记忆。</div>
+          </div>
+        </div>
+      </details>
+      <div class="split-word-card">
+        <div class="split-head">
+          <button class="split-speak" id="splitSpeak">🔊</button>
+          <div class="split-word-block">
+            <div class="split-word" id="splitWord"></div>
+            <div class="split-ipa" id="splitIpa"></div>
+          </div>
+          <div class="split-cn" id="splitCn"></div>
+        </div>
+        <div class="split-inline" id="splitInline"></div>
+      </div>
+      <div class="split-rule" id="splitRule"></div>
+      <div class="split-caution" id="splitCaution"></div>
+      <div class="split-exception" id="splitException">
+        <b>⚠️ 小例外：</b>有些词尾 e 不发音，但<b>不施魔法</b>（不拉长前面的元音）：如 have /hæv/、come /kʌm/、love /lʌv/，这些 o / a 仍是短音。
+      </div>
+      <div class="split-actions">
+        <button id="splitPrev">‹ 上一个词</button>
+        <button id="splitNext">下一个词 ›</button>
+        <button id="splitHome">🏠 返回首页</button>
       </div>
     </div>
   </div>
@@ -479,7 +604,7 @@ const CATS = [
 ];
 
 const TOTAL_ROUNDS = 4;
-const TYPE_NAME = {word:'📖 单词找发音', combo:'🔤 听音选组合', letter:'🅰️ 看词选发音'};
+const TYPE_NAME = {word:'📖 单词找发音', combo:'🔤 听音选组合', letter:'🅰️ 看词选发音', wordIpa:'🔊 看词选音标'};
 const SAVE_KEY = 'phonics-48-save-v3';
 
 let save = {stars:{}, wrong:[], sound:true};
@@ -508,12 +633,13 @@ const state = {
   mode:'level', round:0, roundTypes:[], score:0, combo:0, firstCorrect:0, passed:0, hintsLeft:3,
   question:null, selected:new Set(), disabledWords:new Set(),
   phase:'answer', wrongThisRound:false, everWrong:false,
-  quizList:[], answers:[]
+  quizList:[], answers:[],
+  quizWrong:[], reviewMode:false, reviewList:[], reviewChosen:[]
 };
 
 const $ = id => document.getElementById(id);
 const optionsEl=$('options'), explainEl=$('explain'), mainBtn=$('mainBtn');
-const startOverlay=$('startOverlay'), endOverlay=$('endOverlay');
+const startOverlay=$('startOverlay'), endOverlay=$('endOverlay'), splitOverlay=$('splitOverlay');
 const levelSections=$('levelSections'), toastEl=$('toast');
 const quizActions=$('quizActions'), prevBtn=$('prevBtn'), nextQuizBtn=$('nextQuizBtn'), finishBtn=$('finishBtn'), homeBtn=$('homeBtn');
 
@@ -777,14 +903,35 @@ function buildLetterQuestion(group){
   return {type:'letter',group,word:w,focus:w.sp,answer:correct,options,correctIds:new Set([correct]),answerKey:'ipa'};
 }
 
+function buildWordIpaQuestion(group){
+  const w=shuffleArr(group.words.slice())[0];
+  const correct=w.ipa;
+  const pool=[];
+  GROUPS.forEach(g=>{
+    if(g.id===group.id)return;
+    g.words.forEach(x=>{
+      if(x.ipa===correct||x.word===w.word)return;
+      if(pool.some(p=>p.ipa===x.ipa))return;
+      pool.push(x);
+    });
+  });
+  const distract=shuffleArr(pool).slice(0,5);
+  const options=shuffleArr([
+    {...w,correct:true},
+    ...distract.map(x=>({...x,correct:false}))
+  ]);
+  return {type:'wordIpa',group,word:w,answer:correct,options,correctIds:new Set([correct]),answerKey:'ipa'};
+}
+
 function buildQuestion(group,type){
   if(type==='combo')return buildComboQuestion(group);
   if(type==='letter')return buildLetterQuestion(group);
+  if(type==='wordIpa')return buildWordIpaQuestion(group);
   return buildWordQuestion(group);
 }
 
 function availableTypes(group){
-  const types=['word','letter'];
+  const types=['word','letter','wordIpa'];
   if(new Set(group.words.map(w=>w.sp)).size>=2) types.push('combo');
   return types;
 }
@@ -817,6 +964,8 @@ function startQuiz(){
   state.combo=0;
   state.firstCorrect=0;
   state.answers=[];
+  state.reviewMode=false; state.reviewList=[]; state.reviewChosen=[];
+  finishBtn.textContent='结束测验';
   state.quizList=buildQuizList(QUIZ_TOTAL);
   state.question=state.quizList[0];
   endOverlay.classList.add('hidden');
@@ -825,14 +974,15 @@ function startQuiz(){
 }
 
 function finishQuiz(){
-  let right=0;
+  let right=0; const wrong=[];
   state.quizList.forEach((q,i)=>{
     const chosen=state.answers[i]||[];
     const ok=chosen.length===q.correctIds.size && chosen.every(k=>q.correctIds.has(k));
-    if(ok) right++;
+    if(ok) right++; else wrong.push({q, chosen});
   });
   state.firstCorrect=right;
   state.score=right*5;
+  state.quizWrong=wrong;
   const stars=right>=18?3:right>=15?2:1;
   sfx.win();
   confetti();
@@ -844,7 +994,32 @@ function finishQuiz(){
   $('nextBtn').style.display='none';
   $('retryBtn').textContent='再做一次';
   $('levelsBtn').textContent='返回首页';
+  const rw=$('reviewWrongBtn');
+  if(wrong.length){ rw.style.display=''; rw.textContent='📕 查看错题'; }
+  else rw.style.display='none';
   endOverlay.classList.remove('hidden');
+}
+
+/* 当次测验错题回顾：逐题查看题干、选项与正确答案 */
+function startQuizReview(){
+  state.reviewMode=true;
+  state.reviewList=state.quizWrong.map(x=>x.q);
+  state.reviewChosen=state.quizWrong.map(x=>x.chosen);
+  state.round=0;
+  finishBtn.textContent='返回结果';
+  endOverlay.classList.add('hidden');
+  loadReviewQuestion();
+}
+function loadReviewQuestion(){
+  state.question=state.reviewList[state.round];
+  renderQuestion();
+  state.selected=new Set(state.reviewChosen[state.round]||[]);
+  applySelectedUI();
+  markFeedback();
+  showExplain(false);
+  state.phase='revealed';
+  updateQuizActions();
+  renderHUD();
 }
 
 function renderWord(w){
@@ -854,7 +1029,9 @@ function renderWord(w){
 
 function renderHUD(){
   if(state.mode==='quiz'){
-    $('levelName').textContent=`综合测试 · 第 ${state.round+1}/${QUIZ_TOTAL} 题`;
+    $('levelName').textContent=state.reviewMode
+      ?`错题回顾 · 第 ${state.round+1}/${state.reviewList.length} 题`
+      :`综合测试 · 第 ${state.round+1}/${QUIZ_TOTAL} 题`;
     return;
   }
   $('levelName').textContent=state.review
@@ -864,12 +1041,14 @@ function renderHUD(){
 
 function renderTarget(q){
   const label=$('scLabel'), main=$('scMain'), example=$('scExample');
-  if(q.type==='letter'){
-    label.textContent=`字母组合 ${q.focus} 在这个单词里发什么音？`;
+  if(q.type==='letter'||q.type==='wordIpa'){
+    label.textContent=q.type==='letter'
+      ?`字母组合 ${q.focus} 在这个单词里发什么音？`
+      :'这个单词怎么读？选出正确的音标';
     main.innerHTML=`<span class="sc-word">${renderWord(q.word)}</span>
       <button class="sc-speak" id="speakTarget" aria-label="朗读">🔊</button>`;
     example.innerHTML=`<b>${posTag(q.word.word)}${q.word.cn||''}</b>`;
-    $('speakTarget').addEventListener('click',()=>{ if(state.mode==='quiz')return; playWord(q.word.word); });
+    $('speakTarget').addEventListener('click',()=>{ playWord(q.word.word); });
   }else{
     label.textContent=q.type==='combo'
       ?'听一听，选出所有发这个音的字母组合'
@@ -878,7 +1057,7 @@ function renderTarget(q){
       <button class="sc-speak" id="speakTarget" aria-label="朗读">🔊</button>`;
     /* 顶部不显示例词文字；喇叭播放一个目标音的真人示范词 */
     example.innerHTML='';
-    $('speakTarget').addEventListener('click',()=>{ if(state.mode==='quiz')return; playPhoneme(q.group.symbol); });
+    $('speakTarget').addEventListener('click',()=>{ playPhoneme(q.group.symbol); });
   }
 }
 
@@ -886,7 +1065,7 @@ function renderQuestion(resetWrong=true){
   const q=state.question;
   renderTarget(q);
 
-  if(q.type==='letter'){
+  if(q.type==='letter'||q.type==='wordIpa'){
     optionsEl.className='sound-options';
     optionsEl.innerHTML='';
     q.options.forEach(o=>{
@@ -897,8 +1076,7 @@ function renderQuestion(resetWrong=true){
       b.innerHTML=`<span>${o.ipa}</span><span class="speak-mini" title="朗读">🔊</span>`;
       b.querySelector('.speak-mini').addEventListener('click',ev=>{
         ev.stopPropagation();
-        if(state.mode==='quiz')return;
-        playPhoneme(o.ipa);
+        if(q.type==='wordIpa') playWord(o.word); else playPhoneme(o.ipa);
       });
       optionsEl.appendChild(b);
     });
@@ -929,7 +1107,6 @@ function renderQuestion(resetWrong=true){
         card.querySelectorAll('.ex-speak').forEach((b,i)=>{
           b.addEventListener('click',ev=>{
             ev.stopPropagation();
-            if(state.mode==='quiz')return;
             playWord(exs[i].word);
           });
         });
@@ -943,7 +1120,6 @@ function renderQuestion(resetWrong=true){
           <span class="opt-check">✓</span>`;
         card.querySelector('.speak-mini').addEventListener('click',ev=>{
           ev.stopPropagation();
-          if(state.mode==='quiz')return;
           playWord(o.word);
         });
       }
@@ -972,7 +1148,7 @@ function renderQuestion(resetWrong=true){
 }
 
 function applySelectedUI(){
-  if(state.question.type==='letter'){
+  if(state.question.type==='letter'||state.question.type==='wordIpa'){
     optionsEl.querySelectorAll('.sound-option').forEach(b=>{
       b.classList.toggle('selected',state.selected.has(b.dataset.ipa));
     });
@@ -984,15 +1160,18 @@ function applySelectedUI(){
 }
 
 function updateQuizActions(){
+  const total=state.reviewMode?state.reviewList.length:QUIZ_TOTAL;
   prevBtn.disabled=state.round===0;
-  nextQuizBtn.disabled=state.round===QUIZ_TOTAL-1;
+  nextQuizBtn.disabled=state.round>=total-1;
 }
 
 function goPrevQuiz(){
+  if(state.reviewMode){ if(state.round>0){ state.round--; loadReviewQuestion(); } return; }
   state.answers[state.round]=[...state.selected];
   if(state.round>0){ state.round--; state.question=state.quizList[state.round]; renderQuestion(); }
 }
 function goNextQuiz(){
+  if(state.reviewMode){ if(state.round<state.reviewList.length-1){ state.round++; loadReviewQuestion(); } return; }
   state.answers[state.round]=[...state.selected];
   if(state.round<QUIZ_TOTAL-1){ state.round++; state.question=state.quizList[state.round]; renderQuestion(); }
 }
@@ -1006,7 +1185,7 @@ function updateMainBtn(){
     return;
   }
   if(state.phase==='answer'){
-    if(q.type==='letter'){
+    if(q.type==='letter'||q.type==='wordIpa'){
       mainBtn.disabled=true;
       mainBtn.textContent='点选上方音标作答';
     }else{
@@ -1030,7 +1209,7 @@ optionsEl.addEventListener('click',e=>{
   const q=state.question;
 
   if(state.mode==='quiz'){
-    if(q.type==='letter'){
+    if(q.type==='letter'||q.type==='wordIpa'){
       const btn=e.target.closest('.sound-option');
       if(!btn)return;
       state.selected.clear();
@@ -1050,7 +1229,7 @@ optionsEl.addEventListener('click',e=>{
     return;
   }
 
-  if(q.type==='letter'){
+  if(q.type==='letter'||q.type==='wordIpa'){
     const btn=e.target.closest('.sound-option');
     if(!btn)return;
     state.selected.clear();
@@ -1100,7 +1279,8 @@ function judgeAnswer(){
     }
     markFeedback();
     sfx.right();
-    playPhoneme(q.type==='letter'?q.answer:q.group.symbol);
+    if(q.type==='wordIpa') playWord(q.word.word);
+    else playPhoneme(q.type==='letter'?q.answer:q.group.symbol);
     showExplain(true);
     updateMainBtn();
     renderHUD();
@@ -1121,7 +1301,7 @@ function judgeAnswer(){
 function markFeedback(){
   optionsEl.classList.add('revealed');
   const q=state.question;
-  if(q.type==='letter'){
+  if(q.type==='letter'||q.type==='wordIpa'){
     optionsEl.querySelectorAll('.sound-option').forEach(b=>{
       if(b.dataset.ipa===q.answer)b.classList.add('correct');
       else if(state.selected.has(b.dataset.ipa))b.classList.add('wrong');
@@ -1158,6 +1338,11 @@ function showExplain(isRight){
       <div class="ex-title">${isRight?'🎉 答对了！':'💡 正确答案是 '+q.answer}</div>
       <div>字母组合 <b>${f}</b> 在 <b>${w.word}</b> 中发 <b>${q.answer}</b>（${w.ipa}）。</div>
       ${contrast}`;
+  }else if(q.type==='wordIpa'){
+    const w=q.word;
+    html=`
+      <div class="ex-title">${isRight?'🎉 答对了！':'💡 正确答案是 '+q.answer}</div>
+      <div><b>${w.word}</b> 读作 <b>${w.ipa}</b>${w.cn?'（'+w.cn+'）':''}。</div>`;
   }else{
     html=`
       <div class="ex-title">${isRight?'🎉 完全正确！':'💡 正确答案见上方选项'}</div>`;
@@ -1237,6 +1422,179 @@ function startReview(){
   startLevel(idx,true,item.type||'word');
 }
 
+/* ===== 单词拆分教学词表（音节 / 类型 / 发音 人工标注） ===== */
+const SPLIT_WORDS=[
+  {word:'cat',ipa:'/kæt/',cn:'猫',pos:'n.',sylls:[
+    {text:'cat',type:'closed',badge:'闭音节',vowel:'a',sound:'/æ/',note:'元音 a 后面跟着辅音 t，闭音节读短元音 /æ/'}]},
+  {word:'bed',ipa:'/bed/',cn:'床',pos:'n.',sylls:[
+    {text:'bed',type:'closed',badge:'闭音节',vowel:'e',sound:'/e/',note:'元音 e 后面跟着辅音 d，闭音节读短元音 /e/'}]},
+  {word:'pig',ipa:'/pɪɡ/',cn:'猪',pos:'n.',sylls:[
+    {text:'pig',type:'closed',badge:'闭音节',vowel:'i',sound:'/ɪ/',note:'元音 i 后面跟着辅音 g，闭音节读短元音 /ɪ/'}]},
+  {word:'dog',ipa:'/dɒɡ/',cn:'狗',pos:'n.',sylls:[
+    {text:'dog',type:'closed',badge:'闭音节',vowel:'o',sound:'/ɒ/',note:'元音 o 后面跟着辅音 g，闭音节读短元音 /ɒ/'}]},
+  {word:'sun',ipa:'/sʌn/',cn:'太阳',pos:'n.',sylls:[
+    {text:'sun',type:'closed',badge:'闭音节',vowel:'u',sound:'/ʌ/',note:'元音 u 后面跟着辅音 n，闭音节读短元音 /ʌ/'}]},
+
+  {word:'cake',ipa:'/keɪk/',cn:'蛋糕',pos:'n.',sylls:[
+    {text:'ca',type:'open',badge:'开音节',vowel:'a',sound:'/eɪ/',note:'魔法 e 不发音，把 a 拉成长音 /eɪ/'},
+    {text:'ke',type:'syl',badge:'魔法 e',vowel:'e',sound:'不发音',note:'词尾 e 是魔法 e，本身不发音'}]},
+  {word:'kite',ipa:'/kaɪt/',cn:'风筝',pos:'n.',sylls:[
+    {text:'ki',type:'open',badge:'开音节',vowel:'i',sound:'/aɪ/',note:'魔法 e 不发音，把 i 拉成长音 /aɪ/'},
+    {text:'te',type:'syl',badge:'魔法 e',vowel:'e',sound:'不发音',note:'词尾 e 是魔法 e，本身不发音'}]},
+  {word:'nose',ipa:'/nəʊz/',cn:'鼻子',pos:'n.',sylls:[
+    {text:'no',type:'open',badge:'开音节',vowel:'o',sound:'/əʊ/',note:'魔法 e 不发音，把 o 拉成长音 /əʊ/'},
+    {text:'se',type:'syl',badge:'魔法 e',vowel:'e',sound:'不发音',note:'词尾 e 是魔法 e，本身不发音'}]},
+  {word:'home',ipa:'/həʊm/',cn:'家',pos:'n.',sylls:[
+    {text:'ho',type:'open',badge:'开音节',vowel:'o',sound:'/əʊ/',note:'魔法 e 不发音，把 o 拉成长音 /əʊ/'},
+    {text:'me',type:'syl',badge:'魔法 e',vowel:'e',sound:'不发音',note:'词尾 e 是魔法 e，本身不发音'}]},
+
+  {word:'go',ipa:'/ɡəʊ/',cn:'去',pos:'v.',sylls:[
+    {text:'go',type:'open',badge:'开音节',vowel:'o',sound:'/əʊ/',note:'单词以元音 o 结尾，开音节读长音 /əʊ/'}]},
+  {word:'we',ipa:'/wiː/',cn:'我们',pos:'pron.',sylls:[
+    {text:'we',type:'open',badge:'开音节',vowel:'e',sound:'/iː/',note:'单词以元音 e 结尾，开音节读长音 /iː/'}]},
+
+  {word:'apple',ipa:'/ˈæpl/',cn:'苹果',pos:'n.',sylls:[
+    {text:'ap',type:'closed',badge:'闭音节',vowel:'a',sound:'/æ/',note:'a 后面接辅音 p，闭音节读 /æ/'},
+    {text:'ple',type:'syl',badge:'成音节',vowel:'le',sound:'/l/',note:'末尾 le 构成成音节，le 读出音 /l/'}],
+    cautions:['词尾 -le 前切：辅音+le 在辅音前划，如 ap-ple；末尾 le 构成成音节。']},
+  {word:'rabbit',ipa:'/ˈræbɪt/',cn:'兔子',pos:'n.',sylls:[
+    {text:'rab',type:'closed',badge:'闭音节',vowel:'a',sound:'/æ/',note:'a 后面接辅音 b，闭音节读 /æ/'},
+    {text:'bit',type:'closed',badge:'闭音节',vowel:'i',sound:'/ɪ/',note:'i 后面接辅音 t，闭音节读 /ɪ/'}]},
+  {word:'table',ipa:'/ˈteɪbl/',cn:'桌子',pos:'n.',sylls:[
+    {text:'ta',type:'open',badge:'开音节',vowel:'a',sound:'/eɪ/',note:'a 在音节末尾，开音节读长音 /eɪ/'},
+    {text:'ble',type:'syl',badge:'成音节',vowel:'le',sound:'/l/',note:'末尾 le 构成成音节，le 读出音 /l/'}],
+    cautions:['词尾 -le 前切：辅音+le 在辅音前划，如 ta-ble；末尾 le 构成成音节。']},
+  {word:'mother',ipa:'/ˈmʌðə/',cn:'妈妈',pos:'n.',sylls:[
+    {text:'mo',type:'closed',badge:'闭音节',vowel:'o',sound:'/ʌ/',note:'o 在 th 前常发 /ʌ/，闭音节读 /ʌ/'},
+    {text:'ther',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'th 是组合算一个，按「一靠后」归后音节，er 弱读 /ə/'}]},
+  {word:'happy',ipa:'/ˈhæpi/',cn:'开心的',pos:'adj.',sylls:[
+    {text:'hap',type:'closed',badge:'闭音节',vowel:'a',sound:'/æ/',note:'a 后面接辅音 p，闭音节读 /æ/'},
+    {text:'py',type:'syl',badge:'弱读音节',vowel:'y',sound:'/ɪ/',note:'末尾 y 读短元音 /ɪ/，不是 i 的本音 /aɪ/'}],
+    cautions:[
+      '重音位置：双音节词重音通常在前，读作 /ˈhæpi/。',
+      '尾 y 算元音：别只数元音字母 a，词尾 y 发短元音 /ɪ/，不能当辅音忽略，否则会误判成单音节。',
+      '别把 pp 整体归后：写成 ha-ppy 不符合「二分手」。']},
+
+  /* 单音节 · 字母组合与 r 音节 */
+  {word:'fish',ipa:'/fɪʃ/',cn:'鱼',pos:'n.',sylls:[
+    {text:'fish',type:'closed',badge:'闭音节',vowel:'i',sound:'/ɪ/',note:'sh 组合发 /ʃ/，元音 i 闭音节读 /ɪ/'}]},
+  {word:'moon',ipa:'/muːn/',cn:'月亮',pos:'n.',sylls:[
+    {text:'moon',type:'closed',badge:'闭音节',vowel:'oo',sound:'/uː/',note:'oo 组合读长音 /uː/'}]},
+  {word:'bird',ipa:'/bɜːd/',cn:'鸟',pos:'n.',sylls:[
+    {text:'bird',type:'closed',badge:'r 音节',vowel:'ir',sound:'/ɜː/',note:'ir 是 r 音节，读 /ɜː/'}]},
+  {word:'car',ipa:'/kɑː/',cn:'汽车',pos:'n.',sylls:[
+    {text:'car',type:'closed',badge:'r 音节',vowel:'ar',sound:'/ɑː/',note:'ar 是 r 音节，读 /ɑː/'}]},
+  {word:'boat',ipa:'/bəʊt/',cn:'船',pos:'n.',sylls:[
+    {text:'boat',type:'closed',badge:'闭音节',vowel:'oa',sound:'/əʊ/',note:'oa 组合读 /əʊ/'}]},
+
+  /* 双音节 · 弱读 -er 结尾 */
+  {word:'sister',ipa:'/ˈsɪstə/',cn:'姐妹',pos:'n.',sylls:[
+    {text:'sis',type:'closed',badge:'闭音节',vowel:'i',sound:'/ɪ/',note:'i 闭音节读 /ɪ/'},
+    {text:'ter',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'t 归后音节，词尾 er 弱读 /ə/'}]},
+  {word:'water',ipa:'/ˈwɔːtə/',cn:'水',pos:'n.',sylls:[
+    {text:'wa',type:'closed',badge:'闭音节',vowel:'a',sound:'/ɔː/',note:'w 后的 a 读 /ɔː/'},
+    {text:'ter',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'t 归后音节，词尾 er 弱读 /ə/'}]},
+  {word:'brother',ipa:'/ˈbrʌðə/',cn:'兄弟',pos:'n.',sylls:[
+    {text:'bro',type:'closed',badge:'闭音节',vowel:'o',sound:'/ʌ/',note:'o 在 th 前常读 /ʌ/'},
+    {text:'ther',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'th 是组合算一个，按「一靠后」归后音节，er 弱读 /ə/'}]},
+  {word:'paper',ipa:'/ˈpeɪpə/',cn:'纸',pos:'n.',sylls:[
+    {text:'pa',type:'open',badge:'开音节',vowel:'a',sound:'/eɪ/',note:'a 在音节末尾，开音节读 /eɪ/'},
+    {text:'per',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'词尾 er 弱读 /ə/'}]},
+
+  /* 双音节 · 成音节 -le 与双写辅音 */
+  {word:'little',ipa:'/ˈlɪtl/',cn:'小的',pos:'adj.',sylls:[
+    {text:'lit',type:'closed',badge:'闭音节',vowel:'i',sound:'/ɪ/',note:'双写 tt 一前一后：一个归前音节，一个归后音节'},
+    {text:'tle',type:'syl',badge:'成音节',vowel:'le',sound:'/l/',note:'末尾 le 构成成音节，le 读出音 /l/'}],
+    cautions:['双写辅音二分手：lit-tle，不能把 tt 都归到后音节。']},
+  {word:'people',ipa:'/ˈpiːpl/',cn:'人',pos:'n.',sylls:[
+    {text:'peo',type:'open',badge:'开音节',vowel:'eo',sound:'/iː/',note:'eo 组合读长音 /iː/'},
+    {text:'ple',type:'syl',badge:'成音节',vowel:'le',sound:'/l/',note:'末尾 le 构成成音节，le 读出音 /l/'}]},
+  {word:'bottle',ipa:'/ˈbɒtl/',cn:'瓶子',pos:'n.',sylls:[
+    {text:'bot',type:'closed',badge:'闭音节',vowel:'o',sound:'/ɒ/',note:'双写 tt 一前一后，o 闭音节读 /ɒ/'},
+    {text:'tle',type:'syl',badge:'成音节',vowel:'le',sound:'/l/',note:'末尾 le 构成成音节，le 读出音 /l/'}]},
+
+  /* 双音节 · 尾 y */
+  {word:'baby',ipa:'/ˈbeɪbi/',cn:'婴儿',pos:'n.',sylls:[
+    {text:'ba',type:'open',badge:'开音节',vowel:'a',sound:'/eɪ/',note:'a 在音节末尾，开音节读 /eɪ/'},
+    {text:'by',type:'syl',badge:'弱读音节',vowel:'y',sound:'/ɪ/',note:'词尾 y 读短元音 /ɪ/'}]},
+  {word:'sunny',ipa:'/ˈsʌni/',cn:'晴朗的',pos:'adj.',sylls:[
+    {text:'sun',type:'closed',badge:'闭音节',vowel:'u',sound:'/ʌ/',note:'双写 nn 一前一后，u 闭音节读 /ʌ/'},
+    {text:'ny',type:'syl',badge:'弱读音节',vowel:'y',sound:'/ɪ/',note:'词尾 y 读短元音 /ɪ/'}]},
+
+  /* 三音节 */
+  {word:'banana',ipa:'/bəˈnɑːnə/',cn:'香蕉',pos:'n.',sylls:[
+    {text:'ba',type:'syl',badge:'弱读音节',vowel:'a',sound:'/ə/',note:'首音节弱读 /ə/'},
+    {text:'na',type:'closed',badge:'闭音节',vowel:'a',sound:'/ɑː/',note:'重音在第二音节，a 读 /ɑː/'},
+    {text:'na',type:'syl',badge:'弱读音节',vowel:'a',sound:'/ə/',note:'末音节弱读 /ə/'}],
+    cautions:['三音节词重音在中间音节：ba-NA-na，不是首尾重读。']},
+  {word:'family',ipa:'/ˈfæməli/',cn:'家庭',pos:'n.',sylls:[
+    {text:'fam',type:'closed',badge:'闭音节',vowel:'a',sound:'/æ/',note:'a 闭音节读 /æ/'},
+    {text:'i',type:'syl',badge:'弱读音节',vowel:'i',sound:'/ə/',note:'中间 i 弱读 /ə/'},
+    {text:'ly',type:'syl',badge:'弱读音节',vowel:'y',sound:'/ɪ/',note:'词尾 y 读短元音 /ɪ/'}]},
+  {word:'elephant',ipa:'/ˈelɪfənt/',cn:'大象',pos:'n.',sylls:[
+    {text:'el',type:'closed',badge:'闭音节',vowel:'e',sound:'/e/',note:'e 闭音节读 /e/'},
+    {text:'e',type:'syl',badge:'弱读音节',vowel:'e',sound:'/ɪ/',note:'中间 e 弱读 /ɪ/'},
+    {text:'phant',type:'syl',badge:'弱读音节',vowel:'a',sound:'/ə/',note:'ph 组合发 /f/，末尾 a 弱读 /ə/'}]},
+  {word:'computer',ipa:'/kəmˈpjuːtə/',cn:'电脑',pos:'n.',sylls:[
+    {text:'com',type:'syl',badge:'弱读音节',vowel:'o',sound:'/ə/',note:'首音节弱读 /ə/'},
+    {text:'pu',type:'open',badge:'开音节',vowel:'u',sound:'/uː/',note:'重音在第二音节，u 读 /juː/ 里的 /uː/'},
+    {text:'ter',type:'syl',badge:'弱读音节',vowel:'er',sound:'/ə/',note:'词尾 er 弱读 /ə/'}]}
+];
+
+let splitIndex=-1;
+let splitHistory=[];
+function startSplit(){
+  state.mode='split';
+  document.body.style.overflow='hidden';
+  endOverlay.classList.add('hidden');
+  startOverlay.classList.add('hidden');
+  splitHistory=[];
+  nextSplitWord();
+  splitOverlay.classList.remove('hidden');
+}
+function nextSplitWord(){
+  if(splitIndex>=0) splitHistory.push(splitIndex);
+  let n=Math.floor(Math.random()*SPLIT_WORDS.length);
+  if(SPLIT_WORDS.length>1){ while(n===splitIndex) n=Math.floor(Math.random()*SPLIT_WORDS.length); }
+  splitIndex=n;
+  renderSplitWord();
+}
+function prevSplitWord(){
+  if(splitHistory.length){ splitIndex=splitHistory.pop(); renderSplitWord(); }
+}
+function syllTextHtml(text, vowel){
+  const idx=text.indexOf(vowel);
+  if(idx<0) return text;
+  return text.slice(0,idx)+`<u>${vowel}</u>`+text.slice(idx+vowel.length);
+}
+function renderSplitWord(){
+  const item=SPLIT_WORDS[splitIndex];
+  $('splitWord').innerHTML=item.sylls.map(s=>`<span class="sw-syll"><span class="sw-text">${syllTextHtml(s.text,s.vowel)}</span><span class="sw-badge ${s.type}">${s.badge}</span></span>`).join('<span class="sw-dot">·</span>');
+  $('splitIpa').textContent=item.ipa;
+  $('splitCn').innerHTML='<span class="pos">'+item.pos+'</span> '+item.cn;
+  $('splitSpeak').onclick=()=>playWord(item.word);
+  $('splitInline').innerHTML=item.sylls.map((s,i)=>{
+    const canSpeak=s.sound!=='不发音';
+    const spk=canSpeak?`<button class="mini-spk" data-i="${i}" title="朗读">🔊</button>`:'';
+    return `<div class="inline-syll">
+      <span class="inline-sound"><b>${s.vowel}</b> → ${s.sound} ${spk}</span>
+    </div>`;
+  }).join('');
+  $('splitInline').querySelectorAll('.mini-spk').forEach(b=>{
+    b.addEventListener('click',ev=>{ev.stopPropagation();playPhoneme(item.sylls[+b.dataset.i].sound);});
+  });
+  $('splitRule').innerHTML=item.sylls.map(s=>`· ${s.note}`).join('<br>');
+  if(item.cautions&&item.cautions.length){
+    $('splitCaution').style.display='';
+    $('splitCaution').innerHTML='<b>⚠️ 易错点：</b>'+item.cautions.map(c=>`<div>· ${c}</div>`).join('');
+  }else{
+    $('splitCaution').style.display='none';
+    $('splitCaution').innerHTML='';
+  }
+  const magicE=item.sylls.some(s=>s.badge==='魔法 e');
+  $('splitException').style.display=magicE?'':'none';
+}
+
 function finishLevel(){
   const passed=state.passed;
   const stars=passed>=TOTAL_ROUNDS?3:passed>=TOTAL_ROUNDS-1?2:1;
@@ -1281,9 +1639,28 @@ $('homeBtn').addEventListener('click',()=>{
 $('continueBtn').addEventListener('click',()=>{ startLevel(0); });
 $('quizBtn').addEventListener('click',()=>{ startQuiz(); });
 $('wrongBookBtn').addEventListener('click',()=>{ startReview(); });
+$('splitBtn').addEventListener('click',()=>{ startSplit(); });
+$('splitPrev').addEventListener('click',()=>{ prevSplitWord(); });
+$('splitNext').addEventListener('click',()=>{ nextSplitWord(); });
+$('splitHome').addEventListener('click',()=>{
+  splitOverlay.classList.add('hidden');
+  document.body.style.overflow='hidden';
+  startOverlay.classList.remove('hidden');
+  renderLevelSelect();
+});
 prevBtn.addEventListener('click',goPrevQuiz);
 nextQuizBtn.addEventListener('click',goNextQuiz);
-finishBtn.addEventListener('click',()=>{ finishQuiz(); });
+finishBtn.addEventListener('click',()=>{
+  if(state.reviewMode){ backToQuizResult(); return; }
+  finishQuiz();
+});
+$('reviewWrongBtn').addEventListener('click',()=>{ startQuizReview(); });
+
+function backToQuizResult(){
+  state.reviewMode=false;
+  finishBtn.textContent='结束测验';
+  endOverlay.classList.remove('hidden');
+}
 
 /* 把一个网格的卡片按最均匀的行列排布：能一行放下就一行，否则两行/多行上下对齐 */
 function balanceGrid(grid){
