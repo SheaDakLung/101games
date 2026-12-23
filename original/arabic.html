@@ -91,10 +91,10 @@
   .word-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;}
   .word{order:1;font-size:var(--word-fs);font-weight:700;line-height:1.15;word-break:break-word;}
   .star{order:2;background:none;border:none;cursor:pointer;flex:none;margin-left:auto;
-    width:40px;height:40px;font-size:28px;color:#c9b98f;
+    width:40px;height:40px;font-size:28px;color:var(--teal);
     display:flex;align-items:center;justify-content:center;}
   .word-sub{order:3;flex-basis:100%;display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 6px;}
-  .star.on{color:var(--gold);}
+  .star.on{color:var(--teal);}
 
   .tool{
     background:none;border:none;cursor:pointer;
@@ -176,17 +176,23 @@
   }
   .drawer-head button{background:none;border:none;font-size:20px;cursor:pointer;color:var(--sub);}
   .drawer-list{overflow-y:auto;padding:3px 0;flex:1;}
-  .drawer-item{display:flex;align-items:center;gap:10px;padding:6px 18px;cursor:pointer;}
+  .drawer-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;}
   .drawer-item:active{background:var(--pill);}
   .drawer-item.active{background:var(--pill);}
-  .drawer-item .idx{width:22px;color:var(--sub);font-size:12px;}
-  .drawer-item .ar{font-size:17px;flex:1;}
-  .drawer-item .zh{font-size:12.5px;color:var(--sub);}
+  .drawer-item .idx{width:24px;color:var(--sub);font-size:13px;}
+  .drawer-item .ar{font-size:20px;flex:1;}
+  .drawer-item .zh{font-size:14px;color:var(--sub);}
   .drawer-group{padding:14px 18px 6px;font-size:12px;color:var(--sub);font-weight:600;}
   .drawer-empty{padding:40px 20px;text-align:center;color:var(--sub);font-size:14px;}
 
   /* 字母表卡片 */
   .letter-grid{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:16px;}
+  /* 抽屉滚动条：绿色滑块（同主按钮） */
+  .drawer-list, .letter-grid{scrollbar-width:thin;scrollbar-color:var(--teal) transparent;}
+  .drawer-list::-webkit-scrollbar, .letter-grid::-webkit-scrollbar{width:8px;}
+  .drawer-list::-webkit-scrollbar-track, .letter-grid::-webkit-scrollbar-track{background:transparent;}
+  .drawer-list::-webkit-scrollbar-thumb, .letter-grid::-webkit-scrollbar-thumb{background:var(--teal);border-radius:8px;}
+  .drawer-list::-webkit-scrollbar-thumb:hover, .letter-grid::-webkit-scrollbar-thumb:hover{background:#0c565a;}
   .letter-group{display:flex;flex-direction:column;gap:10px;}
   .group-title{font-size:13px;font-weight:600;color:var(--sub);padding:0 2px;}
   .letter-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -209,24 +215,12 @@
   }
   .toast.show{opacity:1;}
 
-  /* ===== 宽屏双栏：左卡片，右字母表 ===== */
+  /* ===== 宽屏单列：字母表同样走侧边抽屉，底部按钮点开 ===== */
   @media (min-width:900px){
     .app{
-      max-width:1080px;flex-direction:row;gap:20px;align-items:flex-start;
-      padding:20px 20px 40px;
+      max-width:560px;padding:20px 20px 40px;
     }
-    .main-col{flex:1;max-width:520px;}
-    .letter-col{
-      position:static;transform:none;flex:none;width:340px;max-width:340px;
-      height:calc(100vh - 40px);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px;
-      box-shadow:0 10px 30px rgba(120,90,30,.12);display:flex;flex-direction:column;
-    }
-    .bottombar{
-      position:static;max-width:520px;background:transparent;border-top:none;
-      padding:16px 0 0;
-    }
-    .letter-col .drawer-head button{display:none;}
-    #btnLetters{display:none;}
+    .bottombar{max-width:520px;}
   }
 </style>
 </head>
@@ -2505,6 +2499,7 @@ function render(){
     el.source.style.display = "none";
   }
   el.star.classList.toggle("on", state.favs.has(ri));
+  el.star.textContent = state.favs.has(ri) ? "★" : "☆";
 
   const f = FONT_STEPS[state.fontIdx];
   document.documentElement.style.setProperty("--word-fs", f.word);
@@ -2720,7 +2715,7 @@ function renderLetters(){
   });
 }
 function isWide(){ return window.matchMedia && window.matchMedia("(min-width:900px)").matches; }
-function openLetters(){ renderLetters(); if(!isWide()){ el.letterPanel.classList.add("show"); el.mask.classList.add("show"); } }
+function openLetters(){ renderLetters(); el.letterPanel.classList.add("show"); el.mask.classList.add("show"); }
 function closeLetters(){ el.letterPanel.classList.remove("show"); el.mask.classList.remove("show"); }
 $("btnLetters").addEventListener("click", ()=>{ stopSpeak(); openLetters(); });
 $("btnCloseLetters").addEventListener("click", closeLetters);
