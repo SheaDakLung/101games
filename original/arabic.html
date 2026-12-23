@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>阿拉伯语听单词</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --ink:#1b1d21;
+    --sub:#9aa0a8;
+    --line:#eceff3;
+    --hl:#e5484d;
+    --pill:#f2f4f8;
+    --word-fs:2.5rem;
+    --ex-fs:1.45rem;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#e8eef6 0%,#f4f6f9 100%);
+    color:var(--ink);
+    display:flex;justify-content:center;
+  }
+  .app{
+    width:100%;max-width:480px;min-height:100%;
+    display:flex;flex-direction:column;position:relative;
+    padding:0 14px 24px;
+  }
+  .main-col{flex:1;display:flex;flex-direction:column;position:relative;}
+  .ar{font-family:"Noto Naskh Arabic","Noto Sans SC",serif;}
+
+  /* ===== 顶部栏 ===== */
+  .fav-toggle{
+    background:var(--pill);border:none;border-radius:14px;
+    padding:7px 12px;font-size:13px;color:#5b6168;cursor:pointer;font-family:inherit;
+  }
+  .fav-toggle.on{background:var(--ink);color:#fff;}
+  .meta-pill{cursor:pointer;}
+
+  /* ===== 分组胶囊（抽屉内） ===== */
+  .drawer-groups{
+    display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .gpill{
+    flex:none;background:var(--pill);border:none;border-radius:10px;
+    padding:4px 9px;font-size:10.5px;color:#5b6168;cursor:pointer;
+    font-family:inherit;white-space:nowrap;
+  }
+  .gpill.on{background:var(--ink);color:#fff;}
+
+  /* ===== 卡片 ===== */
+  .card{
+    background:var(--card);border-radius:24px;
+    padding:22px 22px 28px;
+    box-shadow:0 10px 30px rgba(60,80,110,.10);
+    flex:1;
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-bottom:22px;
+  }
+  .progress{font-size:17px;color:var(--sub);}
+  .progress b{color:var(--ink);font-weight:700;}
+  .meta-pill{
+    background:var(--pill);border-radius:16px;
+    padding:5px 10px;font-size:13px;color:#5b6168;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:3px;
+  }
+  .meta-pill .seg{
+    background:none;border:none;cursor:pointer;color:#5b6168;
+    font-family:inherit;font-size:13px;padding:2px 6px;border-radius:10px;
+  }
+  .meta-pill .seg:hover{background:rgba(0,0,0,.06);}
+  .meta-pill .seg.on{color:#fff;background:var(--ink);}
+
+  .word-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;}
+  .word{order:1;font-size:var(--word-fs);font-weight:700;line-height:1.15;word-break:break-word;}
+  .star{order:2;background:none;border:none;cursor:pointer;flex:none;margin-left:auto;
+    width:40px;height:40px;font-size:28px;color:#c4c9d0;
+    display:flex;align-items:center;justify-content:center;}
+  .word-sub{order:3;flex-basis:100%;display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 6px;}
+  .star.on{color:#f5a623;}
+
+  .tool{
+    background:none;border:none;cursor:pointer;
+    display:flex;align-items:center;
+    color:var(--sub);font-family:inherit;padding:2px 4px;
+  }
+  .tool .spk{font-size:18px;}
+  .trans{font-size:17px;letter-spacing:.3px;color:var(--sub);}
+  .pos-tag{font-size:13px;color:var(--sub);}
+  .meaning{font-size:16px;color:var(--sub);}
+
+  /* 阴阳性行 */
+  .gender-line{font-size:15px;color:var(--ink);height:49px;line-height:49px;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;overflow:hidden;}
+  .gender-line .trans{font-size:15px;}
+  .gender-line .blank{color:var(--sub);letter-spacing:2px;}
+  .gender-line .gender-tag{color:#e5484d;font-weight:600;}
+  .link-ar{background:none;border:none;cursor:pointer;font-family:"Noto Naskh Arabic","Noto Sans SC",serif;font-weight:700;color:var(--ink);font-size:34px;padding:0;}
+
+  /* ===== 形式变化区 ===== */
+  .forms{margin-top:16px;display:flex;flex-direction:column;gap:12px;}
+  .form-row{display:flex;gap:10px;align-items:flex-start;}
+  .poss-row{height:362px;min-height:362px;}
+  .form-label{flex:none;width:52px;font-size:13px;color:var(--sub);padding-top:9px;}
+  .form-items{display:flex;flex-wrap:wrap;gap:8px;flex:1;align-content:flex-start;overflow-y:auto;}
+  .form-item{
+    display:flex;align-items:center;gap:7px;background:var(--pill);
+    border-radius:12px;padding:8px 12px;cursor:pointer;font-family:inherit;
+  }
+  .form-item:active{background:#e7ebf1;}
+  .form-item .tag{flex:none;font-size:11px;padding:2px 8px;border-radius:8px;background:#fff;color:#5b6168;}
+  .form-item .tag.m{color:#3b6db3;}
+  .form-item .tag.f{color:#c2558a;}
+  .form-item .ar{font-size:27px;}
+  .form-item .trans{font-size:14px;color:var(--sub);}
+  .form-item .zh{font-size:12px;color:#5b6168;}
+
+  hr{border:none;border-top:1px solid var(--line);margin:22px 0 18px;}
+
+  .forms-divider{border-top:1px solid var(--line);}
+
+  .ex-line{display:flex;align-items:baseline;gap:8px;}
+  .ex-ar{dir:rtl;font-size:calc(var(--ex-fs) * 1.5);line-height:2;flex:1;}
+  .ex-speak{flex:none;}
+  .ex-zh{font-size:15px;color:#5b6168;line-height:1.8;margin-bottom:14px;}
+  .hl{color:var(--hl);}
+  .source{font-size:13px;color:#b6bcc3;}
+  .head-source{font-size:13px;color:#b6bcc3;margin-left:10px;}
+  .ex-empty{font-size:14px;color:var(--sub);padding:8px 0;}
+
+  /* ===== 播放栏（卡片内，例句下方） ===== */
+  .bottombar{
+    display:flex;align-items:center;justify-content:space-around;gap:6px;
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .bottombar button{
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    width:46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .bottombar button:active{background:var(--pill);}
+  .bottombar .play-main{width:56px;height:56px;background:var(--ink);color:#fff;border-radius:50%;font-size:22px;}
+  .bottombar .font-tag{font-size:17px;font-weight:700;}
+
+  /* ===== 抽屉列表 ===== */
+  .mask{position:fixed;inset:0;background:rgba(20,28,40,.32);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .mask.show{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:78%;max-width:340px;
+    background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;
+    display:flex;flex-direction:column;
+  }
+  .drawer.show{transform:translateX(0);}
+  #drawer{left:0;right:auto;transform:translateX(-100%);}
+  #drawer.show{transform:translateX(0);}
+  .drawer-head{
+    padding:10px 18px;font-size:17px;font-weight:700;
+    border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;
+  }
+  .drawer-head button{background:none;border:none;font-size:20px;cursor:pointer;color:var(--sub);}
+  .drawer-list{overflow-y:auto;padding:3px 0;flex:1;}
+  .drawer-item{display:flex;align-items:center;gap:10px;padding:6px 18px;cursor:pointer;}
+  .drawer-item:active{background:var(--pill);}
+  .drawer-item.active{background:var(--pill);}
+  .drawer-item .idx{width:22px;color:var(--sub);font-size:12px;}
+  .drawer-item .ar{font-size:17px;flex:1;}
+  .drawer-item .zh{font-size:12.5px;color:var(--sub);}
+  .drawer-group{padding:14px 18px 6px;font-size:12px;color:var(--sub);font-weight:600;}
+  .drawer-empty{padding:40px 20px;text-align:center;color:var(--sub);font-size:14px;}
+
+  /* 字母表卡片 */
+  .letter-grid{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:16px;}
+  .letter-group{display:flex;flex-direction:column;gap:10px;}
+  .group-title{font-size:13px;font-weight:600;color:var(--sub);padding:0 2px;}
+  .letter-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .letter-card{background:var(--pill);border-radius:16px;padding:14px;}
+  .letter-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;}
+  .letter-head .big{font-size:28px;line-height:1.2;}
+  .letter-head .lname{font-size:14px;color:var(--sub);}
+  .letter-forms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .lf{background:#fff;border:none;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:inherit;}
+  .lf:active{background:#e7ebf1;}
+  .lf-label{font-size:10px;color:var(--sub);white-space:nowrap;}
+  .lf .ar{font-size:22px;line-height:1.3;}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;bottom:120px;left:50%;transform:translateX(-50%);
+    background:rgba(27,29,33,.92);color:#fff;font-size:14px;
+    padding:10px 18px;border-radius:14px;z-index:60;
+    opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;}
+
+  /* ===== 宽屏双栏：左卡片，右字母表 ===== */
+  @media (min-width:900px){
+    .app{
+      max-width:1080px;flex-direction:row;gap:20px;align-items:flex-start;
+      padding:20px 20px 40px;
+    }
+    .main-col{flex:1;max-width:520px;}
+    .letter-col{
+      position:static;transform:none;flex:none;width:340px;max-width:340px;
+      height:calc(100vh - 40px);background:#fff;border-radius:24px;
+      box-shadow:0 10px 30px rgba(60,80,110,.10);display:flex;flex-direction:column;
+    }
+    .bottombar{
+      position:static;max-width:520px;background:transparent;border-top:none;
+      padding:16px 0 0;
+    }
+    .letter-col .drawer-head button{display:none;}
+    #btnLetters{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="main-col">
+  <!-- 单词卡片 -->
+  <main class="card" id="card">
+    <div class="card-head">
+      <span class="progress"><b id="curNo">1</b>/<span id="totalNo">10</span><span id="sourceHead" class="head-source"></span></span>
+      <span class="meta-pill" id="metaPill">
+        <button class="seg" id="segSpeed" type="button">1.0x</button>
+        <button class="seg" id="segLoop" type="button">循环1次</button>
+        <button class="seg" id="segGap" type="button">间隔0秒</button>
+      </span>
+    </div>
+
+    <div class="word-row">
+      <h2 class="word ar" dir="rtl" id="wordAr"></h2>
+      <div class="word-sub">
+        <span class="trans" id="trans"></span>
+        <button class="tool" id="btnSpeakWord"><span class="spk">🔊</span></button>
+        <span class="posTag" id="posTag"></span>
+        <span class="meaning" id="meaning"></span>
+      </div>
+      <button class="star" id="btnStar" title="收藏">☆</button>
+    </div>
+
+    <!-- 阴阳性 / 物主形式 -->
+    <section class="forms" id="forms"></section>
+
+    <hr>
+
+    <div class="ex-line">
+      <p class="ex-ar ar" id="exAr"></p>
+      <button class="tool ex-speak" id="btnSpeakEx" aria-label="例句发音"><span class="spk">🔊</span></button>
+    </div>
+    <p class="ex-zh" id="exZh"></p>
+    <p class="source" id="source"></p>
+
+    <!-- 底部播放栏 -->
+    <nav class="bottombar">
+      <button id="btnList" title="单词列表">☰</button>
+      <button id="btnPrev" title="上一张">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 5.5h1.8v13H6zM19.5 5.5v13L11.6 12z"/></svg>
+      </button>
+      <button class="play-main" id="btnPlay" title="播放/暂停"></button>
+      <button id="btnNext" title="下一张">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 5.5h1.8v13H18zM4.5 5.5v13L12.4 12z"/></svg>
+      </button>
+      <button id="btnLetters" title="字母写法"><span class="font-tag ar">ا</span></button>
+    </nav>
+  </main>
+  </div>
+
+  <!-- 字母写法面板（宽屏常驻右栏） -->
+  <aside class="drawer letter-col" id="letterPanel">
+    <div class="drawer-head"><span>字母写法</span><button id="btnCloseLetters">✕</button></div>
+    <div class="letter-grid" id="letterGrid"></div>
+  </aside>
+</div>
+
+<!-- 抽屉 -->
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><span id="drawerTitle">单词列表</span><button id="btnFavOnly" class="fav-toggle" title="只看收藏">☆ 收藏</button><button id="btnCloseDrawer">✕</button></div>
+  <div class="drawer-groups" id="drawerGroups"></div>
+  <div class="drawer-list" id="drawerList"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== 词库数据 ====================
+   词条（紧凑元组）：[阿语, 音标转写, 中文释义, 词性, 阴阳性, 阴性/对应词?, 例句?]
+   - 阴性/对应词: [阿语, 转写, 中文] 或 null
+   - 例句: [阿语句, 中文句] 或 null
+   - 词性: 名词 / 形容词 / 动词
+   - 阴阳性: m 阳性 / f 阴性
+   核心基础组保留手写物主代词（对象格式）。
+*/
+const CORE = [
+  {
+    ar:"كِتَاب", trans:"kitāb", pos:"名词", meaning:"书",
+    gender:"m", fem:null,
+    mine:{ar:"كِتَابِي", trans:"kitābī", zh:"我的书"},
+    yours:{ar:"كِتَابُك", trans:"kitābuka", zh:"你的书"},
+    his:{ar:"كِتَابُهُ", trans:"kitābuhu", zh:"他的书"},
+    hers:{ar:"كِتَابُهَا", trans:"kitābuhā", zh:"她的书"},
+    ours:{ar:"كِتَابُنَا", trans:"kitābunā", zh:"我们的书"},
+    exAr:'أَقْرَأُ <span class="hl">كِتَابًا</span> جَدِيدًا.', exArText:"أَقْرَأُ كِتَابًا جَدِيدًا.",
+    exZh:'我正在读一本<span class="hl">新书</span>。', source:"阿语基础教材 · 第一课"
+  },
+  {
+    ar:"مَدِينَة", trans:"madīna", pos:"名词", meaning:"城市",
+    gender:"f", fem:null,
+    mine:{ar:"مَدِينَتِي", trans:"madīnatī", zh:"我的城市"},
+    yours:{ar:"مَدِينَتُك", trans:"madīnatuka", zh:"你的城市"},
+    his:{ar:"مَدِينَتُهُ", trans:"madīnatuhu", zh:"他的城市"},
+    hers:{ar:"مَدِينَتُهَا", trans:"madīnatuhā", zh:"她的城市"},
+    ours:{ar:"مَدِينَتُنَا", trans:"madīnatunā", zh:"我们的城市"},
+    exAr:'هَذِهِ <span class="hl">الْمَدِينَةُ</span> جَمِيلَةٌ.', exArText:"هَذِهِ الْمَدِينَةُ جَمِيلَةٌ.",
+    exZh:'这座<span class="hl">城市</span>很美。', source:"阿语基础教材 · 第一课"
+  },
+  {
+    ar:"طَالِب", trans:"ṭālib", pos:"名词", meaning:"学生",
+    gender:"m", fem:{ar:"طَالِبَة", trans:"ṭāliba", zh:"女学生"},
+    mine:{ar:"طَالِبِي", trans:"ṭālibī", zh:"我的学生"},
+    yours:{ar:"طَالِبُك", trans:"ṭālibuka", zh:"你的学生"},
+    his:{ar:"طَالِبُهُ", trans:"ṭālibuhu", zh:"他的学生"},
+    hers:{ar:"طَالِبُهَا", trans:"ṭālibuhā", zh:"她的学生"},
+    ours:{ar:"طَالِبُنَا", trans:"ṭālibunā", zh:"我们的学生"},
+    exAr:'<span class="hl">الطَّالِبُ</span> يَدْرُسُ فِي الْمَكْتَبَةِ.', exArText:"الطَّالِبُ يَدْرُسُ فِي الْمَكْتَبَةِ.",
+    exZh:'<span class="hl">学生</span>在图书馆里学习。', source:"阿语基础教材 · 第二课"
+  },
+  {
+    ar:"بَيْت", trans:"bayt", pos:"名词", meaning:"家；房子",
+    gender:"m", fem:null,
+    mine:{ar:"بَيْتِي", trans:"baytī", zh:"我的家"},
+    yours:{ar:"بَيْتُك", trans:"baytuka", zh:"你的家"},
+    his:{ar:"بَيْتُهُ", trans:"baytuhu", zh:"他的家"},
+    hers:{ar:"بَيْتُهَا", trans:"baytuhā", zh:"她的家"},
+    ours:{ar:"بَيْتُنَا", trans:"baytunā", zh:"我们的家"},
+    exAr:'<span class="hl">بَيْتِي</span> قَرِيبٌ مِنَ الْمَدْرَسَةِ.', exArText:"بَيْتِي قَرِيبٌ مِنَ الْمَدْرَسَةِ.",
+    exZh:'我的<span class="hl">家</span>离学校很近。', source:"阿语基础教材 · 第二课"
+  },
+  {
+    ar:"سَعِيد", trans:"saʿīd", pos:"形容词", meaning:"快乐的；幸福的",
+    gender:"m", fem:{ar:"سَعِيدَة", trans:"saʿīda", zh:"快乐的（阴）"},
+    mine:null, yours:null,
+    exAr:'أَنَا <span class="hl">سَعِيدٌ</span> بِلِقَائِكَ.', exArText:"أَنَا سَعِيدٌ بِلِقَائِكَ.",
+    exZh:'很<span class="hl">高兴</span>见到你。', source:"阿语基础教材 · 第三课"
+  },
+  {
+    ar:"مَاء", trans:"māʾ", pos:"名词", meaning:"水",
+    gender:"m", fem:null,
+    mine:{ar:"مَائِي", trans:"māʾī", zh:"我的水"},
+    yours:{ar:"مَاؤُك", trans:"māʾuka", zh:"你的水"},
+    his:{ar:"مَاؤُهُ", trans:"māʾuhu", zh:"他的水"},
+    hers:{ar:"مَاؤُهَا", trans:"māʾuhā", zh:"她的水"},
+    ours:{ar:"مَاؤُنَا", trans:"māʾunā", zh:"我们的水"},
+    exAr:'أَشْرَبُ <span class="hl">الْمَاءَ</span> كُلَّ يَوْمٍ.', exArText:"أَشْرَبُ الْمَاءَ كُلَّ يَوْمٍ.",
+    exZh:'我每天喝<span class="hl">水</span>。', source:"阿语基础教材 · 第三课"
+  },
+  {
+    ar:"قَلَم", trans:"qalam", pos:"名词", meaning:"笔；钢笔",
+    gender:"m", fem:null,
+    mine:{ar:"قَلَمِي", trans:"qalamī", zh:"我的笔"},
+    yours:{ar:"قَلَمُك", trans:"qalamuka", zh:"你的笔"},
+    his:{ar:"قَلَمُهُ", trans:"qalamuhu", zh:"他的笔"},
+    hers:{ar:"قَلَمُهَا", trans:"qalamuhā", zh:"她的笔"},
+    ours:{ar:"قَلَمُنَا", trans:"qalamunā", zh:"我们的笔"},
+    exAr:'<span class="hl">الْقَلَمُ</span> عَلَى الطَّاوِلَةِ.', exArText:"الْقَلَمُ عَلَى الطَّاوِلَةِ.",
+    exZh:'<span class="hl">笔</span>在桌子上。', source:"阿语基础教材 · 第四课"
+  },
+  {
+    ar:"كَبِير", trans:"kabīr", pos:"形容词", meaning:"大的",
+    gender:"m", fem:{ar:"كَبِيرَة", trans:"kabīra", zh:"大的（阴）"},
+    mine:null, yours:null,
+    exAr:'لَدَيَّ مَنْزِلٌ <span class="hl">كَبِيرٌ</span>.', exArText:"لَدَيَّ مَنْزِلٌ كَبِيرٌ.",
+    exZh:'我有一座<span class="hl">大</span>房子。', source:"阿语基础教材 · 第四课"
+  },
+  {
+    ar:"يَأْكُل", trans:"yaʾkul", pos:"动词", meaning:"吃（他吃）",
+    gender:"m", fem:{ar:"تَأْكُل", trans:"takul", zh:"她吃"},
+    mine:null, yours:null,
+    exAr:'الطِّفْلُ <span class="hl">يَأْكُلُ</span> التُّفَّاحَ.', exArText:"الطِّفْلُ يَأْكُلُ التُّفَّاحَ.",
+    exZh:'孩子在<span class="hl">吃</span>苹果。', source:"阿语基础教材 · 第五课"
+  },
+  {
+    ar:"شَمْس", trans:"shams", pos:"名词", meaning:"太阳",
+    gender:"f", fem:null,
+    mine:{ar:"شَمْسِي", trans:"shamsī", zh:"我的太阳"},
+    yours:{ar:"شَمْسُك", trans:"shamsuka", zh:"你的太阳"},
+    his:{ar:"شَمْسُهُ", trans:"shamsuhu", zh:"他的太阳"},
+    hers:{ar:"شَمْسُهَا", trans:"shamsuhā", zh:"她的太阳"},
+    ours:{ar:"شَمْسُنَا", trans:"shamsunā", zh:"我们的太阳"},
+    exAr:'<span class="hl">الشَّمْسُ</span> تَشْرُقُ فِي الشَّرْقِ.', exArText:"الشَّمْسُ تَشْرُقُ فِي الشَّرْقِ.",
+    exZh:'<span class="hl">太阳</span>从东方升起。', source:"阿语基础教材 · 第五课"
+  },
+  { ar:"بَاب", trans:"bāb", pos:"名词", meaning:"门", gender:"m", fem:null,
+    mine:{ar:"بَابِي",trans:"bābī",zh:"我的门"}, yours:{ar:"بَابُك",trans:"bābuka",zh:"你的门"},
+    his:{ar:"بَابُهُ",trans:"bābuhu",zh:"他的门"}, hers:{ar:"بَابُهَا",trans:"bābuhā",zh:"她的门"},
+    ours:{ar:"بَابُنَا",trans:"bābunā",zh:"我们的门"},
+    exAr:'<span class="hl">الْبَابُ</span> مَفْتُوحٌ.', exArText:"الْبَابُ مَفْتُوحٌ.", exZh:'<span class="hl">门</span>开着。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"كُرْسِيّ", trans:"kursiyy", pos:"名词", meaning:"椅子", gender:"m", fem:null,
+    mine:{ar:"كُرْسِيّي",trans:"kursiyyī",zh:"我的椅子"}, yours:{ar:"كُرْسِيُّك",trans:"kursiyyuka",zh:"你的椅子"},
+    his:{ar:"كُرْسِيُّهُ",trans:"kursiyyuhu",zh:"他的椅子"}, hers:{ar:"كُرْسِيُّهَا",trans:"kursiyyuhā",zh:"她的椅子"},
+    ours:{ar:"كُرْسِيُّنَا",trans:"kursiyyunā",zh:"我们的椅子"},
+    exAr:'<span class="hl">الْكُرْسِيُّ</span> أَمَامَ الطَّاوِلَةِ.', exArText:"الْكُرْسِيُّ أَمَامَ الطَّاوِلَةِ.", exZh:'<span class="hl">椅子</span>在桌子前。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"قِطَّة", trans:"qiṭṭa", pos:"名词", meaning:"猫", gender:"f", fem:null,
+    mine:{ar:"قِطَّتِي",trans:"qiṭṭatī",zh:"我的猫"}, yours:{ar:"قِطَّتُك",trans:"qiṭṭatuka",zh:"你的猫"},
+    his:{ar:"قِطَّتُهُ",trans:"qiṭṭatuhu",zh:"他的猫"}, hers:{ar:"قِطَّتُهَا",trans:"qiṭṭatuhā",zh:"她的猫"},
+    ours:{ar:"قِطَّتُنَا",trans:"qiṭṭatunā",zh:"我们的猫"},
+    exAr:'<span class="hl">الْقِطَّةُ</span> نَائِمَةٌ.', exArText:"الْقِطَّةُ نَائِمَةٌ.", exZh:'<span class="hl">猫</span>在睡觉。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"كَلْب", trans:"kalb", pos:"名词", meaning:"狗", gender:"m", fem:null,
+    mine:{ar:"كَلْبِي",trans:"kalbī",zh:"我的狗"}, yours:{ar:"كَلْبُك",trans:"kalbuka",zh:"你的狗"},
+    his:{ar:"كَلْبُهُ",trans:"kalbuhu",zh:"他的狗"}, hers:{ar:"كَلْبُهَا",trans:"kalbuhā",zh:"她的狗"},
+    ours:{ar:"كَلْبُنَا",trans:"kalbunā",zh:"我们的狗"},
+    exAr:'<span class="hl">الْكَلْبُ</span> فِي الْحَدِيقَةِ.', exArText:"الْكَلْبُ فِي الْحَدِيقَةِ.", exZh:'<span class="hl">狗</span>在花园里。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"يَد", trans:"yad", pos:"名词", meaning:"手", gender:"f", fem:null,
+    mine:{ar:"يَدِي",trans:"yadī",zh:"我的手"}, yours:{ar:"يَدُك",trans:"yaduka",zh:"你的手"},
+    his:{ar:"يَدُهُ",trans:"yaduhu",zh:"他的手"}, hers:{ar:"يَدُهَا",trans:"yaduhā",zh:"她的手"},
+    ours:{ar:"يَدُنَا",trans:"yadunā",zh:"我们的手"},
+    exAr:'<span class="hl">يَدِي</span> طَوِيلَةٌ.', exArText:"يَدِي طَوِيلَةٌ.", exZh:'我的<span class="hl">手</span>很长。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"عَيْن", trans:"ʿayn", pos:"名词", meaning:"眼睛", gender:"f", fem:null,
+    mine:{ar:"عَيْنِي",trans:"ʿaynī",zh:"我的眼睛"}, yours:{ar:"عَيْنُك",trans:"ʿaynuka",zh:"你的眼睛"},
+    his:{ar:"عَيْنُهُ",trans:"ʿaynuhu",zh:"他的眼睛"}, hers:{ar:"عَيْنُهَا",trans:"ʿaynihā",zh:"她的眼睛"},
+    ours:{ar:"عَيْنُنَا",trans:"ʿaynunā",zh:"我们的眼睛"},
+    exAr:'<span class="hl">عَيْنَاكَ</span> جَمِيلَتَانِ.', exArText:"عَيْنَاكَ جَمِيلَتَانِ.", exZh:'你的<span class="hl">眼睛</span>很美。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"أَخ", trans:"akh", pos:"名词", meaning:"兄弟", gender:"m", fem:{ar:"أُخْت",trans:"ukht",zh:"姐妹"},
+    mine:{ar:"أَخِي",trans:"akhī",zh:"我的兄弟"}, yours:{ar:"أَخُك",trans:"akhuka",zh:"你的兄弟"},
+    his:{ar:"أَخُهُ",trans:"akhuhu",zh:"他的兄弟"}, hers:{ar:"أَخُهَا",trans:"akhuhā",zh:"她的兄弟"},
+    ours:{ar:"أَخُنَا",trans:"akhunā",zh:"我们的兄弟"},
+    exAr:'<span class="hl">أَخِي</span> طَالِبٌ.', exArText:"أَخِي طَالِبٌ.", exZh:'我<span class="hl">兄弟</span>是学生。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"أُم", trans:"umm", pos:"名词", meaning:"母亲", gender:"f", fem:null,
+    mine:{ar:"أُمِّي",trans:"ummī",zh:"我的母亲"}, yours:{ar:"أُمُّك",trans:"ummuka",zh:"你的母亲"},
+    his:{ar:"أُمُّهُ",trans:"ummuhu",zh:"他的母亲"}, hers:{ar:"أُمُّهَا",trans:"ummuhā",zh:"她的母亲"},
+    ours:{ar:"أُمُّنَا",trans:"ummunā",zh:"我们的母亲"},
+    exAr:'<span class="hl">أُمِّي</span> طَبِيبَةٌ.', exArText:"أُمِّي طَبِيبَةٌ.", exZh:'我<span class="hl">母亲</span>是医生。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"شَاي", trans:"shāy", pos:"名词", meaning:"茶", gender:"m", fem:null,
+    mine:{ar:"شَايِي",trans:"shāyī",zh:"我的茶"}, yours:{ar:"شَايُك",trans:"shāyuka",zh:"你的茶"},
+    his:{ar:"شَايُهُ",trans:"shāyuhu",zh:"他的茶"}, hers:{ar:"شَايُهَا",trans:"shāyuhā",zh:"她的茶"},
+    ours:{ar:"شَايُنَا",trans:"shāyunā",zh:"我们的茶"},
+    exAr:'أَشْرَبُ <span class="hl">الشَّايَ</span> صَبَاحًا.', exArText:"أَشْرَبُ الشَّايَ صَبَاحًا.", exZh:'我早上喝<span class="hl">茶</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"خُبْز", trans:"khubz", pos:"名词", meaning:"面包", gender:"m", fem:null,
+    mine:{ar:"خُبْزِي",trans:"khubzī",zh:"我的面包"}, yours:{ar:"خُبْزُك",trans:"khubzuka",zh:"你的面包"},
+    his:{ar:"خُبْزُهُ",trans:"khubzuhu",zh:"他的面包"}, hers:{ar:"خُبْزُهَا",trans:"khubzuhā",zh:"她的面包"},
+    ours:{ar:"خُبْزُنَا",trans:"khubzunā",zh:"我们的面包"},
+    exAr:'<span class="hl">الْخُبْزُ</span> طَازَجٌ.', exArText:"الْخُبْزُ طَازَجٌ.", exZh:'<span class="hl">面包</span>很新鲜。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"بَيْض", trans:"bayḍ", pos:"名词", meaning:"鸡蛋", gender:"m", fem:null,
+    mine:{ar:"بَيْضِي",trans:"bayḍī",zh:"我的鸡蛋"}, yours:{ar:"بَيْضُك",trans:"bayḍuka",zh:"你的鸡蛋"},
+    his:{ar:"بَيْضُهُ",trans:"bayḍuhu",zh:"他的鸡蛋"}, hers:{ar:"بَيْضُهَا",trans:"bayḍuhā",zh:"她的鸡蛋"},
+    ours:{ar:"بَيْضُنَا",trans:"bayḍunā",zh:"我们的鸡蛋"},
+    exAr:'آكُلُ <span class="hl">الْبَيْضَ</span> عَلَى الْفِطَارِ.', exArText:"آكُلُ الْبَيْضَ عَلَى الْفِطَارِ.", exZh:'我早餐吃<span class="hl">鸡蛋</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"جَمِيل", trans:"jamīl", pos:"形容词", meaning:"美丽的", gender:"m", fem:{ar:"جَمِيلَة",trans:"jamīla",zh:"美丽的（阴）"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'هَذَا مَنْزِلٌ <span class="hl">جَمِيلٌ</span>.', exArText:"هَذَا مَنْزِلٌ جَمِيلٌ.", exZh:'这座房子很<span class="hl">美</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"قَصِير", trans:"qaṣīr", pos:"形容词", meaning:"短的；矮的", gender:"m", fem:{ar:"قَصِيرَة",trans:"qaṣīra",zh:"短的（阴）"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'الشَّعْرُ <span class="hl">قَصِيرٌ</span>.', exArText:"الشَّعْرُ قَصِيرٌ.", exZh:'头发很<span class="hl">短</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"سَرِيع", trans:"sarīʿ", pos:"形容词", meaning:"快的", gender:"m", fem:{ar:"سَرِيعَة",trans:"sarīʿa",zh:"快的（阴）"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'الْقِطَارُ <span class="hl">سَرِيعٌ</span>.', exArText:"الْقِطَارُ سَرِيعٌ.", exZh:'火车很<span class="hl">快</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"بَارِد", trans:"bārid", pos:"形容词", meaning:"冷的", gender:"m", fem:{ar:"بَارِدَة",trans:"bārida",zh:"冷的（阴）"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'الطَّقْمُ <span class="hl">بَارِدٌ</span> اليومَ.', exArText:"الطَّقْمُ بَارِدٌ اليومَ.", exZh:'今天天气很<span class="hl">冷</span>。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"يَشْرَب", trans:"yashrab", pos:"动词", meaning:"喝（他喝）", gender:"m", fem:{ar:"تَشْرَب",trans:"tashrab",zh:"她喝"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'الرَّجُلُ <span class="hl">يَشْرَبُ</span> الْمَاءَ.', exArText:"الرَّجُلُ يَشْرَبُ الْمَاءَ.", exZh:'男人在<span class="hl">喝</span>水。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"يَذْهَب", trans:"yadhhab", pos:"动词", meaning:"去（他去）", gender:"m", fem:{ar:"تَذْهَب",trans:"tadhhab",zh:"她去"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'<span class="hl">يَذْهَبُ</span> إِلَى الْمَدْرَسَةِ.', exArText:"يَذْهَبُ إِلَى الْمَدْرَسَةِ.", exZh:'他<span class="hl">去</span>学校。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"يَنَام", trans:"yanām", pos:"动词", meaning:"睡觉（他睡）", gender:"m", fem:{ar:"تَنَام",trans:"tanām",zh:"她睡"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'الطِّفْلُ <span class="hl">يَنَامُ</span> مُبَكِّرًا.', exArText:"الطِّفْلُ يَنَامُ مُبَكِّرًا.", exZh:'孩子<span class="hl">睡</span>得早。', source:"阿语基础教材 · 拓展词汇" },
+  { ar:"يَقُول", trans:"yaqūl", pos:"动词", meaning:"说（他说）", gender:"m", fem:{ar:"تَقُول",trans:"taqūl",zh:"她说"},
+    mine:null, yours:null, his:null, hers:null, ours:null,
+    exAr:'<span class="hl">يَقُولُ</span> الْحَقَّ.', exArText:"يَقُولُ الْحَقَّ.", exZh:'他<span class="hl">说</span>真话。', source:"阿语基础教材 · 拓展词汇" }
+];
+
+/* 分组高频词库：在下方 EXTRA 中按组追加 */
+const GROUPS = [
+  { id:"core", name:"核心基础", words: CORE },
+  { id:"number", name:"数字", words: [
+    ["وَاحِد","wāḥid","一","名词","m",null,null],
+    ["اِثْنَانِ","ithnāni","二","名词","m",null,null],
+    ["ثَلَاثَة","thalātha","三","名词","f",null,null],
+    ["أَرْبَعَة","arbaʿa","四","名词","f",null,null],
+    ["خَمْسَة","khamsa","五","名词","f",null,null],
+    ["سِتَّة","sitta","六","名词","f",null,null],
+    ["سَبْعَة","sabʿa","七","名词","f",null,null],
+    ["ثَمَانِيَة","thamāniya","八","名词","f",null,null],
+    ["تِسْعَة","tisʿa","九","名词","f",null,null],
+    ["عَشَرَة","ʿashara","十","名词","f",null,null],
+    ["أَحَدَ عَشَر","aḥada ʿashar","十一","名词","m",null,null],
+    ["اِثْنَا عَشَر","ithnā ʿashar","十二","名词","m",null,null],
+    ["ثَلَاثَةَ عَشَر","thalāyata ʿashar","十三","名词","m",null,null],
+    ["أَرْبَعَةَ عَشَر","arbaʿata ʿashar","十四","名词","m",null,null],
+    ["خَمْسَةَ عَشَر","khamsata ʿashar","十五","名词","m",null,null],
+    ["سِتَّةَ عَشَر","sittata ʿashar","十六","名词","m",null,null],
+    ["سَبْعَةَ عَشَر","sabʿata ʿashar","十七","名词","m",null,null],
+    ["ثَمَانِيَةَ عَشَر","thamāniyata ʿashar","十八","名词","m",null,null],
+    ["تِسْعَةَ عَشَر","tisʿata ʿashar","十九","名词","m",null,null],
+    ["عِشْرُونَ","ʿishrūna","二十","名词","m",null,null],
+    ["مِئَة","miʾa","百","名词","f",null,null],
+    ["أَلْف","alf","千","名词","m",null,null],
+    ["مِلْيُون","milyūn","百万","名词","m",null,null],
+    ["أَوَّل","ʾawwal","第一","形容词","m",["أُولَى","ʾūlā","第一（阴）"],null],
+    ["آخِر","ākhir","最后的","形容词","m",["أَخِيرَة","akhīra","最后的（阴）"],null]
+  ]},
+  { id:"time", name:"时间日期", words: [
+    ["يَوْم","yawm","日；天","名词","m",null,null],
+    ["لَيْل","layl","夜晚","名词","m",null,null],
+    ["صَبَاح","ṣabāḥ","早晨","名词","m",null,null],
+    ["مَسَاء","masāʾ","傍晚；晚上","名词","m",null,null],
+    ["أُسْبُوع","usbūʿ","星期；周","名词","m",null,null],
+    ["شَهْر","shahr","月份","名词","m",null,null],
+    ["سَنَة","sana","年","名词","f",null,null],
+    ["عَام","ʿām","年","名词","m",null,null],
+    ["حِين","ḥīn","时候","名词","m",null,null],
+    ["وَقْت","waqt","时间","名词","m",null,null],
+    ["دَقِيقَة","daqīqa","分钟","名词","f",null,null],
+    ["سَاعَة","sāʿa","小时；钟表","名词","f",null,null],
+    ["ثَانِيَة","thāniya","秒","名词","f",null,null],
+    ["الْيَوْم","al-yawm","今天","名词","m",null,null],
+    ["غَدًا","ghadan","明天","名词","m",null,null],
+    ["أَمْس","ams","昨天","名词","m",null,null],
+    ["الْآن","al-ān","现在","名词","m",null,null],
+    ["ظُهْر","ẓuhr","中午","名词","m",null,null],
+    ["مِيعَاد","mīʿād","约会；期限","名词","m",null,null],
+    ["رَبِيع","rabīʿ","春天","名词","m",null,null],
+    ["صَيْف","ṣayf","夏天","名词","m",null,null],
+    ["خَرِيف","kharīf","秋天","名词","m",null,null],
+    ["شِتَاء","shitāʾ","冬天","名词","m",null,null],
+    ["يَوْم الْأَحَد","al-aḥad","星期日","名词","m",null,null],
+    ["الِاثْنَيْن","al-ithnayn","星期一","名词","m",null,null],
+    ["الثُّلَاثَاء","ath-thulāthāʾ","星期二","名词","m",null,null],
+    ["الْأَرْبَعَاء","al-arbāʿāʾ","星期三","名词","m",null,null],
+    ["الْخَمِيس","al-khamīs","星期四","名词","m",null,null],
+    ["الْجُمْعَة","al-jumʿa","星期五","名词","f",null,null],
+    ["السَّبْت","as-sabt","星期六","名词","m",null,null],
+    ["عِيد","ʿīd","节日","名词","m",null,null],
+    ["تَقْوِيم","taqwīm","日历","名词","m",null,null]
+  ]},
+  { id:"family", name:"家人亲属", words: [
+    ["أَب","ab","父亲","名词","m",null,null],
+    ["أُم","umm","母亲","名词","f",null,null],
+    ["أَخ","akh","兄弟","名词","m",["أُخْت","ukht","姐妹"],null],
+    ["أُخْت","ukht","姐妹","名词","f",null,null],
+    ["اِبْن","ibn","儿子","名词","m",["ابْنَة","ibna","女儿"],null],
+    ["ابْنَة","ibna","女儿","名词","f",null,null],
+    ["زَوْج","zawj","丈夫","名词","m",["زَوْجَة","zawja","妻子"],null],
+    ["زَوْجَة","zawja","妻子","名词","f",null,null],
+    ["جَد","jadd","祖父","名词","m",["جَدَّة","jadda","祖母"],null],
+    ["جَدَّة","jadda","祖母","名词","f",null,null],
+    ["حَفِيد","ḥafīd","孙子","名词","m",["حَفِيدَة","ḥafīda","孙女"],null],
+    ["عَم","ʿamm","叔父；伯父","名词","m",["عَمَّة","ʿamma","姑母"],null],
+    ["عَمَّة","ʿamma","姑母","名词","f",null,null],
+    ["خَال","khāl","舅父；姨父","名词","m",["خَالَة","khāla","姨母"],null],
+    ["خَالَة","khāla","姨母","名词","f",null,null],
+    ["اِبْن الْأَخ","ibn al-akh","侄子","名词","m",null,null],
+    ["اِبْن الْأُخْت","ibn al-ukht","外甥","名词","m",null,null],
+    ["بِنْت الْأَخ","bint al-akh","侄女","名词","f",null,null],
+    ["بِنْت الْأُخْت","bint al-ukht","外甥女","名词","f",null,null],
+    ["أَسْرَة","usra","家庭","名词","f",null,null],
+    ["عَائِلَة","ʿāʾila","家庭","名词","f",null,null],
+    ["قَرِيب","qarīb","亲戚","名词","m",["قَرِيبَة","qarība","女亲戚"],null],
+    ["وَلَد","walad","孩子；儿子","名词","m",["وَلَدَة","walada","女儿"],null],
+    ["طِفْل","ṭifl","儿童","名词","m",["طِفْلَة","ṭifla","女童"],null],
+    ["رَجُل","rajul","男人","名词","m",["امْرَأَة","imraʾa","女人"],null],
+    ["امْرَأَة","imraʾa","女人","名词","f",null,null],
+    ["شَيْخ","shaykh","长者；谢赫","名词","m",null,null],
+    ["شَابّ","shābb","青年","名词","m",["شَابَّة","shābba","女青年"],null]
+  ]},
+  { id:"body", name:"身体部位", words: [
+    ["رَأْس","raʾs","头","名词","m",null,null],
+    ["شَعْر","shaʿr","头发","名词","m",null,null],
+    ["وَجْه","wajh","脸","名词","m",null,null],
+    ["أَنْف","anf","鼻子","名词","m",null,null],
+    ["فَم","fam","嘴","名词","m",null,null],
+    ["لِسَان","lisān","舌头","名词","m",null,null],
+    ["أُذْن","udhun","耳朵","名词","f",null,null],
+    ["عَيْن","ʿayn","眼睛","名词","f",null,null],
+    ["يَد","yad","手","名词","f",null,null],
+    ["أَصْبَع","iṣbaʿ","手指","名词","m",null,null],
+    ["صَدْر","ṣadr","胸","名词","m",null,null],
+    ["بَطْن","baṭn","腹部","名词","m",null,null],
+    ["ظَهْر","ẓahr","背","名词","m",null,null],
+    ["رِجْل","rijl","腿；脚","名词","f",null,null],
+    ["قَدَم","qadam","脚","名词","f",null,null],
+    ["عَظْم","ʿaẓm","骨头","名词","m",null,null],
+    ["دَم","dam","血","名词","m",null,null],
+    ["قَلْب","qalb","心脏","名词","m",null,null],
+    ["كَتِف","katif","肩","名词","m",null,null],
+    ["رَقَبَة","raqaba","脖子","名词","f",null,null],
+    ["حَنْجَرَة","ḥanjara","喉咙","名词","f",null,null],
+    ["إِبْهَام","ibhām","拇指","名词","m",null,null],
+    ["سِنّ","sinn","牙齿","名词","f",null,null],
+    ["لِحْيَة","liḥya","胡须","名词","f",null,null],
+    ["حَاجِب","ḥājib","眉毛","名词","m",null,null],
+    ["جَفْن","jafn","眼睑","名词","m",null,null],
+    ["مِعْدَة","miʿda","胃","名词","f",null,null],
+    ["كَبِد","kid","肝","名词","f",null,null],
+    ["رِئَة","riʾa","肺","名词","f",null,null],
+    ["عَصَب","ʿaṣab","神经","名词","m",null,null],
+    ["عِرْق","ʿirq","血管","名词","m",null,null],
+    ["جِسْم","jism","身体","名词","m",null,null],
+    ["بَشَرَة","bashara","皮肤","名词","f",null,null],
+    ["كَفّ","kaff","手掌","名词","m",null,null],
+    ["مِرْفَق","mirfaq","肘","名词","m",null,null],
+    ["رَكْبَة","rakba","膝盖","名词","f",null,null],
+    ["أَسْنَان","asnān","牙齿（复数）","名词","f",null,null]
+  ]},
+  { id:"home", name:"家居物品", words: [
+    ["مَنْزِل","manzil","住宅","名词","m",null,null],
+    ["غُرْفَة","ghurfa","房间","名词","f",null,null],
+    ["مَطْبَخ","maṭbakh","厨房","名词","m",null,null],
+    ["حَمَّام","ḥammām","浴室；厕所","名词","m",null,null],
+    ["سَقْف","saqf","天花板","名词","m",null,null],
+    ["أَرْض","arḍ","地面；土地","名词","f",null,null],
+    ["حَائِط","ḥāʾiṭ","墙","名词","m",null,null],
+    ["نَافِذَة","nāfidha","窗户","名词","f",null,null],
+    ["سَرِير","sarīr","床","名词","m",null,null],
+    ["طَاوِلَة","ṭāwila","桌子","名词","f",null,null],
+    ["كُرْسِيّ","kursiyy","椅子","名词","m",null,null],
+    ["أَرِيكَة","arīka","沙发","名词","f",null,null],
+    ["خِزَانَة","khizāna","柜子","名词","f",null,null],
+    ["دُولَاب","dawlāb","衣柜","名词","m",null,null],
+    ["ثَلَّاجَة","thallāja","冰箱","名词","f",null,null],
+    ["غَسَّالَة","ghassāla","洗衣机","名词","f",null,null],
+    ["تِلْفَاز","tilfāz","电视","名词","m",null,null],
+    ["هَاتِف","hātif","电话","名词","m",null,null],
+    ["مِصْبَاح","miṣbāḥ","灯","名词","m",null,null],
+    ["سَجَّادَة","sajjāda","地毯","名词","f",null,null],
+    ["سِتَارَة","sittāra","窗帘","名词","f",null,null],
+    ["مِرْآة","mirʾāh","镜子","名词","f",null,null],
+    ["فُرْشَة","fursha","刷子；牙刷","名词","f",null,null],
+    ["مِنَشْفَة","minshafa","毛巾","名词","f",null,null],
+    ["إِنَاء","ināʾ","容器；器皿","名词","m",null,null],
+    ["كَأْس","kaʾs","杯子","名词","m",null,null],
+    ["إِبْرِيق","ibrīq","水壶","名词","m",null,null],
+    ["مِلْعَقَة","milʿaqa","勺子","名词","f",null,null],
+    ["سِكِّين","sikkīn","刀","名词","m",null,null],
+    ["شَوْكَة","shawka","叉子","名词","f",null,null],
+    ["صَحْن","ṣaḥn","盘子","名词","m",null,null],
+    ["قِدْر","qidr","锅","名词","f",null,null],
+    ["فُرْن","furn","烤箱","名词","m",null,null],
+    ["غَلاَّيَة","ghallāya","热水壶","名词","f",null,null],
+    ["بَاب","bāb","门","名词","m",null,null],
+    ["قَفْل","qifl","锁","名词","m",null,null],
+    ["مِفْتَاح","miftāḥ","钥匙","名词","m",null,null]
+  ]},
+  { id:"food", name:"食物", words: [
+    ["خُبْز","khubz","面包","名词","m",null,null],
+    ["رَغِيف","raghīf","面包片","名词","m",null,null],
+    ["أَرُز","aruzz","稻米","名词","m",null,null],
+    ["قَمْح","qamḥ","小麦","名词","m",null,null],
+    ["دَقِيق","daqīq","面粉","名词","m",null,null],
+    ["لَحْم","laḥm","肉","名词","m",null,null],
+    ["دَجَاج","dajāj","鸡肉；鸡","名词","m",null,null],
+    ["سَمَك","samak","鱼","名词","m",null,null],
+    ["لَبَن","laban","奶；酸奶","名词","m",null,null],
+    ["زَبَدَة","zabada","黄油","名词","f",null,null],
+    ["جُبْن","jubn","奶酪","名词","m",null,null],
+    ["بَيْض","bayḍ","蛋","名词","m",null,null],
+    ["زَيْت","zayt","油","名词","m",null,null],
+    ["زَيْتُون","zaytūn","橄榄","名词","m",null,null],
+    ["تُفَّاح","tuffāḥ","苹果","名词","m",null,null],
+    ["بُرْتُقَال","burtuqāl","橙子","名词","m",null,null],
+    ["مَوْز","mawz","香蕉","名词","m",null,null],
+    ["عِنَب","ʿinab","葡萄","名词","m",null,null],
+    ["تَمْر","tamr","椰枣","名词","m",null,null],
+    ["لَيْمُون","līmūn","柠檬","名词","m",null,null],
+    ["مَانْجَا","mānjā","芒果","名词","f",null,null],
+    ["خُضَار","khuḍār","蔬菜（复数）","名词","f",null,null],
+    ["بَطَاطَا","baṭāṭā","土豆","名词","f",null,null],
+    ["طَمَاطِم","ṭamāṭim","番茄","名词","f",null,null],
+    ["خَيَار","khayyār","黄瓜","名词","m",null,null],
+    ["جَزَر","jazar","胡萝卜","名词","m",null,null],
+    ["بَصَل","baṣal","洋葱","名词","m",null,null],
+    ["ثُوم","thūm","蒜","名词","m",null,null],
+    ["فَاصُولِيَا","fāṣūliyā","豆子","名词","f",null,null],
+    ["عَدَس","ʿadas","扁豆","名词","m",null,null],
+    ["سَلَطَة","salaṭa","沙拉","名词","f",null,null],
+    ["شُورَبَة","shūrba","汤","名词","f",null,null],
+    ["عَسَل","ʿasal","蜂蜜","名词","m",null,null],
+    ["سُكَّر","sukkār","糖","名词","m",null,null],
+    ["مِلْح","milḥ","盐","名词","m",null,null],
+    ["بَهَار","bahār","香料","名词","m",null,null],
+    ["نَعْنَاع","nāʿnāʿ","薄荷","名词","m",null,null],
+    ["حَلِيب","ḥalīb","鲜奶","名词","m",null,null]
+  ]},
+  { id:"drink", name:"饮品", words: [
+    ["مَاء","māʾ","水","名词","m",null,null],
+    ["عَصِير","ʿaṣīr","果汁","名词","m",null,null],
+    ["قَهْوَة","qahwa","咖啡","名词","f",null,null],
+    ["شَاي","shāy","茶","名词","m",null,null],
+    ["لَبَن رَائِب","laban rāʾib","酸奶","名词","m",null,null],
+    ["مِشْرُوب","mashrūb","饮料","名词","m",null,null],
+    ["مَاء غَازِي","māʾ ghāzī","汽水","名词","m",null,null],
+    ["نَبِيد","nabīd","饮品；果酒","名词","m",null,null],
+    ["شَرَاب","sharāb","饮品；酒","名词","m",null,null],
+    ["عَصِير لَيْمُون","ʿaṣīr līmūn","柠檬汁","名词","m",null,null],
+    ["مَاء وَرْد","māʾ ward","玫瑰露","名词","m",null,null],
+    ["شَاي بِلَبَن","shāy bilaban","奶茶","名词","m",null,null],
+    ["قَهْوَة سَادَة","qahwa sāda","黑咖啡","名词","f",null,null]
+  ]},
+  { id:"animal", name:"动物", words: [
+    ["كَلْب","kalb","狗","名词","m",null,null],
+    ["قِطَّة","qiṭṭa","猫","名词","f",null,null],
+    ["حِصَان","ḥiṣān","马","名词","m",null,null],
+    ["بَقَرَة","baqara","母牛","名词","f",null,null],
+    ["بَقَر","baqar","牛（复数）","名词","m",null,null],
+    ["جَمَل","jamal","骆驼","名词","m",null,null],
+    ["أَسَد","asad","狮子","名词","m",null,null],
+    ["نَمِر","namr","老虎","名词","m",null,null],
+    ["فِيل","fīl","象","名词","m",null,null],
+    ["أَرْنَب","arnab","兔子","名词","m",null,null],
+    ["غَنَم","ghanam","羊","名词","f",null,null],
+    ["خَرُوف","kharūf","公羊","名词","m",null,null],
+    ["مَعْز","māʿiz","山羊","名词","m",null,null],
+    ["دَجَاجَة","dajāja","母鸡","名词","f",null,null],
+    ["بَطَّة","baṭṭa","鸭","名词","f",null,null],
+    ["حَمَامَة","ḥamāma","鸽子","名词","f",null,null],
+    ["عُصْفُور","ʿuṣfūr","小鸟","名词","m",null,null],
+    ["نَحْل","naḥl","蜜蜂","名词","f",null,null],
+    ["ذُبَاب","dhubāb","苍蝇","名词","m",null,null],
+    ["عَنْكَبوت","ʿankabūt","蜘蛛","名词","m",null,null],
+    ["ثَعْلَب","thaʿlab","狐狸","名词","m",null,null],
+    ["ذِئْب","dib","狼","名词","m",null,null],
+    ["فَأْر","fāʾr","老鼠","名词","m",null,null],
+    ["حَيَوَان","ḥayawān","动物","名词","m",null,null],
+    ["طَيْر","ṭayr","鸟","名词","m",null,null],
+    ["حَشَرَة","ḥashara","昆虫","名词","f",null,null],
+    ["أَفْعَى","afʿā","蛇","名词","f",null,null],
+    ["سَلْحَفَاة","sulḥafa","龟","名词","f",null,null],
+    ["بُبَّغَاء","babbaghāʾ","鹦鹉","名词","m",null,null],
+    ["قِرْد","qird","猴子","名词","m",null,null],
+    ["حُوت","ḥūt","鲸","名词","m",null,null],
+    ["غَزَال","ghazāl","羚羊","名词","m",null,null]
+  ]},
+  { id:"nature", name:"自然天气", words: [
+    ["شَمْس","shams","太阳","名词","f",null,null],
+    ["قَمَر","qamar","月亮","名词","m",null,null],
+    ["نَجْم","najm","星星","名词","m",null,null],
+    ["سَمَاء","samāʾ","天空","名词","f",null,null],
+    ["نَهْر","nahr","河","名词","m",null,null],
+    ["بَحْر","baḥr","海","名词","m",null,null],
+    ["جَبَل","jabal","山","名词","m",null,null],
+    ["سَهْل","sahl","平原","名词","m",null,null],
+    ["صَحْرَاء","ṣaḥrāʾ","沙漠","名词","f",null,null],
+    ["وَادٍ","wādin","山谷","名词","m",null,null],
+    ["غَابَة","ghāba","森林","名词","f",null,null],
+    ["شَجَرَة","shajara","树","名词","f",null,null],
+    ["وَرَق","waraq","叶子","名词","m",null,null],
+    ["زَهْرَة","zahra","花","名词","f",null,null],
+    ["عُشْب","ʿushb","草","名词","m",null,null],
+    ["جَدْوَل","jadwal","小溪","名词","m",null,null],
+    ["غَيْم","ghaym","云","名词","m",null,null],
+    ["مَطَر","maṭar","雨","名词","m",null,null],
+    ["رِيح","rīḥ","风","名词","f",null,null],
+    ["رَعْد","raʿd","雷","名词","m",null,null],
+    ["بَرْق","barq","闪电","名词","m",null,null],
+    ["ثَلْج","thalj","雪","名词","m",null,null],
+    ["طَقْم","ṭaqs","天气","名词","m",null,null],
+    ["ضَبَاب","ḍabāb","雾","名词","m",null,null],
+    ["رَذَاذ","raḏhād","毛毛雨","名词","m",null,null],
+    ["عَاصِفَة","ʿāṣifa","风暴","名词","f",null,null],
+    ["حَارّ","ḥārr","热的","形容词","m",["حَارَّة","ḥārra","热的（阴）"],null],
+    ["بَارِد","bārid","冷的","形容词","m",["بَارِدَة","bārida","冷的（阴）"],null],
+    ["مُمْطِر","mumṭir","下雨的","形容词","m",["مُمْطِرَة","mumṭira","下雨的（阴）"],null],
+    ["مُشْمِس","mushmis","晴朗的","形容词","m",["مُشْمِسَة","mushmisa","晴朗的（阴）"],null]
+  ]},
+  { id:"clothes", name:"服装", words: [
+    ["قَمِيص","qamīṣ","衬衫","名词","m",null,null],
+    ["فُسْتَان","fustān","连衣裙","名词","m",null,null],
+    ["بِنْطَال","bintāl","裤子","名词","m",null,null],
+    ["جَلَّابِيَة","jallābiya","长袍","名词","f",null,null],
+    ["عِمَامَة","ʿimāma","缠头巾","名词","f",null,null],
+    ["حِجَاب","ḥijāb","头巾","名词","f",null,null],
+    ["عَبَاءة","ʿabāʾa","斗篷","名词","f",null,null],
+    ["صِدْرِيَّة","ṣidriyya","背心","名词","f",null,null],
+    ["جَوَارِب","jawārib","袜子（复数）","名词","f",null,null],
+    ["حِذَاء","ḥidhāʾ","鞋","名词","m",null,null],
+    ["نَعْل","naʿl","凉鞋","名词","m",null,null],
+    ["قُفَّاز","quffāz","手套","名词","m",null,null],
+    ["خَاتَم","khātam","戒指","名词","m",null,null],
+    ["سَاعَة يَد","sāʿa yad","手表","名词","f",null,null],
+    ["نِظَارَة","niẓāra","眼镜","名词","f",null,null],
+    ["رِبَاط","ribāṭ","领带","名词","m",null,null],
+    ["حِزَام","ḥizām","腰带","名词","m",null,null],
+    ["مَلَابِس","malābis","衣服（复数）","名词","f",null,null],
+    ["قُمَاش","qumāsh","布料","名词","m",null,null],
+    ["صُوف","ṣūf","羊毛","名词","m",null,null],
+    ["قَطْن","qaṭn","棉","名词","m",null,null],
+    ["حَرِير","ḥarīr","丝绸","名词","m",null,null],
+    ["لِبَاس","libās","服装","名词","m",null,null],
+    ["كُوفِيَّة","kūfiyya","头巾","名词","f",null,null],
+    ["سِرْوَال","sirwāl","长裤","名词","m",null,null]
+  ]},
+  { id:"color", name:"颜色", words: [
+    ["أَحْمَر","aḥmar","红","形容词","m",["حَمْرَاء","ḥamrāʾ","红（阴）"],null],
+    ["أَسْوَاد","aswad","黑","形容词","m",["سَوْدَاء","sawdāʾ","黑（阴）"],null],
+    ["أَبْيَض","abyad","白","形容词","m",["بَيْضَاء","bayḍāʾ","白（阴）"],null],
+    ["أَخْضَر","akhḍar","绿","形容词","m",["خَضْرَاء","khaḍrāʾ","绿（阴）"],null],
+    ["أَزْرَق","azraq","蓝","形容词","m",["زَرْقَاء","zarqāʾ","蓝（阴）"],null],
+    ["أَصْفَر","aṣfar","黄","形容词","m",["صَفْرَاء","ṣafrāʾ","黄（阴）"],null],
+    ["بُنِّي","bunnī","棕","形容词","m",["بُنِّيَّة","bunniyya","棕（阴）"],null],
+    ["رَمَادِي","ramādī","灰","形容词","m",["رَمَادِيَّة","ramādiyya","灰（阴）"],null],
+    ["وَرْدِي","wardī","粉","形容词","m",["وَرْدِيَّة","wardiyya","粉（阴）"],null],
+    ["بُرْتُقَالِي","burtuqālī","橙","形容词","m",["بُرْتُقَالِيَّة","burtuqāliyya","橙（阴）"],null],
+    ["بَنْفَسَجِي","banafsajī","紫","形容词","m",["بَنْفَسَجِيَّة","banafsajiyya","紫（阴）"],null],
+    ["ذَهَبِي","dhahabī","金","形容词","m",["ذَهَبِيَّة","dhahabiyya","金（阴）"],null],
+    ["فِضِّي","fiḍḍī","银","形容词","m",["فِضِّيَّة","fiḍḍiyya","银（阴）"],null],
+    ["زَيْتُونِي","zaytūnī","橄榄绿","形容词","m",["زَيْتُونِيَّة","zaytūniyya","橄榄绿（阴）"],null]
+  ]},
+  { id:"adj", name:"常用形容词", words: [
+    ["كَبِير","kabīr","大的","形容词","m",["كَبِيرَة","kabīra","大的（阴）"],null],
+    ["صَغِير","ṣaghīr","小的","形容词","m",["صَغِيرَة","ṣaghīra","小的（阴）"],null],
+    ["طَوِيل","ṭawīl","长的；高的","形容词","m",["طَوِيلَة","ṭawīla","长的（阴）"],null],
+    ["قَصِير","qaṣīr","短的；矮的","形容词","m",["قَصِيرَة","qaṣīra","短的（阴）"],null],
+    ["جَدِيد","jadīd","新的","形容词","m",["جَدِيدَة","jadīda","新的（阴）"],null],
+    ["قَدِيم","qadīm","旧的","形容词","m",["قَدِيمَة","qadīma","旧的（阴）"],null],
+    ["جَمِيل","jamīl","美丽的","形容词","m",["جَمِيلَة","jamīla","美丽的（阴）"],null],
+    ["قَبِيح","qabīḥ","丑陋的","形容词","m",["قَبِيحَة","qabīḥa","丑陋的（阴）"],null],
+    ["حَسَن","hasan","好的；漂亮的","形容词","m",["حَسَنَة","hasana","好的（阴）"],null],
+    ["رَدِيء","radīʾ","坏的","形容词","m",["رَدِيءَة","radīʾa","坏的（阴）"],null],
+    ["جَيِّد","jayyid","好的","形容词","m",["جَيِّدَة","jayyida","好的（阴）"],null],
+    ["سَيِّئ","sayyiʾ","差的","形容词","m",["سَيِّئَة","sayyiʾa","差的（阴）"],null],
+    ["سَرِيع","sarīʿ","快的","形容词","m",["سَرِيعَة","sarīʿa","快的（阴）"],null],
+    ["بَطِيء","baṭīʾ","慢的","形容词","m",["بَطِيءَة","baṭīʾa","慢的（阴）"],null],
+    ["قَوِيّ","qawiyy","强壮的","形容词","m",["قَوِيَّة","qawiyya","强壮的（阴）"],null],
+    ["ضَعِيف","ḍaʿīf","弱的","形容词","m",["ضَعِيفَة","ḍaʿīfa","弱的（阴）"],null],
+    ["غَنِيّ","ghaniyy","富有的","形容词","m",["غَنِيَّة","ghaniyya","富有的（阴）"],null],
+    ["فَقِير","faqīr","贫穷的","形容词","m",["فَقِيرَة","faqīra","贫穷的（阴）"],null],
+    ["سَعِيد","saʿīd","快乐的","形容词","m",["سَعِيدَة","saʿīda","快乐的（阴）"],null],
+    ["حَزِين","ḥazīn","悲伤的","形容词","m",["حَزِينَة","ḥazīna","悲伤的（阴）"],null],
+    ["غَاضِب","ghāḍib","生气的","形容词","m",["غَاضِبَة","ghāḍiba","生气的（阴）"],null],
+    ["هَادِئ","hādiʾ","平静的","形容词","m",["هَادِئَة","hādiʾa","平静的（阴）"],null],
+    ["مُتْعِب","muṭʿib","劳累的","形容词","m",["مُتْعِبَة","muṭʿiba","劳累的（阴）"],null],
+    ["نَشِيط","nashīṭ","活跃的","形容词","m",["نَشِيطَة","nashīṭa","活跃的（阴）"],null],
+    ["كَسْلَان","kaslān","懒惰的","形容词","m",["كَسْلَانَى","kaslānā","懒惰的（阴）"],null],
+    ["ذَكِيّ","dhakiyy","聪明的","形容词","m",["ذَكِيَّة","dhakiyya","聪明的（阴）"],null],
+    ["غَبِيّ","ghabiyy","愚笨的","形容词","m",["غَبِيَّة","ghabiyya","愚笨的（阴）"],null],
+    ["أَمِين","amīn","诚实的","形容词","m",["أَمِينَة","amīna","诚实的（阴）"],null],
+    ["كَاذِب","kādhib","说谎的","形容词","m",["كَاذِبَة","kādhiba","说谎的（阴）"],null],
+    ["كَرِيم","karīm","慷慨的","形容词","m",["كَرِيمَة","karīma","慷慨的（阴）"],null],
+    ["بَخِيل","bakhīl","吝啬的","形容词","m",["بَخِيلَة","bakhīla","吝啬的（阴）"],null],
+    ["صَادِق","ṣādiq","真诚的","形容词","m",["صَادِقَة","ṣādiqa","真诚的（阴）"],null],
+    ["مُؤَدَّب","muʾaddab","礼貌的","形容词","m",["مُؤَدَّبَة","muʾaddaba","礼貌的（阴）"],null],
+    ["مَشْهُور","mashhūr","著名的","形容词","m",["مَشْهُورَة","mashhūra","著名的（阴）"],null],
+    ["مُهِمّ","muhimm","重要的","形容词","m",["مُهِمَّة","muhimma","重要的（阴）"],null],
+    ["سَهْل","sahl","容易的","形容词","m",["سَهْلَة","sahla","容易的（阴）"],null],
+    ["صَعْب","ṣaʿb","困难的","形容词","m",["صَعْبَة","ṣaʿba","困难的（阴）"],null],
+    ["قَرِيب","qarīb","近的","形容词","m",["قَرِيبَة","qarība","近的（阴）"],null],
+    ["بَعِيد","baʿīd","远的","形容词","m",["بَعِيدَة","baʿīda","远的（阴）"],null],
+    ["مُفِيد","mufīd","有用的","形容词","m",["مُفِيدَة","mufīda","有用的（阴）"],null],
+    ["نَظِيف","naẓīf","干净的","形容词","m",["نَظِيفَة","naẓīfa","干净的（阴）"],null],
+    ["وَسِخ","wasikh","脏的","形容词","m",["وَسِخَة","wāsikha","脏的（阴）"],null],
+    ["مُظْلِم","muẓlim","黑暗的","形容词","m",["مُظْلِمَة","muẓlima","黑暗的（阴）"],null],
+    ["مُضِيء","muḍīʾ","明亮的","形容词","m",["مُضِيءَة","muḍīʾa","明亮的（阴）"],null],
+    ["مَالِح","māliḥ","咸的","形容词","m",["مَالِحَة","māliḥa","咸的（阴）"],null],
+    ["حُلْو","ḥulw","甜的","形容词","m",["حُلْوَة","ḥulwa","甜的（阴）"],null],
+    ["مُرّ","murr","苦的","形容词","m",["مُرَّة","murra","苦的（阴）"],null],
+    ["دَافِئ","dāfiʾ","温暖的","形容词","m",["دَافِئَة","dāfiʾa","温暖的（阴）"],null],
+    ["رَطْب","raṭb","湿润的","形容词","m",["رَطْبَة","raṭba","湿润的（阴）"],null],
+    ["جَافّ","jāff","干燥的","形容词","m",["جَافَّة","jāffa","干燥的（阴）"],null],
+    ["ثَقِيل","thaqīl","重的","形容词","m",["ثَقِيلَة","thaqīla","重的（阴）"],null],
+    ["خَفِيف","khafīf","轻的","形容词","m",["خَفِيفَة","khafīfa","轻的（阴）"],null],
+    ["مُنَاسِب","munāsib","合适的","形容词","m",["مُنَاسِبَة","munāsiba","合适的（阴）"],null],
+    ["عَالِي","ʿālī","高的","形容词","m",["عَالِيَة","ʿāliya","高的（阴）"],null],
+    ["مُنْخَفِض","munkhafiḍ","低的","形容词","m",["مُنْخَفِضَة","munkhafida","低的（阴）"],null]
+  ]},
+  { id:"verb", name:"常用动词", words: [
+    ["يَأْكُل","yaʾkul","吃（他吃）","动词","m",["تَأْكُل","takul","她吃"],null],
+    ["يَشْرَب","yashrab","喝（他喝）","动词","m",["تَشْرَب","tashrab","她喝"],null],
+    ["يَذْهَب","yadhhab","去（他去）","动词","m",["تَذْهَب","tadhhab","她去"],null],
+    ["يَجِيء","yajīʾ","来（他来）","动词","m",["تَجِيء","tajīʾ","她来"],null],
+    ["يَنَام","yanām","睡觉（他睡）","动词","m",["تَنَام","tanām","她睡"],null],
+    ["يَقُول","yaqūl","说（他说）","动词","m",["تَقُول","taqūl","她说"],null],
+    ["يَسْمَع","yasmaʿ","听（他听）","动词","m",["تَسْمَع","tasmaʿ","她听"],null],
+    ["يَرَى","yarā","看见（他看）","动词","m",["تَرَى","tarā","她看"],null],
+    ["يَفْهَم","yafham","理解（他懂）","动词","m",["تَفْهَم","tafham","她懂"],null],
+    ["يَتَعَلَّم","yataʿallam","学习（他学）","动词","m",["تَتَعَلَّم","tataʿallam","她学"],null],
+    ["يَدْرُس","yadrus","学习；研究","动词","m",["تَدْرُس","tadrus","她学"],null],
+    ["يَكْتُب","yaktub","写（他写）","动词","m",["تَكْتُب","taktub","她写"],null],
+    ["يَقْرَأ","yaqraʾ","读（他读）","动词","m",["تَقْرَأ","taqraʾ","她读"],null],
+    ["يَلْعَب","yalʿab","玩（他玩）","动词","m",["تَلْعَب","talʿab","她玩"],null],
+    ["يَعْمَل","yaʿmal","工作（他做）","动词","m",["تَعْمَل","taʿmal","她做"],null],
+    ["يَسْكُن","yaskun","居住（他住）","动词","m",["تَسْكُن","taskun","她住"],null],
+    ["يَشْرِي","yashrī","买（他买）","动词","m",["تَشْرِي","tashrī","她买"],null],
+    ["يَبِيع","yabīʿ","卖（他卖）","动词","m",["تَبِيع","tabīʿ","她卖"],null],
+    ["يُحِبّ","yuḥibb","爱（他爱）","动词","m",["تُحِبّ","tuḥibb","她爱"],null],
+    ["يَعْرِف","yaʿrif","认识（他认识）","动词","m",["تَعْرِف","taʿrif","她认识"],null],
+    ["يَسْأَل","yasʾal","问（他问）","动词","m",["تَسْأَل","tasʾal","她问"],null],
+    ["يُجِيب","yujīb","回答（他答）","动词","m",["تُجِيب","tujīb","她答"],null],
+    ["يَذْكُر","yadhkur","记得（他记得）","动词","m",["تَذْكُر","tadhkur","她记得"],null],
+    ["يَنْسَى","yansā","忘记（他忘）","动词","m",["تَنْسَى","tansā","她忘"],null],
+    ["يُرِيد","yurīd","想要（他要）","动词","m",["تُرِيد","turīd","她要"],null],
+    ["يَسْتَطِيع","yastaṭīʿ","能够（他能）","动词","m",["تَسْتَطِيع","tastaṭīʿ","她能"],null],
+    ["يَحْتَاج","yaḥtāj","需要（他需）","动词","m",["تَحْتَاج","taḥtāj","她需"],null],
+    ["يَجْلِس","yajlis","坐（他坐）","动词","m",["تَجْلِس","tajlis","她坐"],null],
+    ["يَقِف","yaqif","站（他站）","动词","m",["تَقِف","taqif","她站"],null],
+    ["يَمْشِي","yamshī","走（他走）","动词","m",["تَمْشِي","tamshī","她走"],null],
+    ["يَرْكَب","yarkab","骑；乘","动词","m",["تَرْكَب","tarkab","她乘"],null],
+    ["يَنْزِل","yanzil","下；下车","动词","m",["تَنْزِل","tanzil","她下"],null],
+    ["يَصْعَد","yaṣʿad","上；上车","动词","m",["تَصْعَد","taṣʿad","她上"],null],
+    ["يَفْتَح","yaftaḥ","打开（他开）","动词","m",["تَفْتَح","taftaḥ","她开"],null],
+    ["يُغْلِق","yughliq","关闭（他关）","动词","m",["تُغْلِق","tughliq","她关"],null],
+    ["يَغْسِل","yaghsil","洗（他洗）","动词","m",["تَغْسِل","taghsil","她洗"],null],
+    ["يَلْبَس","yalbas","穿（他穿）","动词","m",["تَلْبَس","talbas","她穿"],null],
+    ["يَطْبُخ","yaṭbukh","做饭（他煮）","动词","m",["تَطْبُخ","taṭbukh","她煮"],null],
+    ["يُعْطِي","yuʿṭī","给（他给）","动词","m",["تُعْطِي","tuʿṭī","她给"],null],
+    ["يَأْخُذ","yaʾkhudh","拿（他拿）","动词","m",["تَأْخُذ","taʾkhudh","她拿"],null],
+    ["يَتْرُك","yatruk","留下；离开","动词","m",["تَتْرُك","tatruk","她留"],null],
+    ["يَصِل","yaṣil","到达（他到）","动词","m",["تَصِل","taṣil","她到"],null],
+    ["يَقْبِل","yaqbil","接受（他受）","动词","m",["تَقْبِل","taqbil","她受"],null],
+    ["يَرْفَض","yarfaḍ","拒绝（他拒）","动词","m",["تَرْفَض","tarfaḍ","她拒"],null],
+    ["يَغْضَب","yagḍab","生气（他怒）","动词","m",["تَغْضَب","tagḍab","她怒"],null],
+    ["يَضْحَك","yaḍḥak","笑（他笑）","动词","m",["تَضْحَك","taḍḥak","她笑"],null],
+    ["يَبْكِي","yabkī","哭（他哭）","动词","m",["تَبْكِي","tabkī","她哭"],null],
+    ["يَسْكُت","yaskut","沉默（他沉默）","动词","m",["تَسْكُت","taskut","她沉默"],null],
+    ["يَتْبَع","yatbaʿ","跟随（他随）","动词","m",["تَتْبَع","tatbaʿ","她随"],null],
+    ["يَدْخُل","yadkhul","进入（他进）","动词","m",["تَدْخُل","tadkhul","她进"],null],
+    ["يَخْرُج","yakhruj","出去（他出）","动词","m",["تَخْرُج","takhruj","她出"],null],
+    ["يَقْطَع","yaqṭaʿ","切；切断","动词","m",["تَقْطَع","taqṭaʿ","她切"],null],
+    ["يَصْنَع","yaṣnaʿ","制造（他造）","动词","m",["تَصْنَع","taṣnaʿ","她造"],null],
+    ["يَسْتَعْمِل","yastaʿmil","使用（他用）","动词","m",["تَسْتَعْمِل","tastaʿmil","她用"],null],
+    ["يَحْفَظ","yaḥfaẓ","背诵；保存","动词","m",["تَحْفَظ","taḥfaẓ","她保存"],null],
+    ["يُنَظِّف","yunaẓẓif","打扫（他扫）","动词","m",["تُنَظِّف","tunaẓẓif","她扫"],null],
+    ["يَسْتَرِيح","yastarīḥ","休息（他休）","动词","m",["تَسْتَرِيح","tastarīḥ","她休"],null],
+    ["يَتَوَقَّف","yatawaqqaf","停止（他停）","动词","m",["تَتَوَقَّف","tatawaqqaf","她停"],null],
+    ["يَشْكُر","yashkur","感谢（他谢）","动词","m",["تَشْكُر","tashkur","她谢"],null],
+    ["يَعِيش","yaʿīsh","生活（他活）","动词","m",["تَعِيش","taʿīsh","她活"],null],
+    ["يَمُوت","yamūt","死亡（他死）","动词","m",["تَمُوت","tamūt","她死"],null]
+  ]},
+  { id:"school", name:"学校学习", words: [
+    ["مَدْرَسَة","madrasa","学校","名词","f",null,null],
+    ["مَكْتَبَة","maktaba","图书馆；书店","名词","f",null,null],
+    ["صَفّ","ṣaff","班级","名词","m",null,null],
+    ["دَرْس","dars","课；功课","名词","m",null,null],
+    ["دَفْتَر","daftar","笔记本","名词","m",null,null],
+    ["لَوْح","lawḥ","黑板","名词","m",null,null],
+    ["مُعَلِّم","muʿallim","男教师","名词","m",["مُعَلِّمَة","muʿallima","女教师"],null],
+    ["عِلْم","ʿilm","知识；科学","名词","m",null,null],
+    ["دِرَاسَة","dirāsa","学习","名词","f",null,null],
+    ["لُغَة","lugha","语言","名词","f",null,null],
+    ["عَرَبِيّ","ʿarabiyy","阿拉伯语","名词","m",null,null],
+    ["إِنْكْلِيزِيّ","inklīziyy","英语","名词","m",null,null],
+    ["حِسَاب","ḥisāb","算术","名词","m",null,null],
+    ["رِيَاضِيَّة","riyāḍiyya","数学","名词","f",null,null],
+    ["تَارِيْخ","tārīkh","历史","名词","m",null,null],
+    ["جُغْرَافِيَا","jughrāfiyā","地理","名词","f",null,null],
+    ["فَنّ","fann","艺术","名词","m",null,null],
+    ["مُحَاضَرَة","muḥāḍara","讲座","名词","f",null,null],
+    ["اِمْتِحَان","imtiḥān","考试","名词","m",null,null],
+    ["وَاجِب","wājib","作业","名词","m",null,null],
+    ["إِجَابَة","ijāba","答案","名词","f",null,null],
+    ["سُؤَال","suʾāl","问题","名词","m",null,null],
+    ["قَاعَة","qāʿa","大厅","名词","f",null,null],
+    ["فَصْل","faṣl","教室","名词","m",null,null],
+    ["زَمِيل","zamīl","男同学","名词","m",["زَمِيلَة","zamīla","女同学"],null],
+    ["شَهَادَة","shahāda","文凭","名词","f",null,null],
+    ["جَامِعَة","jāmiʿa","大学","名词","f",null,null],
+    ["كُلِّيَّة","kulliyya","学院","名词","f",null,null],
+    ["أُسْتَاذ","ustādh","教授","名词","m",["أُسْتَاذَة","ustādha","女教授"],null],
+    ["بَحْث","baḥth","研究","名词","m",null,null],
+    ["قَامُوس","qāmūs","词典","名词","m",null,null],
+    ["نَصّ","naṣṣ","课文","名词","m",null,null]
+  ]},
+  { id:"traffic", name:"交通出行", words: [
+    ["سَيَّارَة","sayyāra","汽车","名词","f",null,null],
+    ["حَافِلَة","ḥāfila","公共汽车","名词","f",null,null],
+    ["قِطَار","qiṭār","火车","名词","m",null,null],
+    ["طَائِرَة","ṭāʾira","飞机","名词","f",null,null],
+    ["مَرْكَب","markab","船","名词","m",null,null],
+    ["طَرِيق","ṭarīq","道路","名词","m",null,null],
+    ["شَارِع","shāriʿ","街道","名词","m",null,null],
+    ["مَحَطَّة","maḥaṭṭa","车站","名词","f",null,null],
+    ["مَطَار","maṭār","机场","名词","m",null,null],
+    ["رَصِيف","raṣīf","站台","名词","m",null,null],
+    ["تَاكْسِي","tāksī","出租车","名词","m",null,null],
+    ["دَرَاجَة","darāja","自行车","名词","f",null,null],
+    ["مَسَافَة","masāfa","距离","名词","f",null,null],
+    ["سُرْعَة","surʿa","速度","名词","f",null,null],
+    ["رِحْلَة","riḥla","旅程","名词","f",null,null],
+    ["حَقِيبَة","ḥaqība","行李箱","名词","f",null,null],
+    ["تَذْكَرَة","tadhkara","车票；门票","名词","f",null,null],
+    ["مَمَر","mamarr","通道","名词","m",null,null],
+    ["رُكُوب","rukūb","乘坐","名词","m",null,null],
+    ["سَفَر","safar","旅行","名词","m",null,null],
+    ["مَكَان","makān","地方","名词","m",null,null],
+    ["قَرْيَة","qarya","村庄","名词","f",null,null],
+    ["حَيّ","ḥayy","街区","名词","m",null,null]
+  ]},
+  { id:"shop", name:"购物金钱", words: [
+    ["سُوق","sūq","市场","名词","m",null,null],
+    ["دُكَّان","dukkān","小店","名词","m",null,null],
+    ["مَحَلّ","maḥall","店铺","名词","m",null,null],
+    ["مِتْجَر","mitjar","商店","名词","m",null,null],
+    ["ثَمَن","thaman","价格","名词","m",null,null],
+    ["سِعْر","siʿr","价钱","名词","m",null,null],
+    ["نُقُود","nuqūd","钱（复数）","名词","f",null,null],
+    ["دِرْهَم","dirham","迪拉姆","名词","m",null,null],
+    ["يُورُو","yūrū","欧元","名词","m",null,null],
+    ["دُولَار","dōlār","美元","名词","m",null,null],
+    ["بَضَاعَة","baḍāʿa","货物","名词","f",null,null],
+    ["زَبُون","zabūn","顾客","名词","m",null,null],
+    ["سِلْعَة","silʿa","商品","名词","f",null,null],
+    ["تَخْفِيض","takhfīḍ","折扣","名词","m",null,null],
+    ["فَاتُورَة","fātūra","账单","名词","f",null,null],
+    ["صُنْدُوق","ṣundūq","收银箱；盒子","名词","m",null,null],
+    ["عَمُولَة","ʿamūla","佣金","名词","f",null,null],
+    ["مَقَاس","maqās","尺码","名词","m",null,null],
+    ["لَوْن","lawn","颜色","名词","m",null,null],
+    ["جُودَة","jūda","质量","名词","f",null,null],
+    ["بَائِع","bāyiʿ","卖主","名词","m",["بَائِعَة","bāyiʿa","卖女主"],null],
+    ["مِيزَان","mīzān","天平；秤","名词","m",null,null]
+  ]},
+  { id:"health", name:"健康医疗", words: [
+    ["صِحَّة","ṣiḥḥa","健康","名词","f",null,null],
+    ["مَرَض","maraḍ","疾病","名词","m",null,null],
+    ["طَبِيب","ṭabīb","男医生","名词","m",["طَبِيبَة","ṭabība","女医生"],null],
+    ["مُسْتَشْفًى","mustashfā","医院","名词","m",null,null],
+    ["صَيْدَلِيَّة","ṣaydaliyya","药店","名词","f",null,null],
+    ["دَوَاء","dawāʾ","药","名词","m",null,null],
+    ["عِلَاج","ʿilāj","治疗","名词","m",null,null],
+    ["أَلَم","alam","疼痛","名词","m",null,null],
+    ["حُمَّى","ḥummā","发烧","名词","f",null,null],
+    ["زُكَام","zukām","感冒","名词","m",null,null],
+    ["سُعَال","suʿāl","咳嗽","名词","m",null,null],
+    ["جُرْح","jurḥ","伤口","名词","m",null,null],
+    ["كَسْر","kasr","骨折","名词","m",null,null],
+    ["حَسَاسِيَّة","ḥassāsiyya","过敏","名词","f",null,null],
+    ["حَقْنَة","ḥaqna","针剂；注射","名词","f",null,null],
+    ["فَحْص","faḥṣ","检查","名词","m",null,null],
+    ["تَشْخِيص","tashkhīṣ","诊断","名词","m",null,null],
+    ["وِقَايَة","wiqāya","预防","名词","f",null,null],
+    ["نَظَافَة","naẓāfa","卫生","名词","f",null,null],
+    ["رَاحَة","rāḥa","休息；舒适","名词","f",null,null],
+    ["تَعَب","taʿab","疲劳","名词","m",null,null],
+    ["دَوَار","dawār","头晕","名词","m",null,null],
+    ["غَثَيَان","ghathyān","恶心","名词","m",null,null],
+    ["طَاقَة","ṭāqa","精力","名词","f",null,null],
+    ["نَشَاط","nashāṭ","活力","名词","m",null,null]
+  ]},
+  { id:"emotion", name:"情感性格", words: [
+    ["حُبّ","ḥubb","爱","名词","m",null,null],
+    ["كَرَاهِيَة","karāhiya","恨；厌恶","名词","f",null,null],
+    ["فَرَح","faraḥ","快乐","名词","m",null,null],
+    ["حُزْن","ḥuzn","悲伤","名词","m",null,null],
+    ["أَمَل","amal","希望","名词","m",null,null],
+    ["يَأْس","yaʾs","绝望","名词","m",null,null],
+    ["خَوْف","khawf","害怕","名词","m",null,null],
+    ["شَجَاعَة","shajāʿa","勇敢","名词","f",null,null],
+    ["خَجَل","khajal","害羞","名词","m",null,null],
+    ["غَيْرَة","ghayra","嫉妒","名词","f",null,null],
+    ["رِضَا","riḍā","满意","名词","m",null,null],
+    ["غَضَب","ghaḍab","愤怒","名词","m",null,null],
+    ["شَكّ","shakk","怀疑","名词","m",null,null],
+    ["ثِقَة","thiqa","信任","名词","f",null,null],
+    ["وَحْشَة","wahsha","孤独","名词","f",null,null],
+    ["سُرُور","surūr","喜悦","名词","m",null,null],
+    ["عَاطِفَة","ʿāṭifa","情感","名词","f",null,null],
+    ["مِزَاج","mizāj","心情","名词","m",null,null],
+    ["رَغْبَة","raghba","愿望","名词","f",null,null],
+    ["صَبْر","ṣabr","忍耐","名词","m",null,null],
+    ["أَدَب","adab","礼貌","名词","m",null,null],
+    ["أَخْلَاق","akhlāq","品德","名词","f",null,null],
+    ["صِدْق","ṣidq","诚实","名词","m",null,null],
+    ["كَذِب","kadhib","谎言","名词","m",null,null],
+    ["عَدْل","ʿadl","公正","名词","m",null,null],
+    ["ظُلْم","ẓulm","不公","名词","m",null,null],
+    ["حُرِّيَّة","ḥurriyya","自由","名词","f",null,null],
+    ["مَسْؤُولِيَّة","masʾūliyya","责任","名词","f",null,null],
+    ["إِرَادَة","irāda","意志","名词","f",null,null],
+    ["هُدُوء","hudūʾ","平静","名词","m",null,null]
+  ]},
+  { id:"place", name:"方位地点", words: [
+    ["أَمَام","amāma","在……前面","名词","m",null,null],
+    ["وَرَاء","warāʾ","在……后面","名词","m",null,null],
+    ["فَوْق","fawqa","在……上面","名词","m",null,null],
+    ["تَحْت","taḥta","在……下面","名词","m",null,null],
+    ["يَمِين","yamīn","右边","名词","m",null,null],
+    ["يَسَار","yasār","左边","名词","m",null,null],
+    ["شَمَال","shamāl","北方","名词","m",null,null],
+    ["جَنُوب","janūb","南方","名词","m",null,null],
+    ["شَرْق","sharq","东方","名词","m",null,null],
+    ["غَرْب","gharb","西方","名词","m",null,null],
+    ["دَاخِل","dākhil","内部","名词","m",null,null],
+    ["خَارِج","khārij","外部","名词","m",null,null],
+    ["بَيْن","bayna","在……之间","名词","m",null,null],
+    ["عِنْد","ʿinda","在……处","名词","m",null,null],
+    ["وَسَط","wasaṭ","中间","名词","m",null,null],
+    ["جَانِب","jānib","旁边","名词","m",null,null],
+    ["رُكْن","rukn","角落","名词","m",null,null],
+    ["خَلْف","khalf","后面","名词","m",null,null],
+    ["قُدَّام","quddām","前方","名词","m",null,null],
+    ["تِلْقَاء","tilqāʾ","对面","名词","m",null,null],
+    ["نَاحِيَة","nāḥiya","方向；方面","名词","f",null,null],
+    ["طَرَف","ṭarf","边缘","名词","m",null,null],
+    ["مَوْضِع","mawḍiʿ","位置","名词","m",null,null],
+    ["دَاخِلًا","dākhilan","在里面","副词","m",null,null],
+    ["خَارِجًا","khārijan","在外面","副词","m",null,null]
+  ]},
+  { id:"job", name:"职业", words: [
+    ["مُمَرِّض","mumarriḍ","男护士","名词","m",["مُمَرِّضَة","mumarriḍa","女护士"],null],
+    ["مُهَنْدِس","muhandis","男工程师","名词","m",["مُهَنْدِسَة","muhandisa","女工程师"],null],
+    ["سَائِق","sāʾiq","男司机","名词","m",["سَائِقَة","sāʾiqa","女司机"],null],
+    ["خَبَّاز","khabbāz","面包师","名词","m",null,null],
+    ["حَلاَّق","ḥallāq","理发师","名词","m",null,null],
+    ["طَاهِي","ṭāhī","厨师","名词","m",null,null],
+    ["خَيَّاط","khayyāṭ","裁缝","名词","m",null,null],
+    ["نَجَّار","najjār","木匠","名词","m",null,null],
+    ["حَدَّاد","ḥaddād","铁匠","名词","m",null,null],
+    ["فَلَّاح","fallāḥ","农民","名词","m",null,null],
+    ["صَيَّاد","ṣayyād","渔夫；猎人","名词","m",null,null],
+    ["جُنْدِي","jundī","士兵","名词","m",null,null],
+    ["شُرْطِي","shurṭī","警察","名词","m",null,null],
+    ["مُحَامٍ","muḥām","律师","名词","m",null,null],
+    ["كَاتِب","kātib","作家；职员","名词","m",null,null],
+    ["صَحَفِي","ṣaḥafī","记者","名词","m",null,null],
+    ["مُذِيع","mudhīʿ","播音员","名词","m",null,null],
+    ["فَنَّان","fannān","艺术家；演员","名词","m",null,null],
+    ["مُوسِيقِي","mūsiqī","音乐家","名词","m",null,null],
+    ["رَاقِص","rāqiṣ","舞者","名词","m",null,null],
+    ["مُدِير","mudīr","经理","名词","m",null,null],
+    ["مُحَاسِب","muḥāsib","会计","名词","m",null,null],
+    ["تَاجِر","tājir","商人","名词","m",null,null],
+    ["صَانِع","ṣāniʿ","工匠","名词","m",null,null],
+    ["عَامِل","ʿāmil","工人","名词","m",null,null],
+    ["خَادِم","khādim","佣人","名词","m",null,null],
+    ["بَوَّاب","bawwāb","门卫","名词","m",null,null],
+    ["حَرَس","ḥaras","警卫","名词","m",null,null],
+    ["عَالِم","ʿālim","学者","名词","m",null,null],
+    ["إِمَام","imām","伊玛目","名词","m",null,null]
+  ]},
+  { id:"travel", name:"旅行酒店", words: [
+    ["فُنْدُق","funduq","酒店","名词","m",null,null],
+    ["جَوَاز السَّفَر","jawāz al-safar","护照","名词","m",null,null],
+    ["أَمَان","amān","安全","名词","m",null,null],
+    ["نُزُل","nuzul","旅舍","名词","m",null,null],
+    ["اِسْتِقْبَال","istiqbāl","接待","名词","m",null,null],
+    ["حَجْز","ḥajz","预订","名词","m",null,null],
+    ["إِفْطَار","ifṭār","早餐","名词","m",null,null],
+    ["خِدْمَة","khidma","服务","名词","f",null,null],
+    ["مَطْعَم","maṭʿam","餐厅","名词","m",null,null],
+    ["مِصْعَد","miṣʿad","电梯","名词","m",null,null],
+    ["بَلَد","balad","国家；城镇","名词","m",null,null],
+    ["وِلَايَة","wilāya","省份","名词","f",null,null],
+    ["حُدُود","ḥudūd","边界","名词","f",null,null],
+    ["جَوّ","jaww","天气；空气","名词","m",null,null],
+    ["خَرِيطَة","kharīṭa","地图","名词","f",null,null],
+    ["دَلِيل","dalīl","指南","名词","m",null,null],
+    ["غُرْفَة","ghurfa","客房","名词","f",null,null],
+    ["غَسِيل","ghasīl","洗衣","名词","m",null,null],
+    ["مِنَاسَبَة","munāsaba","场合","名词","f",null,null],
+    ["وَصْل","waṣl","到达；衔接","名词","m",null,null]
+  ]},
+  { id:"tech", name:"通讯科技", words: [
+    ["هَاتِف مَحْمُول","hātif maḥmūl","手机","名词","m",null,null],
+    ["رَقْم","raqm","号码","名词","m",null,null],
+    ["رَسَالَة","risāla","消息","名词","f",null,null],
+    ["بَرِيد","barīd","邮件；邮政","名词","m",null,null],
+    ["بَرِيد إِلِكْتِرُونِي","barīd iliktrūnī","电子邮件","名词","m",null,null],
+    ["شَاشَة","shāsha","屏幕","名词","f",null,null],
+    ["حَاسُوب","ḥāsūb","电脑","名词","m",null,null],
+    ["تَابِلِت","tābilt","平板","名词","f",null,null],
+    ["سَمَّاعَة","sammāʿa","耳机","名词","f",null,null],
+    ["شَبَكَة","shabaka","网络","名词","f",null,null],
+    ["إِنْتِرْنِيت","internet","互联网","名词","m",null,null],
+    ["كَابِل","kābil","数据线","名词","m",null,null],
+    ["شَحْن","shahn","充电","名词","m",null,null],
+    ["بَطَّارِيَّة","baṭṭāriyya","电池","名词","f",null,null],
+    ["مِيكْرُوفُون","mīkrūfūn","麦克风","名词","m",null,null],
+    ["كَامِيرَا","kāmirā","相机","名词","f",null,null],
+    ["رَادِيُو","rādyū","收音机","名词","m",null,null],
+    ["مُحَوِّل","muḥawwil","充电器","名词","m",null,null],
+    ["كَلِمَة سِرّ","kalimat sirr","密码","名词","f",null,null],
+    ["مَوْقِع","mawqiʿ","网站","名词","m",null,null]
+  ]},
+  { id:"society", name:"社会生活", words: [
+    ["دَوْلَة","dawla","国家","名词","f",null,null],
+    ["قَوْم","qawm","民族","名词","m",null,null],
+    ["شَعْب","shaʿb","人民","名词","m",null,null],
+    ["ثَقَافَة","thaqāfa","文化","名词","f",null,null],
+    ["عَادَة","ʿāda","习俗","名词","f",null,null],
+    ["تَقْلِيد","taqlīd","传统","名词","m",null,null],
+    ["دِين","dīn","宗教","名词","m",null,null],
+    ["إِيمَان","īmān","信仰","名词","m",null,null],
+    ["عِبَادَة","ʿibāda","礼拜","名词","f",null,null],
+    ["مَسْجِد","masjid","清真寺","名词","m",null,null],
+    ["كَنِيسَة","kanīsa","教堂","名词","f",null,null],
+    ["زَوَاج","zawāj","婚姻","名词","m",null,null],
+    ["مُجْتَمَع","mujtamaʿ","社会","名词","m",null,null],
+    ["حَقّ","haqq","权利","名词","m",null,null],
+    ["قَانُون","qānūn","法律","名词","m",null,null],
+    ["حُكُومَة","ḥukūma","政府","名词","f",null,null],
+    ["رَئِيس","raʾīs","首领；总统","名词","m",null,null],
+    ["مَلِك","malik","国王","名词","m",["مَلِكَة","malika","女王"],null],
+    ["جَمَاعَة","jamāʿa","团体","名词","f",null,null],
+    ["نَادٍ","nādin","俱乐部","名词","m",null,null],
+    ["سِينَمَا","sīnimā","电影院","名词","f",null,null],
+    ["مَسْرَح","masraḥ","剧院","名词","m",null,null],
+    ["حَفْل","ḥafl","聚会","名词","m",null,null],
+    ["زِيَارَة","ziyāra","拜访","名词","f",null,null],
+    ["صَدَاقَة","ṣadāqa","友谊","名词","f",null,null]
+  ]},
+  { id:"goods", name:"日常用品", words: [
+    ["مِظَلَّة","miẓalla","雨伞","名词","f",null,null],
+    ["مُحْفَظَة","muḥfaẓa","钱包","名词","f",null,null],
+    ["نَقْد","naqd","现金","名词","m",null,null],
+    ["مِنْدِيل","mindīl","手帕；纸巾","名词","m",null,null],
+    ["مِشْط","mishṭ","梳子","名词","m",null,null],
+    ["صَابُون","ṣābūn","肥皂","名词","m",null,null],
+    ["مِعْجُون أَسْنَان","miʿjūn asnān","牙膏","名词","m",null,null],
+    ["مِبْرَاة","mibrāh","卷笔刀","名词","f",null,null],
+    ["دَبَّاسَة","dabbāsa","订书机","名词","f",null,null],
+    ["مِقَصّ","miqaṣṣ","剪刀","名词","m",null,null],
+    ["غِرَاء","girāʾ","胶水","名词","m",null,null],
+    ["شَمْعَة","shammaʿa","蜡烛","名词","f",null,null],
+    ["سَاعَة مُنَبِّهَة","sāʿa munabbaha","闹钟","名词","f",null,null],
+    ["بُطَانِيَة","buṭāniyya","毯子","名词","f",null,null],
+    ["وِسَادَة","wisāda","枕头","名词","f",null,null],
+    ["مِلَاءَة","milāʾa","床单","名词","f",null,null],
+    ["سَلَّة","salla","篮子","名词","f",null,null],
+    ["حَقِيبَة","ḥaqība","包；手提箱","名词","f",null,null],
+    ["زُجَاجَة","zujāja","瓶子","名词","f",null,null],
+    ["قَارُورَة","qārūra","瓶子","名词","f",null,null]
+  ]},
+  { id:"func", name:"代词与常用词", words: [
+    ["أَنَا","anā","我","代词","m",null,null],
+    ["أَنْتَ","anta","你（阳）","代词","m",null,null],
+    ["أَنْتِ","anti","你（阴）","代词","f",null,null],
+    ["هُوَ","huwa","他","代词","m",null,null],
+    ["هِيَ","hiya","她","代词","f",null,null],
+    ["نَحْنُ","naḥnu","我们","代词","m",null,null],
+    ["أَنْتُم","antum","你们","代词","m",null,null],
+    ["هُمْ","hum","他们","代词","m",null,null],
+    ["هُنَّ","hunna","她们","代词","f",null,null],
+    ["هَذَا","hādhā","这（阳）","代词","m",null,null],
+    ["هَذِهِ","hādhihi","这（阴）","代词","f",null,null],
+    ["ذَاكَ","dhāka","那（阳）","代词","m",null,null],
+    ["هُنَا","hunā","这里","副词","m",null,null],
+    ["هُنَاكَ","hunāka","那里","副词","m",null,null],
+    ["كَيْفَ","kayfa","怎样","疑问词","m",null,null],
+    ["مَاذَا","mādhā","什么","疑问词","m",null,null],
+    ["مَنْ","man","谁","疑问词","m",null,null],
+    ["لِمَاذَا","limādhā","为什么","疑问词","m",null,null],
+    ["أَيْنَ","ayna","哪里","疑问词","m",null,null],
+    ["مَتَى","matā","何时","疑问词","m",null,null],
+    ["كَمْ","kam","多少","疑问词","m",null,null],
+    ["كُلّ","kull","每个","代词","m",null,null],
+    ["بَعْض","baʿḍ","一些","代词","m",null,null],
+    ["كَثِير","kathīr","多的","形容词","m",["كَثِيرَة","kathīra","多的（阴）"],null],
+    ["قَلِيل","qalīl","少的","形容词","m",["قَلِيلَة","qalīla","少的（阴）"],null],
+    ["دَائِمًا","dāʾiman","总是","副词","m",null,null],
+    ["أَبَدًا","abadan","从不","副词","m",null,null],
+    ["أَحْيَانًا","aḥyānan","有时","副词","m",null,null],
+    ["فَقَط","faqaṭ","只；仅仅","副词","m",null,null],
+    ["أَيْضًا","ayḍan","也","副词","m",null,null],
+    ["مَعًا","maʿan","一起","副词","m",null,null],
+    ["جِدًّا","jiddan","很；非常","副词","m",null,null],
+    ["تَقْرِيبًا","taqrīban","大约","副词","m",null,null],
+    ["نَعَم","naʿam","是；对","应答词","m",null,null],
+    ["لَا","lā","不；没有","应答词","m",null,null],
+    ["لَيْسَ","laysa","不是","动词","m",null,null],
+    ["ثُمَّ","thumma","然后","连词","m",null,null],
+    ["أَوْ","aw","或者","连词","m",null,null],
+    ["لَكِنَّ","lākinna","但是","连词","m",null,null],
+    ["لِأَنَّ","liʾanna","因为","连词","m",null,null],
+    ["حَتَّى","ḥattā","直到","连词","m",null,null]
+  ]},
+  { id:"fruit", name:"水果", words: [
+    ["تُفَّاح","tuffāḥ","苹果","名词","m",null,null],
+    ["بُرْتُقَال","burtuqāl","橙子","名词","m",null,null],
+    ["مَوْز","mawz","香蕉","名词","m",null,null],
+    ["عِنَب","ʿinab","葡萄","名词","m",null,null],
+    ["لَيْمُون","līmūn","柠檬","名词","m",null,null],
+    ["مَانْجَا","mānjā","芒果","名词","f",null,null],
+    ["تَمْر","tamr","椰枣","名词","m",null,null],
+    ["خَوْخ","khawkh","桃","名词","m",null,null],
+    ["مَشْمَش","mashmash","杏","名词","m",null,null],
+    ["بَاذِنْجَان","bādinjān","茄子（果实）","名词","m",null,null],
+    ["رُمَّان","rummān","石榴","名词","m",null,null],
+    ["تِين","tīn","无花果","名词","m",null,null],
+    ["زَيْتُون","zaytūn","橄榄","名词","m",null,null],
+    ["أَنَانَاس","anānās","菠萝","名词","m",null,null],
+    ["أَفُوكَادُو","afūkādū","牛油果","名词","m",null,null],
+    ["بَطِّيخ","baṭṭīkh","西瓜","名词","m",null,null],
+    ["قَشْدَة","qashda","奶油","名词","f",null,null]
+  ]},
+  { id:"veggie", name:"蔬菜", words: [
+    ["بَطَاطَا","baṭāṭā","土豆","名词","f",null,null],
+    ["طَمَاطِم","ṭamāṭim","番茄","名词","f",null,null],
+    ["خَيَار","khayyār","黄瓜","名词","m",null,null],
+    ["جَزَر","jazar","胡萝卜","名词","m",null,null],
+    ["بَصَل","baṣal","洋葱","名词","m",null,null],
+    ["ثُوم","thūm","蒜","名词","m",null,null],
+    ["فَاصُولِيَا","fāṣūliyā","豆子","名词","f",null,null],
+    ["عَدَس","ʿadas","扁豆","名词","m",null,null],
+    ["بَاذِنْجَان","bādinjān","茄子","名词","m",null,null],
+    ["كَرْنَب","karnab","卷心菜","名词","m",null,null],
+    ["خُسّ","khuss","生菜","名词","m",null,null],
+    ["فَلْفُل","fulful","辣椒；甜椒","名词","m",null,null],
+    ["كُوسَا","kūsā","西葫芦","名词","f",null,null],
+    ["بَامِيَا","bāmiyā","秋葵","名词","f",null,null],
+    ["لُوبِيَا","lūbiyā","菜豆","名词","f",null,null],
+    ["بَقْدُونِس","baqdūnis","欧芹","名词","m",null,null],
+    ["كُرَاث","kurāth","韭葱","名词","m",null,null],
+    ["زَعْتَر","zaʿtar","百里香","名词","f",null,null]
+  ]},
+  { id:"animal2", name:"动物补充", words: [
+    ["حِصَان","ḥiṣān","马","名词","m",null,null],
+    ["حِمَار","ḥimār","驴","名词","m",null,null],
+    ["بَغْل","baghl","骡","名词","m",null,null],
+    ["غَنَم","ghanam","绵羊","名词","f",null,null],
+    ["مَاعِز","māʿiz","山羊","名词","m",null,null],
+    ["ظَبْي","ẓaby","羚羊","名词","m",null,null],
+    ["فَهْد","fahd","猎豹","名词","m",null,null],
+    ["دَبَّة","dabba","熊","名词","f",null,null],
+    ["حَصَان وَحْشِي","ḥiṣān waḥshī","斑马","名词","m",null,null],
+    ["كُنْعُود","kunʿūd","猴子（口语）","名词","m",null,null],
+    ["سَلْحَفَاة بَحْرِيَّة","sulḥafa baḥriyya","海龟","名词","f",null,null],
+    ["قُرَادَة","qurāda","青蛙（方言）","名词","f",null,null],
+    ["ضِفْدَع","ḍifdaʿ","青蛙","名词","m",null,null],
+    ["سَلْحَفَاة","sulḥufa","陆龟","名词","f",null,null],
+    ["نَمِل","naml","蚂蚁","名词","m",null,null],
+    ["بَعُوضَة","baʿūḍa","蚊子","名词","f",null,null],
+    ["عُثَّة","ʿuththa","飞蛾","名词","f",null,null],
+    ["دُودَة","dūda","毛毛虫","名词","f",null,null]
+  ]},
+  { id:"nature2", name:"自然景观", words: [
+    ["وَادٍ","wādin","山谷","名词","m",null,null],
+    ["شَلَّال","shallāl","瀑布","名词","m",null,null],
+    ["بَرْكَة","barka","池塘","名词","f",null,null],
+    ["عَيْن مَاء","ʿayn māʾ","泉水","名词","f",null,null],
+    ["هَضْبَة","haḍba","高原","名词","f",null,null],
+    ["كَثِيب","kathīb","沙丘","名词","m",null,null],
+    ["غَابَة","ghāba","森林","名词","f",null,null],
+    ["أَحْرَاج","aḥrāj","树林（复数）","名词","m",null,null],
+    ["نَخِيل","nakhīl","椰枣林","名词","m",null,null],
+    ["وَرْد","ward","玫瑰","名词","m",null,null],
+    ["يَاسَمِين","yāsamīn","茉莉","名词","m",null,null],
+    ["لَبْلَاب","lablāb","常春藤","名词","m",null,null],
+    ["غُصْن","ghuṣn","树枝","名词","m",null,null],
+    ["جِذْع","jidhʿ","树干","名词","m",null,null],
+    ["جَذْر","jadhr","树根","名词","m",null,null],
+    ["حَبَّة","ḥabba","种子；颗粒","名词","f",null,null],
+    ["رَمْل","raml","沙子","名词","m",null,null],
+    ["حَجَر","ḥajar","石头","名词","m",null,null],
+    ["تُرَاب","turāb","尘土","名词","m",null,null],
+    ["مِلْح بَحْرِي","milḥ baḥrī","海盐","名词","m",null,null]
+  ]},
+  { id:"furniture", name:"家具家电", words: [
+    ["سَرِير","sarīr","床","名词","m",null,null],
+    ["فِرَاش","firāsh","床垫；铺盖","名词","m",null,null],
+    ["أَرِيكَة","arīka","沙发","名词","f",null,null],
+    ["مَقْعَد","maqʿad","座位","名词","m",null,null],
+    ["طَاوِلَة مَكْتَب","ṭāwilat maktab","书桌","名词","f",null,null],
+    ["خِزَانَة مَلَابِس","khizānat malābis","衣柜","名词","f",null,null],
+    ["رَفّ","raff","架子","名词","m",null,null],
+    ["دُولَاب","dawlāb","橱柜","名词","m",null,null],
+    ["مِرْآة","mirʾāh","镜子","名词","f",null,null],
+    ["سَجَّادَة","sajjāda","地毯","名词","f",null,null],
+    ["بَسَاط","basāṭ","地席","名词","m",null,null],
+    ["ثَلَّاجَة","thallāja","冰箱","名词","f",null,null],
+    ["فَرْن غَسَّالَة","furn ghassāla","洗衣机（口语）","名词","f",null,null],
+    ["مِكْوَاة","mikwāh","熨斗","名词","f",null,null],
+    ["مَنْشَفَة أَرْضِيَّة","minshafa arḍiyya","地巾","名词","f",null,null],
+    ["حَوْض","ḥawḍ","水槽","名词","m",null,null],
+    ["حَنَفِيَّة","ḥanafiyya","水龙头","名词","f",null,null],
+    ["سَلَّة مُعَلَّقَة","salla muʿallaqa","挂架","名词","f",null,null],
+    ["مِصْبَاح سَقْف","miṣbāḥ saqf","吊灯","名词","m",null,null],
+    ["مَنَارَة","manāra","台灯；灯柱","名词","f",null,null]
+  ]},
+  { id:"verb2", name:"动词补充", words: [
+    ["يَسْتَغْفِر","yastaghfir","请求宽恕","动词","m",["تَسْتَغْفِر","tastaghfir","她请求宽恕"],null],
+    ["يَتَذَكَّر","yatazakkara","回忆","动词","m",["تَتَذَكَّر","tatazakkara","她回忆"],null],
+    ["يَجْرِي","yajrī","流动；跑","动词","m",["تَجْرِي","tajrī","她流动"],null],
+    ["يَطِير","yaṭīr","飞","动词","m",["تَطِير","taṭīr","她飞"],null],
+    ["يَسْقُط","yasquṭ","落下","动词","m",["تَسْقُط","tasquṭ","她落下"],null],
+    ["يَظْهَر","yaẓhar","出现","动词","m",["تَظْهَر","taẓhar","她出现"],null],
+    ["يَخْفَى","yakhfā","隐藏","动词","m",["تَخْفَى","takhfā","她隐藏"],null],
+    ["يَثِقُ","yathiqu","信任","动词","m",["تَثِقُ","tathiqu","她信任"],null],
+    ["يَطْمَئِنّ","yaṭmaʾinn","安心","动词","m",["تَطْمَئِنّ","taṭmaʾinn","她安心"],null],
+    ["يَتَأَخَّر","yataʾakhkhar","迟到","动词","m",["تَتَأَخَّر","tataʾakhkhar","她迟到"],null],
+    ["يُسَرِع","yusriʿ","加快","动词","m",["تُسَرِع","tusriʿ","她加快"],null],
+    ["يَتَجَوَّل","yatajawwal","闲逛","动词","m",["تَتَجَوَّل","tatajawwal","她闲逛"],null],
+    ["يَرْسُم","yarsum","绘画","动词","m",["تَرْسُم","tarsum","她画"],null],
+    ["يَحْلُق","yaḥluq","剃；刮","动词","m",["تَحْلُق","taḥluq","她剃"],null],
+    ["يُدَاوِي","yudāwī","医治","动词","m",["تُدَاوِي","tudāwī","她医治"],null],
+    ["يَجْرَح","yajraḥ","使受伤","动词","m",["تَجْرَح","tajraḥ","她受伤"],null],
+    ["يُرَتِّب","yurattib","整理","动词","m",["تُرَتِّب","turattib","她整理"],null],
+    ["يُدْخِر","yudkhir","储蓄","动词","m",["تُدْخِر","tudkhir","她储蓄"],null],
+    ["يَنْفِق","yanfiq","花费","动词","m",["تَنْفِق","tanfiq","她花费"],null],
+    ["يَكْسِب","yaksib","赚得","动词","m",["تَكْسِب","taksib","她赚得"],null],
+    ["يَخْسَر","yakhser","亏损","动词","m",["تَخْسَر","takhser","她亏损"],null],
+    ["يُسَلِّم","yusallim","交付；问候","动词","m",["تُسَلِّم","tusallim","她交付"],null],
+    ["يَتَّصِل","yataṣil","联系；打电话","动词","m",["تَتَّصِل","tataṣil","她联系"],null],
+    ["يُحَافِظ","yuḥāfiẓ","保持","动词","m",["تُحَافِظ","tuḥāfiẓ","她保持"],null],
+    ["يَجْتَمِع","yajtamiʿ","集合","动词","m",["تَجْتَمِع","tajtamiʿ","她集合"],null],
+    ["يَسْتَلِم","yastalim","领取","动词","m",["تَسْتَلِم","tastalim","她领取"],null]
+  ]},
+  { id:"adj2", name:"形容词补充", words: [
+    ["رَخِيص","rakhīṣ","便宜的","形容词","m",["رَخِيصَة","rakhīṣa","便宜的（阴）"],null],
+    ["غَالٍ","ghālin","昂贵的","形容词","m",["غَالِيَة","ghāliya","昂贵的（阴）"],null],
+    ["مُمْتَاز","mumtāz","优秀的","形容词","m",["مُمْتَازَة","mumtāza","优秀的（阴）"],null],
+    ["رَائِع","rāʾiʿ","极好的","形容词","m",["رَائِعَة","rāʾiʿa","极好的（阴）"],null],
+    ["مَوْثُوق","mawthūq","可靠的","形容词","m",["مَوْثُوقَة","mawthūqa","可靠的（阴）"],null],
+    ["مَجَانِي","majānī","免费的","形容词","m",["مَجَانِيَّة","majāniyya","免费的（阴）"],null],
+    ["عَامّ","ʿāmm","公共的","形容词","m",["عَامَّة","ʿāmma","公共的（阴）"],null],
+    ["خَاصّ","khāṣṣ","私人的","形容词","m",["خَاصَّة","khāṣṣa","私人的（阴）"],null],
+    ["مُشْتَرَك","mushtarak","共同的","形容词","m",["مُشْتَرَكَة","mushtaraka","共同的（阴）"],null],
+    ["فَارِغ","fārig","空的","形容词","m",["فَارِغَة","fārigha","空的（阴）"],null],
+    ["مَلْآن","malʾān","满的","形容词","m",["مَلْآنَى","malʾānā","满的（阴）"],null],
+    ["مُغْلَق","mughlaq","关闭的","形容词","m",["مُغْلَقَة","mughlaqa","关闭的（阴）"],null],
+    ["مَفْتُوح","maftūḥ","打开的","形容词","m",["مَفْتُوحَة","maftūḥa","打开的（阴）"],null],
+    ["حَيّ","ḥayy","活的","形容词","m",["حَيَّة","ḥayya","活的（阴）"],null],
+    ["مَيْت","mayyit","死的","形容词","m",["مَيْتَة","mayyita","死的（阴）"],null],
+    ["عَارٍ","ʿārin","裸露的","形容词","m",["عَارِيَة","ʿāriya","裸露的（阴）"],null],
+    ["جَاهِل","jāhil","无知的","形容词","m",["جَاهِلَة","jāhila","无知的（阴）"],null],
+    ["وَدُود","wadūd","友善的","形容词","m",["وَدُودَة","wadūda","友善的（阴）"],null],
+    ["عَصِيّ","ʿaṣiyy","顽固的","形容词","m",["عَصِيَّة","ʿaṣiyya","顽固的（阴）"],null],
+    ["مَأْكُول","mākūl","可食用的","形容词","m",["مَأْكُولَة","mākūla","可食用的（阴）"],null]
+  ]},
+  { id:"study2", name:"学校办公", words: [
+    ["قَلَم رَصَاص","qalam raṣṣāṣ","铅笔","名词","m",null,null],
+    ["مِسْطَرَة","misṭara","尺子","名词","f",null,null],
+    ["مِمْحَاة","mimḥāh","橡皮","名词","f",null,null],
+    ["كُرَّاس","kurrās","练习本","名词","m",null,null],
+    ["حَقِيبَة مَدْرَسِيَّة","ḥaqība madrasiyya","书包","名词","f",null,null],
+    ["تَوْقِيع","tawqīʿ","签名","名词","m",null,null],
+    ["خَطّ","khaṭṭ","字迹","名词","m",null,null],
+    ["إِمْلَاء","imlāʾ","听写","名词","m",null,null],
+    ["نَحْو","naḥw","语法","名词","m",null,null],
+    ["بَلَاغَة","balāgha","修辞","名词","f",null,null],
+    ["مُفْرَدَات","mufradāt","词汇表","名词","f",null,null],
+    ["جُمْلَة","jumla","句子","名词","f",null,null],
+    ["كَلِمَة","kalima","单词","名词","f",null,null],
+    ["مَوْضُوع","mawḍūʿ","主题","名词","m",null,null],
+    ["فِكْرَة","fikra","想法","名词","f",null,null],
+    ["مُلَخَّص","mulakhkhaṣ","摘要","名词","m",null,null],
+    ["زَمِيل عَمَل","zamīl ʿamal","同事","名词","m",null,null],
+    ["مَكْتَب","maktab","办公室","名词","m",null,null],
+    ["وَرَق","waraq","纸张","名词","m",null,null],
+    ["ظَرْف","ẓarf","信封","名词","m",null,null]
+  ]},
+  { id:"society2", name:"人际情感", words: [
+    ["صَدِيق","ṣadīq","朋友","名词","m",["صَدِيقَة","ṣadīqa","女朋友"],null],
+    ["رَفِيق","rafīq","同伴","名词","m",["رَفِيقَة","rafīqa","女同伴"],null],
+    ["غَرِيب","gharīb","陌生人；陌生的","名词","m",["غَرِيبَة","gharība","女陌生人"],null],
+    ["وَفِيّ","waffiyy","忠诚的","形容词","m",["وَفِيَّة","waffiyya","忠诚的（阴）"],null],
+    ["مُخْلِص","mukhliṣ","真诚的人","名词","m",["مُخْلِصَة","mukhliṣa","女真诚者"],null],
+    ["مُسَاعَدَة","musāʿada","帮助","名词","f",null,null],
+    ["عَوْن","ʿawn","援助","名词","m",null,null],
+    ["نَصِيحَة","naṣīḥa","忠告","名词","f",null,null],
+    ["عُذْر","ʿudhr","借口","名词","m",null,null],
+    ["ذَنْب","dhanb","罪过","名词","m",null,null],
+    ["غَفْرَة","ghafra","宽恕","名词","f",null,null],
+    ["حَيَاء","ḥayāʾ","腼腆；羞耻","名词","m",null,null],
+    ["نَدَم","nadam","后悔","名词","m",null,null],
+    ["فَضْل","faḍl","恩惠；优点","名词","m",null,null],
+    ["عَيْب","ʿayb","缺点","名词","m",null,null],
+    ["حَسَنَة","ḥasana","善行","名词","f",null,null],
+    ["مَوَدَّة","mawadda","友爱","名词","f",null,null],
+    ["رِفْقَة","rifqa","交情；陪伴","名词","f",null,null]
+  ]},
+  { id:"shop2", name:"购物出行", words: [
+    ["مَوْقِف","mawqif","停车场","名词","m",null,null],
+    ["صَفّ","ṣaff","排队","名词","m",null,null],
+    ["دَوْر","dawr","轮次","名词","m",null,null],
+    ["عَيْنَة","ʿayna","样品","名词","f",null,null],
+    ["بِطَاقَة","biṭāqa","卡片","名词","f",null,null],
+    ["بَنْك","bank","银行","名词","m",null,null],
+    ["صَرَّاف","ṣarrāf","兑换商","名词","m",null,null],
+    ["صِرْف","ṣarf","兑换","名词","m",null,null],
+    ["إِيصَال","īṣāl","收据","名词","m",null,null],
+    ["تَغْلِيف","taghlīf","包装","名词","m",null,null],
+    ["مِينَاء","mīnāʾ","港口","名词","m",null,null],
+    ["مَقْعَد","maqʿad","座位","名词","m",null,null],
+    ["عُجْلَة","ʿujla","轮子","名词","f",null,null],
+    ["زُجَاجَة مَاء","zujājat māʾ","水瓶","名词","f",null,null],
+    ["بَضَاعَة مُسْتَعْمَلَة","baḍāʿa mustaʿmala","二手货","名词","f",null,null],
+    ["رَحْلَة بَحْرِيَّة","riḥla baḥriyya","乘船旅行","名词","f",null,null],
+    ["حَقِيبَة يَد","ḥaqība yad","手提包","名词","f",null,null],
+    ["سَعْر تَخْفِيض","siʿr takhfīḍ","折扣价","名词","m",null,null]
+  ]},
+  { id:"health2", name:"健康补充", words: [
+    ["عَافِيَة","ʿāfiyya","健康","名词","f",null,null],
+    ["نَقَاهَة","naqāha","康复","名词","f",null,null],
+    ["مُسَكِّن","musakkin","止痛药","名词","m",null,null],
+    ["مُضَاد حَيَوِي","muḍād ḥayawī","抗生素","名词","m",null,null],
+    ["لَقَاح","liqāḥ","疫苗","名词","m",null,null],
+    ["نَبْض","nabḍ","脉搏","名词","m",null,null],
+    ["حَرَارَة","ḥarāra","体温","名词","f",null,null],
+    ["ضَغْط","ḍagṭ","血压；压力","名词","m",null,null],
+    ["إِرْهَاق","irhāq","过劳","名词","m",null,null],
+    ["رَكْوَة","rakwa","肿胀","名词","f",null,null],
+    ["كَدْم","kadm","瘀伤","名词","m",null,null],
+    ["خِرْقَة","khirqa","绷带","名词","f",null,null],
+    ["عَكَّاز","ʿakkāz","拐杖","名词","m",null,null],
+    ["نَظَّارَة طِبِّيَّة","niẓāra ṭibbiyya","医用眼镜","名词","f",null,null],
+    ["أَعْصَاب","aʿṣāb","神经（复数）","名词","f",null,null],
+    ["رَاحَة بَال","rāḥat bāl","安心；闲适","名词","f",null,null]
+  ]},
+  { id:"people", name:"人物地名", words: [
+    /* 人物称谓与群体 */
+    ["شَخْص","shakhṣ","人","名词","m",null,null],
+    ["إِنْسَان","insān","人；人类","名词","m",null,null],
+    ["نَاس","nās","人们","名词","m",null,null],
+    ["شَعْب","shaʿb","民族；人民","名词","m",null,null],
+    ["جَمَاعَة","jamāʿa","群体；团体","名词","f",null,null],
+    ["صَدِيق","ṣadīq","朋友（男）","名词","m",["صَدِيقَة","ṣadīqa","朋友（女）"],null],
+    ["جَار","jār","邻居","名词","m",["جَارَة","jāra","女邻居"],null],
+    ["ضَيْف","ḍayf","客人","名词","m",["ضَيْفَة","ḍayfa","女客人"],null],
+    ["غَرِيب","gharīb","陌生人；异乡人","名词","m",null,null],
+    ["مُوَاطِن","muwāṭin","公民","名词","m",["مُوَاطِنَة","muwāṭina","女公民"],null],
+    ["مَلِك","malik","国王","名词","m",["مَلِكَة","malika","王后"],null],
+    ["رَئِيس","raʾīs","总统；主席","名词","m",null,null],
+    ["وَزِير","wazīr","部长","名词","m",null,null],
+    ["نَائِب","nāʾib","代表；代理人","名词","m",null,null],
+    /* 常见人名 */
+    ["مُحَمَّد","Muḥammad","穆罕默德","名词","m",null,null],
+    ["أَحْمَد","Aḥmad","艾哈迈德","名词","m",null,null],
+    ["عَلِيّ","ʿAlī","阿里","名词","m",null,null],
+    ["عُمَر","ʿUmar","奥马尔","名词","m",null,null],
+    ["حَسَن","Ḥasan","哈桑","名词","m",null,null],
+    ["حُسَيْن","Ḥusayn","侯赛因","名词","m",null,null],
+    ["خَالِد","Khālid","哈立德","名词","m",null,null],
+    ["زَيْد","Zayd","宰德","名词","m",null,null],
+    ["عَبْد اللَّه","ʿAbd Allāh","阿卜杜拉","名词","m",null,null],
+    ["مَرْيَم","Maryam","麦尔彦","名词","f",null,null],
+    ["فَاطِمَة","Fāṭima","法蒂玛","名词","f",null,null],
+    ["زَيْنَب","Zaynab","宰纳卜","名词","f",null,null],
+    ["عَائِشَة","ʿĀʾisha","阿伊莎","名词","f",null,null],
+    ["نُور","Nūr","努尔","名词","m",null,null],
+    ["لَيْلَى","Laylā","莱拉","名词","f",null,null],
+    ["سَارَة","Sāra","萨拉","名词","f",null,null],
+    /* 地名·国家·城市 */
+    ["مَدِينَة","madīna","城市","名词","f",null,null],
+    ["بَلَد","balad","城镇；国家","名词","m",null,null],
+    ["دَوْلَة","dawla","国家","名词","f",null,null],
+    ["عَاصِمَة","ʿāṣima","首都","名词","f",null,null],
+    ["مَمْلَكَة","mamlaka","王国","名词","f",null,null],
+    ["قَصْر","qaṣr","宫殿","名词","m",null,null],
+    ["جَزِيرَة","jazīra","岛","名词","f",null,null],
+    ["دُنْيَا","dunyā","世界","名词","f",null,null],
+    ["مِصْر","Miṣr","埃及","名词","f",null,null],
+    ["السُّعُودِيَّة","al-Saʿūdiyya","沙特阿拉伯","名词","f",null,null],
+    ["العِرَاق","al-ʿIrāq","伊拉克","名词","m",null,null],
+    ["سُورِيَا","Sūriyā","叙利亚","名词","f",null,null],
+    ["لُبْنَان","Lubnān","黎巴嫩","名词","m",null,null],
+    ["الأُرْدُن","al-Urdunn","约旦","名词","m",null,null],
+    ["الكَوَيْت","al-Kuwayt","科威特","名词","m",null,null],
+    ["قَطَر","Qaṭar","卡塔尔","名词","m",null,null],
+    ["الإِمَارَات","al-Imārāt","阿联酋","名词","f",null,null],
+    ["عُمَان","ʿUmān","阿曼","名词","m",null,null],
+    ["اليَمَن","al-Yaman","也门","名词","m",null,null],
+    ["المَغْرِب","al-Maghrib","摩洛哥","名词","m",null,null],
+    ["الجَزَائِر","al-Jazāʾir","阿尔及利亚","名词","f",null,null],
+    ["تُونِس","Tūnis","突尼斯","名词","m",null,null],
+    ["لِيبْيَا","Lībiyā","利比亚","名词","f",null,null],
+    ["السُّودَان","al-Sūdān","苏丹","名词","m",null,null],
+    ["تُرْكِيَا","Turkiyā","土耳其","名词","f",null,null],
+    ["إِيرَان","Īrān","伊朗","名词","m",null,null],
+    ["الهِنْد","al-Hind","印度","名词","f",null,null],
+    ["الصِّين","al-Ṣīn","中国","名词","f",null,null],
+    ["اليَابَان","al-Yābān","日本","名词","m",null,null],
+    ["أَمْرِيكا","Amrīkā","美国","名词","f",null,null],
+    ["أُورُوبَّا","Ūrūbbā","欧洲","名词","f",null,null],
+    ["لَنْدَن","Landan","伦敦","名词","m",null,null],
+    ["بَارِيس","Bārīs","巴黎","名词","m",null,null],
+    ["القَاهِرَة","al-Qāhira","开罗","名词","f",null,null],
+    ["دِمَشْق","Dimashq","大马士革","名词","m",null,null],
+    ["بَغْدَاد","Baghdād","巴格达","名词","m",null,null],
+    ["مَكَّة","Makka","麦加","名词","f",null,null],
+    ["المَدِينَة","al-Madīna","麦地那","名词","f",null,null],
+    ["النِّيل","al-Nīl","尼罗河","名词","m",null,null],
+    ["البَحْر الأَحْمَر","al-Baḥr al-Aḥmar","红海","名词","m",null,null]
+  ]}
+];
+
+/* ===== 领域相近分组归并（成员为上方 GROUPS 的 id） ===== */
+const MERGE = [
+  { id:"core",    name:"核心基础",   members:["core"] },
+  { id:"number",  name:"数字时间",   members:["number","time"] },
+  { id:"family",  name:"人物亲属",   members:["family","people"] },
+  { id:"body",    name:"身体部位",   members:["body"] },
+  { id:"home",    name:"家居家具",   members:["home","furniture"] },
+  { id:"diet",    name:"饮食蔬果",   members:["food","drink","fruit","veggie"] },
+  { id:"animal",  name:"动物职业",   members:["animal","animal2","job"] },
+  { id:"nature",  name:"自然天气",   members:["nature","nature2"] },
+  { id:"wear",    name:"服装颜色",   members:["clothes","color"] },
+  { id:"adj",     name:"常用形容词", members:["adj","adj2"] },
+  { id:"verb",    name:"常用动词",   members:["verb","verb2"] },
+  { id:"school",  name:"学校学习",   members:["school","study2"] },
+  { id:"travel",  name:"出行旅行",   members:["traffic","travel","shop2"] },
+  { id:"shop",    name:"购物用品",   members:["shop","goods"] },
+  { id:"health",  name:"健康医疗",   members:["health","health2"] },
+  { id:"emotion", name:"情感人际",   members:["emotion","society2"] },
+  { id:"place",   name:"方位地点",   members:["place"] },
+  { id:"tech",    name:"通讯科技",   members:["tech"] },
+  { id:"society",  name:"社会生活",   members:["society"] },
+  { id:"func",    name:"代词与常用词", members:["func"] }
+];
+const MERGE_ID = {}, MERGE_NAME = {};
+MERGE.forEach(m=>{ MERGE_NAME[m.id]=m.name; m.members.forEach(mb=>{ MERGE_ID[mb]=m.id; MERGE_NAME[mb]=m.name; }); });
+
+/* ==================== 状态 ==================== */
+const SPEEDS = [0.75, 1.0, 1.25, 1.5];
+const LOOPS = [1, 2, 3];
+const INTERVALS = [0, 1, 2];
+const FONT_STEPS = [
+  {word:"2rem", ex:"1.25rem"},
+  {word:"2.5rem", ex:"1.45rem"},
+  {word:"3rem", ex:"1.65rem"}
+];
+
+const state = {
+  index: 0,
+  group: "all",
+  speedIdx: 1, loopIdx: 0, intervalIdx: 0,
+  playing: false, fontIdx: 1,
+  favs: new Set(), onlyFav: false
+};
+
+/* ==================== 词条规范化 ==================== */
+function normFem(f){
+  if(!f) return null;
+  if(Array.isArray(f)) return {ar:f[0]||"", trans:f[1]||"", zh:f[2]||""};
+  return f;
+}
+function norm(w, groupId, groupName){
+  if(Array.isArray(w)){
+    const [ar, trans, meaning, pos, gender, fem, ex] = w;
+    return {
+      ar, trans: trans || "", meaning: meaning || "", pos: pos || "名词", gender: gender || "m",
+      fem: normFem(fem), mine:null, yours:null, his:null, hers:null, ours:null, extra:[],
+      exArText: ex ? ex[0] : "", exAr: ex ? ex[0] : "", exZh: ex ? ex[1] : "",
+      source: groupName, group: groupId
+    };
+  }
+  return Object.assign({fem:null, mine:null, yours:null, his:null, hers:null, ours:null, extra:[],
+    exArText:"", exAr:"", exZh:"", source:groupName, group:groupId, trans:"", meaning:"", pos:"名词", gender:"m"}, w, {fem:normFem(w.fem)});
+}
+
+/* 扁平全量词库（按阿语去重，保留首次出现） */
+const WORDS = [];
+const _seenAr = {};
+GROUPS.forEach(g=>{ g.words.forEach(w=>{
+  const o = norm(w, MERGE_ID[g.id] || g.id, MERGE_NAME[g.id] || g.name);
+  if(_seenAr[o.ar]) return;
+  _seenAr[o.ar] = 1;
+  WORDS.push(o);
+}); });
+
+/* ===== 补充项：反义词 / 近义搭配（无物主时填充物主栏） =====
+   每项 {tag:"反义"|"搭配", kind:"ant"|"col", ar, trans, zh} */
+const EXTRAS = {
+  "كَبِير":  [{tag:"反义", kind:"ant", ar:"صَغِير", trans:"ṣaghīr", zh:"小的"}],
+  "صَغِير":  [{tag:"反义", kind:"ant", ar:"كَبِير", trans:"kabīr", zh:"大的"}],
+  "طَوِيل":  [{tag:"反义", kind:"ant", ar:"قَصِير", trans:"qaṣīr", zh:"短的；矮的"}],
+  "قَصِير":  [{tag:"反义", kind:"ant", ar:"طَوِيل", trans:"ṭawīl", zh:"长的；高的"}],
+  "جَدِيد":  [{tag:"反义", kind:"ant", ar:"قَدِيم", trans:"qadīm", zh:"旧的"}],
+  "قَدِيم":  [{tag:"反义", kind:"ant", ar:"جَدِيد", trans:"jadīd", zh:"新的"}],
+  "جَمِيل":  [{tag:"反义", kind:"ant", ar:"قَبِيح", trans:"qabīḥ", zh:"丑陋的"}],
+  "قَبِيح":  [{tag:"反义", kind:"ant", ar:"جَمِيل", trans:"jamīl", zh:"美丽的"}],
+  "سَرِيع":  [{tag:"反义", kind:"ant", ar:"بَطِيء", trans:"baṭīʾ", zh:"慢的"}],
+  "بَطِيء":  [{tag:"反义", kind:"ant", ar:"سَرِيع", trans:"sarīʿ", zh:"快的"}],
+  "قَوِيّ":  [{tag:"反义", kind:"ant", ar:"ضَعِيف", trans:"ḍaʿīf", zh:"弱的"}],
+  "ضَعِيف":  [{tag:"反义", kind:"ant", ar:"قَوِيّ", trans:"qawiyy", zh:"强壮的"}],
+  "غَنِيّ":  [{tag:"反义", kind:"ant", ar:"فَقِير", trans:"faqīr", zh:"贫穷的"}],
+  "فَقِير":  [{tag:"反义", kind:"ant", ar:"غَنِيّ", trans:"ghaniyy", zh:"富有的"}],
+  "سَعِيد":  [{tag:"反义", kind:"ant", ar:"حَزِين", trans:"ḥazīn", zh:"悲伤的"}],
+  "حَزِين":  [{tag:"反义", kind:"ant", ar:"سَعِيد", trans:"saʿīd", zh:"快乐的"}],
+  "سَهْل":   [{tag:"反义", kind:"ant", ar:"صَعْب", trans:"ṣaʿb", zh:"困难的"}],
+  "صَعْب":   [{tag:"反义", kind:"ant", ar:"سَهْل", trans:"sahl", zh:"容易的"}],
+  "قَرِيب":  [{tag:"反义", kind:"ant", ar:"بَعِيد", trans:"baʿīd", zh:"远的"}],
+  "بَعِيد":  [{tag:"反义", kind:"ant", ar:"قَرِيب", trans:"qarīb", zh:"近的"}],
+  "نَظِيف":  [{tag:"反义", kind:"ant", ar:"وَسِخ", trans:"wasikh", zh:"脏的"}],
+  "وَسِخ":   [{tag:"反义", kind:"ant", ar:"نَظِيف", trans:"naẓīf", zh:"干净的"}],
+  "حُلْو":   [{tag:"反义", kind:"ant", ar:"مُرّ", trans:"murr", zh:"苦的"}],
+  "مُرّ":    [{tag:"反义", kind:"ant", ar:"حُلْو", trans:"ḥulw", zh:"甜的"}],
+  "جَافّ":   [{tag:"反义", kind:"ant", ar:"رَطْب", trans:"raṭb", zh:"湿润的"}],
+  "رَطْب":   [{tag:"反义", kind:"ant", ar:"جَافّ", trans:"jāff", zh:"干燥的"}],
+  "ثَقِيل":  [{tag:"反义", kind:"ant", ar:"خَفِيف", trans:"khafīf", zh:"轻的"}],
+  "خَفِيف":  [{tag:"反义", kind:"ant", ar:"ثَقِيل", trans:"thaqīl", zh:"重的"}],
+  "عَالِي":  [{tag:"反义", kind:"ant", ar:"مُنْخَفِض", trans:"munkhafiḍ", zh:"低的"}],
+  "مُنْخَفِض":[{tag:"反义", kind:"ant", ar:"عَالِي", trans:"ʿālī", zh:"高的"}],
+  "كَسْلَان": [{tag:"反义", kind:"ant", ar:"نَشِيط", trans:"nashīṭ", zh:"活跃的"}],
+  "نَشِيط":  [{tag:"反义", kind:"ant", ar:"كَسْلَان", trans:"kaslān", zh:"懒惰的"}],
+  "ذَكِيّ":  [{tag:"反义", kind:"ant", ar:"غَبِيّ", trans:"ghabiyy", zh:"愚笨的"}],
+  "غَبِيّ":  [{tag:"反义", kind:"ant", ar:"ذَكِيّ", trans:"dhakiyy", zh:"聪明的"}],
+  "كَرِيم":  [{tag:"反义", kind:"ant", ar:"بَخِيل", trans:"bakhīl", zh:"吝啬的"}],
+  "بَخِيل":  [{tag:"反义", kind:"ant", ar:"كَرِيم", trans:"karīm", zh:"慷慨的"}],
+  "صَادِق":  [{tag:"反义", kind:"ant", ar:"كَاذِب", trans:"kādhib", zh:"说谎的"}],
+  "كَاذِب":  [{tag:"反义", kind:"ant", ar:"صَادِق", trans:"ṣādiq", zh:"真诚的"}],
+  "جَيِّد":  [{tag:"反义", kind:"ant", ar:"سَيِّئ", trans:"sayyiʾ", zh:"差的"}],
+  "سَيِّئ":  [{tag:"反义", kind:"ant", ar:"جَيِّد", trans:"jayyid", zh:"好的"}],
+  "حَسَن":   [{tag:"反义", kind:"ant", ar:"رَدِيء", trans:"radīʾ", zh:"坏的"}],
+  "رَدِيء":  [{tag:"反义", kind:"ant", ar:"حَسَن", trans:"hasan", zh:"好的；漂亮的"}],
+  "مُظْلِم":  [{tag:"反义", kind:"ant", ar:"مُضِيء", trans:"muḍīʾ", zh:"明亮的"}],
+  "مُضِيء":  [{tag:"反义", kind:"ant", ar:"مُظْلِم", trans:"muẓlim", zh:"黑暗的"}],
+  "دَافِئ":  [{tag:"反义", kind:"ant", ar:"بَارِد", trans:"bārid", zh:"冷的"}],
+  "بَارِد":  [{tag:"反义", kind:"ant", ar:"دَافِئ", trans:"dāfiʾ", zh:"温暖的"}]
+};
+WORDS.forEach(w=>{ w.extra = EXTRAS[w.ar] || []; });
+
+/* ===== 相关拓展：派生/序数词、近义搭配、文化注释 =====
+   每项 {tag, kind, ar, trans, zh}；kind:"der" 派生/序数（可发音），"note" 文化/说法（无阿语）。 */
+const RELATED = {
+  "وَاحِد": [
+    {tag:"序数", kind:"der", ar:"أَوَّل", trans:"ʾawwal", zh:"第一"},
+    {tag:"阴性", kind:"der", ar:"وَاحِدَة", trans:"wāḥida", zh:"一个（阴性）"},
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"口语说“واحد واحد”表示一个一个地、逐一；“一”在文化中常与“独一”相联。"}
+  ],
+  "اِثْنَانِ": [
+    {tag:"阴性", kind:"der", ar:"اِثْنَتَانِ", trans:"ithnatāni", zh:"二（阴性）"},
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"阿拉伯语有专门的双数形式；口语里“اثنين”也用来指星期二。"}
+  ],
+  "ثَلَاثَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"阿语习惯常按“三”成组计数，如三件套、三人同行。"}
+  ],
+  "أَرْبَعَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"伊斯兰传统每日五次礼拜，召唤礼拜的宣礼在一天内多次响起。"}
+  ],
+  "خَمْسَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"“五”在伊斯兰文化中很重要，对应每日五次礼拜。"}
+  ],
+  "سِتَّة": [
+    {tag:"派生", kind:"der", ar:"سِتُّونَ", trans:"sittūna", zh:"六十"},
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"传统一周劳作六天、聚礼一天。"}
+  ],
+  "سَبْعَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"“七”在阿拉伯文化中受重视，如天房绕行七圈、七层天的说法。"}
+  ],
+  "ثَمَانِيَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"“八”常出现在乐园与传统描述的语境里。"}
+  ],
+  "تِسْعَة": [
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"九是十以内最大的奇数，常作为成组数目的收尾。"}
+  ],
+  "عَشَرَة": [
+    {tag:"派生", kind:"der", ar:"عِشْرُونَ", trans:"ʿishrūna", zh:"二十"},
+    {tag:"文化", kind:"note", ar:"", trans:"", zh:"阿拉伯数字经阿拉伯人整理后传入欧洲，沿用至今。"}
+  ]
+};
+WORDS.forEach(w=>{ w.related = RELATED[w.ar] || []; });
+
+/* ===== 补充例句（按主词阿语键映射；分批补充，未覆盖的词显示“暂无例句”） =====
+   每项 {exAr, exArText, exZh}；exAr 用于显示（含 hl 高亮），exArText 用于发音。 */
+const EXAMPLES = {
+  /* 家人亲属 */
+  "أَب":   {exAr:"<span class='hl'>أَبِي</span> طَالِبٌ.", exArText:"أَبِي طَالِبٌ.", exZh:"我的<span class='hl'>父亲</span>是学生。"},
+  "أُم":   {exAr:"<span class='hl'>أُمِّي</span> طَبِيبَةٌ.", exArText:"أُمِّي طَبِيبَةٌ.", exZh:"我的<span class='hl'>母亲</span>是医生。"},
+  "أَخ":   {exAr:"<span class='hl'>أَخِي</span> طَالِبٌ.", exArText:"أَخِي طَالِبٌ.", exZh:"我的<span class='hl'>兄弟</span>是学生。"},
+  "أُخْت": {exAr:"<span class='hl'>أُخْتِي</span> صَدِيقَةٌ.", exArText:"أُخْتِي صَدِيقَةٌ.", exZh:"我的<span class='hl'>姐妹</span>是朋友。"},
+  "اِبْن":  {exAr:"<span class='hl'>ابْنِي</span> صَغِيرٌ.", exArText:"ابْنِي صَغِيرٌ.", exZh:"我的<span class='hl'>儿子</span>很小。"},
+  "ابْنَة": {exAr:"<span class='hl'>ابْنَتِي</span> صَغِيرَةٌ.", exArText:"ابْنَتِي صَغِيرَةٌ.", exZh:"我的<span class='hl'>女儿</span>很小。"},
+  "زَوْج":  {exAr:"<span class='hl'>زَوْجِي</span> مُهَنْدِسٌ.", exArText:"زَوْجِي مُهَنْدِسٌ.", exZh:"我的<span class='hl'>丈夫</span>是工程师。"},
+  "زَوْجَة":{exAr:"<span class='hl'>زَوْجَتِي</span> مُعَلِّمَةٌ.", exArText:"زَوْجَتِي مُعَلِّمَةٌ.", exZh:"我的<span class='hl'>妻子</span>是教师。"},
+  "جَد":   {exAr:"<span class='hl'>جَدِّي</span> مُسِنٌّ.", exArText:"جَدِّي مُسِنٌّ.", exZh:"我的<span class='hl'>祖父</span>年迈。"},
+  "جَدَّة": {exAr:"<span class='hl'>جَدَّتِي</span> لَطِيفَةٌ.", exArText:"جَدَّتِي لَطِيفَةٌ.", exZh:"我的<span class='hl'>祖母</span>很和蔼。"},
+  "حَفِيد": {exAr:"<span class='hl'>حَفِيدِي</span> يَلْعَبُ.", exArText:"حَفِيدِي يَلْعَبُ.", exZh:"我的<span class='hl'>孙子</span>在玩。"},
+  "عَم":   {exAr:"<span class='hl'>عَمِّي</span> يَسْكُنُ فِي مِصْرَ.", exArText:"عَمِّي يَسْكُنُ فِي مِصْرَ.", exZh:"我的<span class='hl'>叔父</span>住在埃及。"},
+  "عَمَّة": {exAr:"<span class='hl'>عَمَّتِي</span> طَبِيبَةٌ.", exArText:"عَمَّتِي طَبِيبَةٌ.", exZh:"我的<span class='hl'>姑母</span>是医生。"},
+  "خَال":  {exAr:"<span class='hl'>خَالِي</span> تَاجِرٌ.", exArText:"خَالِي تَاجِرٌ.", exZh:"我的<span class='hl'>舅父</span>是商人。"},
+  "خَالَة": {exAr:"<span class='hl'>خَالَتِي</span> مُعَلِّمَةٌ.", exArText:"خَالَتِي مُعَلِّمَةٌ.", exZh:"我的<span class='hl'>姨母</span>是教师。"},
+  "اِبْن الْأَخ":   {exAr:"<span class='hl'>ابْنُ الْأَخِ</span> طَالِبٌ.", exArText:"ابْنُ الْأَخِ طَالِبٌ.", exZh:"<span class='hl'>侄子</span>是学生。"},
+  "اِبْن الْأُخْت": {exAr:"<span class='hl'>ابْنُ الْأُخْتِ</span> صَغِيرٌ.", exArText:"ابْنُ الْأُخْتِ صَغِيرٌ.", exZh:"<span class='hl'>外甥</span>很小。"},
+  "بِنْت الْأَخ":   {exAr:"<span class='hl'>بِنْتُ الْأَخِ</span> صَغِيرَةٌ.", exArText:"بِنْتُ الْأَخِ صَغِيرَةٌ.", exZh:"<span class='hl'>侄女</span>很小。"},
+  "بِنْت الْأُخْت": {exAr:"<span class='hl'>بِنْتُ الْأُخْتِ</span> صَغِيرَةٌ.", exArText:"بِنْتُ الْأُخْتِ صَغِيرَةٌ.", exZh:"<span class='hl'>外甥女</span>很小。"},
+  "أَسْرَة": {exAr:"لَدَيْنَا <span class='hl'>أَسْرَةٌ</span> سَعِيدَةٌ.", exArText:"لَدَيْنَا أَسْرَةٌ سَعِيدَةٌ.", exZh:"我们有一个幸福的<span class='hl'>家庭</span>。"},
+  "عَائِلَة":{exAr:"<span class='hl'>عَائِلَتِي</span> كَبِيرَةٌ.", exArText:"عَائِلَتِي كَبِيرَةٌ.", exZh:"我的<span class='hl'>家庭</span>很大。"},
+  "قَرِيب":  {exAr:"هُوَ <span class='hl'>قَرِيبِي</span>.", exArText:"هُوَ قَرِيبِي.", exZh:"他是我的<span class='hl'>亲戚</span>。"},
+  "وَلَد":  {exAr:"<span class='hl'>الْوَلَدُ</span> يَلْعَبُ فِي الْحَدِيقَةِ.", exArText:"الْوَلَدُ يَلْعَبُ فِي الْحَدِيقَةِ.", exZh:"<span class='hl'>孩子</span>在花园里玩。"},
+  "امْرَأَة":{exAr:"<span class='hl'>الِامْرَأَةُ</span> تَطْبُخُ الطَّعَامَ.", exArText:"الِامْرَأَةُ تَطْبُخُ الطَّعَامَ.", exZh:"<span class='hl'>女人</span>在做饭。"},
+  "شَيْخ":  {exAr:"<span class='hl'>الشَّيْخُ</span> يَجْلِسُ فِي الْمَسْجِدِ.", exArText:"الشَّيْخُ يَجْلِسُ فِي الْمَسْجِدِ.", exZh:"<span class='hl'>长者</span>坐在清真寺里。"},
+  "شَابّ":  {exAr:"<span class='hl'>الشَّابُّ</span> يَذْهَبُ إِلَى الْعَمَلِ.", exArText:"الشَّابُّ يَذْهَبُ إِلَى الْعَمَلِ.", exZh:"<span class='hl'>青年</span>去上班。"},
+  /* 身体部位 */
+  "رَأْس":  {exAr:"<span class='hl'>رَأْسِي</span> يُؤْلِمُنِي.", exArText:"رَأْسِي يُؤْلِمُنِي.", exZh:"我的<span class='hl'>头</span>疼。"},
+  "شَعْر":  {exAr:"<span class='hl'>شَعْرُهُ</span> طَوِيلٌ.", exArText:"شَعْرُهُ طَوِيلٌ.", exZh:"他的<span class='hl'>头发</span>长。"},
+  "وَجْه":  {exAr:"<span class='hl'>وَجْهُهُ</span> جَمِيلٌ.", exArText:"وَجْهُهُ جَمِيلٌ.", exZh:"他的<span class='hl'>脸</span>好看。"},
+  "أَنْف":  {exAr:"<span class='hl'>أَنْفُهُ</span> صَغِيرٌ.", exArText:"أَنْفُهُ صَغِيرٌ.", exZh:"他的<span class='hl'>鼻子</span>小。"},
+  "فَم":   {exAr:"<span class='hl'>فَمُهُ</span> مَفْتُوحٌ.", exArText:"فَمُهُ مَفْتُوحٌ.", exZh:"他的<span class='hl'>嘴</span>张着。"},
+  "لِسَان": {exAr:"<span class='hl'>اللِّسَانُ</span> فِي الْفَمِ.", exArText:"اللِّسَانُ فِي الْفَمِ.", exZh:"<span class='hl'>舌头</span>在嘴里。"},
+  "أُذْن":  {exAr:"<span class='hl'>أُذُنِي</span> تَسْمَعُ الْأَصْوَاتَ.", exArText:"أُذُنِي تَسْمَعُ الْأَصْوَاتَ.", exZh:"我的<span class='hl'>耳朵</span>听声音。"},
+  "عَيْن":  {exAr:"<span class='hl'>عَيْنَاهُ</span> جَمِيلَتَانِ.", exArText:"عَيْنَاهُ جَمِيلَتَانِ.", exZh:"他的<span class='hl'>眼睛</span>美。"},
+  "يَد":   {exAr:"<span class='hl'>يَدِي</span> تَكْتُبُ.", exArText:"يَدِي تَكْتُبُ.", exZh:"我的<span class='hl'>手</span>在写字。"},
+  "أَصْبَع": {exAr:"<span class='hl'>الْأَصْبَعُ</span> عَلَى الْيَدِ.", exArText:"الْأَصْبَعُ عَلَى الْيَدِ.", exZh:"<span class='hl'>手指</span>在手上。"},
+  "صَدْر":  {exAr:"<span class='hl'>الصَّدْرُ</span> أَمَامَ الظَّهْرِ.", exArText:"الصَّدْرُ أَمَامَ الظَّهْرِ.", exZh:"<span class='hl'>胸</span>在背前面。"},
+  "بَطْن":  {exAr:"<span class='hl'>بَطْنُهُ</span> مَمْلُوءٌ.", exArText:"بَطْنُهُ مَمْلُوءٌ.", exZh:"他<span class='hl'>肚子</span>饱了。"},
+  "ظَهْر":  {exAr:"<span class='hl'>ظَهْرِي</span> يُؤْلِمُنِي.", exArText:"ظَهْرِي يُؤْلِمُنِي.", exZh:"我<span class='hl'>背</span>疼。"},
+  "رِجْل":  {exAr:"<span class='hl'>رِجْلُهُ</span> تَمْشِي.", exArText:"رِجْلُهُ تَمْشِي.", exZh:"他的<span class='hl'>腿</span>在走路。"},
+  "قَدَم":  {exAr:"<span class='hl'>الْقَدَمُ</span> تَقِفُ عَلَى الْأَرْضِ.", exArText:"الْقَدَمُ تَقِفُ عَلَى الْأَرْضِ.", exZh:"<span class='hl'>脚</span>站在地上。"},
+  "عَظْم":  {exAr:"<span class='hl'>الْعَظْمُ</span> تَحْتَ الْجِلْدِ.", exArText:"الْعَظْمُ تَحْتَ الْجِلْدِ.", exZh:"<span class='hl'>骨头</span>在皮肤下。"},
+  "دَم":   {exAr:"<span class='hl'>الدَّمُ</span> يَجْرِي فِي الْعِرْقِ.", exArText:"الدَّمُ يَجْرِي فِي الْعِرْقِ.", exZh:"<span class='hl'>血</span>在血管里流。"},
+  "قَلْب":  {exAr:"<span class='hl'>الْقَلْبُ</span> فِي الصَّدْرِ.", exArText:"الْقَلْبُ فِي الصَّدْرِ.", exZh:"<span class='hl'>心脏</span>在胸膛里。"},
+  "كَتِف":  {exAr:"<span class='hl'>الْكَتِفُ</span> فَوْقَ الذِّرَاعِ.", exArText:"الْكَتِفُ فَوْقَ الذِّرَاعِ.", exZh:"<span class='hl'>肩</span>在手臂上方。"},
+  "رَقَبَة": {exAr:"<span class='hl'>الرَّقَبَةُ</span> بَيْنَ الرَّأْسِ وَالصَّدْرِ.", exArText:"الرَّقَبَةُ بَيْنَ الرَّأْسِ وَالصَّدْرِ.", exZh:"<span class='hl'>脖子</span>在头和胸之间。"},
+  "حَنْجَرَة":{exAr:"<span class='hl'>الْحَنْجَرَةُ</span> فِي الرَّقَبَةِ.", exArText:"الْحَنْجَرَةُ فِي الرَّقَبَةِ.", exZh:"<span class='hl'>喉咙</span>在脖子里。"},
+  "إِبْهَام":{exAr:"<span class='hl'>الْإِبْهَامُ</span> أَصْبَعٌ كَبِيرٌ.", exArText:"الْإِبْهَامُ أَصْبَعٌ كَبِيرٌ.", exZh:"<span class='hl'>拇指</span>是大手指。"},
+  "سِنّ":  {exAr:"<span class='hl'>السِّنُّ</span> فِي الْفَمِ.", exArText:"السِّنُّ فِي الْفَمِ.", exZh:"<span class='hl'>牙齿</span>在嘴里。"},
+  "لِحْيَة": {exAr:"<span class='hl'>لِحْيَتُهُ</span> طَوِيلَةٌ.", exArText:"لِحْيَتُهُ طَوِيلَةٌ.", exZh:"他的<span class='hl'>胡须</span>长。"},
+  "حَاجِب": {exAr:"<span class='hl'>الْحَاجِبُ</span> فَوْقَ الْعَيْنِ.", exArText:"الْحَاجِبُ فَوْقَ الْعَيْنِ.", exZh:"<span class='hl'>眉毛</span>在眼睛上方。"},
+  "جَفْن":  {exAr:"<span class='hl'>الْجَفْنُ</span> يَحْمِي الْعَيْنَ.", exArText:"الْجَفْنُ يَحْمِي الْعَيْنَ.", exZh:"<span class='hl'>眼睑</span>保护眼睛。"},
+  "مِعْدَة": {exAr:"<span class='hl'>الْمِعْدَةُ</span> تَهْضِمُ الطَّعَامَ.", exArText:"الْمِعْدَةُ تَهْضِمُ الطَّعَامَ.", exZh:"<span class='hl'>胃</span>消化食物。"},
+  "كَبِد":  {exAr:"<span class='hl'>الْكَبِدُ</span> تَحْتَ الْقَلْبِ.", exArText:"الْكَبِدُ تَحْتَ الْقَلْبِ.", exZh:"<span class='hl'>肝</span>在心脏下方。"},
+  "رِئَة":  {exAr:"<span class='hl'>الرِّئَةُ</span> تَأْخُذُ النَّفَسَ.", exArText:"الرِّئَةُ تَأْخُذُ النَّفَسَ.", exZh:"<span class='hl'>肺</span>呼吸。"},
+  "عَصَب":  {exAr:"<span class='hl'>الْعَصَبُ</span> يَنْقُلُ الْإِحْسَاسَ.", exArText:"الْعَصَبُ يَنْقُلُ الْإِحْسَاسَ.", exZh:"<span class='hl'>神经</span>传导感觉。"},
+  "عِرْق":  {exAr:"<span class='hl'>الْعِرْقُ</span> يَحْمِلُ الدَّمَ.", exArText:"الْعِرْقُ يَحْمِلُ الدَّمَ.", exZh:"<span class='hl'>血管</span>输送血液。"},
+  "جِسْم":  {exAr:"<span class='hl'>الْجِسْمُ</span> كُلُّهُ سَلِيمٌ.", exArText:"الْجِسْمُ كُلُّهُ سَلِيمٌ.", exZh:"整个<span class='hl'>身体</span>健康。"},
+  "بَشَرَة": {exAr:"<span class='hl'>الْبَشَرَةُ</span> تُغَطِّي الْجِسْمَ.", exArText:"الْبَشَرَةُ تُغَطِّي الْجِسْمَ.", exZh:"<span class='hl'>皮肤</span>覆盖身体。"},
+  "كَفّ":  {exAr:"<span class='hl'>الْكَفُّ</span> يَمْسِكُ الْأَشْيَاءَ.", exArText:"الْكَفُّ يَمْسِكُ الْأَشْيَاءَ.", exZh:"<span class='hl'>手掌</span>握东西。"},
+  "مِرْفَق": {exAr:"<span class='hl'>الْمِرْفَقُ</span> بَيْنَ الذِّرَاعِ وَالْكَفِّ.", exArText:"الْمِرْفَقُ بَيْنَ الذِّرَاعِ وَالْكَفِّ.", exZh:"<span class='hl'>肘</span>在手臂和手掌之间。"},
+  "رَكْبَة": {exAr:"<span class='hl'>الرَّكْبَةُ</span> بَيْنَ الرِّجْلِ وَالْقَدَمِ.", exArText:"الرَّكْبَةُ بَيْنَ الرِّجْلِ وَالْقَدَمِ.", exZh:"<span class='hl'>膝盖</span>在腿和脚之间。"},
+  "أَسْنَان":{exAr:"<span class='hl'>الْأَسْنَانُ</span> فِي الْفَمِ.", exArText:"الْأَسْنَانُ فِي الْفَمِ.", exZh:"<span class='hl'>牙齿</span>在嘴里。"},
+  /* 数字 */
+  "وَاحِد":  {exAr:"الرَّقْمُ <span class='hl'>وَاحِدٌ</span>.", exArText:"الرَّقْمُ وَاحِدٌ.", exZh:"数字是<span class='hl'>一</span>。"},
+  "اِثْنَانِ":{exAr:"الرَّقْمُ <span class='hl'>اِثْنَانِ</span>.", exArText:"الرَّقْمُ اِثْنَانِ.", exZh:"数字是<span class='hl'>二</span>。"},
+  "ثَلَاثَة": {exAr:"الرَّقْمُ <span class='hl'>ثَلَاثَةٌ</span>.", exArText:"الرَّقْمُ ثَلَاثَةٌ.", exZh:"数字是<span class='hl'>三</span>。"},
+  "أَرْبَعَة":{exAr:"الرَّقْمُ <span class='hl'>أَرْبَعَةٌ</span>.", exArText:"الرَّقْمُ أَرْبَعَةٌ.", exZh:"数字是<span class='hl'>四</span>。"},
+  "خَمْسَة": {exAr:"الرَّقْمُ <span class='hl'>خَمْسَةٌ</span>.", exArText:"الرَّقْمُ خَمْسَةٌ.", exZh:"数字是<span class='hl'>五</span>。"},
+  "سِتَّة": {exAr:"الرَّقْمُ <span class='hl'>سِتَّةٌ</span>.", exArText:"الرَّقْمُ سِتَّةٌ.", exZh:"数字是<span class='hl'>六</span>。"},
+  "سَبْعَة": {exAr:"الرَّقْمُ <span class='hl'>سَبْعَةٌ</span>.", exArText:"الرَّقْمُ سَبْعَةٌ.", exZh:"数字是<span class='hl'>七</span>。"},
+  "ثَمَانِيَة":{exAr:"الرَّقْمُ <span class='hl'>ثَمَانِيَةٌ</span>.", exArText:"الرَّقْمُ ثَمَانِيَةٌ.", exZh:"数字是<span class='hl'>八</span>。"},
+  "تِسْعَة": {exAr:"الرَّقْمُ <span class='hl'>تِسْعَةٌ</span>.", exArText:"الرَّقْمُ تِسْعَةٌ.", exZh:"数字是<span class='hl'>九</span>。"},
+  "عَشَرَة": {exAr:"الرَّقْمُ <span class='hl'>عَشَرَةٌ</span>.", exArText:"الرَّقْمُ عَشَرَةٌ.", exZh:"数字是<span class='hl'>十</span>。"},
+  "أَحَدَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>أَحَدَ عَشَر</span>.", exArText:"أَحَدَ عَشَر.", exZh:"数字是<span class='hl'>十一</span>。"},
+  "اِثْنَا عَشَر":{exAr:"الرَّقْمُ <span class='hl'>اِثْنَا عَشَر</span>.", exArText:"اِثْنَا عَشَر.", exZh:"数字是<span class='hl'>十二</span>。"},
+  "ثَلَاثَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>ثَلَاثَةَ عَشَر</span>.", exArText:"ثَلَاثَةَ عَشَر.", exZh:"数字是<span class='hl'>十三</span>。"},
+  "أَرْبَعَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>أَرْبَعَةَ عَشَر</span>.", exArText:"أَرْبَعَةَ عَشَر.", exZh:"数字是<span class='hl'>十四</span>。"},
+  "خَمْسَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>خَمْسَةَ عَشَر</span>.", exArText:"خَمْسَةَ عَشَر.", exZh:"数字是<span class='hl'>十五</span>。"},
+  "سِتَّةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>سِتَّةَ عَشَر</span>.", exArText:"سِتَّةَ عَشَر.", exZh:"数字是<span class='hl'>十六</span>。"},
+  "سَبْعَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>سَبْعَةَ عَشَر</span>.", exArText:"سَبْعَةَ عَشَر.", exZh:"数字是<span class='hl'>十七</span>。"},
+  "ثَمَانِيَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>ثَمَانِيَةَ عَشَر</span>.", exArText:"ثَمَانِيَةَ عَشَر.", exZh:"数字是<span class='hl'>十八</span>。"},
+  "تِسْعَةَ عَشَر":{exAr:"الرَّقْمُ <span class='hl'>تِسْعَةَ عَشَر</span>.", exArText:"تِسْعَةَ عَشَر.", exZh:"数字是<span class='hl'>十九</span>。"},
+  "عِشْرُونَ":{exAr:"الرَّقْمُ <span class='hl'>عِشْرُونَ</span>.", exArText:"عِشْرُونَ.", exZh:"数字是<span class='hl'>二十</span>。"},
+  "مِئَة": {exAr:"فِي <span class='hl'>الْمِئَةِ</span> عَشَرُونَ.", exArText:"فِي الْمِئَةِ عَشَرُونَ.", exZh:"<span class='hl'>一百</span>里有二十个十。"},
+  "أَلْف": {exAr:"الْأَلْفُ يَسَاوِي <span class='hl'>مِئَةً</span>.", exArText:"الْأَلْفُ يَسَاوِي مِئَةً.", exZh:"一<span class='hl'>千</span>等于一百个十。"},
+  "مِلْيُون":{exAr:"الْمِلْيُونُ وَحْدَةٌ كَبِيرَةٌ.", exArText:"الْمِلْيُونُ وَحْدَةٌ كَبِيرَةٌ.", exZh:"一<span class='hl'>百万</span>是很大的数目。"},
+  "أَوَّل": {exAr:"هَذَا الْيَوْمُ <span class='hl'>الْأَوَّلُ</span>.", exArText:"هَذَا الْيَوْمُ الْأَوَّلُ.", exZh:"今天是<span class='hl'>第一</span>天。"},
+  "آخِر":  {exAr:"هَذَا هُوَ <span class='hl'>الْآخِرُ</span>.", exArText:"هَذَا هُوَ الْآخِرُ.", exZh:"这是<span class='hl'>最后</span>一个。"},
+  /* 饮食蔬果 */
+  "رَغِيف": {exAr:"<span class='hl'>الرَّغِيفُ</span> طَازَجٌ.", exArText:"الرَّغِيفُ طَازَجٌ.", exZh:"这<span class='hl'>面包片</span>很新鲜。"},
+  "أَرُز":  {exAr:"آكُلُ <span class='hl'>الْأَرُزَّ</span> عَلَى الْغَدَاءِ.", exArText:"آكُلُ الْأَرُزَّ عَلَى الْغَدَاءِ.", exZh:"我午餐吃<span class='hl'>米饭</span>。"},
+  "قَمْح":  {exAr:"<span class='hl'>الْقَمْحُ</span> يُنْبَتُ فِي الْحَقْلِ.", exArText:"الْقَمْحُ يُنْبَتُ فِي الْحَقْلِ.", exZh:"<span class='hl'>小麦</span>长在田里。"},
+  "دَقِيق": {exAr:"<span class='hl'>الدَّقِيقُ</span> مِنَ الْقَمْحِ.", exArText:"الدَّقِيقُ مِنَ الْقَمْحِ.", exZh:"<span class='hl'>面粉</span>来自小麦。"},
+  "لَحْم":  {exAr:"آكُلُ <span class='hl'>اللَّحْمَ</span> عَلَى الْغَدَاءِ.", exArText:"آكُلُ اللَّحْمَ عَلَى الْغَدَاءِ.", exZh:"我午餐吃<span class='hl'>肉</span>。"},
+  "دَجَاج": {exAr:"<span class='hl'>الدَّجَاجُ</span> يَأْكُلُ الْحَبَّ.", exArText:"الدَّجَاجُ يَأْكُلُ الْحَبَّ.", exZh:"<span class='hl'>鸡</span>吃谷物。"},
+  "سَمَك":  {exAr:"<span class='hl'>السَّمَكُ</span> يَعِيشُ فِي الْمَاءِ.", exArText:"السَّمَكُ يَعِيشُ فِي الْمَاءِ.", exZh:"<span class='hl'>鱼</span>生活在水里。"},
+  "لَبَن":  {exAr:"أَشْرَبُ <span class='hl'>اللَّبَنَ</span> صَبَاحًا.", exArText:"أَشْرَبُ اللَّبَنَ صَبَاحًا.", exZh:"我早上喝<span class='hl'>奶</span>。"},
+  "زَبَدَة": {exAr:"<span class='hl'>الزَّبَدَةُ</span> عَلَى الْخُبْزِ.", exArText:"الزَّبَدَةُ عَلَى الْخُبْزِ.", exZh:"<span class='hl'>黄油</span>抹在面包上。"},
+  "جُبْن":  {exAr:"آكُلُ <span class='hl'>الْجُبْنَ</span> مَعَ الْخُبْزِ.", exArText:"آكُلُ الْجُبْنَ مَعَ الْخُبْزِ.", exZh:"我就面包吃<span class='hl'>奶酪</span>。"},
+  "زَيْت":  {exAr:"<span class='hl'>الزَّيْتُ</span> فِي الزَّجَاجَةِ.", exArText:"الزَّيْتُ فِي الزَّجَاجَةِ.", exZh:"<span class='hl'>油</span>在瓶子里。"},
+  "زَيْتُون":{exAr:"آكُلُ <span class='hl'>الزَّيْتُونَ</span>.", exArText:"آكُلُ الزَّيْتُونَ.", exZh:"我吃<span class='hl'>橄榄</span>。"},
+  "تُفَّاح":{exAr:"<span class='hl'>التُّفَّاحُ</span> لَذِيذٌ.", exArText:"التُّفَّاحُ لَذِيذٌ.", exZh:"<span class='hl'>苹果</span>好吃。"},
+  "بُرْتُقَال":{exAr:"آكُلُ <span class='hl'>الْبُرْتُقَالَ</span>.", exArText:"آكُلُ الْبُرْتُقَالَ.", exZh:"我吃<span class='hl'>橙子</span>。"},
+  "مَوْز":  {exAr:"<span class='hl'>الْمَوْزُ</span> أَصْفَرُ.", exArText:"الْمَوْزُ أَصْفَرُ.", exZh:"<span class='hl'>香蕉</span>是黄的。"},
+  "عِنَب":  {exAr:"<span class='hl'>الْعِنَبُ</span> حُلْوٌ.", exArText:"الْعِنَبُ حُلْوٌ.", exZh:"<span class='hl'>葡萄</span>甜。"},
+  "تَمْر":  {exAr:"آكُلُ <span class='hl'>التَّمْرَ</span>.", exArText:"آكُلُ التَّمْرَ.", exZh:"我吃<span class='hl'>椰枣</span>。"},
+  "لَيْمُون":{exAr:"<span class='hl'>اللَّيْمُونُ</span> حَامِضٌ.", exArText:"اللَّيْمُونُ حَامِضٌ.", exZh:"<span class='hl'>柠檬</span>酸。"},
+  "مَانْجَا":{exAr:"<span class='hl'>الْمَانْجَا</span> لَذِيذَةٌ.", exArText:"الْمَانْجَا لَذِيذَةٌ.", exZh:"<span class='hl'>芒果</span>好吃。"},
+  "خُضَار": {exAr:"آكُلُ <span class='hl'>الْخُضَارَ</span> كَثِيرًا.", exArText:"آكُلُ الْخُضَارَ كَثِيرًا.", exZh:"我多吃<span class='hl'>蔬菜</span>。"},
+  "بَطَاطَا":{exAr:"<span class='hl'>الْبَطَاطَا</span> مَقْلِيَّةٌ.", exArText:"الْبَطَاطَا مَقْلِيَّةٌ.", exZh:"<span class='hl'>土豆</span>是炸的。"},
+  "طَمَاطِم":{exAr:"<span class='hl'>الطَّمَاطِمُ</span> حُمْرٌ.", exArText:"الطَّمَاطِمُ حُمْرٌ.", exZh:"<span class='hl'>番茄</span>红。"},
+  "خَيَار":  {exAr:"<span class='hl'>الْخَيَارُ</span> أَخْضَرُ.", exArText:"الْخَيَارُ أَخْضَرُ.", exZh:"<span class='hl'>黄瓜</span>绿。"},
+  "جَزَر":  {exAr:"<span class='hl'>الْجَزَرُ</span> أَصْفَرُ.", exArText:"الْجَزَرُ أَصْفَرُ.", exZh:"<span class='hl'>胡萝卜</span>黄。"},
+  "بَصَل":  {exAr:"<span class='hl'>الْبَصَلُ</span> رَائِحَتُهُ قَوِيَّةٌ.", exArText:"الْبَصَلُ رَائِحَتُهُ قَوِيَّةٌ.", exZh:"<span class='hl'>洋葱</span>味很冲。"},
+  "ثُوم":  {exAr:"<span class='hl'>الثُّومُ</span> فِي الطَّعَامِ.", exArText:"الثُّومُ فِي الطَّعَامِ.", exZh:"<span class='hl'>蒜</span>在菜里。"},
+  "فَاصُولِيَا":{exAr:"<span class='hl'>الْفَاصُولِيَا</span> تُطْبَخُ عَلَى النَّارِ.", exArText:"الْفَاصُولِيَا تُطْبَخُ عَلَى النَّارِ.", exZh:"<span class='hl'>豆子</span>煮着吃。"},
+  "عَدَس":  {exAr:"<span class='hl'>الْعَدَسُ</span> حَبٌّ صَغِيرٌ.", exArText:"الْعَدَسُ حَبٌّ صَغِيرٌ.", exZh:"<span class='hl'>扁豆</span>是小豆子。"},
+  "سَلَطَة": {exAr:"آكُلُ <span class='hl'>السَّلَطَةَ</span> قَبْلَ الطَّعَامِ.", exArText:"آكُلُ السَّلَطَةَ قَبْلَ الطَّعَامِ.", exZh:"我饭前吃<span class='hl'>沙拉</span>。"},
+  "شُورَبَة":{exAr:"أَشْرَبُ <span class='hl'>الشُّورَبَةَ</span> سَاخِنَةً.", exArText:"أَشْرَبُ الشُّورَبَةَ سَاخِنَةً.", exZh:"我喝热<span class='hl'>汤</span>。"},
+  "عَسَل":  {exAr:"<span class='hl'>الْعَسَلُ</span> حُلْوٌ.", exArText:"الْعَسَلُ حُلْوٌ.", exZh:"<span class='hl'>蜂蜜</span>甜。"},
+  "سُكَّر": {exAr:"لَا أَضِيفُ <span class='hl'>السُّكَّرَ</span> إِلَى الشَّايِ.", exArText:"لَا أَضِيفُ السُّكَّرَ إِلَى الشَّايِ.", exZh:"我茶里不加<span class='hl'>糖</span>。"},
+  "مِلْح":  {exAr:"<span class='hl'>الْمِلْحُ</span> فِي الطَّعَامِ.", exArText:"الْمِلْحُ فِي الطَّعَامِ.", exZh:"<span class='hl'>盐</span>在菜里。"},
+  "نَعْنَاع":{exAr:"أَضِيفُ <span class='hl'>النَّعْنَاعَ</span> إِلَى الشَّايِ.", exArText:"أَضِيفُ النَّعْنَاعَ إِلَى الشَّايِ.", exZh:"我茶里加<span class='hl'>薄荷</span>。"},
+  "حَلِيب": {exAr:"أَشْرَبُ <span class='hl'>الْحَلِيبَ</span> كُلَّ يَوْمٍ.", exArText:"أَشْرَبُ الْحَلِيبَ كُلَّ يَوْمٍ.", exZh:"我每天喝<span class='hl'>鲜奶</span>。"},
+  "عَصِير": {exAr:"أَشْرَبُ <span class='hl'>الْعَصِيرَ</span> بَارِدًا.", exArText:"أَشْرَبُ الْعَصِيرَ بَارِدًا.", exZh:"我喝冰<span class='hl'>果汁</span>。"},
+  "قَهْوَة": {exAr:"أَشْرَبُ <span class='hl'>الْقَهْوَةَ</span> صَبَاحًا.", exArText:"أَشْرَبُ الْقَهْوَةَ صَبَاحًا.", exZh:"我早上喝<span class='hl'>咖啡</span>。"},
+  "مِشْرُوب":{exAr:"هَذَا <span class='hl'>الْمِشْرُوبُ</span> بَارِدٌ.", exArText:"هَذَا الْمِشْرُوبُ بَارِدٌ.", exZh:"这<span class='hl'>饮料</span>是冰的。"},
+  /* 家居家具 */
+  "مَنْزِل": {exAr:"لَدَيَّ <span class='hl'>مَنْزِلٌ</span> قَرِيبٌ.", exArText:"لَدَيَّ مَنْزِلٌ قَرِيبٌ.", exZh:"我有一座<span class='hl'>住宅</span>，离得很近。"},
+  "غُرْفَة": {exAr:"<span class='hl'>الْغُرْفَةُ</span> نَظِيفَةٌ.", exArText:"الْغُرْفَةُ نَظِيفَةٌ.", exZh:"这<span class='hl'>房间</span>很干净。"},
+  "مَطْبَخ": {exAr:"<span class='hl'>الْمَطْبَخُ</span> فِي الْمَنْزِلِ.", exArText:"الْمَطْبَخُ فِي الْمَنْزِلِ.", exZh:"<span class='hl'>厨房</span>在住宅里。"},
+  "حَمَّام": {exAr:"<span class='hl'>الْحَمَّامُ</span> بِجَانِبِ الْغُرْفَةِ.", exArText:"الْحَمَّامُ بِجَانِبِ الْغُرْفَةِ.", exZh:"<span class='hl'>浴室</span>在房间旁边。"},
+  "سَقْف":  {exAr:"<span class='hl'>السَّقْفُ</span> فَوْقَ الْغُرْفَةِ.", exArText:"السَّقْفُ فَوْقَ الْغُرْفَةِ.", exZh:"<span class='hl'>天花板</span>在房间上方。"},
+  "أَرْض":  {exAr:"<span class='hl'>الْأَرْضُ</span> تَحْتَ السَّقْفِ.", exArText:"الْأَرْضُ تَحْتَ السَّقْفِ.", exZh:"<span class='hl'>地面</span>在天花板下面。"},
+  "حَائِط": {exAr:"<span class='hl'>الْحَائِطُ</span> أَبْيَضُ.", exArText:"الْحَائِطُ أَبْيَضُ.", exZh:"<span class='hl'>墙</span>是白色的。"},
+  "نَافِذَة":{exAr:"<span class='hl'>النَّافِذَةُ</span> فِي الْحَائِطِ.", exArText:"النَّافِذَةُ فِي الْحَائِطِ.", exZh:"<span class='hl'>窗户</span>在墙上。"},
+  "سَرِير": {exAr:"<span class='hl'>السَّرِيرُ</span> فِي الْغُرْفَةِ.", exArText:"السَّرِيرُ فِي الْغُرْفَةِ.", exZh:"<span class='hl'>床</span>在房间里。"},
+  "طَاوِلَة":{exAr:"<span class='hl'>الطَّاوِلَةُ</span> وَسَطَ الْغُرْفَةِ.", exArText:"الطَّاوِلَةُ وَسَطَ الْغُرْفَةِ.", exZh:"<span class='hl'>桌子</span>在房间中间。"},
+  "كُرْسِيّ":{exAr:"<span class='hl'>الْكُرْسِيُّ</span> أَمَامَ الطَّاوِلَةِ.", exArText:"الْكُرْسِيُّ أَمَامَ الطَّاوِلَةِ.", exZh:"<span class='hl'>椅子</span>在桌子前。"},
+  "أَرِيكَة":{exAr:"<span class='hl'>الْأَرِيكَةُ</span> فِي الصَّالَةِ.", exArText:"الْأَرِيكَةُ فِي الصَّالَةِ.", exZh:"<span class='hl'>沙发</span>在客厅里。"},
+  "خِزَانَة":{exAr:"<span class='hl'>الْخِزَانَةُ</span> تَحْفَظُ الْمَلَابِسَ.", exArText:"الْخِزَانَةُ تَحْفَظُ الْمَلَابِسَ.", exZh:"<span class='hl'>柜子</span>收纳衣服。"},
+  "دُولَاب":{exAr:"<span class='hl'>الدُّولَابُ</span> مَلِيءٌ بِالثِّيَابِ.", exArText:"الدُّولَابُ مَلِيءٌ بِالثِّيَابِ.", exZh:"<span class='hl'>衣柜</span>装满了衣服。"},
+  "ثَلَّاجَة":{exAr:"<span class='hl'>الثَّلَّاجَةُ</span> تَبْقِي الطَّعَامَ بَارِدًا.", exArText:"الثَّلَّاجَةُ تَبْقِي الطَّعَامَ بَارِدًا.", exZh:"<span class='hl'>冰箱</span>把食物冷藏起来。"},
+  "غَسَّالَة":{exAr:"<span class='hl'>الْغَسَّالَةُ</span> تَغْسِلُ الثِّيَابَ.", exArText:"الْغَسَّالَةُ تَغْسِلُ الثِّيَابَ.", exZh:"<span class='hl'>洗衣机</span>洗衣服。"},
+  "تِلْفَاز":{exAr:"<span class='hl'>التِّلْفَازُ</span> أَمَامَ الْأَرِيكَةِ.", exArText:"التِّلْفَازُ أَمَامَ الْأَرِيكَةِ.", exZh:"<span class='hl'>电视</span>在沙发前。"},
+  "هَاتِف": {exAr:"<span class='hl'>الْهَاتِفُ</span> عَلَى الطَّاوِلَةِ.", exArText:"الْهَاتِفُ عَلَى الطَّاوِلَةِ.", exZh:"<span class='hl'>电话</span>在桌子上。"},
+  "مِصْبَاح":{exAr:"<span class='hl'>الْمِصْبَاحُ</span> يُضِيءُ الْغُرْفَةَ.", exArText:"الْمِصْبَاحُ يُضِيءُ الْغُرْفَةَ.", exZh:"<span class='hl'>灯</span>照亮房间。"},
+  "سَجَّادَة":{exAr:"<span class='hl'>السَّجَّادَةُ</span> عَلَى الْأَرْضِ.", exArText:"السَّجَّادَةُ عَلَى الْأَرْضِ.", exZh:"<span class='hl'>地毯</span>铺在地上。"},
+  "سِتَارَة":{exAr:"<span class='hl'>السِّتَارَةُ</span> عَلَى النَّافِذَةِ.", exArText:"السِّتَارَةُ عَلَى النَّافِذَةِ.", exZh:"<span class='hl'>窗帘</span>挂在窗上。"},
+  "مِرْآة": {exAr:"<span class='hl'>الْمِرْآةُ</span> فِي الْحَمَّامِ.", exArText:"الْمِرْآةُ فِي الْحَمَّامِ.", exZh:"<span class='hl'>镜子</span>在浴室里。"},
+  "فُرْشَة":{exAr:"<span class='hl'>الْفُرْشَةُ</span> تُنَظِّفُ الْأَسْنَانَ.", exArText:"الْفُرْشَةُ تُنَظِّفُ الْأَسْنَانَ.", exZh:"<span class='hl'>牙刷</span>清洁牙齿。"},
+  "مِنَشْفَة":{exAr:"<span class='hl'>الْمِنَشْفَةُ</span> عَلَى الْحَائِطِ.", exArText:"الْمِنَشْفَةُ عَلَى الْحَائِطِ.", exZh:"<span class='hl'>毛巾</span>挂在墙上。"},
+  "إِنَاء": {exAr:"<span class='hl'>الْإِنَاءُ</span> يَحْمِلُ الطَّعَامَ.", exArText:"الْإِنَاءُ يَحْمِلُ الطَّعَامَ.", exZh:"<span class='hl'>器皿</span>盛着食物。"},
+  "كَأْس":  {exAr:"<span class='hl'>الْكَأْسُ</span> فِيهِ مَاءٌ.", exArText:"الْكَأْسُ فِيهِ مَاءٌ.", exZh:"<span class='hl'>杯子</span>里有水。"},
+  "إِبْرِيق":{exAr:"<span class='hl'>الْإِبْرِيقُ</span> فِيهِ شَايٌ.", exArText:"الْإِبْرِيقُ فِيهِ شَايٌ.", exZh:"<span class='hl'>水壶</span>里有茶。"},
+  "مِلْعَقَة":{exAr:"<span class='hl'>الْمِلْعَقَةُ</span> فِي الصَّحْنِ.", exArText:"الْمِلْعَقَةُ فِي الصَّحْنِ.", exZh:"<span class='hl'>勺子</span>在盘子里。"},
+  "سِكِّين":{exAr:"<span class='hl'>السِّكِّينُ</span> يَقْطَعُ اللَّحْمَ.", exArText:"السِّكِّينُ يَقْطَعُ اللَّحْمَ.", exZh:"<span class='hl'>刀</span>切肉。"},
+  "شَوْكَة":{exAr:"<span class='hl'>الشَّوْكَةُ</span> لِلْأَكْلِ.", exArText:"الشَّوْكَةُ لِلْأَكْلِ.", exZh:"<span class='hl'>叉子</span>用来吃东西。"},
+  "صَحْن":  {exAr:"<span class='hl'>الصَّحْنُ</span> عَلَى الطَّاوِلَةِ.", exArText:"الصَّحْنُ عَلَى الطَّاوِلَةِ.", exZh:"<span class='hl'>盘子</span>在桌上。"},
+  "قِدْر":  {exAr:"<span class='hl'>الْقِدْرُ</span> عَلَى النَّارِ.", exArText:"الْقِدْرُ عَلَى النَّارِ.", exZh:"<span class='hl'>锅</span>在火上。"},
+  "فُرْن":  {exAr:"<span class='hl'>الْفُرْنُ</span> يَخْبِزُ الْخُبْزَ.", exArText:"الْفُرْنُ يَخْبِزُ الْخُبْزَ.", exZh:"<span class='hl'>烤箱</span>烤面包。"},
+  "غَلاَّيَة":{exAr:"<span class='hl'>الْغَلاَّيَةُ</span> تَغْلِي الْمَاءَ.", exArText:"الْغَلاَّيَةُ تَغْلِي الْمَاءَ.", exZh:"<span class='hl'>热水壶</span>烧开水。"},
+  "قَفْل":  {exAr:"<span class='hl'>الْقَفْلُ</span> يُغْلِقُ الْبَابَ.", exArText:"الْقَفْلُ يُغْلِقُ الْبَابَ.", exZh:"<span class='hl'>锁</span>锁上门。"},
+  "مِفْتَاح":{exAr:"<span class='hl'>الْمِفْتَاحُ</span> يَفْتَحُ الْبَابَ.", exArText:"الْمِفْتَاحُ يَفْتَحُ الْبَابَ.", exZh:"<span class='hl'>钥匙</span>开门。"},
+  /* 动物 */
+  "كَلْب":  {exAr:"<span class='hl'>الْكَلْبُ</span> حَيَوَانٌ أَلِيفٌ.", exArText:"الْكَلْبُ حَيَوَانٌ أَلِيفٌ.", exZh:"<span class='hl'>狗</span>是家养的动物。"},
+  "قِطَّة": {exAr:"<span class='hl'>الْقِطَّةُ</span> تَحِبُّ اللَّبَنَ.", exArText:"الْقِطَّةُ تَحِبُّ اللَّبَنَ.", exZh:"<span class='hl'>猫</span>喜欢牛奶。"},
+  "حِصَان": {exAr:"<span class='hl'>الْحِصَانُ</span> يَرْكُضُ فِي الْحَقْلِ.", exArText:"الْحِصَانُ يَرْكُضُ فِي الْحَقْلِ.", exZh:"<span class='hl'>马</span>在田野里奔跑。"},
+  "بَقَرَة": {exAr:"<span class='hl'>الْبَقَرَةُ</span> تَأْكُلُ الْعُشْبَ.", exArText:"الْبَقَرَةُ تَأْكُلُ الْعُشْبَ.", exZh:"<span class='hl'>母牛</span>吃草。"},
+  "بَقَر":  {exAr:"<span class='hl'>الْبَقَرُ</span> فِي الْمَرْعَى.", exArText:"الْبَقَرُ فِي الْمَرْعَى.", exZh:"<span class='hl'>牛</span>在牧场上。"},
+  "جَمَل":  {exAr:"<span class='hl'>الْجَمَلُ</span> يَعِيشُ فِي الصَّحْرَاءِ.", exArText:"الْجَمَلُ يَعِيشُ فِي الصَّحْرَاءِ.", exZh:"<span class='hl'>骆驼</span>生活在沙漠里。"},
+  "أَسَد":  {exAr:"<span class='hl'>الْأَسَدُ</span> مَلِكُ الْغَابَةِ.", exArText:"الْأَسَدُ مَلِكُ الْغَابَةِ.", exZh:"<span class='hl'>狮子</span>是森林之王。"},
+  "نَمِر":  {exAr:"<span class='hl'>النَّمِرُ</span> حَيَوَانٌ بَرِّيٌّ.", exArText:"النَّمِرُ حَيَوَانٌ بَرِّيٌّ.", exZh:"<span class='hl'>老虎</span>是野生动物。"},
+  "فِيل":  {exAr:"<span class='hl'>الْفِيلُ</span> حَيَوَانٌ كَبِيرٌ.", exArText:"الْفِيلُ حَيَوَانٌ كَبِيرٌ.", exZh:"<span class='hl'>象</span>是大型动物。"},
+  "أَرْنَب": {exAr:"<span class='hl'>الْأَرْنَبُ</span> يَجْرِي بِسُرْعَةٍ.", exArText:"الْأَرْنَبُ يَجْرِي بِسُرْعَةٍ.", exZh:"<span class='hl'>兔子</span>跑得很快。"},
+  "غَنَم":  {exAr:"<span class='hl'>الْغَنَمُ</span> تَرْعَى الْعُشْبَ.", exArText:"الْغَنَمُ تَرْعَى الْعُشْبَ.", exZh:"<span class='hl'>羊</span>在吃草。"},
+  "خَرُوف": {exAr:"<span class='hl'>الْخَرُوفُ</span> أَلِيفٌ.", exArText:"الْخَرُوفُ أَلِيفٌ.", exZh:"<span class='hl'>公羊</span>很温顺。"},
+  "مَعْز":  {exAr:"<span class='hl'>الْمَعْزُ</span> عَلَى الْجَبَلِ.", exArText:"الْمَعْزُ عَلَى الْجَبَلِ.", exZh:"<span class='hl'>山羊</span>在山上。"},
+  "دَجَاجَة":{exAr:"<span class='hl'>الدَّجَاجَةُ</span> تَضَعُ الْبَيْضَ.", exArText:"الدَّجَاجَةُ تَضَعُ الْبَيْضَ.", exZh:"<span class='hl'>母鸡</span>下蛋。"},
+  "بَطَّة": {exAr:"<span class='hl'>الْبَطَّةُ</span> تَسْبَحُ فِي النَّهْرِ.", exArText:"الْبَطَّةُ تَسْبَحُ فِي النَّهْرِ.", exZh:"<span class='hl'>鸭子</span>在河里游。"},
+  "حَمَامَة":{exAr:"<span class='hl'>الْحَمَامَةُ</span> طَيْرٌ مُسَالِمٌ.", exArText:"الْحَمَامَةُ طَيْرٌ مُسَالِمٌ.", exZh:"<span class='hl'>鸽子</span>是温和的鸟。"},
+  "عُصْفُور":{exAr:"<span class='hl'>الْعُصْفُورُ</span> يُغَرِّدُ عَلَى الشَّجَرَةِ.", exArText:"الْعُصْفُورُ يُغَرِّدُ عَلَى الشَّجَرَةِ.", exZh:"<span class='hl'>小鸟</span>在树上啼鸣。"},
+  "نَحْل":  {exAr:"<span class='hl'>النَّحْلُ</span> تَصْنَعُ الْعَسَلَ.", exArText:"النَّحْلُ تَصْنَعُ الْعَسَلَ.", exZh:"<span class='hl'>蜜蜂</span>酿蜜。"},
+  "ذُبَاب": {exAr:"<span class='hl'>الذُّبَابُ</span> حَشَرَةٌ مُزْعِجَةٌ.", exArText:"الذُّبَابُ حَشَرَةٌ مُزْعِجَةٌ.", exZh:"<span class='hl'>苍蝇</span>是烦人的昆虫。"},
+  "عَنْكَبوت":{exAr:"<span class='hl'>الْعَنْكَبوتُ</span> يَنْسِجُ الشَّبَكَةَ.", exArText:"الْعَنْكَبوتُ يَنْسِجُ الشَّبَكَةَ.", exZh:"<span class='hl'>蜘蛛</span>织网。"},
+  "ثَعْلَب": {exAr:"<span class='hl'>الثَّعْلَبُ</span> حَيَوَانٌ ذَكِيٌّ.", exArText:"الثَّعْلَبُ حَيَوَانٌ ذَكِيٌّ.", exZh:"<span class='hl'>狐狸</span>很机灵。"},
+  "ذِئْب":  {exAr:"<span class='hl'>الذِّئْبُ</span> يَعِيشُ فِي الْغَابَةِ.", exArText:"الذِّئْبُ يَعِيشُ فِي الْغَابَةِ.", exZh:"<span class='hl'>狼</span>生活在森林里。"},
+  "فَأْر":  {exAr:"<span class='hl'>الْفَأْرُ</span> يَخْتَفِي فِي الْحُفْرَةِ.", exArText:"الْفَأْرُ يَخْتَفِي فِي الْحُفْرَةِ.", exZh:"<span class='hl'>老鼠</span>躲在洞里。"},
+  "حَيَوَان":{exAr:"هَذَا <span class='hl'>حَيَوَانٌ</span> لَطِيفٌ.", exArText:"هَذَا حَيَوَانٌ لَطِيفٌ.", exZh:"这是一只<span class='hl'>动物</span>，很可爱。"},
+  "طَيْر":  {exAr:"<span class='hl'>الطَّيْرُ</span> يَطِيرُ فِي السَّمَاءِ.", exArText:"الطَّيْرُ يَطِيرُ فِي السَّمَاءِ.", exZh:"<span class='hl'>鸟</span>在天空飞翔。"},
+  "حَشَرَة": {exAr:"<span class='hl'>الْحَشَرَةُ</span> صَغِيرَةٌ جِدًّا.", exArText:"الْحَشَرَةُ صَغِيرَةٌ جِدًّا.", exZh:"<span class='hl'>昆虫</span>非常小。"},
+  "أَفْعَى": {exAr:"<span class='hl'>الْأَفْعَىُ</span> حَيَّةٌ خَطِيرَةٌ.", exArText:"الْأَفْعَىُ حَيَّةٌ خَطِيرَةٌ.", exZh:"<span class='hl'>蛇</span>是危险的动物。"},
+  "سَلْحَفَاة":{exAr:"<span class='hl'>السَّلْحَفَاةُ</span> تَسِيرُ بِبُطْءٍ.", exArText:"السَّلْحَفَاةُ تَسِيرُ بِبُطْءٍ.", exZh:"<span class='hl'>乌龟</span>走得很慢。"},
+  "بُبَّغَاء":{exAr:"<span class='hl'>الْبُبَّغَاءُ</span> يَقَلِّدُ الْكَلَامَ.", exArText:"الْبُبَّغَاءُ يَقَلِّدُ الْكَلَامَ.", exZh:"<span class='hl'>鹦鹉</span>学舌。"},
+  "قِرْد":  {exAr:"<span class='hl'>الْقِرْدُ</span> يَقْفِزُ عَلَى الْأَشْجَارِ.", exArText:"الْقِرْدُ يَقْفِزُ عَلَى الْأَشْجَارِ.", exZh:"<span class='hl'>猴子</span>在树上跳。"},
+  "حُوت":  {exAr:"<span class='hl'>الْحُوتُ</span> يَعِيشُ فِي الْبَحْرِ.", exArText:"الْحُوتُ يَعِيشُ فِي الْبَحْرِ.", exZh:"<span class='hl'>鲸</span>生活在海里。"},
+  "غَزَال": {exAr:"<span class='hl'>الْغَزَالُ</span> يَجْرِي فِي السَّهْلِ.", exArText:"الْغَزَالُ يَجْرِي فِي السَّهْلِ.", exZh:"<span class='hl'>羚羊</span>在平原奔跑。"},
+  /* 自然天气 */
+  "شَمْس":  {exAr:"<span class='hl'>الشَّمْسُ</span> تُشْرِقُ صَبَاحًا.", exArText:"الشَّمْسُ تُشْرِقُ صَبَاحًا.", exZh:"<span class='hl'>太阳</span>早上升起。"},
+  "قَمَر":  {exAr:"<span class='hl'>الْقَمَرُ</span> يَظْهَرُ لَيْلًا.", exArText:"الْقَمَرُ يَظْهَرُ لَيْلًا.", exZh:"<span class='hl'>月亮</span>在夜晚出现。"},
+  "نَجْم":  {exAr:"<span class='hl'>النَّجْمُ</span> يَلْمَعُ فِي السَّمَاءِ.", exArText:"النَّجْمُ يَلْمَعُ فِي السَّمَاءِ.", exZh:"<span class='hl'>星星</span>在天空闪烁。"},
+  "سَمَاء": {exAr:"<span class='hl'>السَّمَاءُ</span> زَرْقَاءُ.", exArText:"السَّمَاءُ زَرْقَاءُ.", exZh:"<span class='hl'>天空</span>是蓝色的。"},
+  "نَهْر":  {exAr:"<span class='hl'>النَّهْرُ</span> يَجْرِي إِلَى الْبَحْرِ.", exArText:"النَّهْرُ يَجْرِي إِلَى الْبَحْرِ.", exZh:"<span class='hl'>河</span>流向大海。"},
+  "بَحْر":  {exAr:"<span class='hl'>الْبَحْرُ</span> وَاسِعٌ.", exArText:"الْبَحْرُ وَاسِعٌ.", exZh:"<span class='hl'>大海</span>辽阔。"},
+  "جَبَل":  {exAr:"<span class='hl'>الْجَبَلُ</span> عَالٍ جِدًّا.", exArText:"الْجَبَلُ عَالٍ جِدًّا.", exZh:"<span class='hl'>山</span>很高。"},
+  "سَهْل":  {exAr:"<span class='hl'>السَّهْلُ</span> مُسْتَوٍ.", exArText:"السَّهْلُ مُسْتَوٍ.", exZh:"<span class='hl'>平原</span>平坦。"},
+  "صَحْرَاء":{exAr:"<span class='hl'>الصَّحْرَاءُ</span> جَافَّةٌ.", exArText:"الصَّحْرَاءُ جَافَّةٌ.", exZh:"<span class='hl'>沙漠</span>干燥。"},
+  "وَادٍ":  {exAr:"<span class='hl'>الْوَادِيُ</span> بَيْنَ الْجَبَلَيْنِ.", exArText:"الْوَادِيُ بَيْنَ الْجَبَلَيْنِ.", exZh:"<span class='hl'>山谷</span>在两山之间。"},
+  "غَابَة": {exAr:"<span class='hl'>الْغَابَةُ</span> كَثِيرَةُ الْأَشْجَارِ.", exArText:"الْغَابَةُ كَثِيرَةُ الْأَشْجَارِ.", exZh:"<span class='hl'>森林</span>树木茂密。"},
+  "شَجَرَة": {exAr:"<span class='hl'>الشَّجَرَةُ</span> تَنْمُو فِي الْحَدِيقَةِ.", exArText:"الشَّجَرَةُ تَنْمُو فِي الْحَدِيقَةِ.", exZh:"<span class='hl'>树</span>长在花园里。"},
+  "وَرَق":  {exAr:"<span class='hl'>الوَرَقُ</span> يَسْقُطُ فِي الْخَرِيفِ.", exArText:"الوَرَقُ يَسْقُطُ فِي الْخَرِيفِ.", exZh:"<span class='hl'>树叶</span>在秋天落下。"},
+  "زَهْرَة": {exAr:"<span class='hl'>الزَّهْرَةُ</span> جَمِيلَةُ الرَّائِحَةِ.", exArText:"الزَّهْرَةُ جَمِيلَةُ الرَّائِحَةِ.", exZh:"<span class='hl'>花</span>很香。"},
+  "عُشْب":  {exAr:"<span class='hl'>الْعُشْبُ</span> أَخْضَرُ فِي الرَّبِيعِ.", exArText:"الْعُشْبُ أَخْضَرُ فِي الرَّبِيعِ.", exZh:"<span class='hl'>草</span>在春天是绿的。"},
+  "جَدْوَل": {exAr:"<span class='hl'>الْجَدْوَلُ</span> صَغِيرٌ فِي الْوَادِي.", exArText:"الْجَدْوَلُ صَغِيرٌ فِي الْوَادِي.", exZh:"<span class='hl'>小溪</span>在山谷里。"},
+  "غَيْم":  {exAr:"<span class='hl'>الْغَيْمُ</span> يَغْطِي السَّمَاءَ.", exArText:"الْغَيْمُ يَغْطِي السَّمَاءَ.", exZh:"<span class='hl'>云</span>遮住天空。"},
+  "مَطَر":  {exAr:"<span class='hl'>الْمَطَرُ</span> يَنْزِلُ مِنَ السَّمَاءِ.", exArText:"الْمَطَرُ يَنْزِلُ مِنَ السَّمَاءِ.", exZh:"<span class='hl'>雨</span>从天空落下。"},
+  "رِيح":  {exAr:"<span class='hl'>الرِّيحُ</span> تَهُبُّ بِقُوَّةٍ.", exArText:"الرِّيحُ تَهُبُّ بِقُوَّةٍ.", exZh:"<span class='hl'>风</span>猛烈地吹。"},
+  "رَعْد":  {exAr:"<span class='hl'>الرَّعْدُ</span> يَصْدَعُ فِي السَّمَاءِ.", exArText:"الرَّعْدُ يَصْدَعُ فِي السَّمَاءِ.", exZh:"<span class='hl'>雷</span>在天空轰鸣。"},
+  "بَرْق":  {exAr:"<span class='hl'>الْبَرْقُ</span> يَظْهَرُ قَبْلَ الرَّعْدِ.", exArText:"الْبَرْقُ يَظْهَرُ قَبْلَ الرَّعْدِ.", exZh:"<span class='hl'>闪电</span>先于雷声。"},
+  "ثَلْج":  {exAr:"<span class='hl'>الثَّلْجُ</span> يَتَسَاقَطُ فِي الشِّتَاءِ.", exArText:"الثَّلْجُ يَتَسَاقَطُ فِي الشِّتَاءِ.", exZh:"<span class='hl'>雪</span>在冬天飘落。"},
+  "طَقْم":  {exAr:"<span class='hl'>الطَّقْمُ</span> الْيَوْمَ لَطِيفٌ.", exArText:"الطَّقْمُ الْيَوْمَ لَطِيفٌ.", exZh:"<span class='hl'>天气</span>今天很宜人。"},
+  "ضَبَاب": {exAr:"<span class='hl'>الضَّبَابُ</span> يَغْشَى الْوَادِي.", exArText:"الضَّبَابُ يَغْشَى الْوَادِي.", exZh:"<span class='hl'>雾</span>笼罩山谷。"},
+  "رَذَاذ": {exAr:"<span class='hl'>الرَّذَاذُ</span> خَفِيفٌ جِدًّا.", exArText:"الرَّذَاذُ خَفِيفٌ جِدًّا.", exZh:"<span class='hl'>毛毛雨</span>很细。"},
+  "عَاصِفَة":{exAr:"<span class='hl'>الْعَاصِفَةُ</span> قَوِيَّةٌ.", exArText:"الْعَاصِفَةُ قَوِيَّةٌ.", exZh:"<span class='hl'>风暴</span>很强。"},
+  /* 服装 */
+  "قَمِيص":  {exAr:"<span class='hl'>الْقَمِيصُ</span> أَبْيَضُ.", exArText:"الْقَمِيصُ أَبْيَضُ.", exZh:"<span class='hl'>衬衫</span>是白色的。"},
+  "فُسْتَان":{exAr:"<span class='hl'>الْفُسْتَانُ</span> أَمَامِي.", exArText:"الْفُسْتَانُ أَمَامِي.", exZh:"<span class='hl'>连衣裙</span>在我面前。"},
+  "بِنْطَال":{exAr:"<span class='hl'>الْبِنْطَالُ</span> أَسْوَدُ.", exArText:"الْبِنْطَالُ أَسْوَدُ.", exZh:"<span class='hl'>裤子</span>是黑色的。"},
+  "جَلَّابِيَة":{exAr:"<span class='hl'>الْجَلَّابِيَةُ</span> مُرِيحَةٌ.", exArText:"الْجَلَّابِيَةُ مُرِيحَةٌ.", exZh:"<span class='hl'>长袍</span>很舒服。"},
+  "عِمَامَة":{exAr:"<span class='hl'>الْعِمَامَةُ</span> عَلَى الرَّأْسِ.", exArText:"الْعِمَامَةُ عَلَى الرَّأْسِ.", exZh:"<span class='hl'>缠头巾</span>戴在头上。"},
+  "حِجَاب":  {exAr:"<span class='hl'>الْحِجَابُ</span> أَخْضَرُ.", exArText:"الْحِجَابُ أَخْضَرُ.", exZh:"<span class='hl'>头巾</span>是绿色的。"},
+  "عَبَاءة": {exAr:"<span class='hl'>الْعَبَاءَةُ</span> وَاسِعَةٌ.", exArText:"الْعَبَاءَةُ وَاسِعَةٌ.", exZh:"<span class='hl'>斗篷</span>很宽大。"},
+  "صِدْرِيَّة":{exAr:"<span class='hl'>الصِّدْرِيَّةُ</span> تَحْتَ الْقَمِيصِ.", exArText:"الصِّدْرِيَّةُ تَحْتَ الْقَمِيصِ.", exZh:"<span class='hl'>背心</span>穿在衬衫里。"},
+  "جَوَارِب":{exAr:"<span class='hl'>الْجَوَارِبُ</span> فِي الْحِذَاءِ.", exArText:"الْجَوَارِبُ فِي الْحِذَاءِ.", exZh:"<span class='hl'>袜子</span>穿在鞋里。"},
+  "حِذَاء":  {exAr:"<span class='hl'>الْحِذَاءُ</span> عَلَى الرِّجْلِ.", exArText:"الْحِذَاءُ عَلَى الرِّجْلِ.", exZh:"<span class='hl'>鞋</span>穿在脚上。"},
+  "نَعْل":  {exAr:"<span class='hl'>النَّعْلُ</span> خَفِيفٌ.", exArText:"النَّعْلُ خَفِيفٌ.", exZh:"<span class='hl'>凉鞋</span>很轻。"},
+  "قُفَّاز": {exAr:"<span class='hl'>الْقُفَّازُ</span> عَلَى الْيَدِ.", exArText:"الْقُفَّازُ عَلَى الْيَدِ.", exZh:"<span class='hl'>手套</span>戴在手上。"},
+  "خَاتَم":  {exAr:"<span class='hl'>الْخَاتَمُ</span> فِي الْإِصْبَعِ.", exArText:"الْخَاتَمُ فِي الْإِصْبَعِ.", exZh:"<span class='hl'>戒指</span>戴在手指上。"},
+  "سَاعَة يَد":{exAr:"<span class='hl'>سَاعَةُ الْيَدِ</span> عَلَى الْمِعْصَمِ.", exArText:"سَاعَةُ الْيَدِ عَلَى الْمِعْصَمِ.", exZh:"<span class='hl'>手表</span>戴在手腕上。"},
+  "نِظَارَة": {exAr:"<span class='hl'>النِّظَارَةُ</span> عَلَى الْعَيْنَيْنِ.", exArText:"النِّظَارَةُ عَلَى الْعَيْنَيْنِ.", exZh:"<span class='hl'>眼镜</span>戴在眼睛上。"},
+  "رِبَاط":  {exAr:"<span class='hl'>الرِّبَاطُ</span> عَلَى الْعُنُقِ.", exArText:"الرِّبَاطُ عَلَى الْعُنُقِ.", exZh:"<span class='hl'>领带</span>系在脖子上。"},
+  "حِزَام":  {exAr:"<span class='hl'>الْحِزَامُ</span> حَوْلَ الْخَصْرِ.", exArText:"الْحِزَامُ حَوْلَ الْخَصْرِ.", exZh:"<span class='hl'>腰带</span>围在腰间。"},
+  "مَلَابِس": {exAr:"<span class='hl'>الْمَلَابِسُ</span> نَظِيفَةٌ.", exArText:"الْمَلَابِسُ نَظِيفَةٌ.", exZh:"<span class='hl'>衣服</span>干净。"},
+  "قُمَاش":  {exAr:"<span class='hl'>الْقُمَاشُ</span> نَاعِمٌ.", exArText:"الْقُمَاشُ نَاعِمٌ.", exZh:"<span class='hl'>布料</span>柔软。"},
+  "صُوف":  {exAr:"<span class='hl'>الصُّوفُ</span> دَافِئٌ.", exArText:"الصُّوفُ دَافِئٌ.", exZh:"<span class='hl'>羊毛</span>保暖。"},
+  "قَطْن":  {exAr:"<span class='hl'>الْقَطْنُ</span> خَفِيفٌ.", exArText:"الْقَطْنُ خَفِيفٌ.", exZh:"<span class='hl'>棉</span>很轻。"},
+  "حَرِير":  {exAr:"<span class='hl'>الْحَرِيرُ</span> نَاعِمٌ جِدًّا.", exArText:"الْحَرِيرُ نَاعِمٌ جِدًّا.", exZh:"<span class='hl'>丝绸</span>柔滑。"},
+  "لِبَاس":  {exAr:"<span class='hl'>اللِّبَاسُ</span> لَابِسٌ مُرِيحٌ.", exArText:"اللِّبَاسُ لَابِسٌ مُرِيحٌ.", exZh:"<span class='hl'>服装</span>穿起来舒服。"},
+  "كُوفِيَّة":{exAr:"<span class='hl'>الْكُوفِيَّةُ</span> حَوْلَ الرَّأْسِ.", exArText:"الْكُوفِيَّةُ حَوْلَ الرَّأْسِ.", exZh:"<span class='hl'>头巾</span>围在头上。"},
+  "سِرْوَال": {exAr:"<span class='hl'>السِّرْوَالُ</span> طَوِيلٌ.", exArText:"السِّرْوَالُ طَوِيلٌ.", exZh:"<span class='hl'>长裤</span>很长。"},
+  /* 颜色 */
+  "أَحْمَر":  {exAr:"<span class='hl'>التُّفَّاحُ أَحْمَرُ</span>.", exArText:"التُّفَّاحُ أَحْمَرُ.", exZh:"<span class='hl'>苹果是红的</span>。"},
+  "أَسْوَاد": {exAr:"<span class='hl'>الْفَحْمُ أَسْوَدُ</span>.", exArText:"الْفَحْمُ أَسْوَدُ.", exZh:"<span class='hl'>炭是黑的</span>。"},
+  "أَبْيَض":  {exAr:"<span class='hl'>اللَّبَنُ أَبْيَضُ</span>.", exArText:"اللَّبَنُ أَبْيَضُ.", exZh:"<span class='hl'>牛奶是白的</span>。"},
+  "أَخْضَر":  {exAr:"<span class='hl'>الْعُشْبُ أَخْضَرُ</span>.", exArText:"الْعُشْبُ أَخْضَرُ.", exZh:"<span class='hl'>草是绿的</span>。"},
+  "أَزْرَق":  {exAr:"<span class='hl'>الْبَحْرُ أَزْرَقُ</span>.", exArText:"الْبَحْرُ أَزْرَقُ.", exZh:"<span class='hl'>大海是蓝的</span>。"},
+  "أَصْفَر":  {exAr:"<span class='hl'>الْقَمْحُ أَصْفَرُ</span>.", exArText:"الْقَمْحُ أَصْفَرُ.", exZh:"<span class='hl'>麦子是黄的</span>。"},
+  "بُنِّي":  {exAr:"<span class='hl'>اللَّوْنُ بُنِّيٌّ</span>.", exArText:"اللَّوْنُ بُنِّيٌّ.", exZh:"<span class='hl'>颜色是棕的</span>。"},
+  "رَمَادِي": {exAr:"<span class='hl'>الْغَيْمُ رَمَادِيٌّ</span>.", exArText:"الْغَيْمُ رَمَادِيٌّ.", exZh:"<span class='hl'>云是灰的</span>。"},
+  "وَرْدِي":  {exAr:"<span class='hl'>اللَّوْنُ وَرْدِيٌّ</span>.", exArText:"اللَّوْنُ وَرْدِيٌّ.", exZh:"<span class='hl'>颜色是粉的</span>。"},
+  "بُرْتُقَالِي":{exAr:"<span class='hl'>اللَّوْنُ بُرْتُقَالِيٌّ</span>.", exArText:"اللَّوْنُ بُرْتُقَالِيٌّ.", exZh:"<span class='hl'>颜色是橙的</span>。"},
+  "بَنْفَسَجِي":{exAr:"<span class='hl'>اللَّوْنُ بَنْفَسَجِيٌّ</span>.", exArText:"اللَّوْنُ بَنْفَسَجِيٌّ.", exZh:"<span class='hl'>颜色是紫的</span>。"},
+  "ذَهَبِي":  {exAr:"<span class='hl'>الْخَاتَمُ ذَهَبِيٌّ</span>.", exArText:"الْخَاتَمُ ذَهَبِيٌّ.", exZh:"<span class='hl'>戒指是金的</span>。"},
+  "فِضِّي":  {exAr:"<span class='hl'>الْخَاتَمُ فِضِّيٌّ</span>.", exArText:"الْخَاتَمُ فِضِّيٌّ.", exZh:"<span class='hl'>戒指是银的</span>。"},
+  "زَيْتُونِي":{exAr:"<span class='hl'>اللَّوْنُ زَيْتُونِيٌّ</span>.", exArText:"اللَّوْنُ زَيْتُونِيٌّ.", exZh:"<span class='hl'>颜色是橄榄绿</span>。"},
+  /* 方位地点 */
+  "أَمَام":  {exAr:"<span class='hl'>الْبَابُ أَمَامَ</span> الْبَيْتِ.", exArText:"الْبَابُ أَمَامَ الْبَيْتِ.", exZh:"<span class='hl'>门在</span>房子前面。"},
+  "وَرَاء":  {exAr:"<span class='hl'>الْكُرْسِيُّ وَرَاءَ</span> الطَّاوِلَةِ.", exArText:"الْكُرْسِيُّ وَرَاءَ الطَّاوِلَةِ.", exZh:"<span class='hl'>椅子在</span>桌子后面。"},
+  "فَوْق":  {exAr:"<span class='hl'>الْمِصْبَاحُ فَوْقَ</span> السَّرِيرِ.", exArText:"الْمِصْبَاحُ فَوْقَ السَّرِيرِ.", exZh:"<span class='hl'>灯在</span>床上方。"},
+  "تَحْت":  {exAr:"<span class='hl'>السَّجَّادَةُ تَحْتَ</span> الطَّاوِلَةِ.", exArText:"السَّجَّادَةُ تَحْتَ الطَّاوِلَةِ.", exZh:"<span class='hl'>地毯在</span>桌子下面。"},
+  "يَمِين":  {exAr:"<span class='hl'>الْبَابُ عَلَى يَمِينِكَ</span>.", exArText:"الْبَابُ عَلَى يَمِينِكَ.", exZh:"<span class='hl'>门在你的右边</span>。"},
+  "يَسَار":  {exAr:"<span class='hl'>النَّافِذَةُ عَلَى يَسَارِي</span>.", exArText:"النَّافِذَةُ عَلَى يَسَارِي.", exZh:"<span class='hl'>窗户在我左边</span>。"},
+  "شَمَال":  {exAr:"<span class='hl'>الْبَلَدُ شَمَالَ</span> الْمَدِينَةِ.", exArText:"الْبَلَدُ شَمَالَ الْمَدِينَةِ.", exZh:"<span class='hl'>城镇在城</span>北。"},
+  "جَنُوب":  {exAr:"<span class='hl'>الْحَقْلُ جَنُوبَ</span> الْقَرْيَةِ.", exArText:"الْحَقْلُ جَنُوبَ الْقَرْيَةِ.", exZh:"<span class='hl'>田地在村</span>南。"},
+  "شَرْق":  {exAr:"<span class='hl'>الشَّمْسُ تَخْرُجُ مِنَ الشَّرْقِ</span>.", exArText:"الشَّمْسُ تَخْرُجُ مِنَ الشَّرْقِ.", exZh:"<span class='hl'>太阳从东方升起</span>。"},
+  "غَرْب":  {exAr:"<span class='hl'>الشَّمْسُ تَغْرُبُ فِي الْغَرْبِ</span>.", exArText:"الشَّمْسُ تَغْرُبُ فِي الْغَرْبِ.", exZh:"<span class='hl'>太阳在西方落下</span>。"},
+  "دَاخِل":  {exAr:"<span class='hl'>الْمِفْتَاحُ دَاخِلَ</span> الْغُرْفَةِ.", exArText:"الْمِفْتَاحُ دَاخِلَ الْغُرْفَةِ.", exZh:"<span class='hl'>钥匙在</span>房间里。"},
+  "خَارِج":  {exAr:"<span class='hl'>الْكَلْبُ خَارِجَ</span> الْبَيْتِ.", exArText:"الْكَلْبُ خَارِجَ الْبَيْتِ.", exZh:"<span class='hl'>狗在</span>房子外面。"},
+  "بَيْن":  {exAr:"<span class='hl'>الْكُرْسِيُّ بَيْنَ</span> السَّرِيرِ وَالطَّاوِلَةِ.", exArText:"الْكُرْسِيُّ بَيْنَ السَّرِيرِ وَالطَّاوِلَةِ.", exZh:"<span class='hl'>椅子在</span>床和桌子之间。"},
+  "عِنْد":  {exAr:"<span class='hl'>الْكِتَابُ عِنْدَ</span> الْمُعَلِّمِ.", exArText:"الْكِتَابُ عِنْدَ الْمُعَلِّمِ.", exZh:"<span class='hl'>书在</span>老师那里。"},
+  "وَسَط":  {exAr:"<span class='hl'>الطَّاوِلَةُ وَسَطَ</span> الْغُرْفَةِ.", exArText:"الطَّاوِلَةُ وَسَطَ الْغُرْفَةِ.", exZh:"<span class='hl'>桌子在</span>房间中间。"},
+  "جَانِب":  {exAr:"<span class='hl'>الْمِرْآةُ بِجَانِبِ</span> الْبَابِ.", exArText:"الْمِرْآةُ بِجَانِبِ الْبَابِ.", exZh:"<span class='hl'>镜子在门</span>旁边。"},
+  "رُكْن":  {exAr:"<span class='hl'>الْكُرْسِيُّ فِي رُكْنِ</span> الْغُرْفَةِ.", exArText:"الْكُرْسِيُّ فِي رُكْنِ الْغُرْفَةِ.", exZh:"<span class='hl'>椅子在房间</span>角落。"},
+  "خَلْف":  {exAr:"<span class='hl'>الْقِطَّةُ خَلْفَ</span> الْبَابِ.", exArText:"الْقِطَّةُ خَلْفَ الْبَابِ.", exZh:"<span class='hl'>猫在门</span>后。"},
+  "قُدَّام":  {exAr:"<span class='hl'>الْمَدْرَسَةُ قُدَّامَ</span> الْمَنْزِلِ.", exArText:"الْمَدْرَسَةُ قُدَّامَ الْمَنْزِلِ.", exZh:"<span class='hl'>学校在住宅</span>前方。"},
+  "تِلْقَاء":  {exAr:"<span class='hl'>الْمَسْجِدُ تِلْقَاءَ</span> السُّوقِ.", exArText:"الْمَسْجِدُ تِلْقَاءَ السُّوقِ.", exZh:"<span class='hl'>清真寺在市场</span>对面。"},
+  "نَاحِيَة": {exAr:"<span class='hl'>الْبَحْرُ فِي هَذِهِ النَّاحِيَةِ</span>.", exArText:"الْبَحْرُ فِي هَذِهِ النَّاحِيَةِ.", exZh:"<span class='hl'>海在这一带</span>。"},
+  "طَرَف":  {exAr:"<span class='hl'>الْكُرْسِيُّ عَلَى طَرَفِ</span> الْغُرْفَةِ.", exArText:"الْكُرْسِيُّ عَلَى طَرَفِ الْغُرْفَةِ.", exZh:"<span class='hl'>椅子在房间</span>边上。"},
+  "مَوْضِع":  {exAr:"<span class='hl'>هَذَا مَوْضِعُ</span> الْكِتَابِ.", exArText:"هَذَا مَوْضِعُ الْكِتَابِ.", exZh:"<span class='hl'>这是书的</span>位置。"},
+  "دَاخِلًا": {exAr:"<span class='hl'>الْأَطْفَالُ دَاخِلًا</span>.", exArText:"الْأَطْفَالُ دَاخِلًا.", exZh:"<span class='hl'>孩子们在里面</span>。"},
+  "خَارِجًا": {exAr:"<span class='hl'>الْكَلْبُ خَارِجًا</span>.", exArText:"الْكَلْبُ خَارِجًا.", exZh:"<span class='hl'>狗在外面</span>。"},
+  /* 职业 */
+  "مُمَرِّض": {exAr:"<span class='hl'>الْمُمَرِّضُ</span> يَعْتَنِي بِالْمَرْضَى.", exArText:"الْمُمَرِّضُ يَعْتَنِي بِالْمَرْضَى.", exZh:"<span class='hl'>护士</span>照料病人。"},
+  "مُهَنْدِس":{exAr:"<span class='hl'>الْمُهَنْدِسُ</span> يُصَمِّمُ الْبُنْيَانَ.", exArText:"الْمُهَنْدِسُ يُصَمِّمُ الْبُنْيَانَ.", exZh:"<span class='hl'>工程师</span>设计建筑。"},
+  "سَائِق":  {exAr:"<span class='hl'>السَّائِقُ</span> يَقُودُ السَّيَّارَةَ.", exArText:"السَّائِقُ يَقُودُ السَّيَّارَةَ.", exZh:"<span class='hl'>司机</span>开车。"},
+  "خَبَّاز":  {exAr:"<span class='hl'>الْخَبَّازُ</span> يَخْبِزُ الْخُبْزَ.", exArText:"الْخَبَّازُ يَخْبِزُ الْخُبْزَ.", exZh:"<span class='hl'>面包师</span>烤面包。"},
+  "حَلاَّق":  {exAr:"<span class='hl'>الْحَلاَّقُ</span> يَقْصُّ الشَّعْرَ.", exArText:"الْحَلاَّقُ يَقْصُّ الشَّعْرَ.", exZh:"<span class='hl'>理发师</span>理发。"},
+  "طَاهِي":  {exAr:"<span class='hl'>الطَّاهِي</span> يَطْبُخُ الطَّعَامَ.", exArText:"الطَّاهِي يَطْبُخُ الطَّعَامَ.", exZh:"<span class='hl'>厨师</span>做饭。"},
+  "خَيَّاط":  {exAr:"<span class='hl'>الْخَيَّاطُ</span> يَخِيطُ الثِّيَابَ.", exArText:"الْخَيَّاطُ يَخِيطُ الثِّيَابَ.", exZh:"<span class='hl'>裁缝</span>缝衣服。"},
+  "نَجَّار":  {exAr:"<span class='hl'>النَّجَّارُ</span> يَصْنَعُ الْأَثَاثَ.", exArText:"النَّجَّارُ يَصْنَعُ الْأَثَاثَ.", exZh:"<span class='hl'>木匠</span>做家具。"},
+  "حَدَّاد":  {exAr:"<span class='hl'>الْحَدَّادُ</span> يَطْرِقُ الْحَدِيدَ.", exArText:"الْحَدَّادُ يَطْرِقُ الْحَدِيدَ.", exZh:"<span class='hl'>铁匠</span>打铁。"},
+  "فَلَّاح":  {exAr:"<span class='hl'>الْفَلَّاحُ</span> يَزْرَعُ الْأَرْضَ.", exArText:"الْفَلَّاحُ يَزْرَعُ الْأَرْضَ.", exZh:"<span class='hl'>农民</span>种地。"},
+  "صَيَّاد":  {exAr:"<span class='hl'>الصَّيَّادُ</span> يَصِيدُ السَّمَكَ.", exArText:"الصَّيَّادُ يَصِيدُ السَّمَكَ.", exZh:"<span class='hl'>渔夫</span>捕鱼。"},
+  "جُنْدِي":  {exAr:"<span class='hl'>الْجُنْدِي</span> يَحْمِي الْوَطَنَ.", exArText:"الْجُنْدِي يَحْمِي الْوَطَنَ.", exZh:"<span class='hl'>士兵</span>保卫国家。"},
+  "شُرْطِي":  {exAr:"<span class='hl'>الشُّرْطِي</span> يَنْظُمُ السَّيْرَ.", exArText:"الشُّرْطِي يَنْظُمُ السَّيْرَ.", exZh:"<span class='hl'>警察</span>维持秩序。"},
+  "مُحَامٍ":  {exAr:"<span class='hl'>الْمُحَامِي</span> يَدَافَعُ عَنِ الْمُوَكَّلِ.", exArText:"الْمُحَامِي يَدَافَعُ عَنِ الْمُوَكَّلِ.", exZh:"<span class='hl'>律师</span>为委托人辩护。"},
+  "كَاتِب":  {exAr:"<span class='hl'>الْكَاتِبُ</span> يَكْتُبُ الرِّسَالَةَ.", exArText:"الْكَاتِبُ يَكْتُبُ الرِّسَالَةَ.", exZh:"<span class='hl'>作家</span>写信。"},
+  "صَحَفِي":  {exAr:"<span class='hl'>الصَّحَفِي</span> يَجْمَعُ الْأَخْبَارَ.", exArText:"الصَّحَفِي يَجْمَعُ الْأَخْبَارَ.", exZh:"<span class='hl'>记者</span>采访新闻。"},
+  "مُذِيع":  {exAr:"<span class='hl'>الْمُذِيعُ</span> يَقْرَأُ الْأَخْبَارَ عَلَى الرَّادِيُو.", exArText:"الْمُذِيعُ يَقْرَأُ الْأَخْبَارَ عَلَى الرَّادِيُو.", exZh:"<span class='hl'>播音员</span>在广播里读新闻。"},
+  "فَنَّان":  {exAr:"<span class='hl'>الْفَنَّانُ</span> يَمْثُلُ فِي السِّينَمَا.", exArText:"الْفَنَّانُ يَمْثُلُ فِي السِّينَمَا.", exZh:"<span class='hl'>演员</span>演电影。"},
+  "مُوسِيقِي": {exAr:"<span class='hl'>الْمُوسِيقِي</span> يَعْزِفُ الْأَغْنِيَةَ.", exArText:"الْمُوسِيقِي يَعْزِفُ الْأَغْنِيَةَ.", exZh:"<span class='hl'>音乐家</span>演奏乐曲。"},
+  "رَاقِص":  {exAr:"<span class='hl'>الرَّاقِصُ</span> يَرْقُصُ فِي الْحَفْلَةِ.", exArText:"الرَّاقِصُ يَرْقُصُ فِي الْحَفْلَةِ.", exZh:"<span class='hl'>舞者</span>在晚会上跳舞。"},
+  "مُدِير":  {exAr:"<span class='hl'>الْمُدِيرُ</span> يَدِيرُ الشَّرِكَةَ.", exArText:"الْمُدِيرُ يَدِيرُ الشَّرِكَةَ.", exZh:"<span class='hl'>经理</span>管理公司。"},
+  "مُحَاسِب": {exAr:"<span class='hl'>الْمُحَاسِبُ</span> يَحْسُبُ الْحِسَابَ.", exArText:"الْمُحَاسِبُ يَحْسُبُ الْحِسَابَ.", exZh:"<span class='hl'>会计</span>算账。"},
+  "تَاجِر":  {exAr:"<span class='hl'>التَّاجِرُ</span> يَبِيعُ الْبَضَائِعَ.", exArText:"التَّاجِرُ يَبِيعُ الْبَضَائِعَ.", exZh:"<span class='hl'>商人</span>卖货。"},
+  "صَانِع":  {exAr:"<span class='hl'>الصَّانِعُ</span> يَعْمَلُ فِي الْمَصْنَعِ.", exArText:"الصَّانِعُ يَعْمَلُ فِي الْمَصْنَعِ.", exZh:"<span class='hl'>工匠</span>在工厂做工。"},
+  "عَامِل":  {exAr:"<span class='hl'>الْعَامِلُ</span> يَجْهَدُ فِي عَمَلِهِ.", exArText:"الْعَامِلُ يَجْهَدُ فِي عَمَلِهِ.", exZh:"<span class='hl'>工人</span>辛勤工作。"},
+  "خَادِم":  {exAr:"<span class='hl'>الْخَادِمُ</span> يَخْدُمُ الْأَهْلَ.", exArText:"الْخَادِمُ يَخْدُمُ الْأَهْلَ.", exZh:"<span class='hl'>佣人</span>服侍家人。"},
+  "بَوَّاب":  {exAr:"<span class='hl'>الْبَوَّابُ</span> يَحْرُسُ الْبَابَ.", exArText:"الْبَوَّابُ يَحْرُسُ الْبَابَ.", exZh:"<span class='hl'>门卫</span>看守大门。"},
+  "حَرَس":  {exAr:"<span class='hl'>الْحَرَسُ</span> يَحْمِي الْمَبْنَى.", exArText:"الْحَرَسُ يَحْمِي الْمَبْنَى.", exZh:"<span class='hl'>警卫</span>保护大楼。"},
+  "عَالِم":  {exAr:"<span class='hl'>الْعَالِمُ</span> يُدَرِّسُ الْعِلْمَ.", exArText:"الْعَالِمُ يُدَرِّسُ الْعِلْمَ.", exZh:"<span class='hl'>学者</span>传授知识。"},
+  "إِمَام":  {exAr:"<span class='hl'>الْإِمَامُ</span> يَقُودُ الصَّلَاةَ.", exArText:"الْإِمَامُ يَقُودُ الصَّلَاةَ.", exZh:"<span class='hl'>伊玛目</span>领拜。"},
+  /* 通讯科技 */
+  "هَاتِف مَحْمُول":{exAr:"<span class='hl'>الْهَاتِفُ الْمَحْمُولُ</span> فِي يَدِي.", exArText:"الْهَاتِفُ الْمَحْمُولُ فِي يَدِي.", exZh:"<span class='hl'>手机</span>在我手里。"},
+  "رَقْم":  {exAr:"<span class='hl'>الرَّقْمُ</span> مَكْتُوبٌ عَلَى الْهَاتِفِ.", exArText:"الرَّقْمُ مَكْتُوبٌ عَلَى الْهَاتِفِ.", exZh:"<span class='hl'>号码</span>写在手机上。"},
+  "رَسَالَة":{exAr:"<span class='hl'>الرَّسَالَةُ</span> وَاصِلَةٌ.", exArText:"الرَّسَالَةُ وَاصِلَةٌ.", exZh:"<span class='hl'>消息</span>已送达。"},
+  "بَرِيد":  {exAr:"<span class='hl'>الْبَرِيدُ</span> يَصِلُ كُلَّ يَوْمٍ.", exArText:"الْبَرِيدُ يَصِلُ كُلَّ يَوْمٍ.", exZh:"<span class='hl'>邮件</span>每天到。"},
+  "بَرِيد إِلِكْتِرُونِي":{exAr:"<span class='hl'>الْبَرِيدُ الْإِلِكْتِرُونِي</span> عَلَى الْحَاسُوبِ.", exArText:"الْبَرِيدُ الْإِلِكْتِرُونِي عَلَى الْحَاسُوبِ.", exZh:"<span class='hl'>电子邮件</span>在电脑上。"},
+  "شَاشَة": {exAr:"<span class='hl'>الشَّاشَةُ</span> مُضِيئَةٌ.", exArText:"الشَّاشَةُ مُضِيئَةٌ.", exZh:"<span class='hl'>屏幕</span>亮着。"},
+  "حَاسُوب": {exAr:"<span class='hl'>الْحَاسُوبُ</span> عَلَى الطَّاوِلَةِ.", exArText:"الْحَاسُوبُ عَلَى الطَّاوِلَةِ.", exZh:"<span class='hl'>电脑</span>在桌上。"},
+  "تَابِلِت":{exAr:"<span class='hl'>التَّابِلِتُ</span> خَفِيفٌ.", exArText:"التَّابِلِتُ خَفِيفٌ.", exZh:"<span class='hl'>平板</span>很轻。"},
+  "سَمَّاعَة":{exAr:"<span class='hl'>السَّمَّاعَةُ</span> فِي الْأُذُنِ.", exArText:"السَّمَّاعَةُ فِي الْأُذُنِ.", exZh:"<span class='hl'>耳机</span>戴在耳上。"},
+  "شَبَكَة": {exAr:"<span class='hl'>الشَّبَكَةُ</span> سَرِيعَةٌ.", exArText:"الشَّبَكَةُ سَرِيعَةٌ.", exZh:"<span class='hl'>网络</span>很快。"},
+  "إِنْتِرْنِيت":{exAr:"<span class='hl'>الْإِنْتِرْنِيتُ</span> يَرْبِطُ الْعَالَمَ.", exArText:"الْإِنْتِرْنِيتُ يَرْبِطُ الْعَالَمَ.", exZh:"<span class='hl'>互联网</span>连接世界。"},
+  "كَابِل":  {exAr:"<span class='hl'>الْكَابِلُ</span> يَصِلُ الْهَاتِفَ بِالشَّاحِنِ.", exArText:"الْكَابِلُ يَصِلُ الْهَاتِفَ بِالشَّاحِنِ.", exZh:"<span class='hl'>数据线</span>连接手机和充电器。"},
+  "شَحْن":  {exAr:"<span class='hl'>الشَّحْنُ</span> قَدِ انْتَهَى.", exArText:"الشَّحْنُ قَدِ انْتَهَى.", exZh:"<span class='hl'>电</span>已充满。"},
+  "بَطَّارِيَّة":{exAr:"<span class='hl'>البَطَّارِيَّةُ</span> ضَعِيفَةٌ.", exArText:"البَطَّارِيَّةُ ضَعِيفَةٌ.", exZh:"<span class='hl'>电池</span>快没电了。"},
+  "مِيكْرُوفُون":{exAr:"<span class='hl'>المِيكْرُوفُونُ</span> يَأْخُذُ الصَّوْتَ.", exArText:"المِيكْرُوفُونُ يَأْخُذُ الصَّوْتَ.", exZh:"<span class='hl'>麦克风</span>收音。"},
+  "كَامِيرَا":{exAr:"<span class='hl'>الكَامِيرَا</span> تَصُوِّرُ الْمَنْظَرَ.", exArText:"الكَامِيرَا تَصُوِّرُ الْمَنْظَرَ.", exZh:"<span class='hl'>相机</span>拍下风景。"},
+  "رَادِيُو":{exAr:"<span class='hl'>الرَّادِيُو</span> يَبْثُّ الْأَغَانِي.", exArText:"الرَّادِيُو يَبْثُّ الْأَغَانِي.", exZh:"<span class='hl'>收音机</span>播放歌曲。"},
+  "مُحَوِّل":{exAr:"<span class='hl'>المُحَوِّلُ</span> يَشْحَنُ الْهَاتِفَ.", exArText:"المُحَوِّلُ يَشْحَنُ الْهَاتِفَ.", exZh:"<span class='hl'>充电器</span>给手机充电。"},
+  "كَلِمَة سِرّ":{exAr:"<span class='hl'>كَلِمَةُ السِّرِّ</span> مَخْفِيَّةٌ.", exArText:"كَلِمَةُ السِّرِّ مَخْفِيَّةٌ.", exZh:"<span class='hl'>密码</span>是保密的。"},
+  "مَوْقِع":  {exAr:"<span class='hl'>المَوْقِعُ</span> عَلَى الشَّبَكَةِ.", exArText:"المَوْقِعُ عَلَى الشَّبَكَةِ.", exZh:"<span class='hl'>网站</span>在网上。"},
+  /* 社会生活 */
+  "دَوْلَة": {exAr:"<span class='hl'>الدَّوْلَةُ</span> عَظِيمَةٌ.", exArText:"الدَّوْلَةُ عَظِيمَةٌ.", exZh:"<span class='hl'>国家</span>伟大。"},
+  "قَوْم":  {exAr:"<span class='hl'>الْقَوْمُ</span> أَهْلُ وَطَنٍ وَاحِدٍ.", exArText:"الْقَوْمُ أَهْلُ وَطَنٍ وَاحِدٍ.", exZh:"<span class='hl'>民族</span>是同一国家的人民。"},
+  "شَعْب":  {exAr:"<span class='hl'>الشَّعْبُ</span> يُحِبُّ الْوَطَنَ.", exArText:"الشَّعْبُ يُحِبُّ الْوَطَنَ.", exZh:"<span class='hl'>人民</span>热爱祖国。"},
+  "ثَقَافَة":{exAr:"<span class='hl'>الثَّقَافَةُ</span> تَرْبِطُ بَيْنَ النَّاسِ.", exArText:"الثَّقَافَةُ تَرْبِطُ بَيْنَ النَّاسِ.", exZh:"<span class='hl'>文化</span>连接人们。"},
+  "عَادَة":  {exAr:"<span class='hl'>الْعَادَةُ</span> حَسَنَةٌ فِي بَلَدِنَا.", exArText:"الْعَادَةُ حَسَنَةٌ فِي بَلَدِنَا.", exZh:"<span class='hl'>习俗</span>在我们国家很好。"},
+  "تَقْلِيد":{exAr:"<span class='hl'>التَّقْلِيدُ</span> يَمْرُرُ مِنَ الْأَجْدَادِ.", exArText:"التَّقْلِيدُ يَمْرُرُ مِنَ الْأَجْدَادِ.", exZh:"<span class='hl'>传统</span>代代相传。"},
+  "دِين":  {exAr:"<span class='hl'>الدِّينُ</span> يَأْمُرُ بِالْخَيْرِ.", exArText:"الدِّينُ يَأْمُرُ بِالْخَيْرِ.", exZh:"<span class='hl'>宗教</span>劝人向善。"},
+  "إِيمَان": {exAr:"<span class='hl'>الْإِيمَانُ</span> فِي الْقَلْبِ.", exArText:"الْإِيمَانُ فِي الْقَلْبِ.", exZh:"<span class='hl'>信仰</span>在心中。"},
+  "عِبَادَة":{exAr:"<span class='hl'>الْعِبَادَةُ</span> فِي الْمَسْجِدِ.", exArText:"الْعِبَادَةُ فِي الْمَسْجِدِ.", exZh:"<span class='hl'>礼拜</span>在清真寺进行。"},
+  "مَسْجِد":{exAr:"<span class='hl'>الْمَسْجِدُ</span> بَيْتُ اللَّهِ.", exArText:"الْمَسْجِدُ بَيْتُ اللَّهِ.", exZh:"<span class='hl'>清真寺</span>是真主的房子。"},
+  "كَنِيسَة":{exAr:"<span class='hl'>الكَنِيسَةُ</span> فِي وَسَطِ الْمَدِينَةِ.", exArText:"الكَنِيسَةُ فِي وَسَطِ الْمَدِينَةِ.", exZh:"<span class='hl'>教堂</span>在市中心。"},
+  "زَوَاج":  {exAr:"<span class='hl'>الزَّوَاجُ</span> مُنَاسَبَةٌ سَعِيدَةٌ.", exArText:"الزَّوَاجُ مُنَاسَبَةٌ سَعِيدَةٌ.", exZh:"<span class='hl'>婚姻</span>是喜事。"},
+  "مُجْتَمَع":{exAr:"<span class='hl'>الْمُجْتَمَعُ</span> يَتَعَاوَنُ فِيهِ الْأَهْلُ.", exArText:"الْمُجْتَمَعُ يَتَعَاوَنُ فِيهِ الْأَهْلُ.", exZh:"<span class='hl'>社会</span>里人们互助。"},
+  "حَقّ":  {exAr:"<span class='hl'>لِلْإِنْسَانِ حَقٌّ</span> فِي الْحَيَاةِ.", exArText:"لِلْإِنْسَانِ حَقٌّ فِي الْحَيَاةِ.", exZh:"<span class='hl'>人有权利</span>生存。"},
+  "قَانُون": {exAr:"<span class='hl'>الْقَانُونُ</span> يَحْمِي النَّاسَ.", exArText:"الْقَانُونُ يَحْمِي النَّاسَ.", exZh:"<span class='hl'>法律</span>保护人民。"},
+  "حُكُومَة":{exAr:"<span class='hl'>الْحُكُومَةُ</span> تَخْدُمُ الْوَطَنَ.", exArText:"الْحُكُومَةُ تَخْدُمُ الْوَطَنَ.", exZh:"<span class='hl'>政府</span>服务国家。"},
+  "رَئِيس":  {exAr:"<span class='hl'>الرَّئِيسُ</span> يَرْأَسُ الدَّوْلَةَ.", exArText:"الرَّئِيسُ يَرْأَسُ الدَّوْلَةَ.", exZh:"<span class='hl'>总统</span>领导国家。"},
+  "مَلِك":  {exAr:"<span class='hl'>الْمَلِكُ</span> يَحْكُمُ الْمَمْلَكَةَ.", exArText:"الْمَلِكُ يَحْكُمُ الْمَمْلَكَةَ.", exZh:"<span class='hl'>国王</span>统治王国。"},
+  "جَمَاعَة":{exAr:"<span class='hl'>الْجَمَاعَةُ</span> تَجْتَمِعُ فِي النَّادِي.", exArText:"الْجَمَاعَةُ تَجْتَمِعُ فِي النَّادِي.", exZh:"<span class='hl'>团体</span>在俱乐部聚会。"},
+  "نَادٍ":  {exAr:"<span class='hl'>النَّادِي</span> مَكَانُ التَّرْفِيهِ.", exArText:"النَّادِي مَكَانُ التَّرْفِيهِ.", exZh:"<span class='hl'>俱乐部</span>是娱乐场所。"},
+  "سِينَمَا": {exAr:"<span class='hl'>السِّينَمَا</span> تَعْرِضُ الْأَفْلَامَ.", exArText:"السِّينَمَا تَعْرِضُ الْأَفْلَامَ.", exZh:"<span class='hl'>电影院</span>放映影片。"},
+  "مَسْرَح": {exAr:"<span class='hl'>المَسْرَحُ</span> يَقْدِمُ الْمَسْرَحِيَّاتِ.", exArText:"المَسْرَحُ يَقْدِمُ الْمَسْرَحِيَّاتِ.", exZh:"<span class='hl'>剧院</span>上演戏剧。"},
+  "حَفْل":  {exAr:"<span class='hl'>الْحَفْلُ</span> مُقَامٌ فِي الْبَيْتِ.", exArText:"الْحَفْلُ مُقَامٌ فِي الْبَيْتِ.", exZh:"<span class='hl'>聚会</span>在府上举行。"},
+  "زِيَارَة": {exAr:"<span class='hl'>الزِّيَارَةُ</span> سَعِيدَةٌ.", exArText:"الزِّيَارَةُ سَعِيدَةٌ.", exZh:"<span class='hl'>拜访</span>很愉快。"},
+  "صَدَاقَة": {exAr:"<span class='hl'>الصَّدَاقَةُ</span> تَدُومُ بَيْنَ الْأَصْدِقَاءِ.", exArText:"الصَّدَاقَةُ تَدُومُ بَيْنَ الْأَصْدِقَاءِ.", exZh:"<span class='hl'>友谊</span>长存于朋友之间。"},
+  /* 日常用品 */
+  "مِظَلَّة":{exAr:"<span class='hl'>المِظَلَّةُ</span> تَحْمِي مِنَ الْمَطَرِ.", exArText:"المِظَلَّةُ تَحْمِي مِنَ الْمَطَرِ.", exZh:"<span class='hl'>雨伞</span>挡雨。"},
+  "مُحْفَظَة":{exAr:"<span class='hl'>المُحْفَظَةُ</span> فِي الْجَيْبِ.", exArText:"المُحْفَظَةُ فِي الْجَيْبِ.", exZh:"<span class='hl'>钱包</span>在口袋里。"},
+  "نَقْد":  {exAr:"<span class='hl'>النَّقْدُ</span> مَعِي فِي الْحَقِيبَةِ.", exArText:"النَّقْدُ مَعِي فِي الْحَقِيبَةِ.", exZh:"<span class='hl'>现金</span>我带在包里。"},
+  "مِنْدِيل":{exAr:"<span class='hl'>المِنْدِيلُ</span> يَمْسَحُ الْوَجْهَ.", exArText:"المِنْدِيلُ يَمْسَحُ الْوَجْهَ.", exZh:"<span class='hl'>手帕</span>擦脸。"},
+  "مِشْط":  {exAr:"<span class='hl'>المِشْطُ</span> يُمَشِّطُ الشَّعْرَ.", exArText:"المِشْطُ يُمَشِّطُ الشَّعْرَ.", exZh:"<span class='hl'>梳子</span>梳头。"},
+  "صَابُون": {exAr:"<span class='hl'>الصَّابُونُ</span> يُنَظِّفُ الْيَدَيْنِ.", exArText:"الصَّابُونُ يُنَظِّفُ الْيَدَيْنِ.", exZh:"<span class='hl'>肥皂</span>洗手。"},
+  "مِعْجُون أَسْنَان":{exAr:"<span class='hl'>مِعْجُونُ الْأَسْنَانِ</span> مَعَ الْفُرْشَةِ.", exArText:"مِعْجُونُ الْأَسْنَانِ مَعَ الْفُرْشَةِ.", exZh:"<span class='hl'>牙膏</span>配牙刷。"},
+  "مِبْرَاة": {exAr:"<span class='hl'>المِبْرَاةُ</span> تَبْرِي الْقَلَمَ.", exArText:"المِبْرَاةُ تَبْرِي الْقَلَمَ.", exZh:"<span class='hl'>卷笔刀</span>削铅笔。"},
+  "دَبَّاسَة":{exAr:"<span class='hl'>الدَّبَّاسَةُ</span> تَدْبُسُ الْوَرَقَ.", exArText:"الدَّبَّاسَةُ تَدْبُسُ الْوَرَقَ.", exZh:"<span class='hl'>订书机</span>订纸。"},
+  "مِقَصّ":  {exAr:"<span class='hl'>المِقَصُّ</span> يَقْصُّ الْقُمَاشَ.", exArText:"المِقَصُّ يَقْصُّ الْقُمَاشَ.", exZh:"<span class='hl'>剪刀</span>剪布。"},
+  "غِرَاء":  {exAr:"<span class='hl'>الغِرَاءُ</span> يُلْصِقُ الْوَرَقَ.", exArText:"الغِرَاءُ يُلْصِقُ الْوَرَقَ.", exZh:"<span class='hl'>胶水</span>粘纸。"},
+  "شَمْعَة": {exAr:"<span class='hl'>الشَّمْعَةُ</span> تُضِيءُ فِي الظَّلَامِ.", exArText:"الشَّمْعَةُ تُضِيءُ فِي الظَّلَامِ.", exZh:"<span class='hl'>蜡烛</span>在黑暗中照明。"},
+  "سَاعَة مُنَبِّهَة":{exAr:"<span class='hl'>السَّاعَةُ الْمُنَبِّهَةُ</span> تَدْقُ صَبَاحًا.", exArText:"السَّاعَةُ الْمُنَبِّهَةُ تَدْقُ صَبَاحًا.", exZh:"<span class='hl'>闹钟</span>早晨响起。"},
+  "بُطَانِيَة":{exAr:"<span class='hl'>البُطَانِيَةُ</span> تُدْفِئُ الْجَسَدَ.", exArText:"البُطَانِيَةُ تُدْفِئُ الْجَسَدَ.", exZh:"<span class='hl'>毯子</span>盖身取暖。"},
+  "وِسَادَة": {exAr:"<span class='hl'>الوِسَادَةُ</span> تَحْتَ الرَّأْسِ.", exArText:"الوِسَادَةُ تَحْتَ الرَّأْسِ.", exZh:"<span class='hl'>枕头</span>在头下。"},
+  "مِلَاءَة": {exAr:"<span class='hl'>المِلَاءَةُ</span> عَلَى السَّرِيرِ.", exArText:"المِلَاءَةُ عَلَى السَّرِيرِ.", exZh:"<span class='hl'>床单</span>铺在床上。"},
+  "سَلَّة":  {exAr:"<span class='hl'>السَّلَّةُ</span> فِيهَا خُضَارٌ.", exArText:"السَّلَّةُ فِيهَا خُضَارٌ.", exZh:"<span class='hl'>篮子</span>里有蔬菜。"},
+  "حَقِيبَة": {exAr:"<span class='hl'>الحَقِيبَةُ</span> عَلَى الْكَتِفِ.", exArText:"الحَقِيبَةُ عَلَى الْكَتِفِ.", exZh:"<span class='hl'>包</span>在肩上。"},
+  "زُجَاجَة":{exAr:"<span class='hl'>الزُّجَاجَةُ</span> فِيهَا مَاءٌ.", exArText:"الزُّجَاجَةُ فِيهَا مَاءٌ.", exZh:"<span class='hl'>瓶子</span>里有水。"},
+  "قَارُورَة":{exAr:"<span class='hl'>القَارُورَةُ</span> تَحْمِلُ الشَّرَابَ.", exArText:"القَارُورَةُ تَحْمِلُ الشَّرَابَ.", exZh:"<span class='hl'>瓶子</span>装饮料。"},
+  /* 代词与常用词 */
+  "أَنَا":  {exAr:"<span class='hl'>أَنَا</span> طَالِبٌ.", exArText:"أَنَا طَالِبٌ.", exZh:"<span class='hl'>我</span>是学生。"},
+  "أَنْتَ":  {exAr:"<span class='hl'>أَنْتَ</span> طَالِبٌ.", exArText:"أَنْتَ طَالِبٌ.", exZh:"<span class='hl'>你</span>是学生。"},
+  "أَنْتِ":  {exAr:"<span class='hl'>أَنْتِ</span> طَالِبَةٌ.", exArText:"أَنْتِ طَالِبَةٌ.", exZh:"<span class='hl'>你</span>是学生（女）。"},
+  "هُوَ":  {exAr:"<span class='hl'>هُوَ</span> طَالِبٌ.", exArText:"هُوَ طَالِبٌ.", exZh:"<span class='hl'>他</span>是学生。"},
+  "هِيَ":  {exAr:"<span class='hl'>هِيَ</span> طَالِبَةٌ.", exArText:"هِيَ طَالِبَةٌ.", exZh:"<span class='hl'>她</span>是学生。"},
+  "نَحْنُ": {exAr:"<span class='hl'>نَحْنُ</span> طُلَّابٌ.", exArText:"نَحْنُ طُلَّابٌ.", exZh:"<span class='hl'>我们</span>是学生。"},
+  "أَنْتُم": {exAr:"<span class='hl'>أَنْتُمْ</span> طُلَّابٌ.", exArText:"أَنْتُمْ طُلَّابٌ.", exZh:"<span class='hl'>你们</span>是学生。"},
+  "هُمْ":  {exAr:"<span class='hl'>هُمْ</span> طُلَّابٌ.", exArText:"هُمْ طُلَّابٌ.", exZh:"<span class='hl'>他们</span>是学生。"},
+  "هُنَّ":  {exAr:"<span class='hl'>هُنَّ</span> طَالِبَاتٌ.", exArText:"هُنَّ طَالِبَاتٌ.", exZh:"<span class='hl'>她们</span>是学生。"},
+  "هَذَا":  {exAr:"<span class='hl'>هَذَا</span> كِتَابٌ.", exArText:"هَذَا كِتَابٌ.", exZh:"<span class='hl'>这</span>是书。"},
+  "هَذِهِ": {exAr:"<span class='hl'>هَذِهِ</span> طَاوِلَةٌ.", exArText:"هَذِهِ طَاوِلَةٌ.", exZh:"<span class='hl'>这</span>是桌子。"},
+  "ذَاكَ":  {exAr:"<span class='hl'>ذَاكَ</span> بَيْتٌ.", exArText:"ذَاكَ بَيْتٌ.", exZh:"<span class='hl'>那</span>是房子。"},
+  "هُنَا":  {exAr:"<span class='hl'>الْكِتَابُ هُنَا</span>.", exArText:"الْكِتَابُ هُنَا.", exZh:"<span class='hl'>书在这里</span>。"},
+  "هُنَاكَ": {exAr:"<span class='hl'>الْكُرْسِيُّ هُنَاكَ</span>.", exArText:"الْكُرْسِيُّ هُنَاكَ.", exZh:"<span class='hl'>椅子在那里</span>。"},
+  "كَيْفَ":  {exAr:"<span class='hl'>كَيْفَ</span> حَالُكَ؟", exArText:"كَيْفَ حَالُكَ؟", exZh:"<span class='hl'>你好吗</span>？"},
+  "مَاذَا":  {exAr:"<span class='hl'>مَاذَا</span> فِي الْحَقِيبَةِ؟", exArText:"مَاذَا فِي الْحَقِيبَةِ؟", exZh:"<span class='hl'>包里有什么</span>？"},
+  "مَنْ":  {exAr:"<span class='hl'>مَنْ</span> هَذَا؟", exArText:"مَنْ هَذَا؟", exZh:"<span class='hl'>这是谁</span>？"},
+  "لِمَاذَا":{exAr:"<span class='hl'>لِمَاذَا</span> تَأْخُذُ الْكِتَابَ؟", exArText:"لِمَاذَا تَأْخُذُ الْكِتَابَ؟", exZh:"<span class='hl'>你为什么</span>拿书？"},
+  "أَيْنَ":  {exAr:"<span class='hl'>أَيْنَ</span> الْمَدْرَسَةُ؟", exArText:"أَيْنَ الْمَدْرَسَةُ؟", exZh:"<span class='hl'>学校在哪里</span>？"},
+  "مَتَى":  {exAr:"<span class='hl'>مَتَى</span> تَذْهَبُ إِلَى الْمَدْرَسَةِ؟", exArText:"مَتَى تَذْهَبُ إِلَى الْمَدْرَسَةِ؟", exZh:"<span class='hl'>你什么时候</span>去学校？"},
+  "كَمْ":  {exAr:"<span class='hl'>كَمِ</span> السَّاعَةُ؟", exArText:"كَمِ السَّاعَةُ؟", exZh:"<span class='hl'>几点</span>了？"},
+  "كُلّ":  {exAr:"<span class='hl'>كُلُّ</span> وَاحِدٍ لَهُ دَوْرٌ.", exArText:"كُلُّ وَاحِدٍ لَهُ دَوْرٌ.", exZh:"<span class='hl'>每个</span>人都有份。"},
+  "بَعْض":  {exAr:"<span class='hl'>بَعْضُ</span> النَّاسِ طَيِّبٌ.", exArText:"بَعْضُ النَّاسِ طَيِّبٌ.", exZh:"<span class='hl'>一些</span>人很好。"},
+  "كَثِير":  {exAr:"لَدَيَّ <span class='hl'>كَثِيرٌ</span> مِنَ الْكُتُبِ.", exArText:"لَدَيَّ كَثِيرٌ مِنَ الْكُتُبِ.", exZh:"我有<span class='hl'>很多</span>书。"},
+  "قَلِيل":  {exAr:"لَدَيَّ <span class='hl'>قَلِيلٌ</span> مِنَ الْمَاءِ.", exArText:"لَدَيَّ قَلِيلٌ مِنَ الْمَاءِ.", exZh:"我只有<span class='hl'>一点</span>水。"},
+  "دَائِمًا": {exAr:"أَذْهَبُ إِلَى الْمَسْجِدِ <span class='hl'>دَائِمًا</span>.", exArText:"أَذْهَبُ إِلَى الْمَسْجِدِ دَائِمًا.", exZh:"我<span class='hl'>总是</span>去清真寺。"},
+  "أَبَدًا":  {exAr:"لَا أَكْذِبُ <span class='hl'>أَبَدًا</span>.", exArText:"لَا أَكْذِبُ أَبَدًا.", exZh:"我<span class='hl'>从不</span>说谎。"},
+  "أَحْيَانًا":{exAr:"أَشْرَبُ الشَّايَ <span class='hl'>أَحْيَانًا</span>.", exArText:"أَشْرَبُ الشَّايَ أَحْيَانًا.", exZh:"我<span class='hl'>有时</span>喝茶。"},
+  "فَقَط":  {exAr:"أُرِيدُ خُبْزَةً <span class='hl'>فَقَطْ</span>.", exArText:"أُرِيدُ خُبْزَةً فَقَطْ.", exZh:"我<span class='hl'>只</span>要一个面包。"},
+  "أَيْضًا":  {exAr:"أُحِبُّ الْقَهْوَةَ <span class='hl'>أَيْضًا</span>.", exArText:"أُحِبُّ الْقَهْوَةَ أَيْضًا.", exZh:"我<span class='hl'>也</span>喜欢咖啡。"},
+  "مَعًا":  {exAr:"نَجْلِسُ <span class='hl'>مَعًا</span>.", exArText:"نَجْلِسُ مَعًا.", exZh:"我们坐<span class='hl'>在一起</span>。"},
+  "جِدًّا":  {exAr:"الْكِتَابُ مُفِيدٌ <span class='hl'>جِدًّا</span>.", exArText:"الْكِتَابُ مُفِيدٌ جِدًّا.", exZh:"这本书<span class='hl'>很</span>有用。"},
+  "تَقْرِيبًا":{exAr:"السَّاعَةُ <span class='hl'>تَقْرِيبًا</span> سِتَّةٌ.", exArText:"السَّاعَةُ تَقْرِيبًا سِتَّةٌ.", exZh:"<span class='hl'>大约</span>六点。"},
+  "نَعَم":  {exAr:"<span class='hl'>نَعَمْ</span>، هَذَا صَحِيحٌ.", exArText:"نَعَمْ، هَذَا صَحِيحٌ.", exZh:"<span class='hl'>是</span>的，这是对的。"},
+  "لَا":  {exAr:"<span class='hl'>لَا</span>، لَا أَفْهَمُ.", exArText:"لَا، لَا أَفْهَمُ.", exZh:"<span class='hl'>不</span>，我不明白。"},
+  "لَيْسَ":  {exAr:"<span class='hl'>لَيْسَ</span> الْكِتَابُ هُنَا.", exArText:"لَيْسَ الْكِتَابُ هُنَا.", exZh:"书<span class='hl'>不</span>在这里。"},
+  "ثُمَّ":  {exAr:"آكُلُ <span class='hl'>ثُمَّ</span> أَشْرَبُ.", exArText:"آكُلُ ثُمَّ أَشْرَبُ.", exZh:"我先吃，<span class='hl'>然后</span>喝。"},
+  "أَوْ":  {exAr:"تَشْرَبُ شَايًا <span class='hl'>أَوْ</span> قَهْوَةً؟", exArText:"تَشْرَبُ شَايًا أَوْ قَهْوَةً؟", exZh:"你喝茶<span class='hl'>还是</span>咖啡？"},
+  "لَكِنَّ":  {exAr:"الْجَوُّ حَارٌّ <span class='hl'>لَكِنَّهُ</span> لَطِيفٌ.", exArText:"الْجَوُّ حَارٌّ لَكِنَّهُ لَطِيفٌ.", exZh:"天气热，<span class='hl'>但</span>舒服。"},
+  "لِأَنَّ":  {exAr:"أَسْعَى <span class='hl'>لِأَنِّي</span> أُحِبُّ الْعِلْمَ.", exArText:"أَسْعَى لِأَنِّي أُحِبُّ الْعِلْمَ.", exZh:"我努力<span class='hl'>因为</span>我爱知识。"},
+  "حَتَّى":  {exAr:"أَنْتَظِرُ <span class='hl'>حَتَّى</span> يَحِينَ الْوَقْتُ.", exArText:"أَنْتَظِرُ حَتَّى يَحِينُ الْوَقْتُ.", exZh:"我等待<span class='hl'>直到</span>时间到。"},
+  /* 学校学习 */
+  "مَدْرَسَة":{exAr:"<span class='hl'>الْمَدْرَسَةُ</span> قَرِيبَةٌ مِنَ الْبَيْتِ.", exArText:"الْمَدْرَسَةُ قَرِيبَةٌ مِنَ الْبَيْتِ.", exZh:"<span class='hl'>学校</span>离家近。"},
+  "مَكْتَبَة":{exAr:"<span class='hl'>الْمَكْتَبَةُ</span> هَادِئَةٌ.", exArText:"الْمَكْتَبَةُ هَادِئَةٌ.", exZh:"<span class='hl'>图书馆</span>安静。"},
+  "صَفّ":  {exAr:"<span class='hl'>الصَّفُّ</span> فِيهِ تِلْمِيذٌ.", exArText:"الصَّفُّ فِيهِ تِلْمِيذٌ.", exZh:"<span class='hl'>班级</span>里有学生。"},
+  "دَرْس":  {exAr:"<span class='hl'>الدَّرْسُ</span> مُفِيدٌ.", exArText:"الدَّرْسُ مُفِيدٌ.", exZh:"<span class='hl'>课</span>有用。"},
+  "دَفْتَر": {exAr:"<span class='hl'>الدَّفْتَرُ</span> عَلَى الطَّاوِلَةِ.", exArText:"الدَّفْتَرُ عَلَى الطَّاوِلَةِ.", exZh:"<span class='hl'>笔记本</span>在桌上。"},
+  "لَوْح":  {exAr:"<span class='hl'>اللَّوْحُ</span> أَمَامَ الصَّفِّ.", exArText:"اللَّوْحُ أَمَامَ الصَّفِّ.", exZh:"<span class='hl'>黑板</span>在班级前。"},
+  "مُعَلِّم":{exAr:"<span class='hl'>الْمُعَلِّمُ</span> يُدَرِّسُ الْعِلْمَ.", exArText:"الْمُعَلِّمُ يُدَرِّسُ الْعِلْمَ.", exZh:"<span class='hl'>教师</span>授课。"},
+  "عِلْم":  {exAr:"<span class='hl'>الْعِلْمُ</span> نُورٌ.", exArText:"الْعِلْمُ نُورٌ.", exZh:"<span class='hl'>知识</span>是光。"},
+  "دِرَاسَة":{exAr:"<span class='hl'>الدِّرَاسَةُ</span> فِي الصَّبَاحِ.", exArText:"الدِّرَاسَةُ فِي الصَّبَاحِ.", exZh:"<span class='hl'>学习</span>在早上。"},
+  "لُغَة":  {exAr:"<span class='hl'>اللُّغَةُ</span> الْعَرَبِيَّةُ جَمِيلَةٌ.", exArText:"اللُّغَةُ الْعَرَبِيَّةُ جَمِيلَةٌ.", exZh:"<span class='hl'>语言</span>阿拉伯语很美。"},
+  "عَرَبِيّ": {exAr:"<span class='hl'>الْعَرَبِيُّ</span> لُغَتِي.", exArText:"الْعَرَبِيُّ لُغَتِي.", exZh:"<span class='hl'>阿拉伯语</span>是我的语言。"},
+  "إِنْكْلِيزِيّ":{exAr:"أَتَعَلَّمُ <span class='hl'>الْإِنْكْلِيزِيَّ</span>.", exArText:"أَتَعَلَّمُ الْإِنْكْلِيزِيَّ.", exZh:"我学<span class='hl'>英语</span>。"},
+  "حِسَاب": {exAr:"<span class='hl'>الْحِسَابُ</span> سَهْلٌ.", exArText:"الْحِسَابُ سَهْلٌ.", exZh:"<span class='hl'>算术</span>容易。"},
+  "رِيَاضِيَّة":{exAr:"<span class='hl'>الرِّيَاضِيَّةُ</span> تُدَرِّبُ الْعَقْلَ.", exArText:"الرِّيَاضِيَّةُ تُدَرِّبُ الْعَقْلَ.", exZh:"<span class='hl'>数学</span>锻炼思维。"},
+  "تَارِيْخ": {exAr:"<span class='hl'>التَّارِيْخُ</span> يَحْكِي مَاضِي الْأُمَمِ.", exArText:"التَّارِيْخُ يَحْكِي مَاضِي الْأُمَمِ.", exZh:"<span class='hl'>历史</span>讲述民族过去。"},
+  "جُغْرَافِيَا":{exAr:"<span class='hl'>الْجُغْرَافِيَا</span> تَدْرُسُ الْبِلَادَ.", exArText:"الْجُغْرَافِيَا تَدْرُسُ الْبِلَادَ.", exZh:"<span class='hl'>地理</span>研究国家。"},
+  "فَنّ":  {exAr:"<span class='hl'>الْفَنُّ</span> يُظْهِرُ الْجَمَالَ.", exArText:"الْفَنُّ يُظْهِرُ الْجَمَالَ.", exZh:"<span class='hl'>艺术</span>展现美。"},
+  "مُحَاضَرَة":{exAr:"<span class='hl'>الْمُحَاضَرَةُ</span> فِي الْقَاعَةِ.", exArText:"الْمُحَاضَرَةُ فِي الْقَاعَةِ.", exZh:"<span class='hl'>讲座</span>在大厅。"},
+  "اِمْتِحَان":{exAr:"<span class='hl'>الْاِمْتِحَانُ</span> غَدًا.", exArText:"الْاِمْتِحَانُ غَدًا.", exZh:"<span class='hl'>考试</span>在明天。"},
+  "وَاجِب": {exAr:"<span class='hl'>الْوَاجِبُ</span> عَلَى التِّلْمِيذِ.", exArText:"الْوَاجِبُ عَلَى التِّلْمِيذِ.", exZh:"<span class='hl'>作业</span>是学生的任务。"},
+  "إِجَابَة":{exAr:"<span class='hl'>الْإِجَابَةُ</span> صَحِيحَةٌ.", exArText:"الْإِجَابَةُ صَحِيحَةٌ.", exZh:"<span class='hl'>答案</span>正确。"},
+  "سُؤَال": {exAr:"<span class='hl'>السُّؤَالُ</span> فِي الدَّرْسِ.", exArText:"السُّؤَالُ فِي الدَّرْسِ.", exZh:"<span class='hl'>问题</span>在课上。"},
+  "قَاعَة": {exAr:"<span class='hl'>الْقَاعَةُ</span> وَاسِعَةٌ.", exArText:"الْقَاعَةُ وَاسِعَةٌ.", exZh:"<span class='hl'>大厅</span>宽敞。"},
+  "فَصْل":  {exAr:"<span class='hl'>الفَصْلُ</span> فِيهِ مَقَاعِدُ.", exArText:"الفَصْلُ فِيهِ مَقَاعِدُ.", exZh:"<span class='hl'>教室</span>有座位。"},
+  "زَمِيل": {exAr:"<span class='hl'>الزَّمِيلُ</span> يَجْلِسُ بِجَانِبِي.", exArText:"الزَّمِيلُ يَجْلِسُ بِجَانِبِي.", exZh:"<span class='hl'>同学</span>坐我旁边。"},
+  "شَهَادَة":{exAr:"<span class='hl'>الشَّهَادَةُ</span> بَعْدَ الدِّرَاسَةِ.", exArText:"الشَّهَادَةُ بَعْدَ الدِّرَاسَةِ.", exZh:"<span class='hl'>文凭</span>在学习之后。"},
+  "جَامِعَة":{exAr:"<span class='hl'>الْجَامِعَةُ</span> كَبِيرَةٌ.", exArText:"الْجَامِعَةُ كَبِيرَةٌ.", exZh:"<span class='hl'>大学</span>很大。"},
+  "كُلِّيَّة":{exAr:"<span class='hl'>الكُلِّيَّةُ</span> فِي الْجَامِعَةِ.", exArText:"الكُلِّيَّةُ فِي الْجَامِعَةِ.", exZh:"<span class='hl'>学院</span>在大学里。"},
+  "أُسْتَاذ": {exAr:"<span class='hl'>الْأُسْتَاذُ</span> يُلْقِي الْمُحَاضَرَةَ.", exArText:"الْأُسْتَاذُ يُلْقِي الْمُحَاضَرَةَ.", exZh:"<span class='hl'>教授</span>讲课。"},
+  "بَحْث":  {exAr:"<span class='hl'>البَحْثُ</span> يَحْتَاجُ إِلَى وَقْتٍ.", exArText:"البَحْثُ يَحْتَاجُ إِلَى وَقْتٍ.", exZh:"<span class='hl'>研究</span>需要时间。"},
+  "قَامُوس": {exAr:"<span class='hl'>الْقَامُوسُ</span> يَفْسِّرُ الْكَلِمَاتِ.", exArText:"الْقَامُوسُ يَفْسِّرُ الْكَلِمَاتِ.", exZh:"<span class='hl'>词典</span>解释词语。"},
+  "نَصّ":  {exAr:"<span class='hl'>النَّصُّ</span> وَاضِحٌ.", exArText:"النَّصُّ وَاضِحٌ.", exZh:"<span class='hl'>课文</span>清楚易懂。"},
+  /* 交通出行 */
+  "سَيَّارَة":{exAr:"<span class='hl'>السَّيَّارَةُ</span> سَرِيعَةٌ.", exArText:"السَّيَّارَةُ سَرِيعَةٌ.", exZh:"<span class='hl'>汽车</span>快。"},
+  "حَافِلَة":{exAr:"<span class='hl'>الْحَافِلَةُ</span> تَنْقُلُ الرَّكَّابَ.", exArText:"الْحَافِلَةُ تَنْقُلُ الرَّكَّابَ.", exZh:"<span class='hl'>公共汽车</span>载客。"},
+  "قِطَار":  {exAr:"<span class='hl'>الْقِطَارُ</span> يَسِيرُ عَلَى السِّكَّةِ.", exArText:"الْقِطَارُ يَسِيرُ عَلَى السِّكَّةِ.", exZh:"<span class='hl'>火车</span>在铁轨上行驶。"},
+  "طَائِرَة":{exAr:"<span class='hl'>الطَّائِرَةُ</span> تَطِيرُ فِي السَّمَاءِ.", exArText:"الطَّائِرَةُ تَطِيرُ فِي السَّمَاءِ.", exZh:"<span class='hl'>飞机</span>在天空飞。"},
+  "مَرْكَب":  {exAr:"<span class='hl'>الْمَرْكَبُ</span> يُبْحِرُ فِي الْبَحْرِ.", exArText:"الْمَرْكَبُ يُبْحِرُ فِي الْبَحْرِ.", exZh:"<span class='hl'>船</span>在海里航行。"},
+  "طَرِيق":  {exAr:"<span class='hl'>الطَّرِيقُ</span> طَوِيلٌ.", exArText:"الطَّرِيقُ طَوِيلٌ.", exZh:"<span class='hl'>道路</span>很长。"},
+  "شَارِع":  {exAr:"<span class='hl'>الشَّارِعُ</span> مُزْدَحِمٌ.", exArText:"الشَّارِعُ مُزْدَحِمٌ.", exZh:"<span class='hl'>街道</span>拥挤。"},
+  "مَحَطَّة":{exAr:"<span class='hl'>الْمَحَطَّةُ</span> قَبْلَ الطَّرِيقِ.", exArText:"الْمَحَطَّةُ قَبْلَ الطَّرِيقِ.", exZh:"<span class='hl'>车站</span>在出发前。"},
+  "مَطَار":  {exAr:"<span class='hl'>الْمَطَارُ</span> بَعِيدٌ عَنِ الْمَدِينَةِ.", exArText:"الْمَطَارُ بَعِيدٌ عَنِ الْمَدِينَةِ.", exZh:"<span class='hl'>机场</span>离城远。"},
+  "رَصِيف":  {exAr:"<span class='hl'>الرَّصِيفُ</span> بِجَانِبِ السَّكَّةِ.", exArText:"الرَّصِيفُ بِجَانِبِ السَّكَّةِ.", exZh:"<span class='hl'>站台</span>在铁轨旁。"},
+  "تَاكْسِي": {exAr:"<span class='hl'>التَّاكْسِي</span> يَأْخُذُنِي إِلَى الْبَيْتِ.", exArText:"التَّاكْسِي يَأْخُذُنِي إِلَى الْبَيْتِ.", exZh:"<span class='hl'>出租车</span>送我回家。"},
+  "دَرَاجَة": {exAr:"<span class='hl'>الدَّرَاجَةُ</span> يَرْكَبُهَا الْوَلَدُ.", exArText:"الدَّرَاجَةُ يَرْكَبُهَا الْوَلَدُ.", exZh:"<span class='hl'>自行车</span>男孩骑着。"},
+  "مَسَافَة":{exAr:"<span class='hl'>الْمَسَافَةُ</span> بَيْنَ الْبَيْتَيْنِ قَصِيرَةٌ.", exArText:"الْمَسَافَةُ بَيْنَ الْبَيْتَيْنِ قَصِيرَةٌ.", exZh:"<span class='hl'>距离</span>很短。"},
+  "سُرْعَة":  {exAr:"<span class='hl'>السُّرْعَةُ</span> عَالِيَةٌ.", exArText:"السُّرْعَةُ عَالِيَةٌ.", exZh:"<span class='hl'>速度</span>高。"},
+  "رِحْلَة":  {exAr:"<span class='hl'>الرِّحْلَةُ</span> مُمْتِعَةٌ.", exArText:"الرِّحْلَةُ مُمْتِعَةٌ.", exZh:"<span class='hl'>旅程</span>愉快。"},
+  "حَقِيبَة": {exAr:"<span class='hl'>الْحَقِيبَةُ</span> فِي الْمَحَطَّةِ.", exArText:"الْحَقِيبَةُ فِي الْمَحَطَّةِ.", exZh:"<span class='hl'>行李箱</span>在车站。"},
+  "تَذْكَرَة":{exAr:"<span class='hl'>التَّذْكَرَةُ</span> فِي الْجَيْبِ.", exArText:"التَّذْكَرَةُ فِي الْجَيْبِ.", exZh:"<span class='hl'>车票</span>在口袋里。"},
+  "مَمَر":  {exAr:"<span class='hl'>الْمَمَرُ</span> بَيْنَ الْمَقَاعِدِ.", exArText:"الْمَمَرُ بَيْنَ الْمَقَاعِدِ.", exZh:"<span class='hl'>通道</span>在座位之间。"},
+  "رُكُوب":  {exAr:"<span class='hl'>الرُّكُوبُ</span> بَعْدَ التَّذْكَرَةِ.", exArText:"الرُّكُوبُ بَعْدَ التَّذْكَرَةِ.", exZh:"<span class='hl'>乘坐</span>验票后上车。"},
+  "سَفَر":  {exAr:"<span class='hl'>السَّفَرُ</span> يُوسِّعُ الْعَقْلَ.", exArText:"السَّفَرُ يُوسِّعُ الْعَقْلَ.", exZh:"<span class='hl'>旅行</span>开阔眼界。"},
+  "مَكَان":  {exAr:"<span class='hl'>الْمَكَانُ</span> هَادِئٌ.", exArText:"الْمَكَانُ هَادِئٌ.", exZh:"<span class='hl'>地方</span>安静。"},
+  "قَرْيَة":  {exAr:"<span class='hl'>الْقَرْيَةُ</span> صَغِيرَةٌ.", exArText:"الْقَرْيَةُ صَغِيرَةٌ.", exZh:"<span class='hl'>村庄</span>很小。"},
+  "حَيّ":  {exAr:"<span class='hl'>الْحَيُّ</span> فِي وَسَطِ الْمَدِينَةِ.", exArText:"الْحَيُّ فِي وَسَطِ الْمَدِينَةِ.", exZh:"<span class='hl'>街区</span>在市中心。"},
+  /* 购物金钱 */
+  "سُوق":  {exAr:"<span class='hl'>السُّوقُ</span> مَلِيءٌ بِالنَّاسِ.", exArText:"السُّوقُ مَلِيءٌ بِالنَّاسِ.", exZh:"<span class='hl'>市场</span>人多。"},
+  "دُكَّان": {exAr:"<span class='hl'>الدُّكَّانُ</span> فِي الشَّارِعِ.", exArText:"الدُّكَّانُ فِي الشَّارِعِ.", exZh:"<span class='hl'>小店</span>在街上。"},
+  "مَحَلّ":  {exAr:"<span class='hl'>الْمَحَلُّ</span> يَبِيعُ الثِّيَابَ.", exArText:"الْمَحَلُّ يَبِيعُ الثِّيَابَ.", exZh:"<span class='hl'>店铺</span>卖衣服。"},
+  "مِتْجَر": {exAr:"<span class='hl'>الْمِتْجَرُ</span> عَلَى الرَّكْنِ.", exArText:"الْمِتْجَرُ عَلَى الرَّكْنِ.", exZh:"<span class='hl'>商店</span>在街角。"},
+  "ثَمَن":  {exAr:"<span class='hl'>الثَّمَنُ</span> مَعْقُولٌ.", exArText:"الثَّمَنُ مَعْقُولٌ.", exZh:"<span class='hl'>价格</span>合理。"},
+  "سِعْر":  {exAr:"<span class='hl'>السِّعْرُ</span> رَخِيصٌ.", exArText:"السِّعْرُ رَخِيصٌ.", exZh:"<span class='hl'>价钱</span>便宜。"},
+  "نُقُود":  {exAr:"<span class='hl'>النُّقُودُ</span> فِي الْمُحْفَظَةِ.", exArText:"النُّقُودُ فِي الْمُحْفَظَةِ.", exZh:"<span class='hl'>钱</span>在钱包里。"},
+  "دِرْهَم": {exAr:"<span class='hl'>الدِّرْهَمُ</span> عُمْلَةُ الْإِمَارَاتِ.", exArText:"الدِّرْهَمُ عُمْلَةُ الْإِمَارَاتِ.", exZh:"<span class='hl'>迪拉姆</span>是阿联酋货币。"},
+  "يُورُو":  {exAr:"<span class='hl'>اليُورُو</span> عُمْلَةٌ أَوْرُوبِيَّةٌ.", exArText:"اليُورُو عُمْلَةٌ أَوْرُوبِيَّةٌ.", exZh:"<span class='hl'>欧元</span>是欧洲货币。"},
+  "دُولَار": {exAr:"<span class='hl'>الدُّولَارُ</span> عُمْلَةٌ أَمْرِيكِيَّةٌ.", exArText:"الدُّولَارُ عُمْلَةٌ أَمْرِيكِيَّةٌ.", exZh:"<span class='hl'>美元</span>是美国货币。"},
+  "بَضَاعَة":{exAr:"<span class='hl'>البَضَاعَةُ</span> عَلَى الرَّفِّ.", exArText:"البَضَاعَةُ عَلَى الرَّفِّ.", exZh:"<span class='hl'>货物</span>在货架上。"},
+  "زَبُون":  {exAr:"<span class='hl'>الزَّبُونُ</span> يَسْأَلُ عَنِ السِّعْرِ.", exArText:"الزَّبُونُ يَسْأَلُ عَنِ السِّعْرِ.", exZh:"<span class='hl'>顾客</span>问价钱。"},
+  "سِلْعَة":  {exAr:"<span class='hl'>السِّلْعَةُ</span> جَيِّدَةُ الْجُودَةِ.", exArText:"السِّلْعَةُ جَيِّدَةُ الْجُودَةِ.", exZh:"<span class='hl'>商品</span>质量好。"},
+  "تَخْفِيض":{exAr:"<span class='hl'>التَّخْفِيضُ</span> فِي الْمَوْسِمِ.", exArText:"التَّخْفِيضُ فِي الْمَوْسِمِ.", exZh:"<span class='hl'>折扣</span>在旺季。"},
+  "فَاتُورَة":{exAr:"<span class='hl'>الفَاتُورَةُ</span> عَلَى الْمِيزَانِ.", exArText:"الفَاتُورَةُ عَلَى الْمِيزَانِ.", exZh:"<span class='hl'>账单</span>在秤上。"},
+  "صُنْدُوق":{exAr:"<span class='hl'>الصُّنْدُوقُ</span> فِي الْمِحَاسَبَةِ.", exArText:"الصُّنْدُوقُ فِي الْمِحَاسَبَةِ.", exZh:"<span class='hl'>收银箱</span>在账台。"},
+  "عَمُولَة":{exAr:"<span class='hl'>العَمُولَةُ</span> لِلْوَسِيطِ.", exArText:"العَمُولَةُ لِلْوَسِيطِ.", exZh:"<span class='hl'>佣金</span>归中间人。"},
+  "مَقَاس":  {exAr:"<span class='hl'>الْمَقَاسُ</span> مُنَاسِبٌ لِلْوَلَدِ.", exArText:"الْمَقَاسُ مُنَاسِبٌ لِلْوَلَدِ.", exZh:"<span class='hl'>尺码</span>适合男孩。"},
+  "لَوْن":  {exAr:"<span class='hl'>اللَّوْنُ</span> مُفَضَّلٌ عِنْدِي.", exArText:"اللَّوْنُ مُفَضَّلٌ عِنْدِي.", exZh:"<span class='hl'>颜色</span>是我喜欢的。"},
+  "جُودَة":  {exAr:"<span class='hl'>الْجُودَةُ</span> أَهَمُّ مِنَ السِّعْرِ.", exArText:"الْجُودَةُ أَهَمُّ مِنَ السِّعْرِ.", exZh:"<span class='hl'>质量</span>比价格重要。"},
+  "بَائِع":  {exAr:"<span class='hl'>البَائِعُ</span> يُعْطِي السِّلْعَةَ.", exArText:"البَائِعُ يُعْطِي السِّلْعَةَ.", exZh:"<span class='hl'>卖主</span>交出商品。"},
+  "مِيزَان":  {exAr:"<span class='hl'>الْمِيزَانُ</span> يَزِنُ الثِّيَابَ.", exArText:"الْمِيزَانُ يَزِنُ الثِّيَابَ.", exZh:"<span class='hl'>秤</span>称衣服。"},
+  /* 健康医疗 */
+  "صِحَّة":  {exAr:"<span class='hl'>الصِّحَّةُ</span> أَغْلَى مِنَ الْمَالِ.", exArText:"الصِّحَّةُ أَغْلَى مِنَ الْمَالِ.", exZh:"<span class='hl'>健康</span>比钱珍贵。"},
+  "مَرَض":  {exAr:"<span class='hl'>الْمَرَضُ</span> يَتَطَلَّبُ عِلَاجًا.", exArText:"الْمَرَضُ يَتَطَلَّبُ عِلَاجًا.", exZh:"<span class='hl'>疾病</span>需要治疗。"},
+  "طَبِيب":  {exAr:"<span class='hl'>الطَّبِيبُ</span> يُفَحِّصُ الْمَرِيضَ.", exArText:"الطَّبِيبُ يُفَحِّصُ الْمَرِيضَ.", exZh:"<span class='hl'>医生</span>检查病人。"},
+  "مُسْتَشْفًى":{exAr:"<span class='hl'>الْمُسْتَشْفَى</span> قَرِيبٌ.", exArText:"الْمُسْتَشْفَى قَرِيبٌ.", exZh:"<span class='hl'>医院</span>近。"},
+  "صَيْدَلِيَّة":{exAr:"<span class='hl'>الصَّيْدَلِيَّةُ</span> تَبِيعُ الدَّوَاءَ.", exArText:"الصَّيْدَلِيَّةُ تَبِيعُ الدَّوَاءَ.", exZh:"<span class='hl'>药店</span>卖药。"},
+  "دَوَاء":  {exAr:"<span class='hl'>الدَّوَاءُ</span> عَلَى الطَّاوِلَةِ.", exArText:"الدَّوَاءُ عَلَى الطَّاوِلَةِ.", exZh:"<span class='hl'>药</span>在桌上。"},
+  "عِلَاج":  {exAr:"<span class='hl'>الْعِلَاجُ</span> يَسْتَغْرِقُ وَقْتًا.", exArText:"الْعِلَاجُ يَسْتَغْرِقُ وَقْتًا.", exZh:"<span class='hl'>治疗</span>需要时间。"},
+  "أَلَم":  {exAr:"<span class='hl'>الْأَلَمُ</span> فِي الرَّأْسِ.", exArText:"الْأَلَمُ فِي الرَّأْسِ.", exZh:"<span class='hl'>疼痛</span>在头上。"},
+  "حُمَّى":  {exAr:"<span class='hl'>الْحُمَّى</span> تَدُلُّ عَلَى مَرَضٍ.", exArText:"الْحُمَّى تَدُلُّ عَلَى مَرَضٍ.", exZh:"<span class='hl'>发烧</span>表示生病。"},
+  "زُكَام":  {exAr:"<span class='hl'>الزُّكَامُ</span> يَأْتِي فِي الشِّتَاءِ.", exArText:"الزُّكَامُ يَأْتِي فِي الشِّتَاءِ.", exZh:"<span class='hl'>感冒</span>在冬天来。"},
+  "سُعَال":  {exAr:"<span class='hl'>السُّعَالُ</span> يَصْحَبُ الزُّكَامَ.", exArText:"السُّعَالُ يَصْحَبُ الزُّكَامَ.", exZh:"<span class='hl'>咳嗽</span>伴随感冒。"},
+  "جُرْح":  {exAr:"<span class='hl'>الْجُرْحُ</span> يَدْمِي.", exArText:"الْجُرْحُ يَدْمِي.", exZh:"<span class='hl'>伤口</span>流血。"},
+  "كَسْر":  {exAr:"<span class='hl'>الْكَسْرُ</span> يَحْتَاجُ جَبْرًا.", exArText:"الْكَسْرُ يَحْتَاجُ جَبْرًا.", exZh:"<span class='hl'>骨折</span>需要固定。"},
+  "حَسَاسِيَّة":{exAr:"<span class='hl'>الْحَسَاسِيَّةُ</span> مِنَ التُّفَّاحِ.", exArText:"الْحَسَاسِيَّةُ مِنَ التُّفَّاحِ.", exZh:"<span class='hl'>过敏</span>对苹果。"},
+  "حَقْنَة":  {exAr:"<span class='hl'>الْحَقْنَةُ</span> عِنْدَ الطَّبِيبِ.", exArText:"الْحَقْنَةُ عِنْدَ الطَّبِيبِ.", exZh:"<span class='hl'>注射</span>在医生那里。"},
+  "فَحْص":  {exAr:"<span class='hl'>الْفَحْصُ</span> قَبْلَ الدَّوَاءِ.", exArText:"الْفَحْصُ قَبْلَ الدَّوَاءِ.", exZh:"<span class='hl'>检查</span>在用药前。"},
+  "تَشْخِيص":{exAr:"<span class='hl'>التَّشْخِيصُ</span> يُحَدِّدُ الْمَرَضَ.", exArText:"التَّشْخِيصُ يُحَدِّدُ الْمَرَضَ.", exZh:"<span class='hl'>诊断</span>确定疾病。"},
+  "وِقَايَة": {exAr:"<span class='hl'>الْوِقَايَةُ</span> خَيْرٌ مِنَ الْعِلَاجِ.", exArText:"الْوِقَايَةُ خَيْرٌ مِنَ الْعِلَاجِ.", exZh:"<span class='hl'>预防</span>胜于治疗。"},
+  "نَظَافَة": {exAr:"<span class='hl'>النَّظَافَةُ</span> تَحْفَظُ الصِّحَّةَ.", exArText:"النَّظَافَةُ تَحْفَظُ الصِّحَّةَ.", exZh:"<span class='hl'>卫生</span>保护健康。"},
+  "رَاحَة":  {exAr:"<span class='hl'>الرَّاحَةُ</span> بَعْدَ التَّعَبِ.", exArText:"الرَّاحَةُ بَعْدَ التَّعَبِ.", exZh:"<span class='hl'>休息</span>在疲劳之后。"},
+  "تَعَب":  {exAr:"<span class='hl'>التَّعَبُ</span> يَأْتِي مِنَ الْعَمَلِ.", exArText:"التَّعَبُ يَأْتِي مِنَ الْعَمَلِ.", exZh:"<span class='hl'>疲劳</span>来自工作。"},
+  "دَوَار":  {exAr:"<span class='hl'>الدَّوَارُ</span> يُصِيبُ الرَّأْسَ.", exArText:"الدَّوَارُ يُصِيبُ الرَّأْسَ.", exZh:"<span class='hl'>头晕</span>侵及头部。"},
+  "غَثَيَان": {exAr:"<span class='hl'>الغَثَيَانُ</span> يُشْعِرُ بِالْغَثَبِ.", exArText:"الغَثَيَانُ يُشْعِرُ بِالْغَثَبِ.", exZh:"<span class='hl'>恶心</span>使人不适。"},
+  "طَاقَة":  {exAr:"<span class='hl'>الطَّاقَةُ</span> فِي الْجَسَدِ.", exArText:"الطَّاقَةُ فِي الْجَسَدِ.", exZh:"<span class='hl'>精力</span>在身体里。"},
+  "نَشَاط":  {exAr:"<span class='hl'>النَّشَاطُ</span> يَصْحَبُ الصِّحَّةَ.", exArText:"النَّشَاطُ يَصْحَبُ الصِّحَّةَ.", exZh:"<span class='hl'>活力</span>伴随健康。"},
+  /* 情感性格 */
+  "حُبّ":  {exAr:"<span class='hl'>الْحُبُّ</span> يَجْمَعُ الْقُلُوبَ.", exArText:"الْحُبُّ يَجْمَعُ الْقُلُوبَ.", exZh:"<span class='hl'>爱</span>凝聚人心。"},
+  "كَرَاهِيَة":{exAr:"<span class='hl'>الْكَرَاهِيَةُ</span> تُفَرِّقُ النَّاسَ.", exArText:"الْكَرَاهِيَةُ تُفَرِّقُ النَّاسَ.", exZh:"<span class='hl'>厌恶</span>疏远人们。"},
+  "فَرَح":  {exAr:"<span class='hl'>الْفَرَحُ</span> فِي الْوَجْهِ.", exArText:"الْفَرَحُ فِي الْوَجْهِ.", exZh:"<span class='hl'>快乐</span>在脸上。"},
+  "حُزْن":  {exAr:"<span class='hl'>الْحُزْنُ</span> فِي الْقَلْبِ.", exArText:"الْحُزْنُ فِي الْقَلْبِ.", exZh:"<span class='hl'>悲伤</span>在心里。"},
+  "أَمَل":  {exAr:"<span class='hl'>الْأَمَلُ</span> يَبْقَى حَيًّا.", exArText:"الْأَمَلُ يَبْقَى حَيًّا.", exZh:"<span class='hl'>希望</span>长存。"},
+  "يَأْس":  {exAr:"<span class='hl'>اليَأْسُ</span> يُقْنِطُ النَّفْسَ.", exArText:"اليَأْسُ يُقْنِطُ النَّفْسَ.", exZh:"<span class='hl'>绝望</span>令人灰心。"},
+  "خَوْف":  {exAr:"<span class='hl'>الْخَوْفُ</span> مِنَ الْمَجْهُولِ.", exArText:"الْخَوْفُ مِنَ الْمَجْهُولِ.", exZh:"<span class='hl'>害怕</span>来自未知。"},
+  "شَجَاعَة":{exAr:"<span class='hl'>الشَّجَاعَةُ</span> صِفَةُ الْأَقْوِيَاءِ.", exArText:"الشَّجَاعَةُ صِفَةُ الْأَقْوِيَاءِ.", exZh:"<span class='hl'>勇敢</span>是强者品质。"},
+  "خَجَل":  {exAr:"<span class='hl'>الْخَجَلُ</span> فِي الْوَلَدِ الصَّغِيرِ.", exArText:"الْخَجَلُ فِي الْوَلَدِ الصَّغِيرِ.", exZh:"<span class='hl'>害羞</span>在小孩身上。"},
+  "غَيْرَة":  {exAr:"<span class='hl'>الغَيْرَةُ</span> تَدُورُ فِي الْقَلْبِ.", exArText:"الغَيْرَةُ تَدُورُ فِي الْقَلْبِ.", exZh:"<span class='hl'>嫉妒</span>在心中翻涌。"},
+  "رِضَا":  {exAr:"<span class='hl'>الرِّضَا</span> يُرِيحُ النَّفْسَ.", exArText:"الرِّضَا يُرِيحُ النَّفْسَ.", exZh:"<span class='hl'>满意</span>使人心安。"},
+  "غَضَب":  {exAr:"<span class='hl'>الْغَضَبُ</span> يَغْلِي فِي الصَّدْرِ.", exArText:"الْغَضَبُ يَغْلِي فِي الصَّدْرِ.", exZh:"<span class='hl'>愤怒</span>在胸中翻涌。"},
+  "شَكّ":  {exAr:"<span class='hl'>الشَّكُّ</span> يُقَلِّقُ الْعَقْلَ.", exArText:"الشَّكُّ يُقَلِّقُ الْعَقْلَ.", exZh:"<span class='hl'>怀疑</span>扰人心神。"},
+  "ثِقَة":  {exAr:"<span class='hl'>الثِّقَةُ</span> بَيْنَ الْأَصْدِقَاءِ.", exArText:"الثِّقَةُ بَيْنَ الْأَصْدِقَاءِ.", exZh:"<span class='hl'>信任</span>在朋友之间。"},
+  "وَحْشَة":  {exAr:"<span class='hl'>الوَحْشَةُ</span> تَصْحَبُ الْوَحْدَةَ.", exArText:"الوَحْشَةُ تَصْحَبُ الْوَحْدَةَ.", exZh:"<span class='hl'>孤独</span>伴随独处。"},
+  "سُرُور":  {exAr:"<span class='hl'>السُّرُورُ</span> يَظْهَرُ فِي الِابْتِسَامَةِ.", exArText:"السُّرُورُ يَظْهَرُ فِي الِابْتِسَامَةِ.", exZh:"<span class='hl'>喜悦</span>流露在微笑中。"},
+  "عَاطِفَة":{exAr:"<span class='hl'>العَاطِفَةُ</span> تَحْرِكُ الْقَلْبَ.", exArText:"العَاطِفَةُ تَحْرِكُ الْقَلْبَ.", exZh:"<span class='hl'>情感</span>触动内心。"},
+  "مِزَاج":  {exAr:"<span class='hl'>الْمِزَاجُ</span> حَسَنٌ الْيَوْمَ.", exArText:"الْمِزَاجُ حَسَنٌ الْيَوْمَ.", exZh:"<span class='hl'>心情</span>今天好。"},
+  "رَغْبَة":  {exAr:"<span class='hl'>الرَّغْبَةُ</span> فِي الْعِلْمِ.", exArText:"الرَّغْبَةُ فِي الْعِلْمِ.", exZh:"<span class='hl'>愿望</span>是求知。"},
+  "صَبْر":  {exAr:"<span class='hl'>الصَّبْرُ</span> يُعِينُ عَلَى الشَّدَّةِ.", exArText:"الصَّبْرُ يُعِينُ عَلَى الشَّدَّةِ.", exZh:"<span class='hl'>忍耐</span>助人度过艰难。"},
+  "أَدَب":  {exAr:"<span class='hl'>الْأَدَبُ</span> يُرَبِّي النَّفْسَ.", exArText:"الْأَدَبُ يُرَبِّي النَّفْسَ.", exZh:"<span class='hl'>礼貌</span>修养品性。"},
+  "أَخْلَاق": {exAr:"<span class='hl'>الْأَخْلَاقُ</span> تُظْهِرُ الْإِنْسَانَ.", exArText:"الْأَخْلَاقُ تُظْهِرُ الْإِنْسَانَ.", exZh:"<span class='hl'>品德</span>彰显为人。"},
+  "صِدْق":  {exAr:"<span class='hl'>الصِّدْقُ</span> يُنْجِي صَاحِبَهُ.", exArText:"الصِّدْقُ يُنْجِي صَاحِبَهُ.", exZh:"<span class='hl'>诚实</span>使人得救。"},
+  "كَذِب":  {exAr:"<span class='hl'>الْكَذِبُ</span> يَهْدِمُ الثِّقَةَ.", exArText:"الْكَذِبُ يَهْدِمُ الثِّقَةَ.", exZh:"<span class='hl'>谎言</span>摧毁信任。"},
+  "عَدْل":  {exAr:"<span class='hl'>الْعَدْلُ</span> يَحْمِي الْحُقُوقَ.", exArText:"الْعَدْلُ يَحْمِي الْحُقُوقَ.", exZh:"<span class='hl'>公正</span>保护权利。"},
+  "ظُلْم":  {exAr:"<span class='hl'>الظُّلْمُ</span> يُؤْلِمُ النَّاسَ.", exArText:"الظُّلْمُ يُؤْلِمُ النَّاسَ.", exZh:"<span class='hl'>不公</span>使人痛苦。"},
+  "حُرِّيَّة":{exAr:"<span class='hl'>الْحُرِّيَّةُ</span> حَقُّ الْإِنْسَانِ.", exArText:"الْحُرِّيَّةُ حَقُّ الْإِنْسَانِ.", exZh:"<span class='hl'>自由</span>是人的权利。"},
+  "مَسْؤُولِيَّة":{exAr:"<span class='hl'>الْمَسْؤُولِيَّةُ</span> عَلَى الْكَبِيرِ.", exArText:"الْمَسْؤُولِيَّةُ عَلَى الْكَبِيرِ.", exZh:"<span class='hl'>责任</span>在长辈身上。"},
+  "إِرَادَة": {exAr:"<span class='hl'>الْإِرَادَةُ</span> قَوِيَّةٌ فِي الْوَلَدِ.", exArText:"الْإِرَادَةُ قَوِيَّةٌ فِي الْوَلَدِ.", exZh:"<span class='hl'>意志</span>坚定。"},
+  "هُدُوء":  {exAr:"<span class='hl'>الْهُدُوءُ</span> بَعْدَ الضَّجِيجِ.", exArText:"الْهُدُوءُ بَعْدَ الضَّجِيجِ.", exZh:"<span class='hl'>平静</span>在喧闹之后。"}
+};
+WORDS.forEach(w=>{ const e = EXAMPLES[w.ar]; if(e){ w.exAr=e.exAr; w.exArText=e.exArText; w.exZh=e.exZh; } });
+
+/* ==================== 元素 ==================== */
+const $ = id => document.getElementById(id);
+const el = {
+  curNo:$("curNo"), totalNo:$("totalNo"), metaPill:$("metaPill"),
+  segSpeed:$("segSpeed"), segLoop:$("segLoop"), segGap:$("segGap"), favOnlyBtn:$("btnFavOnly"),
+  wordAr:$("wordAr"), posTag:$("posTag"), trans:$("trans"), meaning:$("meaning"), forms:$("forms"),
+  exAr:$("exAr"), exZh:$("exZh"), source:$("source"), sourceHead:$("sourceHead"), btnSpeakEx:$("btnSpeakEx"),
+  star:$("btnStar"), play:$("btnPlay"),
+  drawer:$("drawer"), mask:$("mask"), drawerList:$("drawerList"), drawerTitle:$("drawerTitle"),
+  letterPanel:$("letterPanel"), letterGrid:$("letterGrid"),
+  toast:$("toast"), card:$("card"), drawerGroups:$("drawerGroups")
+};
+
+/* ==================== 语音 ==================== */
+let arVoice = null, defaultVoice = null;
+function pickVoice(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  arVoice = vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arab/i.test(v.name)) || null;
+  defaultVoice = vs.find(v => v.default) || vs[0] || null;
+}
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+let speakTimer = null;
+let playTimers = [];
+let warnedNoAr = false;
+function clearPlayTimers(){ playTimers.forEach(clearTimeout); playTimers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); playTimers.push(t); return t; }
+
+function speak(text, rate, onend){
+  if(!window.speechSynthesis){ toast("当前浏览器不支持语音合成"); onend && onend({aborted:true}); return; }
+  if(!arVoice && !warnedNoAr){ warnedNoAr = true; toast("未检测到阿拉伯语语音包，可能无声"); }
+  speechSynthesis.cancel();
+  clearTimeout(speakTimer);
+  const u = new SpeechSynthesisUtterance(text);
+  const v = arVoice || defaultVoice;
+  if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = "ar-SA"; }
+  u.rate = rate;
+  let done = false;
+  const start = Date.now();
+  const finish = (ev)=>{
+    if(done) return; done = true;
+    const tooSoon = Date.now() - start < 250;
+    onend && onend({aborted: tooSoon || (ev && ev.type === "error")});
+  };
+  u.onend = finish; u.onerror = finish;
+  speakTimer = setTimeout(()=>{ if(!done) speechSynthesis.speak(u); }, 60);
+}
+function stopSpeak(){
+  clearTimeout(speakTimer); clearPlayTimers();
+  if(window.speechSynthesis){ speechSynthesis.cancel(); }
+}
+
+/* ==================== 工具 ==================== */
+function groupOrder(id){ const i = MERGE.findIndex(m=>m.id===id); return i < 0 ? 99 : i; }
+function countByGroup(id){ return WORDS.filter(w=>w.group===id).length; }
+function filtered(){
+  let list = WORDS.slice();
+  if(state.group !== "all") list = list.filter(w => w.group === state.group);
+  else list.sort((a,b)=> groupOrder(a.group)-groupOrder(b.group) || WORDS.indexOf(a)-WORDS.indexOf(b));
+  if(state.onlyFav) list = list.filter(w => state.favs.has(WORDS.indexOf(w)));
+  return list;
+}
+function current(){ const list = filtered(); return list[state.index] || null; }
+function realIndex(){ const list = filtered(); return WORDS.indexOf(list[state.index]); }
+let toastTimer = null;
+function toast(msg){
+  el.toast.textContent = msg; el.toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.toast.classList.remove("show"), 1600);
+}
+
+/* ==================== 形式变化渲染 ==================== */
+function formItem(tag, tagType, item, zhFallback){
+  const btn = document.createElement("button");
+  btn.className = "form-item";
+  let inner = `<span class="tag ${tagType}">${tag}</span>`;
+  if(item.ar){ inner += `<span class="ar">${item.ar}</span>`; }
+  if(item.trans){ inner += `<span class="trans">[${item.trans}]</span>`; }
+  inner += `<span class="zh">${item.zh || zhFallback || ""}</span>`;
+  btn.innerHTML = inner;
+  if(item.ar) btn.addEventListener("click", ()=> speak(item.ar, SPEEDS[state.speedIdx]));
+  return btn;
+}
+
+function renderForms(w){
+  el.forms.innerHTML = "";
+  if(!w) return;
+
+  const genderLine = document.createElement("div");
+  genderLine.className = "gender-line";
+  const isVerb = w.pos === "动词";
+  const isFem = w.gender === "f";
+  const mainLabel = isVerb ? "他称" : (isFem ? "阴性" : "阳性");
+  const otherLabel = isVerb ? "她称" : (isFem ? "阳性" : "阴性");
+  let otherHtml;
+  if(w.fem){
+    otherHtml = `<button class="link-ar" dir="rtl">${w.fem.ar}</button> <span class="trans">${w.fem.trans ? "["+w.fem.trans+"]" : ""}</span>`;
+    genderLine.innerHTML = `<span class="gender-tag">${mainLabel}</span>。<span class="gender-tag">${otherLabel}</span>为 ${otherHtml}`;
+  }else{
+    genderLine.innerHTML = `<span class="gender-tag">${mainLabel}</span>`;
+  }
+  const linkBtn = genderLine.querySelector(".link-ar");
+  if(linkBtn) linkBtn.addEventListener("click", ()=> speak(w.fem.ar, SPEEDS[state.speedIdx]));
+  el.forms.appendChild(genderLine);
+
+  const possList = [
+    ["我的", "m", w.mine], ["你的", "f", w.yours], ["他的", "m", w.his],
+    ["她的", "f", w.hers], ["我们的", "m", w.ours]
+  ].filter(x => x[2]);
+  const extraList = (w.extra || []).map(e => [e.tag, e.kind === "col" ? "f" : "m", e]);
+  const relatedList = (w.related || []).map(r => [r.tag, r.kind === "note" ? "f" : "m", r]);
+  const renderList = possList.length ? possList : (extraList.length ? extraList : relatedList);
+  const divider = document.createElement("div");
+  divider.className = "forms-divider";
+  el.forms.appendChild(divider);
+  const possRow = document.createElement("div");
+  possRow.className = "form-row poss-row";
+  const possLabel = document.createElement("span");
+  possLabel.className = "form-label";
+  possLabel.textContent = possList.length ? "物主" : (extraList.length ? "补充" : "拓展");
+  possRow.appendChild(possLabel);
+  const possItems = document.createElement("div");
+  possItems.className = "form-items";
+  renderList.forEach(([tag, type, item])=> possItems.appendChild(formItem(tag, type, item, item.zh)));
+  possRow.appendChild(possItems);
+  el.forms.appendChild(possRow);
+}
+
+/* ==================== 渲染 ==================== */
+function render(){
+  const list = filtered();
+  const w = current();
+  el.totalNo.textContent = list.length;
+  el.curNo.textContent = list.length ? state.index + 1 : 0;
+  el.segSpeed.textContent = SPEEDS[state.speedIdx].toFixed(1) + "x";
+  el.segLoop.textContent = "循环" + LOOPS[state.loopIdx] + "次";
+  el.segGap.textContent = "间隔" + INTERVALS[state.intervalIdx] + "秒";
+  el.play.innerHTML = state.playing
+    ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+
+  if(el.favOnlyBtn){
+    el.favOnlyBtn.classList.toggle("on", state.onlyFav);
+    el.favOnlyBtn.textContent = state.onlyFav ? "★ 只看收藏" : "☆ 收藏";
+  }
+
+  if(!w){
+    el.wordAr.textContent = "—";
+    el.posTag.textContent = ""; el.trans.textContent = ""; el.meaning.textContent = "";
+    renderForms(null); el.exAr.innerHTML = ""; el.exZh.innerHTML = ""; el.source.textContent = ""; el.sourceHead.textContent = ""; el.btnSpeakEx.style.display = "none";
+    el.star.classList.remove("on"); renderDrawer(); return;
+  }
+  const ri = realIndex();
+  el.wordAr.textContent = w.ar;
+  el.posTag.textContent = w.pos;
+  el.trans.textContent = w.trans ? `[${w.trans}]` : "";
+  el.meaning.textContent = w.meaning;
+  renderForms(w);
+
+  el.sourceHead.textContent = state.group === "all" ? "所有单词" : (MERGE_NAME[w.group] || "");
+  if(w.exArText){
+    el.exAr.innerHTML = w.exAr; el.exZh.innerHTML = w.exZh;
+    el.exAr.style.display = ""; el.exZh.style.display = ""; el.btnSpeakEx.style.display = "";
+    el.source.style.display = "none";
+  }else{
+    el.exAr.innerHTML = '<span class="ex-empty">暂无例句</span>'; el.exZh.innerHTML = ""; el.btnSpeakEx.style.display = "none";
+    el.source.style.display = "none";
+  }
+  el.star.classList.toggle("on", state.favs.has(ri));
+
+  const f = FONT_STEPS[state.fontIdx];
+  document.documentElement.style.setProperty("--word-fs", f.word);
+  document.documentElement.style.setProperty("--ex-fs", f.ex);
+
+  renderDrawer();
+}
+
+/* ==================== 分组胶囊（抽屉内） ==================== */
+function renderDrawerGroups(){
+  el.drawerGroups.innerHTML = "";
+  const all = [{id:"all", name:"全部"}].concat(MERGE.map(g=>({id:g.id, name:g.name})));
+  all.forEach(g=>{
+    const b = document.createElement("button");
+    b.className = "gpill" + (state.group === g.id ? " on" : "");
+    const cnt = g.id === "all" ? WORDS.length : countByGroup(g.id);
+    b.textContent = `${cnt} ${g.name}`;
+    b.addEventListener("click", ()=>{
+      state.group = g.id; state.index = 0; stopSpeak(); render(); renderDrawerGroups(); renderDrawer();
+    });
+    el.drawerGroups.appendChild(b);
+  });
+}
+
+/* ==================== 播放流程 ==================== */
+function playWord(){
+  const w = current();
+  if(!w){ toast("没有可播放的单词"); return; }
+  let remain = LOOPS[state.loopIdx];
+  const rate = SPEEDS[state.speedIdx];
+  const gap = INTERVALS[state.intervalIdx] * 1000;
+  const goNext = ()=>{ if(state.playing){ later(()=>{ next(true); }, gap); } };
+  const speakExample = (cb)=>{
+    if(!w.exArText){ cb(); return; }
+    later(()=>{
+      speak(w.exArText, rate, (res)=>{
+        if(res && res.aborted) return;
+        cb();
+      });
+    }, 300);
+  };
+  const step = ()=>{
+    speak(w.ar, rate, (res)=>{
+      if(res && res.aborted) return;
+      remain--;
+      if(remain > 0){ later(step, gap); return; }
+      speakExample(goNext);
+    });
+  };
+  step();
+}
+function setPlaying(on){
+  state.playing = on;
+  const playSvg = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseSvg = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  el.play.innerHTML = on ? pauseSvg : playSvg;
+  if(on){ playWord(); } else { stopSpeak(); }
+}
+function go(i){
+  const list = filtered();
+  if(!list.length) return;
+  stopSpeak();
+  state.index = (i + list.length) % list.length;
+  render();
+  if(state.playing) playWord();
+}
+function next(auto){
+  const list = filtered();
+  if(!list.length) return;
+  if(auto && state.group !== "all" && state.index === list.length - 1){
+    const ids = MERGE.map(m=>m.id);
+    const cur = ids.indexOf(state.group);
+    state.group = ids[(cur + 1) % ids.length];
+    state.index = 0;
+    stopSpeak(); render(); renderDrawerGroups(); renderDrawer();
+    if(state.playing) playWord();
+    return;
+  }
+  go(state.index + 1);
+}
+function prev(){ go(state.index - 1); }
+
+/* ==================== 事件 ==================== */
+el.play.addEventListener("click", ()=> setPlaying(!state.playing));
+$("btnPrev").addEventListener("click", ()=>{ stopSpeak(); prev(); });
+$("btnNext").addEventListener("click", ()=>{ stopSpeak(); next(); });
+$("btnSpeakWord").addEventListener("click", ()=>{ const w = current(); if(w) speak(w.ar, SPEEDS[state.speedIdx]); });
+el.btnSpeakEx.addEventListener("click", ()=>{ const w = current(); if(w && w.exArText) speak(w.exArText, SPEEDS[state.speedIdx]); });
+
+el.star.addEventListener("click", ()=>{
+  const ri = realIndex();
+  if(state.favs.has(ri)){ state.favs.delete(ri); } else { state.favs.add(ri); toast("已收藏"); }
+  if(state.onlyFav && !state.favs.has(ri)){
+    const list = filtered();
+    if(state.index >= list.length) state.index = Math.max(0, list.length - 1);
+  }
+  render();
+});
+el.favOnlyBtn.addEventListener("click", ()=>{
+  state.onlyFav = !state.onlyFav; state.index = 0; stopSpeak(); render();
+  toast(state.onlyFav ? "只看收藏" : "显示全部单词");
+});
+el.segSpeed.addEventListener("click", ()=>{
+  state.speedIdx = (state.speedIdx + 1) % SPEEDS.length; render();
+  toast("语速 " + SPEEDS[state.speedIdx].toFixed(1) + "x");
+});
+el.segLoop.addEventListener("click", ()=>{
+  state.loopIdx = (state.loopIdx + 1) % LOOPS.length; render();
+  toast("循环朗读 " + LOOPS[state.loopIdx] + " 次");
+});
+el.segGap.addEventListener("click", ()=>{
+  state.intervalIdx = (state.intervalIdx + 1) % INTERVALS.length; render();
+  toast("间隔 " + INTERVALS[state.intervalIdx] + " 秒");
+});
+
+/* ==================== 抽屉 ==================== */
+function renderDrawer(){
+  const list = filtered();
+  el.drawerList.innerHTML = "";
+  if(!list.length){
+    el.drawerList.innerHTML = '<div class="drawer-empty">暂无收藏单词</div>'; return;
+  }
+  let lastGroup = null;
+  list.forEach((w, i)=>{
+    if(state.group === "all" && w.group !== lastGroup){
+      lastGroup = w.group;
+      const gh = document.createElement("div");
+      gh.className = "drawer-group";
+      gh.textContent = `${countByGroup(w.group)} ${MERGE_NAME[w.group] || ""}`;
+      el.drawerList.appendChild(gh);
+    }
+    const ri = WORDS.indexOf(w);
+    const item = document.createElement("div");
+    item.className = "drawer-item" + (i === state.index ? " active" : "");
+    item.innerHTML =
+      `<span class="idx">${i+1}</span>` +
+      `<span class="ar">${w.ar}</span>` +
+      `<span class="zh">${w.meaning}${state.favs.has(ri) ? " ★" : ""}</span>`;
+    item.addEventListener("click", ()=>{
+      stopSpeak(); state.index = i; render(); closeDrawer();
+      if(state.playing) playWord();
+    });
+    el.drawerList.appendChild(item);
+  });
+}
+function openDrawer(){ renderDrawerGroups(); renderDrawer(); el.drawer.classList.add("show"); el.mask.classList.add("show"); }
+function closeDrawer(){ el.drawer.classList.remove("show"); el.mask.classList.remove("show"); }
+$("btnList").addEventListener("click", openDrawer);
+$("btnCloseDrawer").addEventListener("click", closeDrawer);
+
+/* ==================== 字母写法面板 ==================== */
+const LETTERS = [
+  {ar:"ا", name:"ʾalif", init:"ا",   mid:"ـا",  final:"ـا",  sun:false},
+  {ar:"ب", name:"bā'",   init:"بـ",  mid:"ـبـ", final:"ـب",  sun:false},
+  {ar:"ت", name:"tā'",   init:"تـ",  mid:"ـتـ", final:"ـت",  sun:true},
+  {ar:"ث", name:"thā'",  init:"ثـ",  mid:"ـثـ", final:"ـث",  sun:true},
+  {ar:"ج", name:"jīm",   init:"جـ",  mid:"ـجـ", final:"ـج",  sun:false},
+  {ar:"ح", name:"ḥā'",   init:"حـ",  mid:"ـحـ", final:"ـح",  sun:false},
+  {ar:"خ", name:"khā'",  init:"خـ",  mid:"ـخـ", final:"ـخ",  sun:false},
+  {ar:"د", name:"dāl",   init:"د",   mid:"ـد",  final:"ـد",  sun:true},
+  {ar:"ذ", name:"dhāl",  init:"ذ",   mid:"ـذ",  final:"ـذ",  sun:true},
+  {ar:"ر", name:"rā'",   init:"ر",   mid:"ـر",  final:"ـر",  sun:true},
+  {ar:"ز", name:"zāy",   init:"ز",   mid:"ـز",  final:"ـز",  sun:true},
+  {ar:"س", name:"sīn",   init:"سـ",  mid:"ـسـ", final:"ـس",  sun:true},
+  {ar:"ش", name:"shīn",  init:"شـ",  mid:"ـشـ", final:"ـش",  sun:true},
+  {ar:"ص", name:"ṣād",   init:"صـ",  mid:"ـصـ", final:"ـص",  sun:true},
+  {ar:"ض", name:"ḍād",   init:"ضـ",  mid:"ـضـ", final:"ـض",  sun:true},
+  {ar:"ط", name:"ṭā'",   init:"طـ",  mid:"ـطـ", final:"ـط",  sun:true},
+  {ar:"ظ", name:"ẓā'",   init:"ظـ",  mid:"ـظـ", final:"ـظ",  sun:true},
+  {ar:"ع", name:"ʿayn",  init:"عـ",  mid:"ـعـ", final:"ـع",  sun:false},
+  {ar:"غ", name:"ghayn", init:"غـ",  mid:"ـغـ", final:"ـغ",  sun:false},
+  {ar:"ف", name:"fā'",   init:"فـ",  mid:"ـفـ", final:"ـف",  sun:false},
+  {ar:"ق", name:"qāf",   init:"قـ",  mid:"ـقـ", final:"ـق",  sun:false},
+  {ar:"ك", name:"kāf",   init:"كـ",  mid:"ـكـ", final:"ـك",  sun:false},
+  {ar:"ل", name:"lām",   init:"لـ",  mid:"ـلـ", final:"ـل",  sun:true},
+  {ar:"م", name:"mīm",   init:"مـ",  mid:"ـمـ", final:"ـم",  sun:false},
+  {ar:"ن", name:"nūn",   init:"نـ",  mid:"ـنـ", final:"ـن",  sun:true},
+  {ar:"ه", name:"hā'",   init:"هـ",  mid:"ـهـ", final:"ـه",  sun:false},
+  {ar:"و", name:"wāw",   init:"و",   mid:"ـو",  final:"ـو",  sun:false},
+  {ar:"ي", name:"yā'",   init:"يـ",  mid:"ـيـ", final:"ـي",  sun:false}
+];
+function letterCard(L){
+  const card = document.createElement("div");
+  card.className = "letter-card";
+  const forms = [["词首", L.init], ["词中", L.mid], ["词尾", L.final]]
+    .map(([label, form])=>
+      `<button class="lf" data-ar="${L.ar}"><span class="lf-label">${label}</span><span class="ar" dir="rtl">${form}</span></button>`
+    ).join("");
+  card.innerHTML =
+    `<div class="letter-head"><span class="ar big" dir="rtl">${L.ar}</span><span class="lname">[${L.name}]</span></div>
+       <div class="letter-forms">${forms}</div>`;
+  card.querySelectorAll(".lf").forEach(btn=> btn.addEventListener("click", ()=> speak(L.ar, SPEEDS[state.speedIdx])));
+  return card;
+}
+function renderLetters(){
+  el.letterGrid.innerHTML = "";
+  [
+    {title:"月亮字母", sun:false},
+    {title:"太阳字母", sun:true}
+  ].forEach(g=>{
+    const list = LETTERS.filter(L=>L.sun===g.sun);
+    const sec = document.createElement("div");
+    sec.className = "letter-group";
+    const title = document.createElement("div");
+    title.className = "group-title";
+    title.textContent = `${g.title}（${list.length}）`;
+    sec.appendChild(title);
+    const box = document.createElement("div");
+    box.className = "letter-cards";
+    list.forEach(L=> box.appendChild(letterCard(L)));
+    sec.appendChild(box);
+    el.letterGrid.appendChild(sec);
+  });
+}
+function isWide(){ return window.matchMedia && window.matchMedia("(min-width:900px)").matches; }
+function openLetters(){ renderLetters(); if(!isWide()){ el.letterPanel.classList.add("show"); el.mask.classList.add("show"); } }
+function closeLetters(){ el.letterPanel.classList.remove("show"); el.mask.classList.remove("show"); }
+$("btnLetters").addEventListener("click", ()=>{ stopSpeak(); openLetters(); });
+$("btnCloseLetters").addEventListener("click", closeLetters);
+el.mask.addEventListener("click", ()=>{ closeDrawer(); closeLetters(); });
+
+document.addEventListener("keydown", e=>{
+  if(e.key === "ArrowLeft") prev();
+  if(e.key === "ArrowRight") next();
+  if(e.key === " "){ e.preventDefault(); setPlaying(!state.playing); }
+});
+
+renderLetters();
+render();
+</script>
+</body>
+</html>
