@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>成语接龙 · 每日挑战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <h1><span>成语</span><span class="seal" title="每日挑战"><i class="sword-pommel"></i><i class="sword-grip"></i><i class="sword-guard"></i><i class="sword-blade"><b>每日挑战</b></i></span><span>接龙</span>
+      <!-- 入场裂纹：剑插定后从插入点向字的两端蔓延，锯齿主线＋向下碎裂分叉，两端平出不上翘 -->
+      <svg class="title-crack" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+        <path class="crack-main" d="M6 15 L58 17 L112 15 L166 19 L220 15 L274 17 L300 15 L328 17 L382 15 L436 19 L490 15 L544 17 L594 15"/>
+        <path class="crack-fork" d="M58 17 L63 23 M112 15 L107 21 M166 19 L172 25 M220 15 L215 22 M274 17 L280 23 M328 17 L322 23 M382 15 L388 21 M436 19 L430 25 M490 15 L496 21 M544 17 L538 23 M247 16 L240 22 M247 16 L254 22 M247 16 L246 21"/>
+      </svg></h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-k">今日首字</span><span class="stat-v start-v" id="statStart">—</span></div>
+      <div class="stat"><span class="stat-k">接成</span><span class="stat-v" id="statCount">0</span></div>
+      <div class="stat"><span class="stat-k">用时</span><span class="stat-v" id="statTime">0:00</span></div>
+      <div class="stat"><span class="stat-k">最高纪录</span><span class="stat-v best-v" id="statBest">—</span></div>
+    </div>
+    <div class="tools">
+      <button class="tool tool-red" id="btnReset" title="重新开始今天" aria-label="重新开始今天">↻</button>
+      <button class="tool" id="btnSound" title="音效/背景乐开关">🔊</button>
+    </div>
+  </header>
+
+  <!-- 卷轴主体 -->
+  <main class="scroll-wrap">
+    <div class="rod rod-left"></div>
+    <div class="paper">
+      <div class="paper-inner">
+        <div class="level-info" id="levelInfo">第 1 个</div>
+
+        <div class="board" id="board">
+          <div class="grid-row" id="gridRow"></div>
+          <!-- 隐藏输入接收器：点击田字格空格后聚焦，直接键盘/输入法打字 -->
+          <input class="char-input" id="charInput" type="text" autocomplete="off" aria-label="键盘输入汉字">
+        </div>
+
+        <!-- 卷轴内下方：用了提示后，本词结算时列出同首字的其他成语（紧贴卷轴内底边，不遮挡成语解释） -->
+        <div class="alt-strip" id="altStrip"></div>
+
+        <!-- 卷轴内下方：键盘输入提示 + 覆盖式反馈 -->
+        <div class="kbd-wrap">
+          <span class="kbd-hint">点击成语框空格后，可直接用键盘输入汉字</span>
+          <span class="input-tip" id="inputTip"></span>
+        </div>
+
+        <!-- 提示①：卷轴内左上方弹出 -->
+        <div class="hint-pop hint-p1" id="hintP1">
+          <div class="hc-head"><span class="hc-seal">提示 1 / 3</span><b>成语数</b></div>
+          <div class="hc-body" id="hp1Body"></div>
+        </div>
+        <!-- 提示②第二格可用字：卷轴内右上方弹出 -->
+        <div class="hint-pop hint-p2" id="hintP2">
+          <div class="hc-head"><span class="hc-seal">提示 2 / 3</span><b>第二格可用字</b></div>
+          <div class="hc-body" id="hp2Body"></div>
+        </div>
+        <!-- 提示③推荐用字：卷轴内下方弹出 -->
+        <div class="hint-pop hint-p3" id="hintP3">
+          <div class="hc-head"><span class="hc-seal">提示 3 / 3</span><b>推荐用字</b></div>
+          <div class="hc-body" id="hp3Body"></div>
+        </div>
+
+        <!-- 成语大字卡：卷轴正中央放大弹出，接成后定格加深印象 -->
+        <div class="idiom-card" id="idiomCard">
+          <div class="ic-seal">解</div>
+          <div class="ic-word" id="icWord">成语</div>
+          <div class="ic-rule"></div>
+          <div class="ic-row"><span class="ic-label">释义</span><span class="ic-text" id="icMean"></span></div>
+          <div class="ic-row"><span class="ic-label">出处</span><span class="ic-text" id="icSrc"></span></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="rod rod-right"></div>
+  </main>
+
+  <!-- 候选字：固定 2 行 -->
+  <section class="pool-wrap">
+    <button class="hint-btn" id="btnHint" title="剩余提示次数">💡 提示 <span class="hint-num" id="hintNum">3</span></button>
+    <div class="pool" id="pool"></div>
+  </section>
+
+  <!-- 接龙链展示条 -->
+  <section class="strip-wrap">
+    <div class="strip-label">接龙长卷</div>
+    <div class="chain-strip" id="chainStrip"></div>
+    <button class="end-btn" id="btnEnd">结束挑战</button>
+  </section>
+</div>
+
+<!-- 结算弹窗 -->
+<div class="modal-mask" id="winModal">
+  <div class="modal">
+    <div class="modal-seal">捷</div>
+    <h2 id="winTitle">今日挑战结束</h2>
+    <p class="modal-sub" id="winSub">起始字「一」</p>
+    <div class="modal-stats">
+      <div><span>接成</span><b id="winCount">0</b></div>
+      <div><span>用时</span><b id="winTime">0:00</b></div>
+      <div><span>最高连击</span><b id="winCombo">0</b></div>
+      <div><span>历史最高</span><b id="winBest">0</b></div>
+    </div>
+    <div class="modal-list" id="winList"></div>
+    <div class="modal-btns">
+      <button class="btn-main" id="btnReplay">再接一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- 接龙断桥弹窗：末字无成语可接时，让玩家重组该词或就此结算，不再换字续接 -->
+<div class="modal-mask" id="bridgeModal">
+  <div class="modal modal-bridge">
+    <div class="modal-seal">断</div>
+    <h2>接龙断桥</h2>
+    <p class="modal-sub" id="bridgeSub">这个字没有成语可以开头</p>
+    <div class="modal-btns" style="margin-top:18px">
+      <button class="btn-main" id="btnBridgeReplay">重组该词</button>
+      <button class="btn-ghost" id="btnBridgeEnd">就此结算</button>
+    </div>
+  </div>
+</div>
+
+<script src="wordbank.js"></script>
+<script src="pinyin.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
