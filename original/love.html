@@ -173,7 +173,9 @@ body.compact .gl .gline:nth-child(2){display:none}
 .wtag{font-size:10px;letter-spacing:3px;color:var(--acc);opacity:.9;margin-bottom:10px;font-variant-numeric:tabular-nums}
 .wlead{font-family:"Noto Serif SC",serif;font-size:15px;color:#8b8272;letter-spacing:5px;margin-bottom:6px;text-indent:5px}
 .wsteps{display:flex;align-items:baseline;justify-content:center;gap:5px;margin-top:2px}
-.wsteps b{font-family:"Noto Serif SC",serif;font-size:46px;font-weight:700;color:var(--acc);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.wsteps .wu{display:inline-flex;align-items:baseline;gap:5px}
+.wsteps .hidden{visibility:hidden}
+.wsteps b{font-family:"Noto Serif SC",serif;font-size:58px;font-weight:700;color:var(--acc);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:2px}
 .wsteps u{text-decoration:none;font-size:13px;color:var(--dim)}
 .slogan{font-family:"Noto Serif SC",serif;font-size:14.5px;color:#a8762a;letter-spacing:.8px;line-height:1.7;margin:10px 0 2px}
 .big{font-family:"Noto Serif SC",serif;font-size:40px;font-weight:700;color:var(--acc);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -598,6 +600,12 @@ function startGame(wordI, daily) {
       G.issue = Math.floor((new Date(sv.d + 'T00:00:00') - new Date(ISSUE_START + 'T00:00:00')) / 86400000) + 1;
       plateKey = '';
       render();
+      if (G.done) {
+        // 当天已答完：重进仍停留在结算页，不再重复记次数
+        const st = loadStats();
+        fireworks();
+        showWin(G.rows.length - 1, st);
+      }
       return;
     }
   }
@@ -935,7 +943,7 @@ function submit() {
   render();
 }
 
-/* ===== 花瓣烟花：左火花 · 右花瓣，缓缓射出、中途交织，最后汇成两个人并肩往前走 ===== */
+/* ===== 撒花：左火花 · 右花瓣，最后汇成两个并排坐着、面朝屏幕、两腿交替晃的小人 ===== */
 let fxStop = null;
 function fireworks() {
   if (!document.body || !window.requestAnimationFrame) return;
@@ -971,7 +979,7 @@ function fireworks() {
     }
   };
 
-  // 场地：两人站在卡片底边下方，朝屏幕右侧一起往前走
+  // 场地：两人并排坐在卡片底边下方的小沿上，面朝屏幕；腿垂在沿下
   const ground = () => {
     const w = W(), h = H();
     let cx = w / 2, bottom = h * 0.78;
@@ -980,19 +988,18 @@ function fireworks() {
       const r = card.getBoundingClientRect();
       if (r.width > 60 && r.height > 60) { cx = (r.left + r.right) / 2; bottom = r.bottom; }
     }
-    return { w, h, cx, feet: Math.min(bottom + 92, h - 10) };
+    return { w, h, cx, feet: Math.min(bottom + 56, h - 40) };
   };
 
-  // 人形骨架：胖乎、短腿、大头，三层圆环做出体积；dir=1 内侧朝右、-1 朝左
-  const body = (cx, feet, dir, hgt, phase, lx, amp) => {
-    const A = [], s = hgt / 80, x0 = cx + lx;
-    const bob = Math.abs(Math.sin(phase)) * 1.5 * s * amp;
-    const fy = feet - bob;
-    const hipY = fy - 16 * s;                    // 腿短短
-    const rx = 15.5 * s, ry = 13.5 * s;           // 身子胖圆
-    const cy = hipY - ry * 0.86;
-    const R = 12.6 * s;                           // 头大一点更可爱
-    const hy = cy - ry * 0.72 - R * 0.72;
+  // 坐姿小人（正面朝屏幕）：胖乎、短腿、大头，三层圆环做体积；腿垂在沿下前后晃
+  const sitFigure = (cx, seatY, phase, hgt) => {
+    const A = [], s = hgt / 80, x0 = cx;
+    const breathe = Math.sin(phase) * 1.1 * s;
+    const hipY = seatY - 2 * s;                   // 屁股贴在花路上
+    const rx = 14.5 * s, ry = 12.5 * s;           // 身子胖圆
+    const cy = hipY - ry * 0.78;
+    const R = 11.5 * s;                           // 头大一点更可爱
+    const hy = cy - ry - 3 * s - R;
     const rings = [[0.34, 3], [0.68, 7], [1, 12]];
     for (let r = 0; r < rings.length; r++) {
       const k = rings[r][0], n = rings[r][1];
@@ -1006,44 +1013,41 @@ function fireworks() {
       const k = er[r][0], n = er[r][1];
       for (let i = 0; i < n; i++) {
         const a = i / n * 6.2832 + k;
-        A.push([x0 + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+        A.push([x0 + Math.cos(a) * rx * k, cy + breathe * 0.4 + Math.sin(a) * ry * k]);
       }
     }
+    // 两条手臂垂在身侧
     const shY = cy - ry * 0.34;
-    const swO = Math.sin(phase) * 4 * s * amp;   // 外侧手臂随步伐前后摆
-    poly(A, [[x0, shY], [x0 - 11 * s * dir + swO, shY + 7 * s], [x0 - 12 * s * dir + swO * 1.5, shY + 15 * s]], 4);
-    poly(A, [[x0, shY], [x0 + 11 * s * dir, shY + 5 * s], [x0 + 19 * s * dir, shY + 6 * s]], 4);  // 内侧手臂伸向对方
-    // 两条腿各自一步、交替迈，才像走不像跳
+    poly(A, [[x0 - 7 * s, shY], [x0 - 11 * s, shY + 7 * s], [x0 - 11 * s, hipY + 3 * s]], 4);
+    poly(A, [[x0 + 7 * s, shY], [x0 + 11 * s, shY + 7 * s], [x0 + 11 * s, hipY + 3 * s]], 4);
+    // 两条腿垂在沿下，一前一后交替摆，脚尖轻轻抬起
     const leg = (ph, side) => {
-      const stride = 6.5 * s * Math.sin(ph) * amp;
-      const lift = Math.max(0, Math.sin(ph - 0.2)) * 3.6 * s * amp;
-      const hx = x0 + side * 4.6 * s;
-      const foot = [hx + stride, fy - lift];
-      poly(A, [[hx, hipY], [hx + stride * 0.55, (hipY + foot[1]) / 2], foot], 4);
+      const lx = x0 + side * 5 * s;
+      const lift = Math.max(0, Math.sin(ph)) * 3.5 * s;
+      const sw = Math.sin(ph) * 5.5 * s;
+      const knee = [lx, hipY + 8 * s];
+      const foot = [lx + side * 1.5 * s + sw, hipY + 18 * s - lift];
+      poly(A, [[lx, hipY], knee, foot], 5);
     };
     leg(phase, -1);
     leg(phase + 3.1416, 1);
     return A;
   };
 
-  // 脚下的花路：一条固定不动的长光带，横铺在两人脚下
-  const N_ROAD = 90;
-  const road = (cx, feet, lx, T) => {
+  // 脚下的花路：一条长光带，横铺到两侧画外
+  const bench = (cx, y) => {
     const A = [];
     const g = geo();
-    const half = Math.min(300, Math.max(170, g.w * 0.46));   // 比一屏还长，铺到两侧画外
-    for (let i = 0; i < N_ROAD; i++) {
-      const u = i / (N_ROAD - 1);
-      A.push([
-        cx - half + u * half * 2 + Math.sin(i * 2.3) * 3,
-        feet + 3 + Math.sin(i * 1.7 + T * 0.9) * 1.6 + (i % 3 === 0 ? 2 : 0)
-      ]);
+    const half = Math.min(300, Math.max(170, g.w * 0.46));
+    for (let i = 0; i < 90; i++) {
+      const u = i / 89;
+      A.push([cx - half + u * half * 2, y + 3 + Math.sin(i * 1.7) * 1.6 + (i % 3 === 0 ? 2 : 0)]);
     }
     return A;
   };
 
   const parts = [], rockets = [];
-  const T_GATHER = 8.4, T_FORM = 11.2, T_WALK = 11.5, WALK_DUR = 13, T_EMIT = 6.8;
+  const T_GATHER = 8.4, T_FORM = 11.2, T_EMIT = 6.8;
   let t0 = 0, last = 0, raf = 0, sent = 0, idS = 0, idP = 0, GEO = null, accL = 0, accR = 0;
   const geo = () => GEO || (GEO = ground());
 
@@ -1142,14 +1146,10 @@ function fireworks() {
     let AL = null, AR = null, RD = null;
     if (T >= T_GATHER) {
       const g = geo();
-      const D = Math.min(160, Math.max(0, g.w * 0.5 - 140));
-      const u = cl01((T - T_WALK) / WALK_DUR);
-      const wx = D * (1 - Math.pow(1 - u, 2));
-      const ph = wx / 24 * Math.PI;
-      const amp = T < T_WALK ? 0 : cl01((T - T_WALK) / 1.1) * (1 - 0.55 * cl01((T - T_WALK - WALK_DUR) / 2.6));
-      AL = body(g.cx - 22, g.feet, 1, 96, ph, wx, amp);
-      AR = body(g.cx + 22, g.feet, -1, 90, ph, wx, amp);   // 同一节拍，一起往前迈
-      RD = road(g.cx, g.feet, wx, T);
+      const ph = T * 3.1;
+      AL = sitFigure(g.cx - 20, g.feet, ph, 96);
+      AR = sitFigure(g.cx + 20, g.feet, ph + 0.8, 90);
+      RD = bench(g.cx, g.feet);
     }
 
     // 飞散 / 收拢
@@ -1211,7 +1211,6 @@ function fireworks() {
 
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    if (ts - t0 > 60000) { if (fxStop) fxStop(); return; }
     raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
@@ -1282,8 +1281,7 @@ function showWin(steps, st) {
   card.innerHTML = `
     <button class="xclose" id="mX" aria-label="关闭">×</button>
     <div class="wtag">${G.daily ? '第 ' + G.issue + ' 期' : '随机一局'}</div>
-    <div class="wlead">仅需</div>
-    <div class="wsteps"><b>${steps}</b><u>步</u></div>
+    <div class="wsteps"><span class="wu hidden"><u>步</u><u>拼成</u></span><b>${steps}</b><span class="wu"><u>步</u><u>拼成</u></span></div>
     <div class="wgrid">${[...TARGET].map(ch => '<i>' + ch + '</i>').join('')}</div>
     <div class="slogan">「${dailySlogan()}」</div>
     <div class="wlad">${path.map((w, i) => {
@@ -1346,7 +1344,9 @@ function drawPoster() {
   const nw = x.measureText(numTxt).width;
   x.fillStyle = '#7b7365';
   x.font = '40px ' + SER;
+  const uw1 = x.measureText('步').width;
   x.fillText('步', M - 4 + nw + 20, 442);
+  x.fillText('拼成', M - 4 + nw + 20 + uw1 + 12, 442);
 
   x.font = '34px ' + SAN;
   x.fillStyle = '#a8762a';
@@ -1654,11 +1654,6 @@ function winShotCanvas() {
   y += 34;
   spText(x, G.daily ? ('第 ' + G.issue + ' 期') : '随机一局', cx, y, 9);
 
-  // 仅需
-  y += 84;
-  x.font = '38px ' + SER; x.fillStyle = '#8b8272';
-  spText(x, '仅需', cx, y, 16);
-
   // 步数
   y += 150;
   const numTxt = String(steps);
@@ -1666,13 +1661,13 @@ function winShotCanvas() {
   const nw = x.measureText(numTxt).width;
   x.font = '38px ' + SER;
   const uw = x.measureText('步').width;
-  const totalW = nw + 16 + uw;
-  let tx = cx - totalW / 2;
+  const numX = cx - nw / 2;
   x.font = '700 128px ' + SER; x.fillStyle = '#c8553d';
-  x.fillText(numTxt, tx, y);
-  tx += nw + 16;
+  x.fillText(numTxt, numX, y);
+  let tx = numX + nw + 16;
   x.font = '38px ' + SER; x.fillStyle = '#6f685c';
   x.fillText('步', tx, y - 6);
+  x.fillText('拼成', tx + uw + 12, y - 6);
 
   // 终点四个字（橙色方块）
   y += 22;
