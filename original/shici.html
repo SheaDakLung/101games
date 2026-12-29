@@ -68,7 +68,8 @@ a{color:inherit;text-decoration:none}
 .car-meta{display:flex;justify-content:center;gap:12px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--ink-soft)}
 .car-genre{color:var(--accent-2);border:1px dashed var(--line);padding:2px 10px;border-radius:6px}
 .car-title-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px}
-.car-title{font-size:24px;font-weight:700;letter-spacing:2px}
+.car-title{font-size:24px;font-weight:700;letter-spacing:2px;cursor:pointer}
+.car-title:hover{color:var(--accent-2)}
 .car-play{border:1px solid var(--line);background:var(--card);color:var(--accent-2);border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .car-play:hover{border-color:var(--accent-2)}
 .car-author{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--ink-soft);cursor:pointer;margin-bottom:2px}
@@ -98,7 +99,7 @@ a{color:inherit;text-decoration:none}
 .empty{text-align:center;color:var(--ink-soft);padding:60px 0;font-family:"Noto Sans SC",sans-serif}
 
 /* ===== 时代对比页 ===== */
-.era-compare-head{padding:36px 0 10px}
+.era-compare-head{padding:52px 0 10px}
 .era-compare-head h1{font-size:30px;font-weight:900;letter-spacing:3px}
 .era-compare-head .eh-num{font-size:.62em;font-weight:600;color:var(--ink-soft)}
 .era-compare-head .meta{font-family:"Noto Sans SC",sans-serif;color:var(--ink-soft);margin:8px 0;font-size:14px}
@@ -123,9 +124,9 @@ a{color:inherit;text-decoration:none}
 .compare-card .ptags span{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--accent-2);border:1px dashed var(--line);padding:2px 8px;border-radius:6px}
 
 /* ===== 诗人页 ===== */
-.poet-banner{padding:40px 0 26px;border-bottom:1px solid var(--line)}
-.back{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--accent-2);background:none;border:none;padding:0 0 14px}
-.back:hover{text-decoration:underline}
+.poet-banner{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.back{position:fixed;top:16px;left:max(22px,calc(50% - 540px + 22px));z-index:50;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--accent-2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:var(--shadow)}
+.back:hover{color:var(--accent-2);border-color:var(--accent-2);text-decoration:underline}
 .poet-banner h1{font-size:34px;font-weight:900;letter-spacing:4px}
 .poet-banner .meta{font-family:"Noto Sans SC",sans-serif;color:var(--ink-soft);margin:8px 0 16px;font-size:14px}
 .bio{max-width:720px;color:var(--ink-soft);font-size:15px}
@@ -145,6 +146,8 @@ a{color:inherit;text-decoration:none}
 
 /* 作品卡 */
 .work{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);margin-top:10px}
+.tl-node.hl .work{border-color:var(--accent);box-shadow:0 0 0 2px rgba(166,58,44,.18),var(--shadow)}
+.tl-node.hl .wtitle{color:var(--accent)}
 .work-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:12px}
 .work-head .wtitle{font-size:20px;font-weight:700;letter-spacing:1px}
 .work-head .wgenre{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--accent-2);border:1px solid var(--line);padding:2px 9px;border-radius:6px}
@@ -311,6 +314,146 @@ const POETS = [
       relation:"对应流放夜郎遇赦：绝境逢生，归途轻快，情绪豁然开朗。",
       background:"流放夜郎途中行至白帝城遇大赦，乘舟顺流东归，绝境逢生，一路快意而作。",
       tags:["归途","山水","绝句","名篇"]
+    },
+    {
+      year:725, title:"渡荆门送别", genre:"五言律诗",
+      lines:[
+        ["渡远荆门外，来从楚国游。"],
+        ["山随平野尽，江入大荒流。"],
+        ["月下飞天镜，云生结海楼。"],
+        ["仍怜故乡水，万里送行舟。"]
+      ],
+      note:["荆门：山名，在今湖北宜都西北。","海楼：海市蜃楼。","怜：爱怜。"],
+      analysis:"出蜀途中之作，不写别情而借山水抒怀；山随平野、江入大荒，境界开阔；尾联故乡水送行舟，把离乡之惜写得含蓄多情。",
+      relation:"正是「仗剑出蜀」之初，辞亲远游，对故乡山河犹有眷恋。",
+      background:"开元十二年（725），李白出蜀东下，舟过荆门山，回望蜀地，作此诗送别故乡。",
+      tags:["送别","山水","律诗","青年"]
+    },
+    {
+      year:725, title:"望天门山", genre:"七言绝句",
+      lines:[
+        ["天门中断楚江开，碧水东流至此回。"],
+        ["两岸青山相对出，孤帆一片日边来。"]
+      ],
+      note:["天门山：在今安徽芜湖、当涂一带。","楚江：长江。"],
+      analysis:"舟行江上所见，山断江开、碧水回旋，两岸青山相向而出，孤帆自日边驶来，画面开阔轻快，少年意气风发。",
+      relation:"出蜀漫游途中，顺江东下，览尽江山新景。",
+      background:"李白出蜀东下，舟过天门山，望江天形势，即景成篇。",
+      tags:["山水","长江","绝句","青年"]
+    },
+    {
+      year:725, title:"望庐山瀑布", genre:"七言绝句",
+      lines:[
+        ["日照香炉生紫烟，遥看瀑布挂前川。"],
+        ["飞流直下三千尺，疑是银河落九天。"]
+      ],
+      note:["香炉：香炉峰。","九天：九天之上，极言其高。"],
+      analysis:"咏庐山瀑布，紫烟、挂川先垫静景，飞流直下与银河落九天极尽夸张想象，气势磅礴，是李白写景七绝名篇。",
+      relation:"出蜀漫游途中登览庐山，奇景触发浪漫想象。",
+      background:"李白漫游庐山，望香炉峰瀑布高悬，作此诗咏其飞泻之壮。",
+      tags:["山水","写景","绝句","名篇"]
+    },
+    {
+      year:742, title:"蜀道难", genre:"乐府",
+      lines:[
+        ["噫吁嚱，危乎高哉！蜀道之难，难于上青天！"],
+        ["蚕丛及鱼凫，开国何茫然！"],
+        ["尔来四万八千岁，不与秦塞通人烟。"],
+        ["西当太白有鸟道，可以横绝峨眉巅。"],
+        ["地崩山摧壮士死，然后天梯石栈相钩连。"],
+        ["上有六龙回日之高标，下有冲波逆折之回川。"],
+        ["黄鹤之飞尚不得过，猿猱欲度愁攀援。"],
+        ["青泥何盘盘，百步九折萦岩峦。"],
+        ["扪参历井仰胁息，以手抚膺坐长叹。"],
+        ["问君西游何时还？畏途巉岩不可攀。"],
+        ["但见悲鸟号古木，雄飞雌从绕林间。"],
+        ["又闻子规啼夜月，愁空山。"],
+        ["蜀道之难，难于上青天，使人听此凋朱颜！"],
+        ["连峰去天不盈尺，枯松倒挂倚绝壁。"],
+        ["飞湍瀑流争喧豗，砯崖转石万壑雷。"],
+        ["其险也如此，嗟尔远道之人胡为乎来哉！"],
+        ["剑阁峥嵘而崔嵬，一夫当关，万夫莫开。"],
+        ["所守或匪亲，化为狼与豺。"],
+        ["朝避猛虎，夕避长蛇，磨牙吮血，杀人如麻。"],
+        ["锦城虽云乐，不如早还家。"],
+        ["蜀道之难，难于上青天，侧身西望长咨嗟！"]
+      ],
+      note:["噫吁嚱：惊叹词。","蚕丛、鱼凫：古蜀王。","扪参历井：手扪星辰，山高入天。","巉岩：高险山崖。喧豗：喧闹声。砯：水击石声。","匪亲：非亲信。咨嗟：叹息。"],
+      analysis:"袭乐府旧题，三咏「蜀道之难难于上青天」为主旋律；神话传说、夸张想象交织，山川奇险惊心动魄，句式长短错落，浪漫主义雄放奇绝。",
+      relation:"入长安前后，借蜀道之险写仕途世路之难，亦见其惊世才情。",
+      background:"天宝初年，李白袭用乐府旧题，送友人入蜀，极写秦蜀山川之险与社会形势之可虑。",
+      tags:["乐府","山水","言志","名篇"]
+    },
+    {
+      year:743, title:"月下独酌·其一", genre:"五言古诗",
+      lines:[
+        ["花间一壶酒，独酌无相亲。"],
+        ["举杯邀明月，对影成三人。"],
+        ["月既不解饮，影徒随我身。"],
+        ["暂伴月将影，行乐须及春。"],
+        ["我歌月徘徊，我舞影零乱。"],
+        ["醒时同交欢，醉后各分散。"],
+        ["永结无情游，相期邈云汉。"]
+      ],
+      note:["将：与、和。","无情游：忘情之交。邈云汉：遥远的银河边。"],
+      analysis:"花下独酌，孤独而能邀月对影成三人，想象奇逸；月不解饮、影徒随身，终归于孤独；末以永结无情游相期云汉，旷达中含孤寂。",
+      relation:"供奉翰林期间，京华孤寂，借月下独酌写独处之怀。",
+      background:"李白于长安花间月下独酌，无人相亲，举杯邀月，对影成三，作此自遣。",
+      tags:["饮酒","月夜","古诗","名篇"]
+    },
+    {
+      year:745, title:"梦游天姥吟留别", genre:"七言古诗（杂言歌行）",
+      lines:[
+        ["海客谈瀛洲，烟涛微茫信难求；越人语天姥，云霞明灭或可睹。"],
+        ["天姥连天向天横，势拔五岳掩赤城。"],
+        ["天台四万八千丈，对此欲倒东南倾。"],
+        ["我欲因之梦吴越，一夜飞度镜湖月。"],
+        ["湖月照我影，送我至剡溪。"],
+        ["谢公宿处今尚在，渌水荡漾清猿啼。"],
+        ["脚著谢公屐，身登青云梯。"],
+        ["半壁见海日，空中闻天鸡。"],
+        ["千岩万转路不定，迷花倚石忽已暝。"],
+        ["熊咆龙吟殷岩泉，栗深林兮惊层巅。"],
+        ["云青青兮欲雨，水澹澹兮生烟。"],
+        ["列缺霹雳，丘峦崩摧。洞天石扉，訇然中开。"],
+        ["青冥浩荡不见底，日月照耀金银台。"],
+        ["霓为衣兮风为马，云之君兮纷纷而来下。"],
+        ["虎鼓瑟兮鸾回车，仙之人兮列如麻。"],
+        ["忽魂悸以魄动，恍惊起而长嗟。"],
+        ["惟觉时之枕席，失向来之烟霞。"],
+        ["世间行乐亦如此，古来万事东流水。"],
+        ["别君去兮何时还？且放白鹿青崖间，须行即骑访名山。"],
+        ["安能摧眉折腰事权贵，使我不得开心颜！"]
+      ],
+      note:["瀛洲：海上仙山。剡溪：在今浙江。","谢公屐：谢灵运登山木屐。列缺：闪电。訇然：大声。"],
+      analysis:"记梦游仙，由仙山、梦境到惊觉，想象瑰奇、境界绚烂；梦醒后归结万事东流水，终以「安能摧眉折腰事权贵」喷薄而出，傲岸不屈，是李白浪漫主义代表作。",
+      relation:"赐金放还后南游吴越，政治失意化为不事权贵的傲骨。",
+      background:"天宝四载（745），李白将离东鲁南游吴越，临行留别东鲁诸公，借梦游天姥写胸中之不平。",
+      tags:["游仙","言志","古诗","名篇"]
+    },
+    {
+      year:753, title:"独坐敬亭山", genre:"五言绝句",
+      lines:[
+        ["众鸟高飞尽，孤云独去闲。"],
+        ["相看两不厌，只有敬亭山。"]
+      ],
+      note:["敬亭山：在今安徽宣城。","厌：满足。"],
+      analysis:"独坐山景，鸟飞云去皆写孤寂，唯山与人相对两不厌；以物我相亲反衬孤独，语淡而情深，见其晚年独处山水的寂寥。",
+      relation:"长安失意后辗转江南，晚年寄情宣城山水。",
+      background:"李白漫游宣城，独坐敬亭山，看众鸟孤云渐远，唯青山相对，作此抒怀。",
+      tags:["山水","独处","绝句","名篇"]
+    },
+    {
+      year:755, title:"赠汪伦", genre:"七言绝句",
+      lines:[
+        ["李白乘舟将欲行，忽闻岸上踏歌声。"],
+        ["桃花潭水深千尺，不及汪伦送我情。"]
+      ],
+      note:["踏歌：踏地为节拍而歌。","桃花潭：在今安徽泾县。"],
+      analysis:"送别赠友，随口道出而情真意切；以潭水千尺反衬友情更深，想象自然，语浅味厚，是唐人赠别名篇。",
+      relation:"漫游江南受友人款待，临行感其相送而作。",
+      background:"李白游泾县桃花潭，村人汪伦以美酒相留，临行踏歌相送，李白感其意而赠此诗。",
+      tags:["送别","友情","绝句","名篇"]
     }
   ]
 },
@@ -4466,6 +4609,283 @@ const POETS = [
       background:"宋亡前后，王沂孙以咏蝉自况，宫魂铜仙、病翼枯形，寄遗民身世之感。",
       tags:["词","咏物","遗民","名篇","南宋"]
     }
+  ]},
+/* ===================== 盛唐 · 张九龄 ===================== */
+{
+  id:"zhangjiuling", name:"张九龄", era:"盛唐", life:"678—740",
+  desc:"字子寿，韶州曲江人，玄宗前期名相，风度文雅，感遇组诗托物言志，风调高古。",
+  tags:["盛唐","咏怀","五言","名臣"],
+  bio:"韶州曲江（今广东韶关）人，开元年间官至中书令，守正不阿，为玄宗前期名相。诗风清澹蕴藉，《感遇》组诗以兰桂自况，下开盛唐山水咏怀一路，有《曲江集》。",
+  events:[
+    {year:678, title:"出生曲江", text:"韶州曲江人，早年即以文才知名。"},
+    {year:718, title:"入朝拜相", text:"开元间拜相，直言守正，奖掖后进。"},
+    {year:740, title:"卒于曲江", text:"遭谗外放，归乡后病逝，谥文献。"}
+  ],
+  works:[
+    {
+      year:725, title:"感遇·其一", genre:"五言古诗",
+      lines:[
+        ["兰叶春葳蕤，桂华秋皎洁。"],
+        ["欣欣此生意，自尔为佳节。"],
+        ["谁知林栖者，闻风坐相悦。"],
+        ["草木有本心，何求美人折。"]
+      ],
+      note:["葳蕤：枝叶繁盛貌。","林栖者：山林隐士。","本心：草木的天性。"],
+      analysis:"以兰桂自况，草木自有本心、不求美人攀折，写君子立身处世不依附权贵，风调高古，是盛唐咏怀名篇。",
+      relation:"入朝守正、不阿权贵时期，借咏物言志。",
+      background:"《感遇》组诗十二首之一，张九龄托物言志，写兰桂自有本心、不待美人赏识。",
+      tags:["咏怀","五言","名篇","盛唐"]
+    },
+    {
+      year:735, title:"望月怀远", genre:"五言律诗",
+      lines:[
+        ["海上生明月，天涯共此时。"],
+        ["情人怨遥夜，竟夕起相思。"],
+        ["灭烛怜光满，披衣觉露滋。"],
+        ["不堪盈手赠，还寝梦佳期。"]
+      ],
+      note:["情人：有情之人。","竟夕：整夜。","盈手：满把。"],
+      analysis:"望月怀人，海上明月起兴，「天涯共此时」说尽千里共赏；灭烛披衣、还寝梦佳期，相思深婉，是盛唐怀人名篇。",
+      relation:"出仕在外，月夜思念亲人友人。",
+      background:"张九龄月夜怀远，见海上明月，念及天涯故人，彻夜相思而作。",
+      tags:["思乡","月夜","律诗","名篇"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 王翰 ===================== */
+{
+  id:"wanghan", name:"王翰", era:"盛唐", life:"687—726",
+  desc:"字子羽，晋阳人，边塞诗家，《凉州词》豪宕旷达，写军筵饯别与出征悲壮。",
+  tags:["盛唐","边塞","绝句","豪宕"],
+  bio:"并州晋阳（今山西太原）人，景云进士，曾从军河西，性格豪宕。七绝边塞之作气象开阔，《凉州词》最为传诵。",
+  events:[
+    {year:687, title:"生于晋阳", text:"并州晋阳人，少以豪迈知名。"},
+    {year:721, title:"从军河西", text:"往来边塞，军筵宴饮，作边塞名篇。"}
+  ],
+  works:[
+    {
+      year:721, title:"凉州词", genre:"七言绝句",
+      lines:[
+        ["葡萄美酒夜光杯，欲饮琵琶马上催。"],
+        ["醉卧沙场君莫笑，古来征战几人回。"]
+      ],
+      note:["夜光杯：美玉所制杯。","沙场：战场。"],
+      analysis:"边塞宴饮之作，美酒琵琶与醉卧沙场相映，旷达中见出征边人的悲壮，气势豪宕，是盛唐边塞绝句名篇。",
+      relation:"从军出塞时期，写军中饯别。",
+      background:"王翰从军河西，军筵上饮酒，琵琶催发，醉卧沙场而作此边塞名篇。",
+      tags:["边塞","饮酒","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 中唐 · 张继 ===================== */
+{
+  id:"zhangji", name:"张继", era:"中唐", life:"约715—约779",
+  desc:"字懿孙，襄州人，中唐诗人，七绝清凄，《枫桥夜泊》写羁旅秋江夜泊，传诵千古。",
+  tags:["中唐","绝句","羁旅","清凄"],
+  bio:"襄州（今湖北襄阳）人，天宝进士，曾任检校祠部员外郎。诗风清隽，多写羁旅愁怀，《枫桥夜泊》为唐人七绝名篇。",
+  events:[
+    {year:753, title:"登进士第", text:"天宝间及第，入仕为地方官。"},
+    {year:760, title:"漂泊吴地", text:"避乱南游，泊舟姑苏枫桥，夜闻钟声。"}
+  ],
+  works:[
+    {
+      year:760, title:"枫桥夜泊", genre:"七言绝句",
+      lines:[
+        ["月落乌啼霜满天，江枫渔火对愁眠。"],
+        ["姑苏城外寒山寺，夜半钟声到客船。"]
+      ],
+      note:["枫桥：在今苏州西郊。","姑苏：苏州别称。"],
+      analysis:"羁旅夜泊之作，月落乌啼、江枫渔火造凄清之境，夜半钟声悠远入船，愁思含蓄不尽，是唐人七绝名篇。",
+      relation:"避乱南游、客居吴地的羁旅之愁。",
+      background:"张继泊舟苏州枫桥，夜闻寒山寺钟声，羁旅愁怀与秋江夜色交融而成。",
+      tags:["羁旅","秋夜","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 中唐 · 李益 ===================== */
+{
+  id:"liyi", name:"李益", era:"中唐", life:"748—829",
+  desc:"字君虞，陇西人，中唐边塞七绝名家，久历边幕，诗风清壮苍凉，征人乡思见长。",
+  tags:["中唐","边塞","绝句","征人"],
+  bio:"陇西姑臧人，大历进士，曾久佐幽州、朔方幕府，后官至礼部尚书。边塞七绝清壮苍凉，善写征人思乡，与李贺并称「二李」。",
+  events:[
+    {year:770, title:"从军朔方", text:"投身边幕，往来受降城一带。"},
+    {year:800, title:"入朝任职", text:"久历边事后入朝，官至礼部尚书。"}
+  ],
+  works:[
+    {
+      year:775, title:"夜上受降城闻笛", genre:"七言绝句",
+      lines:[
+        ["回乐烽前沙似雪，受降城外月如霜。"],
+        ["不知何处吹芦管，一夜征人尽望乡。"]
+      ],
+      note:["受降城：唐代边防城。","芦管：笛类乐器。"],
+      analysis:"边塞闻笛，沙白似雪、月冷如霜，芦管一声牵动满营征人乡愁，清壮苍凉，为中唐边塞七绝名篇。",
+      relation:"久历边幕、戍守朔方时期，写征人思乡。",
+      background:"李益从军受降城，月夜登城闻芦管声，征人尽起乡思，援笔成篇。",
+      tags:["边塞","思乡","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 中唐 · 张籍 ===================== */
+{
+  id:"zhangji_ji", name:"张籍", era:"中唐", life:"约766—约830",
+  desc:"字文昌，和州人，中唐诗人，乐府与七绝皆精，《秋思》作家书细节，浅语深味。",
+  tags:["中唐","绝句","羁旅","抒情"],
+  bio:"和州乌江（今安徽和县）人，贞元进士，官至国子司业。与韩愈交厚，乐府古质，七绝抒情真切，《秋思》为传诵名篇。",
+  events:[
+    {year:790, title:"游学求仕", text:"南北游历，赴京求仕。"},
+    {year:810, title:"居官京师", text:"在朝任职，与韩愈、白居易等唱和。"}
+  ],
+  works:[
+    {
+      year:805, title:"秋思", genre:"七言绝句",
+      lines:[
+        ["洛阳城里见秋风，欲作家书意万重。"],
+        ["复恐匆匆说不尽，行人临发又开封。"]
+      ],
+      note:["意万重：情意千言万语。","开封：拆开信封。"],
+      analysis:"写家书细节，临发又拆封，把旅思乡情的欲说还休写得真切，浅语深味，是中唐抒情七绝名篇。",
+      relation:"客居洛阳、秋风起时思家。",
+      background:"张籍客居洛阳，秋风起而思归，托行人寄家书，临行又拆封补写，作《秋思》。",
+      tags:["思乡","秋景","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 陆龟蒙 ===================== */
+{
+  id:"luguimeng", name:"陆龟蒙", era:"晚唐", life:"?—约881",
+  desc:"字鲁望，号江湖散人、甫里先生，苏州人，与皮日休齐名「皮陆」，诗清劲有风骨，别诗豪迈。",
+  tags:["晚唐","咏怀","五言","隐逸"],
+  bio:"苏州吴县人，举进士不第，隐居松江甫里，自号江湖散人、天随子。与皮日休唱和，世称皮陆，诗文托物寄讽，诗风清劲刚健。",
+  events:[
+    {year:870, title:"隐居甫里", text:"归隐松江甫里，著书自娱，与皮日休唱和。"},
+    {year:881, title:"病卒乡里", text:"晚境贫寒，不久病卒。"}
+  ],
+  works:[
+    {
+      year:875, title:"别离", genre:"五言古诗",
+      lines:[
+        ["丈夫非无泪，不洒离别间。"],
+        ["杖剑对尊酒，耻为游子颜。"],
+        ["蝮蛇一螫手，壮士即解腕。"],
+        ["所志在功名，离别何足叹。"]
+      ],
+      note:["杖剑：持剑。","蝮蛇：毒蛇。","解腕：斩断手腕，喻决断。"],
+      analysis:"别诗而不作儿女沾巾态，杖剑对酒、耻为游子，以蝮蛇螫手即断腕喻壮士决断，志在功名，刚健豪迈。",
+      relation:"隐居甫里仍怀抱功名壮志，写送别以见风骨。",
+      background:"陆龟蒙送别友人，不作缠绵别语，仗剑对酒，以壮士断腕自况，写建功立业之志。",
+      tags:["送别","言志","古诗","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 杜荀鹤 ===================== */
+{
+  id:"duxunhe", name:"杜荀鹤", era:"晚唐", life:"846—904",
+  desc:"字彦之，号九华山人，池州人，晚唐诗人，七绝通俗明快，咏物寄讽，《小松》自况。",
+  tags:["晚唐","咏物","绝句","讽喻"],
+  bio:"池州石埭（今安徽石台）人，大顺进士，五代初入梁为翰林学士。诗风通俗明快，多写民间疾苦与寒士襟怀，咏物绝句寄托讽喻。",
+  events:[
+    {year:846, title:"生于池州", text:"九华山人，寒士出身。"},
+    {year:890, title:"赴举求仕", text:"久困场屋，以小诗自况。"}
+  ],
+  works:[
+    {
+      year:890, title:"小松", genre:"七言绝句",
+      lines:[
+        ["自小刺头深草里，而今渐觉出蓬蒿。"],
+        ["时人不识凌云木，直待凌云始道高。"]
+      ],
+      note:["刺头：松针直竖貌。","蓬蒿：野草。","凌云木：高大栋梁。"],
+      analysis:"咏小松自喻，初埋没草中终出蓬蒿，讥时人肉眼不识栋梁，托物言志，语浅而有风骨。",
+      relation:"寒士出身、久困场屋，借小松写自况。",
+      background:"杜荀鹤以小松自况，写其埋没深草终凌云霄，讽世俗不识英才，作《小松》。",
+      tags:["咏物","讽喻","绝句","晚唐"]
+    }
+  ]
+},
+/* ===================== 北宋 · 陈师道 ===================== */
+{
+  id:"chenshidao", name:"陈师道", era:"北宋", life:"1053—1102",
+  desc:"字履常，一字无己，号后山居士，彭城人，江西诗派重要作家，闭门苦吟，绝句平淡见理趣。",
+  tags:["北宋","绝句","苦吟","理趣"],
+  bio:"彭城（今江苏徐州）人，苏门六君子之一，江西诗派代表。安贫乐道、闭门觅句，诗风瘦硬朴拙，间见平淡深婉的人生理趣。",
+  events:[
+    {year:1053, title:"生于彭城", text:"徐州人，早岁家贫而好学。"},
+    {year:1087, title:"为徐州教授", text:"经苏轼等荐举，起为徐州教授。"},
+    {year:1102, title:"卒于京师", text:"官秘书省正字，不久病逝。"}
+  ],
+  works:[
+    {
+      year:1090, title:"绝句", genre:"七言绝句",
+      lines:[
+        ["书当快意读易尽，客有可人期不来。"],
+        ["世事相违每如此，好怀百岁几回开。"]
+      ],
+      note:["可人：合意知心的人。","好怀：舒畅的心情。"],
+      analysis:"写读书与待客的日常感慨，快意之书易尽、可人难期，归结世事相违，理趣平淡而深婉。",
+      relation:"闭门居贫、苦吟读书时期的生活感怀。",
+      background:"陈师道闭门读书，感叹好书易尽、良友难期，世多相违，作此绝句抒怀。",
+      tags:["抒怀","读书","绝句","北宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 陈与义 ===================== */
+{
+  id:"chenyuanyi", name:"陈与义", era:"南宋", life:"1090—1138",
+  desc:"字去非，号简斋，洛阳人，南北宋之交江西诗派代表，南渡后诗风沉郁，《登岳阳楼》为登楼名篇。",
+  tags:["南宋","律诗","感怀","南渡"],
+  bio:"洛阳人，政和进士，靖康乱后南奔，官至参知政事。江西诗派后期代表，南渡后诗风由清健转向沉郁苍凉，多写家国身世之悲。",
+  events:[
+    {year:1090, title:"生于洛阳", text:"洛阳人，早年以诗名世。"},
+    {year:1126, title:"靖康南奔", text:"金兵破汴，辗转流亡南下，登楼感怀。"},
+    {year:1132, title:"入官临安", text:"南渡后入朝，官至参知政事。"}
+  ],
+  works:[
+    {
+      year:1128, title:"登岳阳楼", genre:"七言律诗",
+      lines:[
+        ["洞庭之东江水西，帘旌不动夕阳迟。"],
+        ["登临吴蜀横分地，徙倚湖山欲暮时。"],
+        ["万里来游还望远，三年多难更凭危。"],
+        ["白头吊古风霜里，老木沧波无限悲。"]
+      ],
+      note:["帘旌：酒旗。","横分地：吴蜀分界处。","凭危：登高楼。"],
+      analysis:"南渡漂泊登楼，湖山暮景与万里多难相映，白头老木、沧波风霜，家国身世之悲沉郁苍凉，是宋诗登楼名篇。",
+      relation:"靖康乱后辗转南奔，登岳阳楼吊古伤时。",
+      background:"陈与义避乱南下，登临岳阳楼，值三年多难、湖山欲暮，感怀家国身世而作。",
+      tags:["登楼","感怀","律诗","名篇"]
+    }
+  ]
+},
+/* ===================== 南宋 · 吴文英 ===================== */
+{
+  id:"wuwenying", name:"吴文英", era:"南宋", life:"约1200—约1260",
+  desc:"字君特，号梦窗，四明人，南宋格律词派大家，词密丽幽邃，号「词中李商隐」，忆人之作深婉。",
+  tags:["南宋","宋词","婉约","忆人"],
+  bio:"四明（今浙江宁波）人，晚年号觉翁，依倚权门而布衣终身。词属格律一派，密丽幽邃、时空交错，存词三百余首，有《梦窗词》。",
+  events:[
+    {year:1200, title:"生于四明", text:"宁波人，早年流寓苏州、杭州。"},
+    {year:1240, title:"交游唱和", text:"往来苏杭豪门，填词酬答，与周密等交往。"},
+    {year:1260, title:"卒于暮年", text:"布衣终老，词名藉甚。"}
+  ],
+  works:[
+    {
+      year:1245, title:"风入松", genre:"词（忆人）",
+      lines:[
+        ["听风听雨过清明。愁草瘗花铭。"],
+        ["楼前绿暗分携路，一丝柳、一寸柔情。"],
+        ["料峭春寒中酒，交加晓梦啼莺。"],
+        ["西园日日扫林亭。依旧赏新晴。"],
+        ["黄蜂频扑秋千索，有当时、纤手香凝。"],
+        ["惆怅双鸳不到，幽阶一夜苔生。"]
+      ],
+      note:["瘗花铭：葬花铭文。","分携：分手。","中酒：醉酒。","双鸳：代指女子。"],
+      analysis:"清明忆去妾之作，柳丝柔情、黄蜂香凝皆痴语深语，结以幽阶生苔、踪迹全无，密丽幽婉，见梦窗词风。",
+      relation:"别后忆旧欢，春日重游旧地。",
+      background:"吴文英别后第一个清明，重游西园旧地，扫亭赏晴，见秋千黄蜂而思故妾，作《风入松》。",
+      tags:["词","忆人","婉约","名篇"]
+    }
   ]}
 ];
 
@@ -4497,7 +4917,9 @@ const ERA_NOTES = {
       ["岑参","边塞大家，歌行瑰丽奔放，西域奇景声色奔放。"],
       ["孟浩然","王孟田园先驱，五律冲淡自然，语淡味长。"],
       ["崔颢","晚岁风骨清峻，登临怀古苍凉，七律天然高古。"],
-      ["王之涣","绝句圣手，登临边塞气象开阔，《登鹳雀楼》《凉州词》皆名篇。"]
+      ["王之涣","绝句圣手，登临边塞气象开阔，《登鹳雀楼》《凉州词》皆名篇。"],
+      ["张九龄","前期名相，感遇咏怀风调高古，望月怀远清深蕴藉。"],
+      ["王翰","边塞豪宕一路，军筵宴饮旷达悲壮，《凉州词》传诵千古。"]
     ]
   },
   "中唐":{
@@ -4510,7 +4932,10 @@ const ERA_NOTES = {
       ["孟郊 · 贾岛","郊寒岛瘦苦吟一派，境僻语刻，炼字精到，多写穷愁。"],
       ["李贺","长吉体奇诡幽冷，想象浓烈、色彩幽艳，浪漫自辟一途。"],
       ["韦应物","山水田园清淡闲雅，王孟韦柳一路，写景幽远，怀人深婉。"],
-      ["元稹","与白居易号元白，悼亡言情深挚，绝句怀古含蓄凝练。"]
+      ["元稹","与白居易号元白，悼亡言情深挚，绝句怀古含蓄凝练。"],
+      ["张继","七绝清凄，羁旅夜泊秋江钟声，愁思含蓄不尽。"],
+      ["李益","边塞七绝清壮苍凉，久历边幕，善写征人乡思。"],
+      ["张籍","抒情七绝真切，家书临发又开封，浅语深味。"]
     ]
   },
   "晚唐":{
@@ -4523,7 +4948,9 @@ const ERA_NOTES = {
       ["许浑","专攻律体，偶对整密，登临怀古多水雨秋风，苍凉含蓄。"],
       ["韩偓","香奁体开创者，深闺绮思秾丽含蓄，布景见情。"],
       ["罗隐","十上不第，七绝警峭通俗，咏物抒怀多讥世牢骚。"],
-      ["皮日休","皮陆齐名，奇朴兼济，同情民瘼，咏史善作翻案议论。"]
+      ["皮日休","皮陆齐名，奇朴兼济，同情民瘼，咏史善作翻案议论。"],
+      ["陆龟蒙","皮陆齐名，隐居甫里，别诗刚健豪迈，言志有风骨。"],
+      ["杜荀鹤","通俗明快，咏物自况，讥时人不识栋梁，寄讽喻。"]
     ]
   },
   "五代十国":{
@@ -4559,7 +4986,8 @@ const ERA_NOTES = {
       ["张先","三影名家，工于炼字，小令清婉妍丽，开长调先声。"],
       ["贺铸","刚柔两兼，豪侠有气，闲愁三喻空灵，人称贺梅子。"],
       ["曾巩","南丰先生，文平正典重，诗清健熨帖，咏物寄怀含讽喻与哲理。"],
-      ["苏辙","唐宋八大家之一，文汪洋澹泊，寄怀长兄，词质朴真挚。"]
+      ["苏辙","唐宋八大家之一，文汪洋澹泊，寄怀长兄，词质朴真挚。"],
+      ["陈师道","江西诗派后山一派，闭门苦吟，绝句平淡见人生理趣。"]
     ]
   },
   "南宋":{
@@ -4578,7 +5006,9 @@ const ERA_NOTES = {
       ["蒋捷","宋末四大家，悲凉清俊造语奇巧，听雨、舟行写身世与故国之思。"],
       ["叶绍翁","江湖派七绝名家，园林节物与羁旅秋夜，语淡意远。"],
       ["戴复古","江湖大家，布衣浪游，写景明快，间写兵后民生与家国之慨。"],
-      ["王沂孙","宋末四大家，咏物词寄托遥深，幽冷清空，寄遗民沧桑。"]
+      ["王沂孙","宋末四大家，咏物词寄托遥深，幽冷清空，寄遗民沧桑。"],
+      ["陈与义","南渡前后江西诗派代表，登楼吊古沉郁苍凉，家国身世并见。"],
+      ["吴文英","格律词派大家，密丽幽邃，忆人之作时空交错，梦窗词风。"]
     ]
   }
 };
@@ -4587,7 +5017,7 @@ const ERA_NOTES = {
    视图与路由
 ===================================================================== */
 const app = document.getElementById("app");
-let state = { view:"home", poetId:null, era:null, q:"", tag:"全部", carousel:-1, lastQ:"", tagCollapsed:true, glossaryCollapsed:true, autoRead:false };
+let state = { view:"home", poetId:null, workTitle:null, era:null, q:"", tag:"全部", carousel:-1, lastQ:"", tagCollapsed:true, glossaryCollapsed:true, autoRead:false };
 
 const ERAS = ["初唐","盛唐","中唐","晚唐","五代十国","宋初","北宋","南宋"];
 const ALL_TAGS = [...new Set(POETS.flatMap(p=>p.tags))];
@@ -4661,13 +5091,19 @@ const GLOSSARY = [
 
 function hashRoute(){
   const h = location.hash.replace("#/","");
-  if(!h){ state.view="home"; state.poetId=null; state.era=null; }
-  else if(h.startsWith("poet/")){ state.view="poet"; state.poetId=h.slice(5); }
+  if(!h){ state.view="home"; state.poetId=null; state.workTitle=null; state.era=null; }
+  else if(h.startsWith("poet/")){
+    const [pid, qs] = h.slice(5).split("?");
+    state.view="poet"; state.poetId=pid;
+    const m = qs && qs.startsWith("w=") ? decodeURIComponent(qs.slice(2)) : null;
+    state.workTitle = m || null;
+  }
   else if(h.startsWith("era/")){ state.view="era"; state.era=decodeURIComponent(h.slice(4)); }
   render();
 }
 function goHome(){ location.hash="#/"; }
 function openPoet(id){ location.hash="#/poet/"+id; }
+function openWork(pid, title){ location.hash="#/poet/"+pid+"?w="+encodeURIComponent(title); }
 function openEra(e){ location.hash="#/era/"+encodeURIComponent(e); }
 
 function render(){
@@ -4726,7 +5162,7 @@ function renderHome(){
       </div>
       <div class="search-box">
         <span class="icon">🔍</span>
-        <input id="searchInput" placeholder="搜诗人、作品、题材，如：李白 / 赤壁 / 思乡">
+        <input id="searchInput" placeholder="搜诗人、作品、诗句、题材，如：李白 / 赤壁 / 明月 / 思乡">
       </div>
       <div class="filter-toggle ${state.tagCollapsed?"collapsed":""}" id="filterToggle">
         <span>题材标签</span><span class="arrow">${state.tagCollapsed?"▴":"▾"}</span>
@@ -4812,7 +5248,8 @@ function renderHome(){
       const poetHay=[p.name,p.desc,p.bio,...p.tags].join(" ").toLowerCase();
       const poetMatch = !q || poetHay.includes(q);
       p.works.forEach(w=>{
-        const workHay=[w.title,w.genre,...(w.tags||[])].join(" ").toLowerCase();
+        const workText = w.lines.map(l=>plainLine(l)).join("");
+        const workHay=[w.title,w.genre,...(w.tags||[]),workText].join(" ").toLowerCase();
         const workMatch = !q || workHay.includes(q);
         if(poetMatch || workMatch) pool.push({poet:p,work:w});
       });
@@ -4844,7 +5281,7 @@ function renderHome(){
               <span class="car-year">约 ${w.year} 年</span>
             </div>
             <div class="car-title-row">
-              <div class="car-title">${w.title}</div>
+              <div class="car-title" onclick="openWork('${p.id}','${w.title}')">${w.title}</div>
               <button class="car-play" id="carPlay" title="朗读 / 连续播放">🔊</button>
             </div>
             <div class="car-author" onclick="openPoet('${p.id}')">${p.era} · ${p.name}</div>
@@ -4888,7 +5325,7 @@ function renderEra(){
 
   app.innerHTML = `
     <section class="era-compare-head">
-      <button class="back" onclick="goHome()">← 返回诗人总览</button>
+      <button class="back" onclick="goHome()">← 返回首页</button>
       <h1>${e} <span class="eh-num">${eraRange(e)}</span> · ${list.length} 家</h1>
     </section>
     ${note?`
@@ -4934,7 +5371,7 @@ function renderPoet(){
 
   app.innerHTML = `
     <section class="poet-banner">
-      <button class="back" onclick="goHome()">← 返回${p.era}对比</button>
+      <button class="back" onclick="goHome()">← 返回首页</button>
       <h1>${p.name}</h1>
       <div class="meta">${p.life} · ${p.era} · 存诗 / 词 ${p.works.length} 首（样板）</div>
       <p class="bio">${p.bio}</p>
@@ -4949,6 +5386,14 @@ function renderPoet(){
       ${nodes.map(n=> n.type==="event" ? eventNode(n.ev) : workNode(n.work)).join("")}
     </div>
   `;
+
+  if(state.workTitle){
+    const target = [...app.querySelectorAll(".tl-node")].find(n=>n.dataset.wtitle===state.workTitle);
+    if(target){
+      target.classList.add("hl");
+      setTimeout(()=>target.scrollIntoView({block:"center",behavior:"smooth"}), 60);
+    }
+  }
 }
 
 function eventNode(ev){
@@ -4962,7 +5407,7 @@ function eventNode(ev){
 
 function workNode(w){
   return `
-    <div class="tl-node">
+    <div class="tl-node" data-wtitle="${w.title}">
       <div class="tl-year">${w.year} 年 · 创作系年</div>
       <div class="work">
         <div class="work-head">
