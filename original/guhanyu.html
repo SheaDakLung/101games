@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古漢語學習</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   古汉语学习 · 单文件骨架
+   数据结构：
+   - WORDS  实词：字 / 拼音 / 词性 / 义项[] / 例句[] / 出处 / 译文 / 分组
+   - PARTICLES 虚词：词 / 拼音 / 词性 / 用法[] / 例句[]
+   后续填内容只需往 WORDS、PARTICLES 里追加对象，界面自动纳入。
+   ============================================================ */
+
+:root{
+  --bg:#f6f1e7;          /* 宣纸米白 */
+  --bg-card:#fffdf8;
+  --ink:#2b2620;         /* 墨色 */
+  --ink-soft:#6b6154;
+  --line:#e3d8c3;
+  --seal:#a63a2e;        /* 印章红 */
+  --seal-soft:#c96a5c;
+  --gold:#b8924a;
+  --good:#3f7d5a;
+  --bad:#b5483b;
+  --shadow:0 2px 12px rgba(80,60,30,.10);
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+
+/* ---------- 顶部导航 ---------- */
+header{
+  max-width:960px;margin:0 auto;padding:14px 20px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+header h1{
+  font-size:38px;letter-spacing:12px;font-weight:900;text-align:center;
+  /* 古体：楷隶类宋体栈，粗重古朴 */
+  font-family:"KaiTi","STKaiti","LiSu","SimSun","Noto Serif SC",serif;
+  text-indent:12px; /* 抵消末字字距，保持视觉居中 */
+}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav button{
+  border:1px solid var(--line);background:var(--bg-card);color:var(--ink-soft);
+  padding:6px 16px;border-radius:999px;cursor:pointer;font-size:13px;transition:.15s;
+  font-family:inherit;
+}
+nav button:hover{border-color:var(--seal);color:var(--seal)}
+nav button.active{background:var(--seal);border-color:var(--seal);color:#fff}
+
+/* ---------- 布局 ---------- */
+main{max-width:960px;margin:0 auto;padding:6px 20px 12px;height:calc(100vh - 130px);overflow:hidden}
+.view{display:none;height:100%}
+.view.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- 通用卡片 ---------- */
+.card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;
+}
+
+/* 分组筛选胶囊 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.filters button{
+  border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  padding:5px 13px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+}
+.filters button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- 词卡浏览 ---------- */
+#view-browse.active{display:flex;flex-direction:column}
+.browse-wrap{display:grid;grid-template-columns:240px 1fr;gap:18px;flex:1;min-height:0;overflow:hidden}
+@media(max-width:720px){.browse-wrap{grid-template-columns:1fr}}
+
+/* 左侧词表：占满列高，超高才内部滚动 */
+.word-list{height:100%;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:hidden;padding-left:4px;direction:rtl}
+.word-list > *{direction:ltr}
+/* 右侧详情：占满列高，卡片内不出现滚动条 */
+#wordDetail{height:100%;overflow:hidden;overflow-x:hidden}
+.word-list .item{
+  border:1px solid var(--line);background:var(--bg-card);border-radius:10px;padding:10px 14px;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.15s;
+}
+.word-list .item:hover{border-color:var(--gold)}
+.word-list .item.active{border-color:var(--seal);background:#fdf3f1}
+.word-list .item .zi{font-size:20px;font-weight:700}
+.word-list .item .py{font-size:12px;color:var(--ink-soft)}
+
+.detail{height:100%;display:flex;flex-direction:column}
+.detail .big{font-size:40px;font-weight:900;letter-spacing:8px;line-height:1.1}
+.detail .meta{color:var(--ink-soft);font-size:15px;margin:4px 0 10px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px;color:var(--ink-soft);margin-right:6px}
+.tag.pos{color:var(--seal);border-color:var(--seal-soft)}
+
+.section-label{font-size:14px;color:var(--gold);font-weight:600;margin:10px 0 6px;letter-spacing:2px}
+.sense{margin:12px 0;padding-left:16px;border-left:3px solid var(--line)}
+.sense .meaning{font-weight:600;font-size:15px}
+.sense .note{color:var(--ink-soft);font-size:14px}
+.examples{flex:1;display:flex;flex-direction:column;gap:8px}
+.examples .example{flex:1;min-height:0;padding:10px 14px;background:var(--bg);border-radius:10px}
+.example .src{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;line-height:1.5}
+.example .trans{color:var(--ink-soft);font-size:14px;margin-top:4px;line-height:1.5}
+.example .where{color:var(--gold);font-size:12px;margin-top:2px}
+.example .date{color:var(--ink-soft);margin-left:4px}
+
+/* 古今异义对照 */
+.ancient-modern{margin:10px 0;padding:10px 14px;border:1px dashed var(--seal-soft);border-radius:12px;background:#fdf6f4}
+.am-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.am-cell{flex:1;min-width:160px}
+.am-label{font-size:12px;letter-spacing:2px;margin-bottom:2px}
+.am-label.old{color:var(--seal)}
+.am-label.new{color:var(--ink-soft)}
+.am-cell .val{font-weight:600;font-size:15px;line-height:1.4}
+.am-arrow{align-self:center;color:var(--gold);font-size:18px}
+.tag.am{color:var(--seal);border-color:var(--seal-soft)}
+
+.empty{color:var(--ink-soft);text-align:center;padding:60px 20px}
+
+/* 底部翻页栏 */
+.pager{display:flex;justify-content:space-between;margin-top:14px}
+.pager.browse-pager{justify-content:center;gap:16px;margin:0 0 12px}
+.pager button{
+  border:1px solid var(--line);background:var(--bg-card);border-radius:10px;
+  padding:10px 18px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);
+}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+.pager button:not(:disabled):hover{border-color:var(--seal);color:var(--seal)}
+
+/* ---------- 虚词列表 ---------- */
+#view-particle.active{display:flex;flex-direction:column}
+.particle-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;overflow-y:auto;overflow-x:hidden;padding:2px}
+.particle-grid.detail-mode{display:block;max-height:none;overflow:visible}
+.particle-grid.detail-mode>.card{height:100%;overflow-y:auto;overflow-x:hidden}
+.particle-card{cursor:pointer}
+.particle-card:hover{border-color:var(--gold)}
+.particle-card .head{display:flex;align-items:baseline;gap:10px}
+.particle-card .word{font-size:26px;font-weight:700}
+.particle-card .py{color:var(--ink-soft);font-size:13px}
+.particle-card .usage{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+
+/* 古今异义网格：一行 4 个，限高内部滚动 */
+.ancient-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-height:calc(100vh - 200px);overflow-y:auto;overflow-x:hidden;padding:2px}
+@media(max-width:1100px){.ancient-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.ancient-grid{grid-template-columns:repeat(2,1fr)}}
+.ancient-grid .particle-card{padding:12px}
+.ancient-grid .particle-card .word{font-size:20px}
+.ancient-grid .am-cell .val{font-size:12.5px}
+.ancient-grid .am-label{font-size:11px}
+
+/* ---------- 测验 ---------- */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--ink-soft);font-size:14px}
+.quiz-progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.quiz-progress > i{display:block;height:100%;background:var(--seal);width:0;transition:width .25s}
+
+.quiz-q{font-family:"Noto Serif SC",serif;font-size:22px;margin:10px 0 6px}
+.quiz-q .q-mark{color:var(--seal);font-weight:900}
+.quiz-hint{color:var(--ink-soft);font-size:14px;margin-bottom:20px}
+.options{display:grid;grid-template-columns:1fr;gap:12px}
+.option{
+  border:1.5px solid var(--line);background:var(--bg-card);border-radius:12px;padding:16px;
+  cursor:pointer;text-align:left;font-family:inherit;font-size:16px;transition:.15s;color:var(--ink);
+}
+.option:hover:not(:disabled){border-color:var(--gold)}
+.option.correct{border-color:var(--good);background:#eef6f0;color:var(--good)}
+.option.wrong{border-color:var(--bad);background:#fbeeec;color:var(--bad)}
+.option:disabled{cursor:default}
+
+.quiz-actions{display:flex;justify-content:space-between;margin-top:24px}
+.btn{
+  border:none;border-radius:10px;padding:11px 22px;cursor:pointer;font-family:inherit;font-size:15px;
+}
+.btn-primary{background:var(--seal);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--seal);color:var(--seal)}
+
+/* 结算 */
+.result{text-align:center;padding:30px 10px}
+.result .score{font-size:48px;font-weight:900;color:var(--seal)}
+.result .sub{color:var(--ink-soft);margin:10px 0 24px}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* 错题本 */
+.wrong-item{margin:12px 0;padding:14px;background:var(--bg);border-radius:10px}
+.wrong-item .q{font-family:"Noto Serif SC",serif;font-weight:600}
+.wrong-item .a{color:var(--good);font-size:14px;margin-top:4px}
+
+/* 朗读按钮 */
+.speak{border:none;background:transparent;cursor:pointer;font-size:18px;color:var(--ink-soft);margin-left:6px}
+.speak:hover{color:var(--seal)}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>古漢語學習</h1>
+  <nav id="nav">
+    <button data-view="browse" class="active">实词卡片</button>
+    <button data-view="particle">虚词专题</button>
+    <button data-view="ancient">古今异义</button>
+    <button data-view="quiz">综合测验</button>
+    <button data-view="wrong">错题本</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ 视图：实词卡片 ============ -->
+  <section id="view-browse" class="view active">
+    <div class="filters" id="wordFilters"></div>
+    <div class="pager browse-pager">
+      <button id="prevWord">上一字</button>
+      <button id="nextWord">下一字</button>
+    </div>
+    <div class="browse-wrap">
+      <div class="word-list" id="wordList"></div>
+      <div class="detail" id="wordDetail"></div>
+    </div>
+  </section>
+
+  <!-- ============ 视图：古今异义 ============ -->
+  <section id="view-ancient" class="view">
+    <div class="quiz-top"><span>古义与今义差别明显的词，共 <b id="amCount"></b> 个</span></div>
+    <div class="ancient-grid" id="ancientGrid"></div>
+  </section>
+
+  <!-- ============ 视图：虚词专题 ============ -->
+  <section id="view-particle" class="view">
+    <div class="particle-grid" id="particleGrid"></div>
+  </section>
+
+  <!-- ============ 视图：测验 ============ -->
+  <section id="view-quiz" class="view">
+    <div id="quizInner"></div>
+  </section>
+
+  <!-- ============ 视图：错题本 ============ -->
+  <section id="view-wrong" class="view">
+    <div id="wrongInner"></div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   数据区 —— 后续填内容主要改这里
+   ============================================================ */
+
+/* 实词分组：枚举值会自动出现在筛选胶囊里 */
+const WORD_GROUPS = [
+  {key:"people",  label:"人物动作"},
+  {key:"thing",   label:"事物状态"},
+  {key:"time",    label:"时间方位"},
+  {key:"common",  label:"高频虚词性实词"},
+];
+
+/* 著作年表：出处关键字 → 朝代 / 写作或成书年代
+   例句 where 命中关键字即自动在出处后带出年代；新增篇目先在此登记。 */
+const WORK_DATES = {
+  "韩非子·五蠹":      "战国末期 · 韩非著",
+  "阿房宫赋":          "唐 · 杜牧，宝历元年（825年）作",
+  "狼":                "清 · 蒲松龄《聊斋志异》",
+  "资治通鉴":          "北宋 · 司马光主编",
+  "过秦论":            "西汉 · 贾谊，文帝初年（约前179年）",
+  "张衡传":            "南朝宋 · 范晔《后汉书》（约432年后撰成）",
+  "为学":              "清 · 彭端淑",
+  "曹刿论战":          "春秋 · 左丘明《左传》",
+  "廉颇蔺相如列传":   "西汉 · 司马迁《史记》",
+  "桃花源记":          "东晋末 · 陶渊明，永初二年（421年）作",
+  "出师表":            "三国蜀汉 · 诸葛亮，建兴五年（227年）作",
+  "论贵粟疏":          "西汉 · 晁错",
+  "孔雀东南飞":        "东汉末 · 汉乐府，南朝收入《玉台新咏》",
+  "暮江吟":            "唐 · 白居易，长庆二年（822年）作",
+  "闻官军收河南河北": "唐 · 杜甫，广德元年（763年）作",
+  "伶官传序":          "北宋 · 欧阳修《新五代史》",
+  "鸿门宴":            "西汉 · 司马迁《史记》",
+  "烛之武退秦师":      "春秋 · 左丘明《左传》",
+  "唐雎不辱使命":      "西汉末 · 刘向辑录《战国策》",
+  "师说":              "唐 · 韩愈",
+  "爱莲说":            "北宋 · 周敦颐",
+  "论语":              "春秋 · 孔子弟子及再传弟子辑录",
+  "游褒禅山记":        "北宋 · 王安石",
+  "捕蛇者说":          "唐 · 柳宗元",
+  "陈涉世家":          "西汉 · 司马迁《史记》",
+  "劝学":              "战国 · 荀子",
+  "岳阳楼记":          "北宋 · 范仲淹",
+  "为学·":             "清 · 彭端淑",
+  "岳阳楼记·":         "北宋 · 范仲淹",
+  "曹刿论战·":         "春秋 · 左丘明《左传》",
+  "劝学·":             "战国 · 荀子",
+  "师说·":             "唐 · 韩愈",
+  "鸿门宴·":          "西汉 · 司马迁《史记》",
+  "张衡传·":           "南朝宋 · 范晔《后汉书》",
+  "廉颇蔺相如列传·":  "西汉 · 司马迁《史记》",
+  "孔雀东南飞·":       "东汉末 · 汉乐府",
+  "闻官军收河南河北·": "唐 · 杜甫，广德元年（763年）作",
+  "出师表·":           "三国蜀汉 · 诸葛亮，建兴五年（227年）作",
+  "桃花源记·":         "东晋末 · 陶渊明，永初二年（421年）作",
+  "过秦论·":           "西汉 · 贾谊，文帝初年（约前179年）",
+  "黔之驴":            "唐 · 柳宗元《柳河东集》",
+  "六国论":            "北宋 · 苏洵",
+  "郑人买履":          "战国 · 《韩非子》",
+  "两小儿辩日":        "战国 · 《列子》",
+  "公输":              "战国 · 《墨子》",
+  "鸿门宴·项庄":       "西汉 · 司马迁《史记》",
+  "游褒禅山记·":       "北宋 · 王安石",
+  "捕蛇者说·":         "唐 · 柳宗元",
+  "送东阳马生序":      "明 · 宋濂",
+  "孟子·得道多助":     "战国 · 《孟子》",
+  "史记·屈原列传":     "西汉 · 司马迁《史记》",
+  "扁鹊见蔡桓公":      "战国 · 《韩非子》",
+  "琵琶行":            "唐 · 白居易，元和十一年（816年）作",
+  "卖油翁":            "北宋 · 欧阳修《归田录》",
+  "邹忌讽齐王纳谏":    "西汉末 · 刘向辑录《战国策》",
+  "晏子使楚":          "春秋末 · 《晏子春秋》",
+  "陈情表":            "西晋 · 李密",
+  "赤壁赋":            "北宋 · 苏轼，元丰五年（1082年）作",
+  "郑人买履":          "战国 · 《韩非子》",
+  "师说·":             "唐 · 韩愈",
+  "廉颇蔺相如列传·":  "西汉 · 司马迁《史记》",
+  "鸿门宴·":          "西汉 · 司马迁《史记》",
+  "曹刿论战·":        "春秋 · 左丘明《左传》",
+  "陈涉世家":          "西汉 · 司马迁《史记》",
+  "桃花源记·":         "东晋末 · 陶渊明，永初二年（421年）作",
+  "出师表·":           "三国蜀汉 · 诸葛亮，建兴五年（227年）作",
+  "过秦论·":           "西汉 · 贾谊，文帝初年（约前179年）",
+  "劝学·":             "战国 · 荀子",
+  "爱莲说":            "北宋 · 周敦颐",
+  "岳阳楼记·":         "北宋 · 范仲淹",
+  "伶官传序":          "北宋 · 欧阳修《新五代史》",
+  "六国论·":           "北宋 · 苏洵",
+  "赤壁之战":          "北宋 · 司马光《资治通鉴》",
+  "谏太宗十思疏":      "唐 · 魏征",
+  "鸿门宴·沛公":       "西汉 · 司马迁《史记》",
+  "黔之驴·":           "唐 · 柳宗元《柳河东集》",
+  "送东阳马生序·":     "明 · 宋濂",
+  "屈原列传·":         "西汉 · 司马迁《史记》",
+  "邹忌讽齐王纳谏·":  "西汉末 · 刘向辑录《战国策》",
+  "诗经":              "先秦 · 《诗经》",
+  "归去来兮辞":        "东晋末 · 陶渊明",
+  "桃花源记·不足":     "东晋末 · 陶渊明，永初二年（421年）作",
+  "庄子·胠箧":         "战国 · 《庄子》外篇",
+  "木兰诗":            "南北朝 · 乐府民歌",
+  "礼记·学记":         "西汉 · 戴圣编纂《礼记》",
+};
+
+/* 词条字段：
+   ancient/modern 为古今异义对照（可缺省）：ancient 古义，modern 今义；
+   有该字段的词会自动进入“古今异义”专题与对应测验题。 */
+const WORDS = [
+  {
+    id:1, zi:"走", py:"zǒu", pos:"动词", group:"people",
+    ancient:"跑，逃跑", modern:"行走，步行",
+    senses:[
+      {meaning:"跑，逃跑", note:"古义与今义差别最大"},
+      {meaning:"趋向、走向"}
+    ],
+    examples:[
+      {src:"兔走触株，折颈而死。", trans:"兔子奔跑时撞到树桩，折断脖子死了。", where:"《韩非子·五蠹》"},
+      {src:"骊山北构而西折，直走咸阳。", trans:"骊山向北建构，再往西折，一直通向咸阳。", where:"杜牧《阿房宫赋》"}
+    ]
+  },
+  {
+    id:2, zi:"去", py:"qù", pos:"动词", group:"time",
+    ancient:"离开（某地）", modern:"到、往（某地）",
+    senses:[
+      {meaning:"离开（某地）", note:"古义为离开，今义为前往"},
+      {meaning:"距离"}
+    ],
+    examples:[
+      {src:"一狼径去，其一犬坐于前。", trans:"一只狼径直离开，另一只像狗一样坐在前面。", where:"蒲松龄《狼》"},
+      {src:"去北军二里余，同时发火。", trans:"距离北军二里多，同时点火。", where:"《资治通鉴》"},
+      {src:"去国怀乡，忧谗畏讥。", trans:"离开国都，怀念家乡，担心被谗言、惧怕被指责。", where:"范仲淹《岳阳楼记》"}
+    ]
+  },
+  {
+    id:3, zi:"卒", py:"zú", pos:"名词/动词", group:"thing",
+    ancient:"步兵；死亡；最终", modern:"士兵；完毕",
+    senses:[
+      {meaning:"步兵，士兵"},
+      {meaning:"死亡", note:"古指大夫死亡，后为死亡通称"},
+      {meaning:"最终、终于"}
+    ],
+    examples:[
+      {src:"率疲弊之卒，将数百之众。", trans:"率领着疲惫散乱的士兵，带着几百人的队伍。", where:"贾谊《过秦论》"},
+      {src:"年六十二，永和四年卒。", trans:"年纪六十二岁，永和四年去世。", where:"《张衡传》"},
+      {src:"卒相与欢，为刎颈之交。", trans:"最终相互和好，结成生死之交。", where:"司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:4, zi:"鄙", py:"bǐ", pos:"名词/形容词", group:"thing",
+    ancient:"边邑；浅陋", modern:"卑鄙，道德低下",
+    senses:[
+      {meaning:"边邑，边远的地方"},
+      {meaning:"浅陋，鄙俗"},
+      {meaning:"轻视，看不起"}
+    ],
+    examples:[
+      {src:"蜀之鄙有二僧。", trans:"蜀地的边境有两个和尚。", where:"彭端淑《为学》"},
+      {src:"肉食者鄙，未能远谋。", trans:"当权者浅陋短视，不能深谋远虑。", where:"《左传·曹刿论战》"}
+    ]
+  },
+  {
+    id:5, zi:"顾", py:"gù", pos:"动词", group:"people",
+    ancient:"回头看；探望；考虑；反而", modern:"照管、照顾；注意",
+    senses:[
+      {meaning:"回头看，看"},
+      {meaning:"探望，拜访"},
+      {meaning:"考虑，顾及"},
+      {meaning:"反而，却"}
+    ],
+    examples:[
+      {src:"顾吾念之，强秦之所以不敢加兵于赵者。", trans:"只是我考虑到，强大的秦国之所以不敢对赵国用兵。", where:"《史记·廉颇蔺相如列传》"},
+      {src:"三顾臣于草庐之中。", trans:"三次到草庐里来探望拜访我。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:6, zi:"再", py:"zài", pos:"数词", group:"time",
+    ancient:"两次，第二次", modern:"又一次（重复）",
+    senses:[
+      {meaning:"两次，第二次", note:"古汉语中“再”是两次，不是重复"},
+    ],
+    examples:[
+      {src:"一鼓作气，再而衰，三而竭。", trans:"第一次击鼓振作士气，第二次就衰减，第三次就枯竭。", where:"《左传·曹刿论战》"},
+      {src:"再拜还入户。", trans:"拜了两拜，回到房中。", where:"《孔雀东南飞》"}
+    ]
+  },
+  {
+    id:7, zi:"妻", py:"qī", pos:"名词", group:"people",
+    ancient:"妻子和儿女", modern:"男子的配偶",
+    senses:[
+      {meaning:"妻子和儿女（古今异义词，常连用）"},
+    ],
+    examples:[
+      {src:"率妻子邑人来此绝境。", trans:"率领妻子儿女和同乡人来到这与世隔绝的地方。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:8, zi:"绝境", py:"jué jìng", pos:"名词", group:"thing",
+    ancient:"与世隔绝的地方", modern:"没有出路的境地",
+    senses:[
+      {meaning:"与外界隔绝的地方"},
+    ],
+    examples:[
+      {src:"率妻子邑人来此绝境。", trans:"……来到这与世隔绝的地方。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:9, zi:"交通", py:"jiāo tōng", pos:"动词", group:"people",
+    ancient:"交错相通", modern:"运输、邮电等事业",
+    senses:[
+      {meaning:"交错相通"},
+    ],
+    examples:[
+      {src:"阡陌交通，鸡犬相闻。", trans:"田间小路交错相通，鸡鸣狗叫彼此能听见。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:10, zi:"无论", py:"wú lùn", pos:"连词", group:"common",
+    ancient:"不要说，更不必说", modern:"表条件关系的连词",
+    senses:[
+      {meaning:"不要说，更不必说"},
+    ],
+    examples:[
+      {src:"乃不知有汉，无论魏晋。", trans:"竟然不知道有汉朝，更不必说魏晋了。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:11, zi:"牺牲", py:"xī shēng", pos:"名词", group:"thing",
+    ancient:"祭祀用的牲畜（牛羊猪等）", modern:"为正义事业舍弃生命",
+    senses:[
+      {meaning:"祭祀用的纯色牲畜"},
+    ],
+    examples:[
+      {src:"牺牲玉帛，弗敢加也。", trans:"祭祀用的牲畜和玉器丝帛，不敢虚报数目。", where:"《左传·曹刿论战》"}
+    ]
+  },
+  {
+    id:12, zi:"狱", py:"yù", pos:"名词", group:"thing",
+    ancient:"案件，官司", modern:"监狱",
+    senses:[
+      {meaning:"诉讼案件，官司"},
+    ],
+    examples:[
+      {src:"小大之狱，虽不能察，必以情。", trans:"大大小小的案件，即使不能一一明察，也一定按实情处理。", where:"《左传·曹刿论战》"}
+    ]
+  },
+  {
+    id:13, zi:"卑鄙", py:"bēi bǐ", pos:"形容词", group:"thing",
+    ancient:"地位低微，见识浅陋", modern:"品行恶劣，不道德",
+    senses:[
+      {meaning:"出身低微，见识鄙陋"},
+    ],
+    examples:[
+      {src:"先帝不以臣卑鄙。", trans:"先帝不因为我身份低微、见识浅陋。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:14, zi:"开张", py:"kāi zhāng", pos:"动词", group:"people",
+    ancient:"扩大，发扬光大", modern:"店铺开始营业",
+    senses:[
+      {meaning:"扩大"},
+    ],
+    examples:[
+      {src:"诚宜开张圣听，以光先帝遗德。", trans:"确实应当扩大圣上听闻的范围，来发扬光大先帝遗留的美德。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:15, zi:"感激", py:"gǎn jī", pos:"形容词", group:"thing",
+    ancient:"感动奋发", modern:"因对方恩惠而产生谢意",
+    senses:[
+      {meaning:"感动激动，奋发振作"},
+    ],
+    examples:[
+      {src:"由是感激，遂许先帝以驱驰。", trans:"因此我感动奋发，于是答应为先帝奔走效劳。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:16, zi:"人情", py:"rén qíng", pos:"名词", group:"thing",
+    ancient:"人的常情；人心", modern:"礼节应酬，情面",
+    senses:[
+      {meaning:"人的本性、常情"},
+    ],
+    examples:[
+      {src:"人情一日不再食则饥。", trans:"人的常情是一天不吃两顿饭就会饥饿。", where:"晁错《论贵粟疏》"}
+    ]
+  },
+  {
+    id:17, zi:"虽然", py:"suī rán", pos:"连词", group:"common",
+    ancient:"虽然这样（“虽”虽然，“然”这样）", modern:"表转折连词",
+    senses:[
+      {meaning:"虽然如此，即使这样"},
+    ],
+    examples:[
+      {src:"虽然，受地于先王，愿终守之。", trans:"即使这样，我从先王那里继承了封地，愿意始终守住它。", where:"《战国策·唐雎不辱使命》"}
+    ]
+  },
+  {
+    id:18, zi:"多谢", py:"duō xiè", pos:"动词", group:"people",
+    ancient:"多多劝告、嘱咐", modern:"深深感谢",
+    senses:[
+      {meaning:"多方面告诫、嘱咐"},
+    ],
+    examples:[
+      {src:"多谢后世人，戒之慎勿忘。", trans:"多多劝告后世的人，把这件事作为警戒，千万不要忘记。", where:"《孔雀东南飞》"}
+    ]
+  },
+  {
+    id:19, zi:"可怜", py:"kě lián", pos:"形容词", group:"thing",
+    ancient:"可爱；可惜；可叹", modern:"值得怜悯",
+    senses:[
+      {meaning:"可爱（亦可作可惜、可叹讲，视语境）"},
+    ],
+    examples:[
+      {src:"可怜九月初三夜，露似真珠月似弓。", trans:"最可爱的是九月初三的夜晚，露珠像珍珠，月牙像弯弓。", where:"白居易《暮江吟》"},
+      {src:"楚人一炬，可怜焦土。", trans:"楚人放了一把火，可惜豪华的宫殿化为一片焦土。", where:"杜牧《阿房宫赋》"}
+    ]
+  },
+  {
+    id:20, zi:"妻子", py:"qī zǐ", pos:"名词", group:"people",
+    ancient:"妻子和儿女", modern:"男子的配偶",
+    senses:[
+      {meaning:"妻子与子女"},
+    ],
+    examples:[
+      {src:"却看妻子愁何在，漫卷诗书喜欲狂。", trans:"回头看妻儿的愁容不知去了哪里，胡乱卷起诗书高兴得快要发狂。", where:"杜甫《闻官军收河南河北》"},
+      {src:"率妻子邑人来此绝境。", trans:"率领妻子儿女和同乡人来到这与世隔绝的地方。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:21, zi:"山东", py:"shān dōng", pos:"名词", group:"time",
+    ancient:"崤山以东（六国之地）", modern:"山东省",
+    senses:[
+      {meaning:"崤山、函谷关以东地区"},
+    ],
+    examples:[
+      {src:"山东豪俊遂并起而亡秦族矣。", trans:"崤山以东的豪杰于是纷纷起兵，灭掉了秦的宗族。", where:"贾谊《过秦论》"},
+      {src:"沛公居山东时，贪于财货。", trans:"沛公在崤山以东时，贪图财物。", where:"司马迁《鸿门宴》"}
+    ]
+  },
+  {
+    id:22, zi:"非常", py:"fēi cháng", pos:"形容词/名词", group:"common",
+    ancient:"意外的变故", modern:"十分，很",
+    senses:[
+      {meaning:"意外的、不寻常的（变故）"},
+    ],
+    examples:[
+      {src:"备他盗之出入与非常也。", trans:"是为了防备其他盗贼进入和意外的变故。", where:"司马迁《鸿门宴》"},
+      {src:"而世之奇伟、瑰怪、非常之观。", trans:"世上奇妙雄伟、珍奇壮美、非同寻常的景象。", where:"王安石《游褒禅山记》"}
+    ]
+  },
+  {
+    id:23, zi:"人事", py:"rén shì", pos:"名词", group:"thing",
+    ancient:"做官；人的作为", modern:"人员任免、人际关系等",
+    senses:[
+      {meaning:"人的作为；仕途之事"},
+    ],
+    examples:[
+      {src:"虽曰天命，岂非人事哉！", trans:"虽然说是天命，难道不是人的作为吗！", where:"欧阳修《伶官传序》"}
+    ]
+  },
+  {
+    id:24, zi:"行李", py:"xíng lǐ", pos:"名词", group:"people",
+    ancient:"出使的人", modern:"出行所带的包裹",
+    senses:[
+      {meaning:"外交使者"},
+    ],
+    examples:[
+      {src:"行李之往来，共其乏困。", trans:"使者往来经过，供给他们缺少的物资。", where:"《左传·烛之武退秦师》"}
+    ]
+  },
+  {
+    id:25, zi:"走卒", py:"zǒu zú", pos:"名词", group:"people",
+    ancient:"奔走效劳的人；差役", modern:"士兵；泛指底层仆从",
+    senses:[
+      {meaning:"供奔走使唤的差役、仆从"},
+    ],
+    examples:[
+      {src:"走卒类士服，农夫蹑丝履。", trans:"差役穿得像读书人，农夫也穿着丝鞋。", where:"《资治通鉴》"}
+    ]
+  },
+  {
+    id:26, zi:"假", py:"jiǎ", pos:"动词/形容词", group:"people",
+    ancient:"借；凭借、借助", modern:"虚假，不真实",
+    senses:[
+      {meaning:"借，借贷"},
+      {meaning:"凭借，借助"},
+      {meaning:"如果，假设"}
+    ],
+    examples:[
+      {src:"假舟楫者，非能水也，而绝江河。", trans:"借助船桨的人，并非会游泳，却能横渡江河。", where:"《荀子·劝学》"},
+      {src:"每假借于藏书之家。", trans:"常向藏书的人家借阅。", where:"宋濂《送东阳马生序》"}
+    ]
+  },
+  {
+    id:27, zi:"师", py:"shī", pos:"名词/动词", group:"people",
+    ancient:"军队；老师；学习", modern:"老师；军队",
+    senses:[
+      {meaning:"古代军队编制单位，泛指军队"},
+      {meaning:"老师，传授学业的人"},
+      {meaning:"学习，效法"}
+    ],
+    examples:[
+      {src:"十年春，齐师伐我。", trans:"鲁庄公十年春天，齐国军队攻打我国。", where:"《左传·曹刿论战》"},
+      {src:"师者，所以传道受业解惑也。", trans:"老师，是用来传授道理、教授学业、解答疑难的人。", where:"韩愈《师说》"},
+      {src:"吾师道也，夫庸知其年之先后生于吾乎？", trans:"我学习的是道理，哪管他的年纪比我大还是比我小呢？", where:"韩愈《师说》"}
+    ]
+  },
+  {
+    id:28, zi:"汤", py:"tāng", pos:"名词", group:"thing",
+    ancient:"热水，开水", modern:"食物煮后所得的汁水；菜汤",
+    senses:[
+      {meaning:"热水，开水"},
+    ],
+    examples:[
+      {src:"媵人持汤沃灌，以衾拥覆。", trans:"服侍的人拿来热水浇洗，用被子围盖着我。", where:"宋濂《送东阳马生序》"},
+      {src:"及其日中如探汤。", trans:"等到正午太阳就像把手伸进热水里一样热。", where:"《列子·两小儿辩日》"}
+    ]
+  },
+  {
+    id:29, zi:"金", py:"jīn", pos:"名词", group:"thing",
+    ancient:"金属；金属制的兵器/器物", modern:"黄金；金钱",
+    senses:[
+      {meaning:"金属的通称"},
+      {meaning:"金属制的兵器或农具"},
+      {meaning:"黄金"}
+    ],
+    examples:[
+      {src:"金就砺则利。", trans:"金属在磨刀石上磨过就会锋利。", where:"《荀子·劝学》"},
+      {src:"铸以为金人十二。", trans:"把它铸成十二个金属人像。", where:"贾谊《过秦论》"}
+    ]
+  },
+  {
+    id:30, zi:"池", py:"chí", pos:"名词", group:"thing",
+    ancient:"护城河", modern:"池塘，水池",
+    senses:[
+      {meaning:"护城河"},
+      {meaning:"池塘，水池"}
+    ],
+    examples:[
+      {src:"城非不高也，池非不深也。", trans:"城墙不是不高，护城河不是不深。", where:"《孟子·得道多助》"}
+    ]
+  },
+  {
+    id:31, zi:"币", py:"bì", pos:"名词", group:"thing",
+    ancient:"礼物；丝织品（泛指馈赠礼品）", modern:"货币，钱",
+    senses:[
+      {meaning:"用作礼物的丝织品，泛指礼品"},
+      {meaning:"财物，货币"}
+    ],
+    examples:[
+      {src:"厚币委质事楚。", trans:"用丰厚的礼物呈献给楚国。", where:"司马迁《史记·屈原列传》"}
+    ]
+  },
+  {
+    id:32, zi:"窃", py:"qiè", pos:"动词/副词", group:"people",
+    ancient:"私下；表谦辞（我）", modern:"偷窃",
+    senses:[
+      {meaning:"偷盗"},
+      {meaning:"私下，私自（表谦称）"}
+    ],
+    examples:[
+      {src:"窃为大王不取也。", trans:"私下里认为大王这样做是不可取的。", where:"司马迁《鸿门宴》"},
+      {src:"窃钩者诛，窃国者为诸侯。", trans:"偷带钩的人被处死，篡夺国家的人却成了诸侯。", where:"《庄子·胠箧》"}
+    ]
+  },
+  {
+    id:33, zi:"挺", py:"tǐng", pos:"形容词/动词", group:"thing",
+    ancient:"拔出；伸直", modern:"笔直；很",
+    senses:[
+      {meaning:"拔出，拔出"},
+      {meaning:"伸直，不屈"}
+    ],
+    examples:[
+      {src:"尉剑挺，广起，夺而杀尉。", trans:"都尉拔剑出鞘，吴广起身，夺过剑杀了他。", where:"司马迁《史记·陈涉世家》"},
+      {src:"挺剑而起。", trans:"拔出剑站起身来。", where:"《战国策·唐雎不辱使命》"}
+    ]
+  },
+  {
+    id:34, zi:"复", py:"fù", pos:"副词/动词", group:"time",
+    ancient:"再，又；恢复", modern:"重复；答复",
+    senses:[
+      {meaning:"再，又"},
+      {meaning:"恢复，返回"},
+      {meaning:"回答，回复"}
+    ],
+    examples:[
+      {src:"扁鹊复见。", trans:"扁鹊再次进见。", where:"《韩非子·扁鹊见蔡桓公》"},
+      {src:"更若役，复若赋，则何如？", trans:"更换你的差役，恢复你的赋税，那怎么样？", where:"柳宗元《捕蛇者说》"}
+    ]
+  },
+  {
+    id:35, zi:"赞", py:"zàn", pos:"动词/名词", group:"people",
+    ancient:"引见；辅助", modern:"称赞，赞美",
+    senses:[
+      {meaning:"引见，谒见"},
+      {meaning:"辅助，赞助"},
+      {meaning:"赞美，颂扬"}
+    ],
+    examples:[
+      {src:"此天之所以资陛下也，陛下赞而勿失。", trans:"这是上天留给陛下的辅佐，陛下应加以辅助而不放弃。", where:"《资治通鉴》"}
+    ]
+  },
+  {
+    id:36, zi:"间", py:"jiàn / jiān", pos:"名词/副词", group:"time",
+    ancient:"离间；秘密地；间或", modern:"中间；空隙",
+    senses:[
+      {meaning:"空隙，间隙"},
+      {meaning:"离间，隔阂"},
+      {meaning:"秘密地，悄悄地"},
+      {meaning:"间或，断断续续"}
+    ],
+    examples:[
+      {src:"间至军中。", trans:"秘密地到达军营中。", where:"司马迁《鸿门宴》"},
+      {src:"奉命于危难之间。", trans:"在危难的时刻接受使命。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:37, zi:"迁", py:"qiān", pos:"动词", group:"people",
+    ancient:"调动官职（含升迁/贬谪）；迁移", modern:"搬迁；转变",
+    senses:[
+      {meaning:"调动官职，升职或降职"},
+      {meaning:"迁移，搬移"},
+      {meaning:"改变，变动"}
+    ],
+    examples:[
+      {src:"再迁为太史令。", trans:"两次升迁后担任太史令。", where:"《张衡传》"},
+      {src:"感斯人言，是夕始觉有迁谪意。", trans:"被这人的话触动，这天夜里才感到被贬谪的失意。", where:"白居易《琵琶行》"}
+    ]
+  },
+  {
+    id:38, zi:"伐", py:"fá", pos:"动词", group:"people",
+    ancient:"进攻；夸耀", modern:"砍伐；征讨",
+    senses:[
+      {meaning:"讨伐，攻打"},
+      {meaning:"夸耀，自夸"},
+      {meaning:"砍伐"}
+    ],
+    examples:[
+      {src:"齐师伐我。", trans:"齐国军队攻打我国。", where:"《左传·曹刿论战》"},
+      {src:"每一令出，平伐其功。", trans:"每一条法令公布，屈原就夸耀自己的功劳。", where:"司马迁《史记·屈原列传》"}
+    ]
+  },
+  {
+    id:39, zi:"尝", py:"cháng", pos:"副词", group:"time",
+    ancient:"曾经", modern:"品尝；尝试",
+    senses:[
+      {meaning:"曾经"},
+      {meaning:"品尝，试吃"}
+    ],
+    examples:[
+      {src:"吾尝终日而思矣。", trans:"我曾经整天地思索。", where:"《荀子·劝学》"},
+      {src:"尝射于家圃。", trans:"曾经在自家的园子里射箭。", where:"欧阳修《卖油翁》"}
+    ]
+  },
+  {
+    id:40, zi:"明日", py:"míng rì", pos:"名词", group:"time",
+    ancient:"第二天，第二天早晨", modern:"今天的下一天（明天）",
+    senses:[
+      {meaning:"第二天，次日"},
+    ],
+    examples:[
+      {src:"明日，徐公来。", trans:"第二天，徐公前来。", where:"《战国策·邹忌讽齐王纳谏》"},
+      {src:"明日，沛公从百余骑来见项王。", trans:"第二天，沛公带着一百多骑兵来拜见项王。", where:"司马迁《史记·鸿门宴》"}
+    ]
+  },
+  {
+    id:41, zi:"地方", py:"dì fāng", pos:"名词", group:"time",
+    ancient:"土地方圆（面积）", modern:"区域，处所",
+    senses:[
+      {meaning:"土地方圆，指纵横面积"},
+      {meaning:"处所，地区"}
+    ],
+    examples:[
+      {src:"地方千里。", trans:"土地方圆上千里。", where:"《战国策·邹忌讽齐王纳谏》"},
+      {src:"荆之地方五千里。", trans:"楚国的土地方圆有五千里。", where:"《墨子·公输》"}
+    ]
+  },
+  {
+    id:42, zi:"可以", py:"kě yǐ", pos:"助动词", group:"common",
+    ancient:"可以凭借；能够用来", modern:"表示许可、可能",
+    senses:[
+      {meaning:"可以用来；可以凭借"},
+    ],
+    examples:[
+      {src:"忠之属也，可以一战。", trans:"这是尽心办事一类的事，可以凭借它打一仗。", where:"《左传·曹刿论战》"},
+      {src:"温故而知新，可以为师矣。", trans:"温习旧知识从而获得新理解，就可以凭借它做老师了。", where:"《论语·为政》"}
+    ]
+  },
+  {
+    id:43, zi:"其实", py:"qí shí", pos:"副词/名词", group:"common",
+    ancient:"它的果实；那实际情况", modern:"表示所说为实际情况（转折）",
+    senses:[
+      {meaning:"它的果实"},
+      {meaning:"那实际情况，这件事的本质"}
+    ],
+    examples:[
+      {src:"叶徒相似，其实味不同。", trans:"只是叶子相像，它的果实味道不同。", where:"《晏子春秋·晏子使楚》"}
+    ]
+  },
+  {
+    id:44, zi:"大王", py:"dà wáng", pos:"名词", group:"people",
+    ancient:"君主（诸侯国君的尊称）", modern:"对君主或某些男子的尊称",
+    senses:[
+      {meaning:"国君，诸侯王"},
+    ],
+    examples:[
+      {src:"大王来何操？", trans:"大王来时带了什么礼物？", where:"司马迁《鸿门宴》"},
+      {src:"大王见臣列观，礼节甚倨。", trans:"大王在一般的宫殿接见我，礼节十分傲慢。", where:"司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:46, zi:"置", py:"zhì", pos:"动词", group:"people",
+    ancient:"放弃，放下；安置", modern:"放置，设置",
+    senses:[
+      {meaning:"放置，安放"},
+      {meaning:"放弃，丢下"},
+      {meaning:"置办，设置"}
+    ],
+    examples:[
+      {src:"沛公则置车骑，脱身独骑。", trans:"沛公就放弃了车马随从，独自脱身骑马离去。", where:"司马迁《鸿门宴》"},
+      {src:"项王则受璧，置之坐上。", trans:"项王就接过玉璧，把它放在座位上。", where:"司马迁《鸿门宴》"}
+    ]
+  },
+  {
+    id:47, zi:"度", py:"dù / duó", pos:"名词/动词", group:"common",
+    ancient:"估计，衡量；制度；度量", modern:"程度；跨过",
+    senses:[
+      {meaning:"估计，揣测（读 duó）"},
+      {meaning:"衡量，量长短"},
+      {meaning:"制度，法度"}
+    ],
+    examples:[
+      {src:"度我至军中，公乃入。", trans:"估计我回到军营里，您再进去。", where:"司马迁《鸿门宴》"},
+      {src:"郑人买履而忘度。", trans:"郑人买鞋却忘了带量好的尺码。", where:"《韩非子·郑人买履》"}
+    ]
+  },
+  {
+    id:48, zi:"信", py:"xìn", pos:"名词/副词", group:"people",
+    ancient:"确实；信物；诚信", modern:"相信，信件",
+    senses:[
+      {meaning:"诚信，信用"},
+      {meaning:"信物，凭据"},
+      {meaning:"确实，的确"},
+      {meaning:"随便，随意"}
+    ],
+    examples:[
+      {src:"信臣精卒陈利兵而谁何。", trans:"可靠的大臣、精锐的士卒拿着锋利的兵器严行盘问。", where:"贾谊《过秦论》"},
+      {src:"与朋友交而不信乎？", trans:"同朋友交往是不是做到诚信了？", where:"《论语·学而》"}
+    ]
+  },
+  {
+    id:49, zi:"负", py:"fù", pos:"动词", group:"people",
+    ancient:"依仗；辜负；背", modern:"承担，失败",
+    senses:[
+      {meaning:"背，用脊背驮"},
+      {meaning:"依仗，凭借"},
+      {meaning:"辜负，对不起"},
+      {meaning:"违背，背弃"}
+    ],
+    examples:[
+      {src:"秦贪，负其强。", trans:"秦国贪婪，依仗它的强大。", where:"司马迁《史记·廉颇蔺相如列传》"},
+      {src:"臣诚恐见欺于王而负赵。", trans:"我实在怕被大王欺骗而辜负赵国。", where:"司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:50, zi:"徒", py:"tú", pos:"名词/副词", group:"people",
+    ancient:"一类人；白白地；只", modern:"徒弟；白白地",
+    senses:[
+      {meaning:"一类人，同伙"},
+      {meaning:"白白地，空"},
+      {meaning:"只，仅仅"}
+    ],
+    examples:[
+      {src:"郯子之徒，其贤不及孔子。", trans:"郯子这一类人，他们的贤德比不上孔子。", where:"韩愈《师说》"},
+      {src:"徒以吾两人在也。", trans:"只是因为有我们两人在啊。", where:"司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:51, zi:"举", py:"jǔ", pos:"动词", group:"people",
+    ancient:"推举；攻占；全", modern:"举起，举动",
+    senses:[
+      {meaning:"举起，抬起"},
+      {meaning:"推举，选拔"},
+      {meaning:"攻占，攻取"},
+      {meaning:"全，整个"}
+    ],
+    examples:[
+      {src:"举一隅不以三隅反。", trans:"举出一个角落却不能推知其他三个。", where:"《论语》"},
+      {src:"戍卒叫，函谷举。", trans:"戍边的士兵呐喊起事，函谷关被攻破。", where:"杜牧《阿房宫赋》"},
+      {src:"是以众议举宠为督。", trans:"因此大家商议推举向宠担任都督。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:52, zi:"强", py:"qiáng / qiǎng", pos:"形容词", group:"thing",
+    ancient:"有余，略多；健壮", modern:"强大，勉强",
+    senses:[
+      {meaning:"健壮，强盛"},
+      {meaning:"勉强（读 qiǎng）"},
+      {meaning:"有余，略多"}
+    ],
+    examples:[
+      {src:"蚓无爪牙之利，筋骨之强。", trans:"蚯蚓没有锋利的爪牙、强健的筋骨。", where:"《荀子·劝学》"},
+      {src:"赏赐百千强。", trans:"赏赐有成百上千还多。", where:"《木兰诗》"}
+    ]
+  },
+  {
+    id:53, zi:"速", py:"sù", pos:"形容词/动词", group:"thing",
+    ancient:"招致；迅速", modern:"速度快",
+    senses:[
+      {meaning:"迅速，快速"},
+      {meaning:"招致（祸患）"}
+    ],
+    examples:[
+      {src:"始速祸焉。", trans:"才招致祸患。", where:"苏洵《六国论》"}
+    ]
+  },
+  {
+    id:54, zi:"兵", py:"bīng", pos:"名词", group:"thing",
+    ancient:"兵器；战争；士兵", modern:"士兵；军队",
+    senses:[
+      {meaning:"兵器，武器"},
+      {meaning:"战争，军事"},
+      {meaning:"士兵，军队"}
+    ],
+    examples:[
+      {src:"斩木为兵，揭竿为旗。", trans:"砍削树木做兵器，举起竹竿当旗帜。", where:"贾谊《过秦论》"},
+      {src:"收天下之兵，聚之咸阳。", trans:"收缴天下的兵器，集中到咸阳。", where:"贾谊《过秦论》"}
+    ]
+  },
+  {
+    id:55, zi:"爱", py:"ài", pos:"动词", group:"people",
+    ancient:"吝惜；爱护", modern:"喜爱",
+    senses:[
+      {meaning:"喜爱，爱好"},
+      {meaning:"爱护，爱惜"},
+      {meaning:"吝惜，舍不得"}
+    ],
+    examples:[
+      {src:"不爱珍器重宝肥饶之地。", trans:"不吝惜珍奇宝物和肥沃的土地。", where:"贾谊《过秦论》"},
+      {src:"晋陶渊明独爱菊。", trans:"晋代陶渊明只喜爱菊花。", where:"周敦颐《爱莲说》"},
+      {src:"爱其子，择师而教之。", trans:"疼爱自己的孩子，就挑选老师来教导他。", where:"韩愈《师说》"}
+    ]
+  },
+  {
+    id:56, zi:"恨", py:"hèn", pos:"名词/动词", group:"thing",
+    ancient:"遗憾，不满意", modern:"怨恨，仇恨",
+    senses:[
+      {meaning:"遗憾，后悔"},
+      {meaning:"怨恨，不满"}
+    ],
+    examples:[
+      {src:"未尝不叹息痛恨于桓、灵也。", trans:"没有不对桓帝、灵帝的做法感到叹息遗憾的。", where:"诸葛亮《出师表》"},
+      {src:"此三者，吾遗恨也。", trans:"这三件事是我留下的遗恨。", where:"欧阳修《伶官传序》"}
+    ]
+  },
+  {
+    id:57, zi:"鲜", py:"xiān / xiǎn", pos:"形容词", group:"thing",
+    ancient:"少；鲜艳", modern:"新鲜；鲜明",
+    senses:[
+      {meaning:"少（读 xiǎn）"},
+      {meaning:"新鲜，鲜艳"}
+    ],
+    examples:[
+      {src:"芳草鲜美，落英缤纷。", trans:"芳草鲜嫩美丽，落花纷纷扬扬。", where:"陶渊明《桃花源记》"},
+      {src:"菊之爱，陶后鲜有闻。", trans:"对于菊花的喜爱，在陶渊明之后就很少听到了。", where:"周敦颐《爱莲说》"}
+    ]
+  },
+  {
+    id:58, zi:"向", py:"xiàng", pos:"名词/副词", group:"time",
+    ancient:"先前，刚才；朝向", modern:"方向；朝向",
+    senses:[
+      {meaning:"朝向，对着"},
+      {meaning:"先前，刚才，不久前"},
+      {meaning:"接近，临近"}
+    ],
+    examples:[
+      {src:"向吾不为斯役，则久已病矣。", trans:"先前如果我不干这个差役，早就困苦不堪了。", where:"柳宗元《捕蛇者说》"},
+      {src:"便扶向路，处处志之。", trans:"就顺着先前的路回去，处处都做了标记。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:59, zi:"寻", py:"xún", pos:"副词/动词", group:"time",
+    ancient:"不久；寻找", modern:"寻找；长度单位",
+    senses:[
+      {meaning:"不久，随即"},
+      {meaning:"寻找，探求"}
+    ],
+    examples:[
+      {src:"未果，寻病终。", trans:"没有实现，不久就病死了。", where:"陶渊明《桃花源记》"},
+      {src:"太守即遣人随其往，寻向所志。", trans:"太守就派人跟随着他，寻找先前做的标记。", where:"陶渊明《桃花源记》"}
+    ]
+  },
+  {
+    id:60, zi:"涕", py:"tì", pos:"名词", group:"thing",
+    ancient:"眼泪", modern:"鼻涕",
+    senses:[
+      {meaning:"眼泪"},
+      {meaning:"哭泣"}
+    ],
+    examples:[
+      {src:"出门登车去，涕落百余行。", trans:"出门登车离去，眼泪流了一行又一行。", where:"《孔雀东南飞》"},
+      {src:"今当远离，临表涕零，不知所言。", trans:"如今即将远行，面对表章眼泪零落，不知说了些什么。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:61, zi:"至于", py:"zhì yú", pos:"动词/连词", group:"common",
+    ancient:"到了；落到（某个境地）", modern:"表递进或条件的连词",
+    senses:[
+      {meaning:"到达，到了"},
+      {meaning:"引出最终结果，落到……境地"}
+    ],
+    examples:[
+      {src:"至于颠覆，理固宜然。", trans:"最终落到覆灭的下场，按道理本就如此。", where:"苏洵《六国论》"}
+    ]
+  },
+  {
+    id:62, zi:"然后", py:"rán hòu", pos:"连词", group:"common",
+    ancient:"这样以后", modern:"表顺承的连词（接着）",
+    senses:[
+      {meaning:"这样以后，如此之后"},
+    ],
+    examples:[
+      {src:"然后知生于忧患而死于安乐也。", trans:"这样以后才知道忧患使人生存、安乐使人灭亡。", where:"《孟子·得道多助》"},
+      {src:"是故学然后知不足，教然后知困。", trans:"所以学习之后才知道自己的不足，教学之后才知道自己的困惑。", where:"《礼记·学记》"}
+    ]
+  },
+  {
+    id:63, zi:"成立", py:"chéng lì", pos:"动词", group:"common",
+    ancient:"长大成人；建功立业", modern:"组建成功，建立",
+    senses:[
+      {meaning:"长大成人"},
+      {meaning:"成事，立业"}
+    ],
+    examples:[
+      {src:"零丁孤苦，至于成立。", trans:"孤独无靠，一直到长大成人。", where:"李密《陈情表》"}
+    ]
+  },
+  {
+    id:64, zi:"告诉", py:"gào sù", pos:"动词", group:"common",
+    ancient:"申诉苦衷", modern:"把情况讲给别人听",
+    senses:[
+      {meaning:"向长官申诉、陈述（苦衷）"},
+    ],
+    examples:[
+      {src:"欲苟顺私情，则告诉不许。", trans:"想姑且迁就私情，可是申诉又不被准许。", where:"李密《陈情表》"}
+    ]
+  },
+  {
+    id:65, zi:"修", py:"xiū", pos:"动词/形容词", group:"people",
+    senses:[
+      {meaning:"长，身高"},
+      {meaning:"修建，整治"}
+    ],
+    examples:[
+      {src:"邹忌修八尺有余。", trans:"邹忌身高八尺多。", where:"《战国策·邹忌讽齐王纳谏》"},
+      {src:"乃重修岳阳楼。", trans:"于是重新修建岳阳楼。", where:"范仲淹《岳阳楼记》"}
+    ]
+  },
+  {
+    id:66, zi:"善", py:"shàn", pos:"形容词/动词", group:"people",
+    senses:[
+      {meaning:"好，好的"},
+      {meaning:"擅长，善于"},
+      {meaning:"友好，亲善"}
+    ],
+    examples:[
+      {src:"陈康肃公善射。", trans:"陈康肃公擅长射箭。", where:"欧阳修《卖油翁》"},
+      {src:"善哉，吾请无攻宋矣。", trans:"好啊，我不再攻打宋国了。", where:"《墨子·公输》"}
+    ]
+  },
+  {
+    id:67, zi:"亡", py:"wáng", pos:"动词", group:"people",
+    senses:[
+      {meaning:"逃跑，逃亡"},
+      {meaning:"丧失，灭亡"},
+      {meaning:"丢失"}
+    ],
+    examples:[
+      {src:"今亡亦死，举大计亦死。", trans:"如今逃跑也是死，发动起义也是死。", where:"司马迁《史记·陈涉世家》"},
+      {src:"诸侯之所亡，与战败而亡者。", trans:"诸侯所丧失的土地，与战败而丧失的土地相比。", where:"苏洵《六国论》"}
+    ]
+  },
+  {
+    id:68, zi:"属", py:"shǔ / zhǔ", pos:"动词/名词", group:"common",
+    senses:[
+      {meaning:"类，辈"},
+      {meaning:"嘱托，嘱咐（读 zhǔ）"},
+      {meaning:"隶属，归属"}
+    ],
+    examples:[
+      {src:"忠之属也。", trans:"这是尽心办事一类的事。", where:"《左传·曹刿论战》"},
+      {src:"属予作文以记之。", trans:"嘱托我写一篇文章来记述这件事。", where:"范仲淹《岳阳楼记》"}
+    ]
+  },
+  {
+    id:69, zi:"遗", py:"yí / wèi", pos:"动词", group:"people",
+    senses:[
+      {meaning:"遗留，留下"},
+      {meaning:"赠送，给予（读 wèi）"}
+    ],
+    examples:[
+      {src:"以光先帝遗德。", trans:"来发扬光大先帝遗留下来的美德。", where:"诸葛亮《出师表》"},
+      {src:"使人遗赵王书。", trans:"派人送给赵王一封信。", where:"司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:70, zi:"易", py:"yì", pos:"动词", group:"people",
+    senses:[
+      {meaning:"交换，换取"},
+      {meaning:"更替，改变"}
+    ],
+    examples:[
+      {src:"愿以十五城请易璧。", trans:"愿意用十五座城交换宝玉。", where:"司马迁《史记·廉颇蔺相如列传》"},
+      {src:"寡人欲以五百里之地易安陵。", trans:"我想用方圆五百里的土地交换安陵。", where:"《战国策·唐雎不辱使命》"}
+    ]
+  },
+  {
+    id:71, zi:"坐", py:"zuò", pos:"动词/名词", group:"people",
+    senses:[
+      {meaning:"坐下，坐席"},
+      {meaning:"座位（通“座”）"},
+      {meaning:"因……获罪，犯（罪）"}
+    ],
+    examples:[
+      {src:"置之坐上。", trans:"把它放在座位上。", where:"司马迁《史记·鸿门宴》"},
+      {src:"坐盗。", trans:"犯了偷窃的罪。", where:"《晏子春秋·晏子使楚》"}
+    ]
+  },
+  {
+    id:72, zi:"致", py:"zhì", pos:"动词", group:"people",
+    senses:[
+      {meaning:"取得，得到"},
+      {meaning:"招致，招纳"},
+      {meaning:"达到"}
+    ],
+    examples:[
+      {src:"无从致书以观。", trans:"没有办法得到书来阅读。", where:"宋濂《送东阳马生序》"}
+    ]
+  },
+  {
+    id:73, zi:"治", py:"zhì", pos:"动词", group:"people",
+    senses:[
+      {meaning:"医治"},
+      {meaning:"治理，管理"}
+    ],
+    examples:[
+      {src:"不治将益深。", trans:"不医治的话，病情将会更加严重。", where:"《韩非子·扁鹊见蔡桓公》"}
+    ]
+  },
+  {
+    id:74, zi:"安", py:"ān", pos:"形容词/代词", group:"common",
+    senses:[
+      {meaning:"安适，安逸"},
+      {meaning:"怎么，哪里"}
+    ],
+    examples:[
+      {src:"君子食无求饱，居无求安。", trans:"君子吃饭不要求饱足，居住不要求安适。", where:"《论语·学而》"},
+      {src:"然后知生于忧患而死于安乐也。", trans:"这样以后才知道忧患使人存活、安逸使人灭亡。", where:"《孟子·得道多助》"}
+    ]
+  },
+  {
+    id:75, zi:"被", py:"bèi / pī", pos:"动词", group:"people",
+    senses:[
+      {meaning:"遭受，蒙受"},
+      {meaning:"通“披”，穿着（读 pī）"}
+    ],
+    examples:[
+      {src:"将军身被坚执锐。", trans:"将军亲自穿着坚固的铠甲、拿着锐利的武器。", where:"司马迁《史记·陈涉世家》"},
+      {src:"忠而被谤。", trans:"忠心耿耿却遭到诽谤。", where:"司马迁《史记·屈原列传》"}
+    ]
+  },
+  {
+    id:76, zi:"本", py:"běn", pos:"名词/形容词", group:"thing",
+    senses:[
+      {meaning:"草木的根，根本"},
+      {meaning:"本来，原来"}
+    ],
+    examples:[
+      {src:"臣本布衣。", trans:"我本来是个平民。", where:"诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:77, zi:"朝", py:"zhāo / cháo", pos:"名词/动词", group:"time",
+    senses:[
+      {meaning:"早晨（读 zhāo）"},
+      {meaning:"朝见，朝廷（读 cháo）"}
+    ],
+    examples:[
+      {src:"朝服衣冠。", trans:"早晨穿戴好衣帽。", where:"《战国策·邹忌讽齐王纳谏》"},
+      {src:"皆朝于齐。", trans:"都到齐国来朝见。", where:"《战国策·邹忌讽齐王纳谏》"}
+    ]
+  },
+  {
+    id:78, zi:"城", py:"chéng", pos:"名词", group:"thing",
+    senses:[
+      {meaning:"城墙"},
+      {meaning:"城市，城邑"}
+    ],
+    examples:[
+      {src:"城非不高也。", trans:"城墙不是不高。", where:"《孟子·得道多助》"}
+    ]
+  },
+  {
+    id:79, zi:"殆", py:"dài", pos:"形容词", group:"common",
+    senses:[
+      {meaning:"疑惑，不解"},
+      {meaning:"危险"},
+      {meaning:"大概，恐怕"}
+    ],
+    examples:[
+      {src:"思而不学则殆。", trans:"只思考却不学习，就会疑惑不解。", where:"《论语·为政》"}
+    ]
+  },
+  {
+    id:80, zi:"质", py:"zhì", pos:"名词", group:"thing",
+    senses:[
+      {meaning:"质地，底子"},
+      {meaning:"人质，抵押"},
+      {meaning:"质问，责问"}
+    ],
+    examples:[
+      {src:"黑质而白章。", trans:"黑色的底子上长着白色的花纹。", where:"柳宗元《捕蛇者说》"}
+    ]
+  },
+  {
+    id:81, zi:"少", py:"shǎo / shào", pos:"形容词", group:"people",
+    senses:[
+      {meaning:"数量小，不多"},
+      {meaning:"年轻（读 shào）"},
+      {meaning:"稍微，略微"}
+    ],
+    examples:[
+      {src:"陈涉少时，尝与人佣耕。", trans:"陈涉年轻的时候，曾经同别人一起被雇佣耕作。", where:"司马迁《史记·陈涉世家》"}
+    ]
+  },
+];
+
+/* 虚词 */
+const PARTICLES = [
+  {
+    id:1, word:"之", py:"zhī", pos:"代词 / 助词",
+    usages:[
+      {usage:"代词：代人、代物、代事", example:"择其善者而从之。", trans:"选择他们的优点来学习它。", where:"《论语·述而》"},
+      {usage:"结构助词：的", example:"古之学者必有师。", trans:"古代求学的人一定有老师。", where:"唐 · 韩愈《师说》"},
+      {usage:"助词：取消句子独立性", example:"予独爱莲之出淤泥而不染。", trans:"我唯独喜爱莲花从淤泥中长出却不被沾染。", where:"北宋 · 周敦颐《爱莲说》"},
+      {usage:"动词：到、往", example:"吾欲之南海。", trans:"我想去南海。", where:"清 · 彭端淑《为学》"}
+    ]
+  },
+  {
+    id:2, word:"其", py:"qí", pos:"代词 / 副词",
+    usages:[
+      {usage:"代词：他的 / 它的 / 那", example:"择其善者而从之。", trans:"选择他们的优点来学习。", where:"《论语·述而》"},
+      {usage:"语气副词：表推测、祈使", example:"其皆出于此乎？", trans:"大概都出于这里吧？", where:"唐 · 韩愈《师说》"},
+      {usage:"语气副词：表反问", example:"其孰能讥之乎？", trans:"难道谁还能讥笑他吗？", where:"北宋 · 王安石《游褒禅山记》"}
+    ]
+  },
+  {
+    id:3, word:"而", py:"ér", pos:"连词",
+    usages:[
+      {usage:"并列：又、并且", example:"黑质而白章。", trans:"黑色的底子，白色的花纹。", where:"唐 · 柳宗元《捕蛇者说》"},
+      {usage:"承接：就、然后", example:"尉剑挺，广起，夺而杀尉。", trans:"都尉拔出剑，吴广起身，夺过剑杀了都尉。", where:"西汉 · 司马迁《史记·陈涉世家》"},
+      {usage:"转折：却、但是", example:"青，取之于蓝，而青于蓝。", trans:"靛青从蓝草中提取，却比蓝草更深。", where:"战国 · 荀子《劝学》"},
+      {usage:"修饰：地（连接状语与动词）", example:"吾尝终日而思矣。", trans:"我曾经整天地思索。", where:"战国 · 荀子《劝学》"}
+    ]
+  },
+  {
+    id:4, word:"以", py:"yǐ", pos:"介词 / 连词",
+    usages:[
+      {usage:"介词：用、拿、凭", example:"以刀劈狼首。", trans:"用刀砍狼的头。", where:"清 · 蒲松龄《狼》"},
+      {usage:"介词：因为", example:"不以物喜，不以己悲。", trans:"不因为外物好坏、自己得失而或喜或悲。", where:"北宋 · 范仲淹《岳阳楼记》"},
+      {usage:"连词：表目的，来、用来", example:"属予作文以记之。", trans:"嘱咐我写文章来记述这件事。", where:"北宋 · 范仲淹《岳阳楼记》"}
+    ]
+  },
+  {
+    id:5, word:"于", py:"yú", pos:"介词",
+    usages:[
+      {usage:"在、从、向", example:"战于长勺。", trans:"在长勺作战。", where:"春秋 · 左丘明《左传·曹刿论战》"},
+      {usage:"比（表比较）", example:"青，取之于蓝，而青于蓝。", trans:"……却比蓝草更深。", where:"战国 · 荀子《劝学》"},
+      {usage:"被（表被动）", example:"而君幸于赵王。", trans:"而您被赵王宠幸。", where:"西汉 · 司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:6, word:"为", py:"wéi / wèi", pos:"动词 / 介词",
+    usages:[
+      {usage:"动词：做、作为、成为", example:"斩木为兵，揭竿为旗。", trans:"砍削树木做兵器，举起竹竿当旗帜。", where:"西汉 · 贾谊《过秦论》"},
+      {usage:"介词：替、给（读 wèi）", example:"为击破沛公军。", trans:"替我打败沛公的军队。", where:"西汉 · 司马迁《史记·鸿门宴》"},
+      {usage:"介词：被（表被动）", example:"身死国灭，为天下笑。", trans:"本人丧命国家灭亡，被天下人嘲笑。", where:"北宋 · 欧阳修《新五代史·伶官传序》"}
+    ]
+  },
+  {
+    id:7, word:"者", py:"zhě", pos:"代词 / 助词",
+    usages:[
+      {usage:"代词：……的人（事、物）", example:"得道者多助。", trans:"能施行仁政的人帮助他的人就多。", where:"战国 · 《孟子·得道多助》"},
+      {usage:"助词：提顿，与句末“也”配合表判断", example:"廉颇者，赵之良将也。", trans:"廉颇是赵国的优秀将领。", where:"西汉 · 司马迁《史记·廉颇蔺相如列传》"}
+    ]
+  },
+  {
+    id:8, word:"也", py:"yě", pos:"语气助词",
+    usages:[
+      {usage:"语气：表判断、肯定", example:"环滁皆山也。", trans:"环绕滁州的都是山。", where:"北宋 · 欧阳修《醉翁亭记》"},
+      {usage:"语气助词：句末表疑问", example:"徐公何能及君也？", trans:"徐公怎么能比得上您呢？", where:"西汉末 · 刘向辑录《战国策·邹忌讽齐王纳谏》"}
+    ]
+  },
+  {
+    id:9, word:"矣", py:"yǐ", pos:"语气助词",
+    usages:[
+      {usage:"语气：表已然、完成", example:"温故而知新，可以为师矣。", trans:"温习旧知识从而获得新理解，就可以凭借它做老师了。", where:"春秋 · 《论语·为政》"},
+      {usage:"语气：表肯定、感叹", example:"吾尝终日而思矣。", trans:"我曾经整天地思索。", where:"战国 · 《荀子·劝学》"}
+    ]
+  },
+  {
+    id:10, word:"焉", py:"yān", pos:"兼词 / 代词 / 语气",
+    usages:[
+      {usage:"兼词：于此，在哪里", example:"且焉置土石？", trans:"况且把土石放到哪里去呢？", where:"战国 · 《列子·愚公移山》"},
+      {usage:"语气助词：了、啊", example:"寒暑易节，始一反焉。", trans:"冬夏换季，才往返一次。", where:"战国 · 《列子·愚公移山》"}
+    ]
+  },
+  {
+    id:11, word:"乎", py:"hū", pos:"语气助词 / 介词",
+    usages:[
+      {usage:"语气：表疑问、反问", example:"壮士，能复饮乎？", trans:"壮士，还能再喝吗？", where:"西汉 · 司马迁《史记·鸿门宴》"},
+      {usage:"介词：相当于“于”，在", example:"叫嚣乎东西。", trans:"在东边西边叫嚷吵闹。", where:"唐 · 柳宗元《捕蛇者说》"}
+    ]
+  },
+  {
+    id:12, word:"乃", py:"nǎi", pos:"副词 / 代词",
+    usages:[
+      {usage:"副词：于是、这才", example:"乃重修岳阳楼。", trans:"于是重新修建岳阳楼。", where:"北宋 · 范仲淹《岳阳楼记》"},
+      {usage:"副词：竟然，却", example:"乃不知有汉。", trans:"竟然不知道有过汉朝。", where:"东晋末 · 陶渊明《桃花源记》"},
+      {usage:"代词：你，你的", example:"家祭无忘告乃翁。", trans:"在家祭时别忘了告诉你们的父亲。", where:"南宋 · 陆游《示儿》"}
+    ]
+  },
+  {
+    id:13, word:"则", py:"zé", pos:"连词 / 副词",
+    usages:[
+      {usage:"连词：就，便", example:"战则请从。", trans:"如果作战，就请允许我跟随。", where:"春秋 · 左丘明《左传·曹刿论战》"},
+      {usage:"连词：却，可是", example:"至则无可用。", trans:"运到后却没有什么用处。", where:"唐 · 柳宗元《黔之驴》"}
+    ]
+  },
+  {
+    id:14, word:"且", py:"qiě", pos:"连词 / 副词",
+    usages:[
+      {usage:"连词：况且", example:"且焉置土石？", trans:"况且把土石放到哪里去呢？", where:"战国 · 《列子·愚公移山》"},
+      {usage:"副词：将近，将要", example:"年且九十。", trans:"年纪将近九十岁。", where:"战国 · 《列子·愚公移山》"},
+      {usage:"连词：尚且", example:"且欲与常马等不可得。", trans:"想要跟普通的马尚且办不到。", where:"唐 · 韩愈《马说》"}
+    ]
+  },
+  {
+    id:15, word:"故", py:"gù", pos:"连词 / 副词 / 名词",
+    usages:[
+      {usage:"连词：所以，因此", example:"故克之。", trans:"所以战胜了他们。", where:"春秋 · 左丘明《左传·曹刿论战》"},
+      {usage:"副词：故意", example:"广故数言欲亡。", trans:"吴广故意屡次说要逃跑。", where:"西汉 · 司马迁《史记·陈涉世家》"},
+      {usage:"名词：缘故，原因", example:"问其故。", trans:"问他们其中的缘故。", where:"战国 · 《列子·两小儿辩日》"}
+    ]
+  },
+  {
+    id:16, word:"遂", py:"suì", pos:"副词",
+    usages:[
+      {usage:"副词：于是，就", example:"遂逐齐师。", trans:"于是追击齐军。", where:"春秋 · 左丘明《左传·曹刿论战》"},
+      {usage:"副词：终于，最终", example:"遂许先帝以驱驰。", trans:"最终答应为先帝奔走效劳。", where:"三国蜀汉 · 诸葛亮《出师表》"}
+    ]
+  },
+  {
+    id:17, word:"虽", py:"suī", pos:"连词",
+    usages:[
+      {usage:"连词：虽然", example:"故虽有名马。", trans:"因此即使有名贵的马。", where:"唐 · 韩愈《马说》"},
+      {usage:"连词：即使", example:"虽乘奔御风，不以疾也。", trans:"即使骑着飞奔的马、驾着风，也没有这么快。", where:"北魏 · 郦道元《三峡》"}
+    ]
+  },
+  {
+    id:18, word:"耳", py:"ěr", pos:"语气助词",
+    usages:[
+      {usage:"语气：罢了", example:"技止此耳。", trans:"本领不过这样罢了。", where:"唐 · 柳宗元《黔之驴》"},
+      {usage:"语气助词：限止，罢了", example:"止增笑耳。", trans:"只增加笑料罢了。", where:"清 · 蒲松龄《狼》"}
+    ]
+  },
+  {
+    id:19, word:"何", py:"hé", pos:"疑问代词",
+    usages:[
+      {usage:"代词：什么", example:"大王来何操？", trans:"大王来时带了什么礼物？", where:"西汉 · 司马迁《史记·鸿门宴》"},
+      {usage:"代词：怎么，哪里", example:"徐公何能及君也？", trans:"徐公怎么能比得上您呢？", where:"西汉末 · 刘向辑录《战国策·邹忌讽齐王纳谏》"}
+    ]
+  },
+  {
+    id:20, word:"微", py:"wēi", pos:"副词 / 连词",
+    usages:[
+      {usage:"连词：如果没有", example:"微斯人，吾谁与归？", trans:"如果没有这种人，我同谁一道呢？", where:"北宋 · 范仲淹《岳阳楼记》"}
+    ]
+  },
+];
+
+/* ============================================================
+   状态
+   ============================================================ */
+const state = {
+  view:"browse",
+  group:"all",
+  wordIndex:0,
+  quizQueue:[],
+  quizIndex:0,
+  quizScore:0,
+  quizAnswered:false,
+  wrongBook: JSON.parse(localStorage.getItem("ghy_wrong")||"[]"),
+};
+
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = sel => document.querySelector(sel);
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang="zh-CN"; u.rate=.9;
+  speechSynthesis.speak(u);
+}
+function saveWrong(){
+  localStorage.setItem("ghy_wrong", JSON.stringify(state.wrongBook));
+}
+function groupLabel(key){
+  const g = WORD_GROUPS.find(x=>x.key===key);
+  return g?g.label:key;
+}
+/* 根据出处查年代：命中年表关键字即返回对应年代标注 */
+function workDate(where){
+  if(!where) return "";
+  for(const key of Object.keys(WORK_DATES)){
+    if(where.includes(key)) return WORK_DATES[key];
+  }
+  return "";
+}
+/* 出处 + 年代 渲染片段 */
+function whereHtml(where){
+  const d = workDate(where);
+  return where + (d ? ` <span class="date">（${d}）</span>` : "");
+}
+
+/* ============================================================
+   视图切换
+   ============================================================ */
+$("#nav").addEventListener("click", e=>{
+  const btn = e.target.closest("button"); if(!btn) return;
+  switchView(btn.dataset.view);
+});
+function switchView(v){
+  state.view = v;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active", b.dataset.view===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
+  $("#view-"+v).classList.add("active");
+  if(v==="particle") renderParticles();
+  if(v==="ancient") renderAncient();
+  if(v==="wrong") renderWrong();
+  if(v==="quiz" && state.quizQueue.length===0) startQuiz();
+}
+
+/* ============================================================
+   实词卡片
+   ============================================================ */
+function filteredWords(){
+  if(state.group==="all") return WORDS;
+  return WORDS.filter(w=>w.group===state.group);
+}
+
+function renderFilters(){
+  const box = $("#wordFilters");
+  const all = [{key:"all",label:"全部"}].concat(WORD_GROUPS);
+  box.innerHTML = all.map(g=>
+    `<button data-key="${g.key}" class="${state.group===g.key?"active":""}">${g.label}</button>`
+  ).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    state.group=b.dataset.key; state.wordIndex=0;
+    renderFilters(); renderWordList(); renderWordDetail();
+  });
+}
+
+function renderWordList(){
+  const list = filteredWords();
+  const box = $("#wordList");
+  if(!list.length){box.innerHTML=`<div class="empty">该分组暂无词条</div>`;return;}
+  box.innerHTML = list.map((w,i)=>`
+    <div class="item ${i===state.wordIndex?"active":""}" data-i="${i}">
+      <span class="zi serif">${w.zi}</span>
+      <span class="py">${w.py}</span>
+    </div>`).join("");
+  box.querySelectorAll(".item").forEach(it=>it.onclick=()=>{
+    state.wordIndex=+it.dataset.i; renderWordList(); renderWordDetail();
+  });
+}
+
+function renderWordDetail(){
+  const list = filteredWords();
+  const box = $("#wordDetail");
+  if(!list.length){box.innerHTML=`<div class="empty">选左侧词条查看</div>`;return;}
+  const w = list[state.wordIndex];
+  const am = (w.ancient && w.modern) ? `
+    <div class="section-label">古今异义</div>
+    <div class="ancient-modern">
+      <div class="am-row">
+        <div class="am-cell"><div class="am-label old">古义</div><div class="val">${w.ancient}</div></div>
+        <div class="am-arrow">→</div>
+        <div class="am-cell"><div class="am-label new">今义</div><div class="val">${w.modern}</div></div>
+      </div>
+    </div>` : "";
+  const ex = w.examples.map(e=>`
+    <div class="example">
+      <div class="src">${e.src} <button class="speak" title="朗读" onclick="speak('${e.src}')">🔊</button></div>
+      <div class="trans">${e.trans}</div>
+      <div class="where">${whereHtml(e.where)}</div>
+    </div>`).join("");
+  box.innerHTML = `
+    <div class="detail">
+      <div class="big serif">${w.zi} <button class="speak" onclick="speak('${w.zi}')">🔊</button></div>
+      <div class="meta">
+        <span class="py">${w.py}</span>
+        <span class="tag pos">${w.pos}</span>
+        <span class="tag">${groupLabel(w.group)}</span>
+        ${w.ancient?`<span class="tag am">古今异义</span>`:""}
+      </div>
+      ${am}
+      <div class="section-label">例 句</div>
+      <div class="examples">${ex}</div>
+    </div>`;
+  $("#prevWord").disabled = state.wordIndex===0;
+  $("#nextWord").disabled = state.wordIndex===list.length-1;
+}
+
+
+$("#prevWord").onclick = ()=>{ if(state.wordIndex>0){state.wordIndex--;renderWordList();renderWordDetail();} };
+$("#nextWord").onclick = ()=>{ const l=filteredWords(); if(state.wordIndex<l.length-1){state.wordIndex++;renderWordList();renderWordDetail();} };
+
+/* ============================================================
+   古今异义专题
+   ============================================================ */
+function ancientWords(){ return WORDS.filter(w=>w.ancient && w.modern); }
+
+function renderAncient(){
+  const list = ancientWords();
+  $("#amCount").textContent = list.length;
+  const box = $("#ancientGrid");
+  if(!list.length){ box.innerHTML=`<div class="card empty">暂无古今异义词</div>`; return; }
+  box.innerHTML = list.map(w=>`
+    <div class="card particle-card" data-id="${w.id}">
+      <div class="head">
+        <span class="word serif">${w.zi}</span>
+        <span class="py">${w.py}</span>
+      </div>
+      <div class="am-row" style="margin-top:10px">
+        <div class="am-cell"><div class="am-label old">古义</div><div class="val">${w.ancient}</div></div>
+      </div>
+      <div class="am-row" style="margin-top:6px">
+        <div class="am-cell"><div class="am-label new">今义</div><div class="val" style="color:var(--ink-soft)">${w.modern}</div></div>
+      </div>
+    </div>`).join("");
+  box.querySelectorAll(".particle-card").forEach(c=>c.onclick=()=>{
+    const w = WORDS.find(x=>x.id===+c.dataset.id);
+    state.group="all"; state.wordIndex=WORDS.indexOf(w);
+    renderFilters(); renderWordList(); renderWordDetail();
+    switchView("browse");
+  });
+}
+
+/* ============================================================
+   虚词专题
+   ============================================================ */
+function renderParticles(){
+  const box = $("#particleGrid");
+  box.classList.remove("detail-mode");
+  box.innerHTML = PARTICLES.map(p=>`
+    <div class="card particle-card" data-id="${p.id}">
+      <div class="head">
+        <span class="word serif">${p.word}</span>
+        <span class="py">${p.py}</span>
+        <span class="tag pos">${p.pos}</span>
+      </div>
+      <div class="usage">${p.usages.length} 种用法 · ${p.usages[0].usage}</div>
+    </div>`).join("");
+  box.querySelectorAll(".particle-card").forEach(c=>c.onclick=()=>openParticle(+c.dataset.id));
+}
+
+function openParticle(id){
+  const p = PARTICLES.find(x=>x.id===id);
+  const usageHtml = p.usages.map(u=>`
+    <div class="example">
+      <div class="src">${u.example} <button class="speak" onclick="speak('${u.example}')">🔊</button></div>
+      <div class="trans">${u.trans}</div>
+      <div class="where">${whereHtml(u.where)}</div>
+    </div>`).join("");
+  switchView("particle");
+  const box = $("#particleGrid");
+  box.classList.add("detail-mode");
+  box.innerHTML = `
+    <div class="card">
+      <div class="detail">
+        <div class="big serif">${p.word} <button class="speak" onclick="speak('${p.word}')">🔊</button></div>
+        <div class="meta"><span class="py">${p.py}</span><span class="tag pos">${p.pos}</span></div>
+        <div class="section-label">用 法</div>
+        <div class="examples">${usageHtml}</div>
+        <div class="pager"><button onclick="renderParticles()">← 返回虚词列表</button><span></span></div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   测验
+   题型：
+   1) 看文言选释义（实词义项）
+   2) 看释义选字词
+   3) 判断虚词用法
+   选项固定 4 个，正确答案 + 干扰项从同池抽取。
+   ============================================================ */
+
+/* 全局备选池：释义 / 字 / 古义 / 今义 / 虚词用法，干扰项不足时跨池补充 */
+const ALL_SENSES = [...new Set(WORDS.flatMap(w=>w.senses.map(s=>s.meaning)))];
+const ALL_ZI = [...new Set(WORDS.map(w=>w.zi))];
+const ALL_ANCIENT = [...new Set(ancientWords().map(w=>w.ancient))];
+const ALL_USAGES = [...new Set(PARTICLES.flatMap(p=>p.usages.map(u=>u.usage)))];
+
+/* 凑满 4 个不重复选项：主池不够时回退备选池，仍不足再降数量 */
+function buildOptions(answer, mainPool, fallbackPool, target=4){
+  const distractors = pickDistractors(mainPool, answer, target-1);
+  let need = target-1 - distractors.length;
+  if(need>0){
+    distractors.push(...pickDistractors(fallbackPool, answer, need, distractors));
+  }
+  return shuffle([answer, ...distractors]);
+}
+
+/* 把题干中被考的字替换为标红片段（仅首次出现） */
+function markChar(text, ch){
+  if(!ch) return text;
+  const idx = text.indexOf(ch);
+  if(idx<0) return text;
+  return text.slice(0,idx) + `<b class="q-mark">${ch}</b>` + text.slice(idx+ch.length);
+}
+
+function buildQuiz(){
+  const queue = [];
+  // 题型 1：实词例句 → 选释义（题干中被考字标红）
+  WORDS.forEach(w=>{
+    w.examples.forEach(e=>{
+      const sense = w.senses[0].meaning;
+      queue.push({
+        type:"word-meaning",
+        q:markChar(e.src, w.zi), hint:`句中「${w.zi}」是什么意思？`,
+        answer:sense,
+        options: buildOptions(sense, w.senses.map(s=>s.meaning), ALL_SENSES),
+        explain:`${w.zi}（${w.py}）：${sense}。${e.where||""}`
+      });
+    });
+  });
+  // 题型 2：释义 → 选字
+  WORDS.forEach(w=>{
+    queue.push({
+      type:"meaning-word",
+      q:w.senses[0].meaning, hint:"这个意思对应哪个字？",
+      answer:w.zi,
+      options: buildOptions(w.zi, WORDS.map(x=>x.zi), ALL_ZI),
+      explain:`${w.zi}（${w.py}）：${w.senses.map(s=>s.meaning).join("、")}。`
+    });
+  });
+  // 题型 3：古今异义辨析（只考古义）
+  ancientWords().forEach(w=>{
+    queue.push({
+      type:"ancient",
+      q:`「${w.zi}」在文言文中是什么意思？`,
+      hint:"注意这是古义，不是今天的常用义",
+      answer:w.ancient,
+      options: buildOptions(w.ancient, ancientWords().map(x=>x.ancient), ALL_ANCIENT),
+      explain:`${w.zi}（${w.py}）古义：${w.ancient}；今义：${w.modern}。`
+    });
+  });
+  // 题型 4：虚词用法判断
+  PARTICLES.forEach(p=>{
+    p.usages.forEach(u=>{
+      queue.push({
+        type:"particle",
+        q:markChar(u.example, p.word), hint:`「${p.word}」在句中属于哪种用法？`,
+        answer:u.usage,
+        options: buildOptions(u.usage, p.usages.map(x=>x.usage), ALL_USAGES),
+        explain:`${p.word}：${u.usage}。${u.trans}`
+      });
+    });
+  });
+  return shuffle(queue);
+}
+
+function pickDistractors(pool, answer, n, exclude=[]){
+  const rest = [...new Set(pool.filter(x=>x!==answer && !exclude.includes(x)))];
+  const out=[];
+  while(rest.length && out.length<n){
+    out.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);
+  }
+  return out;
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz(){
+  state.quizQueue = buildQuiz();
+  state.quizIndex=0; state.quizScore=0; state.quizAnswered=false;
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const box = $("#quizInner");
+  if(state.quizIndex>=state.quizQueue.length){ renderResult(); return; }
+  const q = state.quizQueue[state.quizIndex];
+  state.quizAnswered=false;
+  box.innerHTML = `
+    <div class="quiz-top">
+      <span>第 ${state.quizIndex+1} / ${state.quizQueue.length} 题</span>
+      <span>得分 ${state.quizScore}</span>
+    </div>
+    <div class="quiz-progress"><i style="width:${state.quizIndex/state.quizQueue.length*100}%"></i></div>
+    <div class="card">
+      <div class="quiz-hint">${q.hint}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="options" id="options"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="quitQuiz">退出测验</button>
+        <button class="btn btn-primary" id="nextQuiz" disabled>下一题</button>
+      </div>
+    </div>`;
+  const optBox = $("#options");
+  q.options.forEach(opt=>{
+    const b=document.createElement("button");
+    b.className="option"; b.textContent=opt;
+    b.onclick=()=>answer(b,opt,q);
+    optBox.appendChild(b);
+  });
+  $("#quitQuiz").onclick=()=>switchView("browse");
+  $("#nextQuiz").onclick=()=>{ state.quizIndex++; renderQuiz(); };
+}
+
+function answer(btn, opt, q){
+  if(state.quizAnswered) return;
+  state.quizAnswered=true;
+  const correct = opt===q.answer;
+  btn.closest(".options").classList.add("answered");
+  document.querySelectorAll(".option").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===q.answer) b.classList.add("correct");
+  });
+  if(!correct){
+    btn.classList.add("wrong");
+    // 记入错题本（去重）
+    if(!state.wrongBook.find(x=>x.q===q.q)){
+      state.wrongBook.push({q:q.q, hint:q.hint, answer:q.answer, explain:q.explain});
+      saveWrong();
+    }
+  }else{
+    state.quizScore++;
+  }
+  // 解析追加
+  const card = btn.closest(".card");
+  const note=document.createElement("div");
+  note.style.cssText="margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:14px";
+  note.innerHTML = correct
+    ? `<div><b style="color:var(--good)">✓ 回答正确</b></div><div style="margin-top:6px;color:var(--ink-soft)">${q.explain}</div>`
+    : `<div><b style="color:var(--bad)">✗ 回答错误</b></div><div style="margin-top:6px"><b>正确答案：${q.answer}</b></div><div style="margin-top:6px;color:var(--ink-soft)">${q.explain}</div>`;
+  card.insertBefore(note, card.querySelector(".quiz-actions"));
+  $("#nextQuiz").disabled=false;
+  $("#nextQuiz").textContent = state.quizIndex===state.quizQueue.length-1 ? "查看结果" : "下一题";
+}
+
+function renderResult(){
+  const box = $("#quizInner");
+  const total=state.quizQueue.length;
+  box.innerHTML = `
+    <div class="card result">
+      <div class="score">${state.quizScore} / ${total}</div>
+      <div class="sub">正确率 ${total?Math.round(state.quizScore/total*100):0}%</div>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="startQuiz()">再做一次</button>
+        <button class="btn btn-ghost" onclick="switchView('wrong')">查看错题</button>
+        <button class="btn btn-ghost" onclick="switchView('browse')">返回首页</button>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   错题本
+   ============================================================ */
+function renderWrong(){
+  const box = $("#wrongInner");
+  if(!state.wrongBook.length){
+    box.innerHTML = `<div class="card empty">暂无错题，继续保持！</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="quiz-top"><span>共 ${state.wrongBook.length} 道错题</span>
+      <button class="btn btn-ghost" id="clearWrong">清空错题</button></div>
+    <div id="wrongList"></div>`;
+  $("#wrongList").innerHTML = state.wrongBook.map((w,i)=>`
+    <div class="wrong-item">
+      <div class="q">${w.q}</div>
+      <div class="a">正确答案：${w.answer}</div>
+      <div style="color:var(--ink-soft);font-size:13px;margin-top:4px">${w.explain}</div>
+    </div>`).join("");
+  $("#clearWrong").onclick=()=>{
+    state.wrongBook=[]; saveWrong(); renderWrong();
+  };
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+renderFilters();
+renderWordList();
+renderWordDetail();
+</script>
+</body>
+</html>

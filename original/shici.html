@@ -1,0 +1,4973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诗词流年 · 按人生际遇读唐宋诗词</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --ink:#2b2620; --ink-soft:#5c5347; --paper:#f6f1e7; --paper-2:#efe7d8;
+  --line:#d9cdb6; --accent:#8a5a2b; --accent-2:#a8763e; --seal:#9c3b2e;
+  --card:#fffdf8; --gold:#b8893a; --shadow:0 6px 22px rgba(80,60,30,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif; color:var(--ink);
+  background:var(--paper); line-height:1.75;
+  background-image:radial-gradient(circle at 12% 8%,rgba(168,118,62,.07),transparent 40%),
+                   radial-gradient(circle at 88% 92%,rgba(156,59,46,.06),transparent 40%);
+}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+
+/* ===== 首页横幅 ===== */
+.hero{padding:22px 0 8px;text-align:center}
+.hero h1{font-size:36px;font-weight:900;letter-spacing:6px;margin-bottom:8px}
+.hero p{color:var(--ink-soft);max-width:620px;margin:0 auto;font-size:15px}
+
+/* ===== 时代轴 ===== */
+.era-axis{display:flex;flex-wrap:nowrap;gap:10px;justify-content:center;margin:6px 0}
+.era-axis button{
+  flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 6px;text-align:center;
+}
+.era-axis button:hover{border-color:var(--accent-2)}
+.era-axis button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.era-axis .ea-name{font-size:16px;font-weight:700;letter-spacing:1px;display:block}
+.era-axis .ea-range{font-family:"Noto Sans SC",sans-serif;font-size:11px;opacity:.75;display:block;margin-top:2px;letter-spacing:0}
+.era-axis .ea-count{font-family:"Noto Sans SC",sans-serif;font-size:11px;opacity:.75}
+
+/* ===== 搜索与筛选 ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0}
+.search-box{flex:1;min-width:230px;position:relative}
+.search-box input{width:100%;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-family:inherit;font-size:15px;color:var(--ink);outline:none}
+.search-box input:focus{border-color:var(--accent-2)}
+.search-box .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters.hidden{display:none}
+.filter-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--ink-soft)}
+.filter-toggle .arrow{font-size:15px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);padding:7px 13px;border-radius:999px;font-size:13px;font-family:"Noto Sans SC",sans-serif}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:hover:not(.active){border-color:var(--accent-2);color:var(--accent-2)}
+
+/* ===== 诗词轮播 ===== */
+.carousel{display:flex;align-items:stretch;gap:16px;margin:14px 0 6px}
+.car-card{flex:1;display:flex;flex-direction:column;height:560px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 32px;box-shadow:var(--shadow);text-align:center}
+.car-btn{flex-shrink:0;align-self:center;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);padding:10px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.car-btn:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.car-meta{display:flex;justify-content:center;gap:12px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--ink-soft)}
+.car-genre{color:var(--accent-2);border:1px dashed var(--line);padding:2px 10px;border-radius:6px}
+.car-title-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px}
+.car-title{font-size:24px;font-weight:700;letter-spacing:2px}
+.car-play{border:1px solid var(--line);background:var(--card);color:var(--accent-2);border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.car-play:hover{border-color:var(--accent-2)}
+.car-author{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--ink-soft);cursor:pointer;margin-bottom:2px}
+.car-author:hover{color:var(--accent-2)}
+.car-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.car-text{display:flex;flex-direction:column;overflow:hidden;font-size:17px;line-height:1.85}
+.car-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto;padding-top:8px}
+.car-tags span{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--accent-2);border:1px dashed var(--line);padding:2px 8px;border-radius:6px}
+.car-indicator{text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--ink-soft)}
+@media (max-width:720px){.carousel{flex-wrap:wrap;justify-content:center}.car-card{order:-1;flex-basis:100%}}
+
+/* ===== 体裁与标签解释 ===== */
+.glossary-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px 26px;margin:18px 0}
+.glossary-body.hidden{display:none}
+.glossary-group h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--accent);letter-spacing:1px;margin-bottom:10px}
+.gl-item{margin:8px 0;font-size:13.5px;color:var(--ink-soft)}
+.gl-term{display:inline-block;font-weight:600;color:var(--ink);margin-right:8px;white-space:nowrap}
+.gl-def{line-height:1.7}
+.empty{text-align:center;color:var(--ink-soft);padding:60px 0;font-family:"Noto Sans SC",sans-serif}
+
+/* ===== 时代对比页 ===== */
+.era-compare-head{padding:36px 0 10px}
+.era-compare-head h1{font-size:30px;font-weight:900;letter-spacing:3px}
+.era-compare-head .eh-num{font-size:.62em;font-weight:600;color:var(--ink-soft)}
+.era-compare-head .meta{font-family:"Noto Sans SC",sans-serif;color:var(--ink-soft);margin:8px 0;font-size:14px}
+.era-note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:14px;padding:20px 24px;margin:22px 0 6px;box-shadow:var(--shadow)}
+.era-note h3{font-size:16px;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.era-note .note-common{font-size:14.5px;color:var(--ink);margin-bottom:12px}
+.era-note .note-diff{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 22px;margin-top:6px}
+.era-note .note-diff .d-item{font-size:13.5px;color:var(--ink-soft)}
+.era-note .note-diff .d-item b{color:var(--accent);font-weight:600}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:24px 0 50px}
+.compare-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.compare-card .cc-top{display:flex;align-items:baseline;gap:10px;cursor:pointer}
+.compare-card .cc-top .pname{font-size:21px;font-weight:700;letter-spacing:2px}
+.compare-card .cc-top .plife{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--ink-soft)}
+.compare-card .cc-style{margin:10px 0;font-size:13.5px;color:var(--ink-soft)}
+.compare-card .cc-rep{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.compare-card .cc-rep h4{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--accent);margin-bottom:8px}
+.compare-card .cc-rep .rep-item{font-size:14px;margin:6px 0;cursor:pointer}
+.compare-card .cc-rep .rep-item:hover{color:var(--accent-2)}
+.compare-card .cc-rep .rep-item .rep-year{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--ink-soft);margin-left:6px}
+.compare-card .ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.compare-card .ptags span{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--accent-2);border:1px dashed var(--line);padding:2px 8px;border-radius:6px}
+
+/* ===== 诗人页 ===== */
+.poet-banner{padding:40px 0 26px;border-bottom:1px solid var(--line)}
+.back{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--accent-2);background:none;border:none;padding:0 0 14px}
+.back:hover{text-decoration:underline}
+.poet-banner h1{font-size:34px;font-weight:900;letter-spacing:4px}
+.poet-banner .meta{font-family:"Noto Sans SC",sans-serif;color:var(--ink-soft);margin:8px 0 16px;font-size:14px}
+.bio{max-width:720px;color:var(--ink-soft);font-size:15px}
+.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bio-tags span{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--accent-2);background:var(--paper-2);padding:4px 11px;border-radius:8px}
+
+/* 双时间线 */
+.timeline{position:relative;margin:34px 0 60px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl-node{position:relative;margin-bottom:30px}
+.tl-node::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent-2)}
+.tl-node.event::before{border-color:var(--seal);background:var(--seal)}
+.tl-year{font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:14px;color:var(--accent);letter-spacing:1px}
+.tl-node.event .tl-year{color:var(--seal)}
+.tl-event-title{font-size:16px;font-weight:600;margin:2px 0 4px}
+.tl-event-text{font-size:14px;color:var(--ink-soft)}
+
+/* 作品卡 */
+.work{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);margin-top:10px}
+.work-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:12px}
+.work-head .wtitle{font-size:20px;font-weight:700;letter-spacing:1px}
+.work-head .wgenre{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--accent-2);border:1px solid var(--line);padding:2px 9px;border-radius:6px}
+.work-head .wyear{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--ink-soft)}
+.poem-text{font-size:18px;line-height:2.2;letter-spacing:1px;margin:8px 0 16px}
+.poem-text p{margin:3px 0}
+ruby{ruby-position:over;}
+ruby rt{font-family:"Noto Sans SC",sans-serif;font-size:.5em;font-weight:400;color:var(--accent-2);letter-spacing:0;line-height:1.2}
+.work-section{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.work-section h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--accent);margin-bottom:6px;letter-spacing:1px}
+.work-section p,.work-section li{font-size:14px;color:var(--ink-soft)}
+.work-section ul{padding-left:18px}
+.work-section li{margin:4px 0}
+.wtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wtags span{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--ink-soft);background:var(--paper-2);padding:2px 9px;border-radius:6px}
+
+@media (max-width:640px){
+  .hero h1{font-size:28px;letter-spacing:3px}
+  .poet-banner h1{font-size:26px}
+  .work{padding:18px}
+  .era-axis{flex-wrap:wrap}
+  .era-axis button{flex:1 1 46%;min-width:46%}
+}
+</style>
+</head>
+<body>
+
+<main id="app" class="wrap"></main>
+
+<script>
+/* =====================================================================
+   数据区
+   约定：
+   - year 创作/事件年份；events 为人生际遇，works 为系年作品
+   - lines 每行为片段数组：字符串原样输出；[字, 拼音] 渲染为字头顶拼音
+   - note 注释 / background 创作背景 / analysis 赏析 / relation 与际遇关联 / tags 题材标签
+===================================================================== */
+const POETS = [
+/* ===================== 盛唐 · 李白 ===================== */
+{
+  id:"libai", name:"李白", era:"盛唐", life:"701—762",
+  desc:"字太白，号青莲居士，浪漫主义诗仙。一生仗剑远游，入长安而赐金放还，历安史之乱，晚年漂泊。",
+  tags:["浪漫主义","饮酒","山水","游侠","乐府"],
+  bio:"李白祖籍陇西，生于碎叶，长于蜀地。二十五岁出蜀漫游，天宝初奉诏入供奉翰林，不久遭谗离京；安史之乱中入永王幕，兵败流放夜郎，遇赦东归，最终卒于当涂。诗风豪放飘逸，想象奇绝，世称「诗仙」。",
+  events:[
+    {year:701, title:"出生碎叶", text:"生于西域碎叶城，后随家人迁居绵州昌隆（今四川江油）青莲乡。"},
+    {year:725, title:"仗剑出蜀", text:"二十五岁辞亲远游，自三峡而下，漫游江陵、洞庭、金陵、扬州一带，开始干谒与交游。"},
+    {year:742, title:"奉诏入长安", text:"天宝元年，经友人荐举奉诏入京，供奉翰林，为玄宗侍宴赋诗，名动京师。"},
+    {year:744, title:"赐金放还", text:"遭权贵谗毁，仕途受挫，被「赐金放还」离开长安；在洛阳与杜甫相会。"},
+    {year:755, title:"安史之乱起", text:"安禄山叛乱，两京陷落，李白南奔避难，隐居庐山屏风叠。"},
+    {year:756, title:"入永王幕府", text:"应永王李璘邀入幕府，后永王兵败获罪，李白下狱。"},
+    {year:758, title:"流放夜郎", text:"被判长流夜郎，溯江而上，途中遇大赦得释。"},
+    {year:762, title:"卒于当涂", text:"依族叔当涂令李阳冰，病逝于当涂，年六十二。"}
+  ],
+  works:[
+    {
+      year:725, title:"峨眉山月歌", genre:"七言绝句",
+      lines:[
+        ["峨眉山月半轮秋，影入平",["羌","qiāng"],"江水流。"],
+        ["夜发清溪向三峡，思君不见下渝州。"]
+      ],
+      note:["半轮秋：半圆的秋月。","平羌：即青衣江，流经峨眉山附近。","君：一说指友人，一说指峨眉山月。"],
+      analysis:"出蜀途中所作，连用峨眉山、平羌、清溪、三峡、渝州五个地名而不觉堆砌，月影江流随舟行移动，少年李白的意气与离愁并见。",
+      relation:"正是「仗剑出蜀」之初，离乡远行，诗中已有开阔山水与惜别之情。",
+      background:"开元十二年（725），李白二十五岁辞亲远游，自蜀地乘舟东下，夜行平羌江、清溪一带，望月感怀而作。",
+      tags:["离别","山水","绝句","青年"]
+    },
+    {
+      year:730, title:"静夜思", genre:"五言绝句",
+      lines:[["床前明月光，疑是地上霜。"],["举头望明月，低头思故乡。"]],
+      note:["床：一说指卧榻，一说指井栏。","疑：好像。"],
+      analysis:"以极浅白的口语写旅夜乡愁，月光由地上霜到天边月，一俯一仰之间思乡之情自然流出，千古传诵。",
+      relation:"漫游在外，客居他乡，触月色而起故园之思。",
+      background:"李白漫游客居他乡，月夜卧床，见月色如霜，触动故园之思，援笔成篇。",
+      tags:["思乡","月夜","绝句","名篇"]
+    },
+    {
+      year:736, title:"送孟浩然之广陵", genre:"七言绝句",
+      lines:[
+        ["故人西辞黄鹤楼，烟花三月下扬州。"],
+        ["孤帆远影碧空尽，唯见长江天际流。"]
+      ],
+      note:["之：往、到。","广陵：今江苏扬州。","烟花：暮春秾艳的花柳景色。"],
+      analysis:"送别名篇，不写离愁而愁自见；孤帆消失于碧空尽头，只剩长江向天际奔流，境界旷远，情意悠长。",
+      relation:"漫游交游时期，于黄鹤楼送别挚友孟浩然东赴扬州。",
+      background:"暮春三月，李白在黄鹤楼送别挚友孟浩然东赴扬州，目送孤帆远去而作。",
+      tags:["送别","长江","绝句","友情"]
+    },
+    {
+      year:743, title:"清平调·其一", genre:"七言乐府",
+      lines:[
+        ["云想衣裳花想容，春风拂",["槛","jiàn"],"露华浓。"],
+        ["若非群玉山头见，会向瑶台月下逢。"]
+      ],
+      note:["槛：栏杆。","群玉山、瑶台：神话中西王母所居之地，喻仙子。"],
+      analysis:"供奉翰林期间应制之作，以云、花、春风、神女拟写美人，辞藻秾丽而不落俗，可见李白应诏时的才思。",
+      relation:"入长安、侍宴宫廷阶段，得遇玄宗赏识的繁华时期。",
+      background:"天宝年间供奉翰林，玄宗与贵妃赏牡丹，命李白填新词以咏牡丹美人。",
+      tags:["应制","咏人","乐府","盛唐"]
+    },
+    {
+      year:744, title:"行路难·其一", genre:"乐府",
+      lines:[
+        ["金樽清酒斗十千，玉盘珍",["羞","xiū"],"直万钱。"],
+        ["停杯投",["箸","zhù"],"不能食，拔剑四顾心茫然。"],
+        ["欲渡黄河冰塞川，将登太行雪满山。"],
+        ["闲来垂钓碧溪上，忽复乘舟梦日边。"],
+        ["行路难，行路难，多歧路，今安在？"],
+        ["长风破浪会有时，直挂云帆济沧海。"]
+      ],
+      note:["珍羞：珍贵的菜肴。直，通「值」。","垂钓碧溪：姜尚未遇时垂钓磻溪。","乘舟梦日：伊尹受聘前梦见乘舟过日月之边。"],
+      analysis:"仕途受挫后所作，前半写抑郁茫然，冰塞黄河、雪满太行喻世路艰难；结尾忽振起，以「长风破浪」自勉，失意中见豪迈。",
+      relation:"与「赐金放还」的际遇直接对应：政治理想受阻，悲愤而不消沉。",
+      background:"李白遭谗离京、仕途受挫，筵席上感慨世路艰难，又以破浪自勉，写下此诗。",
+      tags:["言志","乐府","仕途","名篇"]
+    },
+    {
+      year:745, title:"将进酒", genre:"乐府",
+      lines:[
+        ["君不见黄河之水天上来，奔流到海不复回。"],
+        ["君不见高堂明镜悲白发，朝如青丝暮成雪。"],
+        ["人生得意须尽欢，莫使金樽空对月。"],
+        ["天生我材必有用，千金散尽还复来。"],
+        ["烹羊宰牛且为乐，会须一饮三百杯。"],
+        ["岑夫子，丹丘生，",["将","qiāng"],"进酒，杯莫停。"],
+        ["与君歌一曲，请君为我倾耳听。"],
+        ["钟鼓",["馔","zhuàn"],"玉不足贵，但愿长醉不复醒。"],
+        ["古来圣贤皆寂寞，惟有饮者留其名。"],
+        ["陈王昔时宴平乐，斗酒十千",["恣","zì"],"欢",["谑","xuè"],"。"],
+        ["主人何为言少钱，径须沽取对君酌。"],
+        ["五花马、千金裘，呼儿将出换美酒，与尔同销万古愁。"]
+      ],
+      note:["将（qiāng）进酒：请饮酒。将，请。","馔玉：精美如玉的饮食。","陈王：曹植，封陈王。平乐，观名。"],
+      analysis:"借酒抒怀，大河奔海、青丝成雪起势极壮，悲叹人生短促而转为自信狂放；「天生我材必有用」是其精神宣言，终以销尽万古愁收束，豪放中藏深悲。",
+      relation:"离开长安之后，理想与现实的落差借饮酒喷发，既有失意也有不肯折腰的傲气。",
+      background:"离开长安后与友人饮酒放歌，理想与现实落差郁积，借劝酒抒发胸中悲慨。",
+      tags:["饮酒","言志","乐府","名篇","豪放"]
+    },
+    {
+      year:753, title:"宣州谢朓楼饯别校书叔云", genre:"七言古诗",
+      lines:[
+        ["弃我去者，昨日之日不可留；"],
+        ["乱我心者，今日之日多烦忧。"],
+        ["长风万里送秋雁，对此可以酣高楼。"],
+        ["蓬莱文章建安骨，中间小谢又清发。"],
+        ["俱怀逸兴壮思飞，欲上青天览明月。"],
+        ["抽刀断水水更流，举杯消愁愁更愁。"],
+        ["人生在世不称意，明朝散发弄扁舟。"]
+      ],
+      note:["谢朓楼：南齐诗人谢朓所建。校书叔云，指李云。","小谢：谢朓，李白用以自比。","览：通「揽」。"],
+      analysis:"饯别而不写别情，通篇倾泻怀才不遇的苦闷。「抽刀断水」两句喻愁难断，末句欲归隐泛舟，狂放与愤懑交织，是李白后期心情的写照。",
+      relation:"长安失意后辗转江南，年华渐老而壮志未酬，烦忧借饯别一吐。",
+      background:"李白辗转江南，在宣州谢朓楼为族叔李云饯别，年华老大、壮志未酬，借饯别抒怀。",
+      tags:["送别","言志","古诗","愁闷"]
+    },
+    {
+      year:757, title:"早发白帝城", genre:"七言绝句",
+      lines:[
+        ["朝辞白帝彩云间，千里江陵一日还。"],
+        ["两岸猿声啼不住，轻舟已过万重山。"]
+      ],
+      note:["白帝城：在今重庆奉节。江陵，今湖北荆州。","轻舟：轻快的船。"],
+      analysis:"流放途中遇赦东归所作，舟行如飞，猿声山影皆是快意；全诗一气贯注，轻松矫健，与此前贬谪心境判若两人。",
+      relation:"对应流放夜郎遇赦：绝境逢生，归途轻快，情绪豁然开朗。",
+      background:"流放夜郎途中行至白帝城遇大赦，乘舟顺流东归，绝境逢生，一路快意而作。",
+      tags:["归途","山水","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 杜甫 ===================== */
+{
+  id:"dufu", name:"杜甫", era:"盛唐", life:"712—770",
+  desc:"字子美，自号少陵野老，现实主义诗圣。身经开元盛世与安史之乱，由长安漂泊西南，诗史兼诗艺集大成。",
+  tags:["现实主义","忧民","律诗","史诗","沉郁"],
+  bio:"杜甫生于巩县，早年漫游齐赵；困居长安十年，安史之乱中陷贼、为官，后弃官入蜀，寓居成都草堂，晚年溯湘漂泊，卒于舟中。诗作记录时代动荡与生民疾苦，格律精深，世称「诗圣」，其诗称「诗史」。",
+  events:[
+    {year:712, title:"生于巩县", text:"诞生于河南巩县瑶湾，家世奉儒守官。"},
+    {year:735, title:"漫游齐赵", text:"登泰山，漫游齐赵一带，年少气盛，有「会当凌绝顶」之概。"},
+    {year:746, title:"困居长安", text:"入长安求仕，仕途困顿，十载之间备尝生计艰难，渐识民间疾苦。"},
+    {year:755, title:"安史之乱爆发", text:"战乱起，陷长安；亲历国破家亡，诗作由个人怀抱转向记录时代。"},
+    {year:759, title:"弃官入蜀", text:"关辅饥乱，弃华州司功参军之职，携家经秦州入蜀。"},
+    {year:760, title:"定居成都草堂", text:"营建浣花溪草堂，生活稍得安定，与邻人往来，诗风趋于闲淡。"},
+    {year:765, title:"出蜀漂泊", text:"严武卒后失去依托，离成都乘舟东下，辗转夔州、湖湘。"},
+    {year:770, title:"卒于湘江舟中", text:"贫病交加，病逝于由潭州赴岳阳的湘江孤舟上。"}
+  ],
+  works:[
+    {
+      year:736, title:"望岳", genre:"五言古诗",
+      lines:[
+        ["岱宗夫如何？齐鲁青未了。"],
+        ["造化钟神秀，阴阳割昏晓。"],
+        ["荡胸生曾云，决",["眦","zì"],"入归鸟。"],
+        ["会当凌绝顶，一览众山小。"]
+      ],
+      note:["岱宗：泰山。曾，通「层」。","决眦：睁大眼睛极望。","会当：终当、定要。"],
+      analysis:"青年漫游之作，写泰山雄奇，末联「一览众山小」展露不甘凡俗、志在高远的襟抱，是杜甫早期昂扬气象。",
+      relation:"齐赵漫游时期，少年意气，与后期沉郁笔调形成对照。",
+      background:"杜甫青年漫游齐赵，登泰山远眺，为泰山雄奇气象与自身志望所感，赋此诗。",
+      tags:["咏物","山水","古诗","青年","名篇"]
+    },
+    {
+      year:755, title:"自京赴奉先县咏怀五百字（节选）", genre:"五言古诗",
+      lines:[
+        ["朱门酒肉",["臭","xiù"],"，路有冻死骨。"],
+        ["荣枯咫尺异，惆怅难再述。"]
+      ],
+      note:["臭（xiù）：气味，一说指腐臭。","荣枯：豪门与寒民两种境遇。"],
+      analysis:"赴奉先探家途中所作，直指贫富悬殊的社会现实；「朱门」一联千古警策，已预示大乱将至，是杜诗由个人转向社会的标志。",
+      relation:"困居长安末年、安史之乱爆发前夕，眼见繁华下的危机。",
+      background:"天宝十四载冬，杜甫由长安赴奉先探家，途经骊山，亲见贫富悬殊与大乱将临，记于途中。",
+      tags:["现实","忧民","古诗","名篇"]
+    },
+    {
+      year:757, title:"春望", genre:"五言律诗",
+      lines:[
+        ["国破山河在，城春草木深。"],
+        ["感时花溅泪，恨别鸟惊心。"],
+        ["烽火连三月，家书抵万金。"],
+        ["白头搔更短，浑欲不胜",["簪","zān"],"。"]
+      ],
+      note:["浑：简直。胜簪，插不住发簪。"],
+      analysis:"陷居长安时所作，山河依旧而城池残破，花鸟惊心皆因国破家离；格律谨严，情深语痛，是安史之乱中的诗史名篇。",
+      relation:"安史之乱身陷长安，与家人离散，忧国思家交织。",
+      background:"安史之乱中杜甫陷居长安，春日城破家离，忧国思家，即景成篇。",
+      tags:["战乱","忧国","律诗","名篇"]
+    },
+    {
+      year:759, title:"石壕吏", genre:"五言古诗（新乐府）",
+      lines:[
+        ["暮投石壕村，有吏夜捉人。"],
+        ["老翁",["逾","yú"],"墙走，老妇出门看。"],
+        ["吏呼一何怒！妇啼一何苦！"],
+        ["听妇前致词：三男邺城",["戍","shù"],"。"],
+        ["一男附书至，二男新战死。"],
+        ["存者且偷生，死者长已矣！"],
+        ["室中更无人，惟有乳下孙。"],
+        ["有孙母未去，出入无完裙。"],
+        ["老",["妪","yù"],"力虽衰，请从吏夜归。"],
+        ["急应河阳役，犹得备晨炊。"],
+        ["夜久语声绝，如闻泣幽咽。"],
+        ["天明登前途，独与老翁别。"]
+      ],
+      note:["石壕：今河南三门峡东南。","附书：捎信。","河阳：今河南孟州，唐军驻地。"],
+      analysis:"「三吏三别」之一，以叙事实录战乱中百姓被征殆尽的惨状，不加评论而谴责自见，代表杜甫现实主义叙事的高峰。",
+      relation:"由洛阳赴华州途中见闻，对应弃官入蜀前的离乱经历。",
+      background:"乾元二年，杜甫由洛阳返华州途中，夜宿石壕村，目睹差吏夜捉民夫，据实写下见闻。",
+      tags:["战乱","忧民","乐府","名篇","实录"]
+    },
+    {
+      year:761, title:"春夜喜雨", genre:"五言律诗",
+      lines:[
+        ["好雨知时节，当春乃发生。"],
+        ["随风潜入夜，润物细无声。"],
+        ["野径云俱黑，江船火独明。"],
+        ["晓看红湿处，花重锦官城。"]
+      ],
+      note:["锦官城：成都的别称。","花重：花沾雨水显得沉重。"],
+      analysis:"定居草堂后作，写春雨润物，体贴细腻；「潜」「细」二字写活雨意，心境安闲冲淡，可见战乱间隙里的安宁。",
+      relation:"成都草堂相对安定时期，与邻田春水相亲，诗风闲淡。",
+      background:"定居成都草堂后，春夜降雨润物，心境安闲，喜雨而作。",
+      tags:["山水","田园","律诗","闲适"]
+    },
+    {
+      year:764, title:"茅屋为秋风所破歌", genre:"七言古诗",
+      lines:[
+        ["八月秋高风怒号，卷我屋上三重茅。"],
+        ["茅飞渡江洒江郊，高者挂",["罥","juàn"],"长林梢，下者飘转沉塘",["坳","ào"],"。"],
+        ["南村群童欺我老无力，忍能对面为盗贼。"],
+        ["公然抱茅入竹去，唇焦口燥呼不得，归来倚杖自叹息。"],
+        ["俄顷风定云墨色，秋天漠漠向昏黑。"],
+        ["布",["衾","qīn"],"多年冷似铁，娇儿恶卧踏里裂。"],
+        ["床头屋漏无干处，雨脚如麻未断绝。"],
+        ["自经丧乱少睡眠，长夜沾湿何由彻！"],
+        ["安得广厦千万间，大",["庇","bì"],"天下寒士俱欢颜！风雨不动安如山。"],
+        ["呜呼！何时眼前突兀见此屋，吾庐独破受冻死亦足！"]
+      ],
+      note:["挂罥：缠绕悬挂。","庇：遮蔽。突兀，高耸的样子。"],
+      analysis:"由自身茅屋被破的苦况，推及天下寒士，愿以一己之冻换广厦万间，推己及人的仁者胸怀是杜诗精神最动人处。",
+      relation:"草堂生活清贫，又经战乱流离，困厄中仍心系苍生。",
+      background:"草堂茅屋为秋风所破、群童抱茅，杜甫困居其中，由己及人推想天下寒士。",
+      tags:["忧民","言志","古诗","名篇","仁者"]
+    },
+    {
+      year:768, title:"登高", genre:"七言律诗",
+      lines:[
+        ["风急天高猿啸哀，",["渚","zhǔ"],"清沙白鸟飞回。"],
+        ["无边落木萧萧下，不尽长江滚滚来。"],
+        ["万里悲秋常作客，百年多病独登台。"],
+        ["艰难苦恨繁霜鬓，潦倒新停浊酒杯。"]
+      ],
+      note:["渚：水中小洲。百年，犹一生。","新停：时因病戒酒。"],
+      analysis:"夔州重阳登高之作，八句皆对仗，意境苍凉雄浑；落木长江写尽秋声万古，万里多病凝结半生漂泊，被推为古今七律第一。",
+      relation:"出蜀漂泊、老病交加阶段，暮年回望，一生艰难尽入诗中。",
+      background:"杜甫漂泊夔州，重阳登高，落木长江、老病孤愁俱集于一身，即景抒怀。",
+      tags:["登高","秋景","律诗","名篇","沉郁"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 王维 ===================== */
+{
+  id:"wangwei", name:"王维", era:"盛唐", life:"约701—761",
+  desc:"字摩诘，官至尚书右丞，世称王右丞。诗画乐兼擅，山水田园诗开创者，后期隐居辋川，诗中有禅。",
+  tags:["山水田园","禅意","五言","诗佛","隐居"],
+  bio:"祖籍太原，开元进士。早年混迹仕途，一度出使塞上；晚年得宋之问辋川别业，半官半隐，与裴迪唱和。工诗、善画、通音律，苏轼评其「诗中有画，画中有诗」，世称「诗佛」，与孟浩然并称王孟。",
+  events:[
+    {year:701, title:"生于太原", text:"约生于河东（今山西），出身仕宦之家，早年聪颖能文。"},
+    {year:721, title:"开元进士", text:"擢进士第，任太乐丞，后辗转济州、淇上、凉州等地，曾出使河西边塞。"},
+    {year:737, title:"半官半隐", text:"购得辋川别业，往来于长安与终南山之间，公务之余流连山水。"},
+    {year:755, title:"安史之乱受伪职", text:"乱中被俘，被迫受安禄山伪官；乱平后获赦，复官至尚书右丞。"},
+    {year:761, title:"卒于辋川", text:"晚年笃信佛理，焚香独坐，卒于辋川，年约六十。"}
+  ],
+  works:[
+    {
+      year:721, title:"相思", genre:"五言绝句",
+      lines:[["红豆生南国，春来发几枝。"],["愿君多采",["撷","xié"],"，此物最相思。"]],
+      note:["红豆：又名相思子。","撷：采摘。"],
+      analysis:"借咏红豆寄相思，语浅情深，托物言情，是盛唐绝句中传诵最广的送别怀人之作之一。",
+      relation:"早年任职长安，交游唱和，借物寄赠友人。",
+      background:"王维早年任职长安，交游唱和，借南国红豆寄赠友人，托物言情。",
+      tags:["相思","绝句","友情","名篇"]
+    },
+    {
+      year:737, title:"使至塞上", genre:"五言律诗",
+      lines:[
+        ["单车欲问边，属国过居延。"],
+        ["征蓬出汉塞，归雁入胡天。"],
+        ["大漠孤烟直，长河落日圆。"],
+        ["萧关逢候骑，都护在燕然。"]
+      ],
+      note:["使：出使。塞上，边塞。","征蓬：飘飞的蓬草，喻远行。","候骑：担任侦察的骑兵。"],
+      analysis:"出使河西途中作，「大漠孤烟直，长河落日圆」一联以极简线条勾勒边塞壮阔，画意与诗境相融，是其少数豪放雄健的边塞诗。",
+      relation:"边塞出使阶段，亲历大漠风光，与后期山水闲淡形成对照。",
+      background:"王维奉使出塞慰问河西节度使，车驾途经大漠，亲历边塞风光，即景记行。",
+      tags:["边塞","山水","律诗","名篇"]
+    },
+    {
+      year:740, title:"山居秋暝", genre:"五言律诗",
+      lines:[
+        ["空山新雨后，天气晚来秋。"],
+        ["明月松间照，清泉石上流。"],
+        ["竹喧归浣女，莲动下渔舟。"],
+        ["随意春芳",["歇","xiē"],"，王孙自可留。"]
+      ],
+      note:["暝：傍晚。浣女，洗衣女子。","歇：消歇。王孙，诗人自指。"],
+      analysis:"辋川山居秋景，明月清泉、竹喧莲动，声色动静俱佳；于清幽山水间寄托归隐之志，最能体现「诗中有画」。",
+      relation:"半官半隐辋川时期，山居闲居，心境冲淡。",
+      background:"王维半官半隐于辋川别墅，秋日山居傍晚，明月清泉、竹喧莲动，赋此写景。",
+      tags:["山水","田园","律诗","隐居","名篇"]
+    },
+    {
+      year:745, title:"鸟鸣涧", genre:"五言绝句",
+      lines:[
+        ["人闲桂花落，夜静春山空。"],
+        ["月出惊山鸟，时鸣春涧中。"]
+      ],
+      note:["涧：山间流水沟。","闲：闲适，含心静之意。"],
+      analysis:"以花落、月出、鸟鸣的细微动态反衬春山空寂，动中见静，禅意盎然，是王维山水小诗的代表。",
+      relation:"辋川隐居生活，心与境寂，体察自然细微之趣。",
+      background:"王维居辋川，夜坐春山，察花落、月出、鸟鸣之细微动态，写成小诗。",
+      tags:["山水","禅意","绝句","名篇"]
+    },
+    {
+      year:745, title:"鹿柴", genre:"五言绝句",
+      lines:[
+        ["空山不见人，但闻人语响。"],
+        ["返景入深林，复照青苔上。"]
+      ],
+      note:["鹿柴（zhài）：辋川地名。","返景：夕阳返照的光。"],
+      analysis:"《辋川集》之一，空山闻语、深林返照，以光声点缀幽静，字句省净而余味悠远，禅寂之境全出。",
+      relation:"与裴迪唱和辋川风物，隐居生活的集中写照。",
+      background:"王维与裴迪在辋川唱和，各题当地风物，《鹿柴》为《辋川集》二十首之一。",
+      tags:["山水","禅意","绝句","隐居"]
+    },
+    {
+      year:750, title:"终南别业", genre:"五言律诗",
+      lines:[
+        ["中岁颇好道，晚家南山",["陲","chuí"],"。"],
+        ["兴来每独往，胜事空自知。"],
+        ["行到水穷处，坐看云起时。"],
+        ["偶然值林叟，谈笑无还期。"]
+      ],
+      note:["别业：别墅。陲，边。","值：遇见。"],
+      analysis:"写隐居终南的自在，「行到水穷处，坐看云起时」随兴所至、不困于得失，超然旷达，为千古名句。",
+      relation:"晚年笃佛隐居，随缘自适的人生态度在诗中自然流露。",
+      background:"晚年王维笃佛隐居终南，随缘游憩，于山行水途中悟出自适之境。",
+      tags:["山水","禅意","律诗","名篇","隐居"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 王昌龄 ===================== */
+{
+  id:"wangchangling", name:"王昌龄", era:"盛唐", life:"约690—约756",
+  desc:"字少伯，边塞七绝名家，诗风清刚豪迈；与高适、岑参并称边塞大家，尤长七言绝句，有「七绝圣手」之誉。",
+  tags:["边塞","七绝","宫怨","盛唐"],
+  bio:"京兆人，开元进士，授秘书省校书郎，后贬龙标尉，世称王龙标。曾出塞漫游，交游李颀、高适、李白、王维。诗多边塞军旅与宫闺闺怨，七言含蓄雄浑，音节清朗，是盛唐绝句的代表。",
+  events:[
+    {year:690, title:"生于京兆", text:"约生于长安，早负诗名，早年漫游边塞。"},
+    {year:727, title:"开元进士", text:"登进士第，授秘书省校书郎。"},
+    {year:736, title:"出为龙标尉", text:"不阿权贵，屡遭贬谪，谪居龙标。"},
+    {year:755, title:"避乱江东", text:"安史乱起，避乱江淮。"},
+    {year:756, title:"遇刺而终", text:"为濠州刺史闾丘晓所杀，年约六十余。"}
+  ],
+  works:[
+    {
+      year:730, title:"出塞", genre:"七言绝句（边塞）",
+      lines:[
+        ["秦时明月汉时关，万里长征人未还。"],
+        ["但使龙城飞将在，不教胡马度阴山。"]
+      ],
+      note:["飞将：汉名将李广，此借指良将。","阴山：北方边塞山名。"],
+      analysis:"起句「秦时明月汉时关」时空互文，千年关月、万里征人一气贯注；后两句盼良将安边，含蓄叹边患不息，气象雄浑，被誉为唐人七绝压卷之作。",
+      relation:"漫游边塞、观见边地风物阶段，抒安边与征戍之慨。",
+      background:"王昌龄漫游西北边塞，观千年关月、万里征人，抒安边与征戍之慨。",
+      tags:["边塞","绝句","名篇","盛唐"]
+    },
+    {
+      year:732, title:"从军行七首·其四", genre:"七言绝句（边塞）",
+      lines:[
+        ["青海长云暗雪山，孤城遥望玉门关。"],
+        ["黄沙百战穿金甲，不破楼兰终不还。"]
+      ],
+      note:["楼兰：汉西域国名，借指边患之敌。","玉门关：西北关隘。"],
+      analysis:"长云雪山、孤城玉关，黄沙百战磨穿金甲，末句誓破楼兰；两句豪健与两句沉郁相映，写尽边卒的报国决心与艰苦戍守。",
+      relation:"出塞亲见军旅生活阶段，代戍卒抒壮志。",
+      background:"王昌龄亲历边塞军旅，代戍卒抒守边报国之志，组诗咏边塞情事。",
+      tags:["边塞","绝句","名篇","盛唐"]
+    },
+    {
+      year:740, title:"芙蓉楼送辛渐", genre:"七言绝句（送别）",
+      lines:[
+        ["寒雨连江夜入吴，平明送客楚山孤。"],
+        ["洛阳亲友如相问，一片冰心在玉壶。"]
+      ],
+      note:["芙蓉楼：润州城楼。冰心玉壶，喻清白自守。","平明：清晨。"],
+      analysis:"江雨楚山孤，送别的凄清托于寒境；末句以冰心玉壶告慰亲友，明其操洁不坠，送别诗而兼言志，清刚自见。",
+      relation:"贬谪离乡、交游送别阶段，借别言志，见孤傲自守。",
+      background:"王昌龄贬谪离乡，在润州芙蓉楼为友人辛渐饯别，临别以冰心玉壶自明操洁。",
+      tags:["送别","绝句","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 刘长卿 ===================== */
+{
+  id:"liuchangqing", name:"刘长卿", era:"盛唐", life:"约709—780",
+  desc:"字文房，世称五言长城。诗多迁谪山水与羁旅别情，五绝清淡洗练，笔法婉而多讽，权德舆誉为「五言长城」。",
+  tags:["山水","五绝","迁谪","盛唐"],
+  bio:"河间人，开元二十一年进士。历任监察御史、转运判官，为权贵诬陷，贬潘州南巴尉，量移睦州司马，终随州刺史。一生多经贬谪，诗长于五言，幽淡工炼，多写荒寒山水与孤寂怀抱，与王维、孟浩然一脉而带凄清。",
+  events:[
+    {year:709, title:"生于河间", text:"约生于河间（今河北河间），早岁读书求仕。"},
+    {year:733, title:"开元末登第", text:"开元二十一年进士，入仕。"},
+    {year:760, title:"遭诬南贬", text:"任转运判官时被观察使吴仲孺诬奏，贬潘州南巴尉。"},
+    {year:770, title:"量移睦州", text:"得辩获释，量移睦州司马，晚岁终随州刺史。"},
+    {year:780, title:"卒于随州", text:"在随州任上去世，存《刘随州集》。"}
+  ],
+  works:[
+    {
+      year:770, title:"送灵澈上人", genre:"五言绝句（送别）",
+      lines:[
+        ["苍苍竹林寺，杳杳钟声晚。"],
+        ["荷笠带斜阳，青山独归远。"]
+      ],
+      note:["灵澈：诗僧。荷笠，背负斗笠。","杳杳：遥远隐约貌。"],
+      analysis:"竹林晚钟、荷笠斜阳，上人独自向青山深处归去；景中有人，空明淡远，不着别语而别意自深，山水送别名篇。",
+      relation:"居官吴地、方外交游阶段，傍晚送僧归山。",
+      background:"刘长卿居官吴地，与诗僧灵澈方外交游，傍晚送其归山，即景写别意。",
+      tags:["送别","山水","绝句","名篇","盛唐"]
+    },
+    {
+      year:765, title:"逢雪宿芙蓉山主人", genre:"五言绝句（行旅）",
+      lines:[
+        ["日暮苍山远，天寒白屋贫。"],
+        ["柴门闻犬吠，风雪夜归人。"]
+      ],
+      note:["白屋：简陋茅屋。归人，指投宿者或主人。","犬吠：狗叫。"],
+      analysis:"苍山、白屋、柴门、风雪，四句由远及近，末句犬吠人归，于荒寒中见一抹生气；二十字画面明净，行旅投宿诗传诵千古。",
+      relation:"贬谪辗转、行旅途中阶段，雪夜投山家即景。",
+      background:"刘长卿贬谪辗转、行旅山中，雪夜投宿山家，见闻荒寒村居而作。",
+      tags:["行旅","山水","绝句","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 高适 ===================== */
+{
+  id:"gaoshi", name:"高适", era:"盛唐", life:"约704—765",
+  desc:"字达夫，世称高常侍。边塞大家，与岑参并称高岑；诗沉雄苍劲，长于七古，兼写军旅与送别，官至剑南西川节度使。",
+  tags:["边塞","七古","送别","盛唐"],
+  bio:"渤海蓨人，早年落魄漫游，客居梁宋，与李白、杜甫交游。天宝中举有道科，授封丘尉，后入哥舒翰幕府；安史乱后渐受重用，历淮南、剑南西川节度使，官至左散骑常侍。诗笔端苍老，边塞与赠答皆有风骨。",
+  events:[
+    {year:704, title:"生于渤海", text:"约生于渤海蓨县，家世中落，早年落拓漫游。"},
+    {year:735, title:"梁宋交游", text:"客居梁宋，与李白、杜甫同游唱和，诗作渐多。"},
+    {year:742, title:"举有道科", text:"中举授封丘尉，不耐簿书，辞归。"},
+    {year:750, title:"入陇右幕", text:"赴河西哥舒翰幕府，亲历边塞，边塞诗成于此时。"},
+    {year:765, title:"官终常侍", text:"乱后累历节镇，进左散骑常侍，卒于长安。"}
+  ],
+  works:[
+    {
+      year:738, title:"别董大·其一", genre:"七言绝句（送别）",
+      lines:[
+        ["千里黄云白日曛，北风吹雁雪纷纷。"],
+        ["莫愁前路无知己，天下谁人不识君。"]
+      ],
+      note:["董大：指董庭兰，当时著名琴师。","曛：昏暗，落日余光。"],
+      analysis:"黄云落照、风雪送雁，送别境本苍凉；末二句不作凄别之语，转以天下知己相慰，豪迈爽朗，别开送别一格，传诵千古。",
+      relation:"落拓交游、送别琴师阶段，于穷途赠友见豪迈胸襟。",
+      background:"高适落拓交游，在睢阳送别著名琴师董庭兰，于穷途赠友，作豪放慰别之诗。",
+      tags:["送别","绝句","名篇","盛唐"]
+    },
+    {
+      year:742, title:"塞上听吹笛", genre:"七言绝句（边塞）",
+      lines:[
+        ["雪净胡天牧马还，月明羌笛戍楼间。"],
+        ["借问梅花何处落，风吹一夜满关山。"]
+      ],
+      note:["梅花：笛曲《梅花落》，双关落梅。","戍楼：边地守望城楼。"],
+      analysis:"雪净月明、笛咽戍楼，「梅花落」曲随风一夜吹满关山；曲名与月色风笛交织，清苍含蓄，高七绝边塞佳篇。",
+      relation:"边塞幕府生活阶段，夜闻羌笛感兴。",
+      background:"高适供职边塞幕府，月夜戍楼闻羌笛，感于边地风物与乡思而作。",
+      tags:["边塞","绝句","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 岑参 ===================== */
+{
+  id:"censhen", name:"岑参", era:"盛唐", life:"约715—770",
+  desc:"南阳人，世称岑嘉州。边塞诗大家，与高适并称高岑；长于七言歌行，描绘西域奇景，色彩瑰丽、气势奔放。",
+  tags:["边塞","七古","行旅","盛唐"],
+  bio:"南阳人，曾祖岑文本之后。天宝进士，两度出塞，先后赴安西、北庭幕府，亲历西域风土；后官嘉州刺史，世称岑嘉州。诗多写边地奇寒、风雪与军幕生活，想象瑰奇，音节流动，是盛唐边塞诗代表。",
+  events:[
+    {year:715, title:"生于南阳", text:"约生于南阳，后徙江陵，早岁孤贫勤学。"},
+    {year:744, title:"天宝进士", text:"登进士第，授右内率府兵曹参军。"},
+    {year:749, title:"初赴安西", text:"赴安西高仙芝幕府，西行西域，记边塞风光。"},
+    {year:754, title:"再赴北庭", text:"入北庭封常清幕府，往返轮台，名作多成于此时。"},
+    {year:770, title:"卒于嘉州", text:"任嘉州刺史，罢归蜀，卒于成都。"}
+  ],
+  works:[
+    {
+      year:749, title:"逢入京使", genre:"七言绝句（行旅）",
+      lines:[
+        ["故园东望路漫漫，双袖龙钟泪不干。"],
+        ["马上相逢无纸笔，凭君传语报平安。"]
+      ],
+      note:["故园：指长安家园。龙钟，涕泪淋漓貌。","凭：托烦、拜托。"],
+      analysis:"西行途中逢东归使者，长路乡思、双袖沾泪；马上无纸笔，只托口信报平安，语朴素而情真，脱口成绝唱。",
+      relation:"初赴安西、远离家国阶段，行旅途中寄怀。",
+      background:"岑参初赴安西，西行途中逢返京使者，马上无纸笔，托其捎口信报平安。",
+      tags:["行旅","边塞","绝句","名篇","盛唐"]
+    },
+    {
+      year:755, title:"白雪歌送武判官归京", genre:"七言歌行（边塞送别）",
+      lines:[
+        ["北风卷地白草折，胡天八月即飞雪。"],
+        ["忽如一夜春风来，千树万树梨花开。"],
+        ["散入珠帘湿罗幕，狐裘不暖锦衾薄。"],
+        ["将军角弓不得控，都护铁衣冷难着。"],
+        ["瀚海阑干百丈冰，愁云惨淡万里凝。"],
+        ["中军置酒饮归客，胡琴琵琶与羌笛。"],
+        ["纷纷暮雪下辕门，风掣红旗冻不翻。"],
+        ["轮台东门送君去，去时雪满天山路。"],
+        ["山回路转不见君，雪上空留马行处。"]
+      ],
+      note:["控：拉弓。着，穿。","瀚海：沙漠。辕门，军营门。"],
+      analysis:"边塞雪天送别，「忽如一夜春风来，千树万树梨花开」以春景写冬雪，瑰奇明丽；末段雪上空留马行处，别情含蓄不尽，岑诗压卷之作。",
+      relation:"北庭幕府、送友归京阶段，即景抒怀。",
+      background:"岑参供职北庭幕府，雪天送同僚武判官归京，即雪景写别情。",
+      tags:["边塞","送别","歌行","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 孟浩然 ===================== */
+{
+  id:"menghaoran", name:"孟浩然", era:"盛唐", life:"689—740",
+  desc:"襄阳人，与王维并称王孟，山水田园派先驱。诗清疏淡远，多写田园闲适与羁旅闲愁，语淡而味长。",
+  tags:["山水田园","五律","隐逸","盛唐"],
+  bio:"襄州襄阳人，早年隐居鹿门山，中年赴长安应试落第，一度为张九龄幕府从事，终身未仕。诗承陶渊明、二谢，长于五言，写山水田园、田园酬赠，冲淡自然，与王维并称，是盛唐山水诗一派的重要开创者。",
+  events:[
+    {year:689, title:"生于襄阳", text:"襄州襄阳人，居岘山、鹿门山，少年志隐。"},
+    {year:727, title:"长安应试", text:"赴洛阳、应进士举，落第而归，留滞长安。"},
+    {year:734, title:"干谒名卿", text:"漫游吴越、洞庭，以诗投赠张九龄、张说。"},
+    {year:737, title:"入张九龄幕", text:"为荆州长史张九龄从事，不久辞官归襄阳。"},
+    {year:740, title:"卒于襄阳", text:"背疽初愈，因王昌龄相见欢宴而卒，年五十二。"}
+  ],
+  works:[
+    {
+      year:730, title:"过故人庄", genre:"五言律诗（田园）",
+      lines:[
+        ["故人具鸡黍，邀我至田家。"],
+        ["绿树村边合，青山郭外斜。"],
+        ["开轩面场圃，把酒话桑麻。"],
+        ["待到重阳日，还来就菊花。"]
+      ],
+      note:["具：备办。鸡黍，待客饭食。","场圃：打谷场与菜园。话桑麻，闲谈农事。"],
+      analysis:"田庄做客，绿树青山、场圃桑麻，主客杯酒闲谈；末约重阳再聚，平易亲切，一片真率，田园诗冲淡自然的典范。",
+      relation:"隐居交游、走访乡间友人阶段，即景记闲居之乐。",
+      background:"孟浩然隐居乡间，受友人邀约赴田庄做客，主客杯酒闲谈农事，记闲居之乐。",
+      tags:["田园","山水","律诗","名篇","盛唐"]
+    },
+    {
+      year:728, title:"春晓", genre:"五言绝句（即景）",
+      lines:[
+        ["春眠不觉晓，处处闻啼鸟。"],
+        ["夜来风雨声，花落知多少。"]
+      ],
+      note:["晓：天亮。","知多少：不知吹落多少花。"],
+      analysis:"春眠初醒，闻鸟啼而忆昨夜风雨，惜春不著一字；语浅意远，天然素朴，孟诗传诵最广的绝句。",
+      relation:"山居闲居阶段，晨起即景，写闲淡惜春之情。",
+      background:"孟浩然山居晨起，闻鸟啼而忆昨夜风雨，惜春情切，口占成篇。",
+      tags:["山水","绝句","名篇","盛唐"]
+    },
+    {
+      year:733, title:"望洞庭湖赠张丞相", genre:"五言律诗（干谒）",
+      lines:[
+        ["八月湖水平，涵虚混太清。"],
+        ["气蒸云梦泽，波撼岳阳城。"],
+        ["欲济无舟楫，端居耻圣明。"],
+        ["坐观垂钓者，徒有羡鱼情。"]
+      ],
+      note:["涵虚：水映天空。太清，天空。","羡鱼：《淮南子》「临川而羡鱼，不如退而结网」，喻求仕。"],
+      analysis:"上片洞庭云梦、波撼岳阳，气象雄浑；下片以无舟渡水喻无人援引，望张丞相荐举，干谒而不露寒乞，气势与婉曲并见。",
+      relation:"求仕干谒阶段，借湖景抒用世之志。",
+      background:"孟浩然滞留求仕，游洞庭而望湖干谒，借湖景抒发用世之志，求丞相引荐。",
+      tags:["山水","律诗","干谒","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 崔颢 ===================== */
+{
+  id:"cuihao", name:"崔颢", era:"盛唐", life:"约704—754",
+  desc:"汴州人，早年诗多浮艳，晚岁一变，风骨清峻；七律《黄鹤楼》为唐人压卷，登临怀古，苍茫兴发。",
+  tags:["登临","七律","怀古","盛唐"],
+  bio:"汴州人，开元十一年进士，官至司勋员外郎。早年诗作多写闺情，调近浮靡；晚岁遍历边塞，诗风渐趋苍凉豪健。所作不多，而《黄鹤楼》高古天然，连李白见之搁笔，被尊为唐人七律第一。",
+  events:[
+    {year:704, title:"生于汴州", text:"约生于汴州，早岁能文。"},
+    {year:723, title:"开元进士", text:"登进士第，入仕，曾游历江南。"},
+    {year:740, title:"西游边塞", text:"出入幽燕河朔，目睹边事，诗风由艳转健。"},
+    {year:754, title:"卒于长安", text:"官终司勋员外郎，存《崔颢集》。"}
+  ],
+  works:[
+    {
+      year:730, title:"黄鹤楼", genre:"七言律诗（登临怀古）",
+      lines:[
+        ["昔人已乘黄鹤去，此地空余黄鹤楼。"],
+        ["黄鹤一去不复返，白云千载空悠悠。"],
+        ["晴川历历汉阳树，芳草萋萋鹦鹉洲。"],
+        ["日暮乡关何处是，烟波江上使人愁。"]
+      ],
+      note:["历历：分明可数。萋萋，草木茂盛。","鹦鹉洲：长江中小洲。"],
+      analysis:"起句借鹤去楼空引千载悠悠，颈联晴川芳草、洲树分明，结以日暮烟波、乡生愁绪；一气流转，不刻意炼对而气象苍茫，被推为唐人七律压卷。",
+      relation:"漫游江夏、登楼望远阶段，怀古兴乡思交织。",
+      background:"崔颢漫游江夏，登临黄鹤楼，怀古伤今、日暮生愁，题于楼壁。",
+      tags:["登临","怀古","律诗","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 白居易 ===================== */
+{
+  id:"baijuyi", name:"白居易", era:"中唐", life:"772—846",
+  desc:"字乐天，号香山居士。新乐府运动倡导者，诗风浅切平易，主张文章合为时而著，晚年居洛阳龙门。",
+  tags:["现实主义","新乐府","浅白闲适","讽喻","长篇"],
+  bio:"下邽人，贞元进士。早年入仕，历官翰林学士、左拾遗；因直言贬江州司马，后移忠州、杭州、苏州刺史；晚年退居洛阳香山，自号醉吟先生。与元稹并称元白，诗风通俗，老妪能解，讽喻与闲适两类俱佳。",
+  events:[
+    {year:772, title:"生于下邽", text:"生于河南新郑，祖籍太原，自幼勤学，工于诗文。"},
+    {year:800, title:"贞元及第", text:"进士及第，授秘书省校书郎，步入仕途。"},
+    {year:808, title:"翰林拾遗", text:"任翰林学士、左拾遗，直言敢谏，作新乐府讽喻时政。"},
+    {year:815, title:"贬江州司马", text:"因上书请捕刺杀宰相之凶手，触怒权贵，贬为江州司马，心境转沉。"},
+    {year:822, title:"出守杭州", text:"历知杭州、苏州刺史，兴修水利，体恤民情，政绩有声。"},
+    {year:829, title:"退居洛阳", text:"以太子宾客分司东都，居洛阳履道里，晚年优游香山。"},
+    {year:846, title:"卒于洛阳", text:"笃信佛老，放歌诗酒，卒于洛阳，年七十五。"}
+  ],
+  works:[
+    {
+      year:805, title:"赋得古原草送别", genre:"五言律诗",
+      lines:[
+        ["离离原上草，一岁一枯荣。"],
+        ["野火烧不尽，春风吹又生。"],
+        ["远芳侵古道，晴翠接荒城。"],
+        ["又送王孙去，",["萋萋","qī qī"],"满别情。"]
+      ],
+      note:["离离：繁茂貌。王孙，指远行友人。","萋萋：草盛貌。"],
+      analysis:"少年成名之作，咏古原芳草以送别；「野火烧不尽，春风吹又生」写尽野草坚韧，亦暗喻别离之情绵长，脍炙人口。",
+      relation:"早年应举与交游时期，意气风发，已见平易流畅的诗风。",
+      background:"白居易早年应举，以「古原草」为题试作送别诗，咏草以别友人。",
+      tags:["送别","咏物","律诗","名篇"]
+    },
+    {
+      year:809, title:"新乐府·卖炭翁（节选）", genre:"新乐府",
+      lines:[
+        ["卖炭翁，伐薪烧炭南山中。"],
+        ["满面尘灰烟火色，两鬓苍苍十指黑。"],
+        ["卖炭得钱何所营？身上衣裳口中食。"],
+        ["可怜身上衣正单，心忧炭贱愿天寒。"],
+        ["一车炭，千余斤，宫使驱将惜不得。"],
+        ["半匹红纱一丈绫，系向牛头充炭直。"]
+      ],
+      note:["营：谋求。炭直，炭价，直通「值」。","宫使：宫中派出采买货物的使者。"],
+      analysis:"《新乐府》五十首之一，实录宫市掠夺民间的实况，人物心理刻画入微；不著议论而批判自见，体现其「文章合为时而著」的主张。",
+      relation:"在朝任拾遗、积极讽喻时政阶段，为民发声。",
+      background:"白居易在朝任拾遗，作《新乐府》五十首讽喻时政，实录宫市掠夺炭翁之事。",
+      tags:["现实","讽喻","乐府","名篇","忧民"]
+    },
+    {
+      year:816, title:"琵琶行（节选）", genre:"七言长篇歌行",
+      lines:[
+        ["浔阳江头夜送客，枫叶",["荻","dí"],"花秋瑟瑟。"],
+        ["千呼万唤始出来，犹抱琵琶半遮面。"],
+        ["大弦嘈嘈如急雨，小弦切切如私语。"],
+        ["嘈嘈切切错杂弹，大珠小珠落玉盘。"],
+        ["别有幽愁暗恨生，此时无声胜有声。"],
+        ["同是天涯沦落人，相逢何必曾相识！"],
+        ["座中泣下谁最多？江州司马青衫湿。"]
+      ],
+      note:["浔阳：今江西九江。荻，芦苇类植物。","青衫：八品文官服色，时为江州司马。"],
+      analysis:"贬江州后送客江口，闻琵琶女身世而自伤；乐声描写淋漓尽致，「同是天涯沦落人」迁客与歌女共情，叙事抒情双绝，长篇歌行典范。",
+      relation:"直接对应贬谪江州司马的际遇，失意苦闷借琵琶女一吐。",
+      background:"贬为江州司马，送客江口，夜闻琵琶女自诉身世，触自身沦落之感，长歌记之。",
+      tags:["长篇","感伤","歌行","名篇","贬谪"]
+    },
+    {
+      year:823, title:"钱塘湖春行", genre:"七言律诗",
+      lines:[
+        ["孤山寺北贾亭西，水面初平云脚低。"],
+        ["几处早莺争暖树，谁家新燕啄春泥。"],
+        ["乱花渐欲迷人眼，浅草才能没马蹄。"],
+        ["最爱湖东行不足，绿杨阴里白沙堤。"]
+      ],
+      note:["钱塘湖：杭州西湖。","白沙堤：即白堤，西湖堤名。"],
+      analysis:"知杭州时游西湖所作，早莺新燕、乱花浅草，句句扣住早春生机；轻快舒展，可见外任时期的闲适与爱民之乐。",
+      relation:"出守杭州阶段，政务之余流连湖山，心境较为明朗。",
+      background:"白居易出守杭州，政务之余游赏西湖早春，早莺新燕、乱花浅草，记湖上行踪。",
+      tags:["山水","闲适","律诗","西湖","名篇"]
+    },
+    {
+      year:829, title:"暮江吟", genre:"七言绝句",
+      lines:[
+        ["一道残阳铺水中，半江",["瑟","sè"],"瑟半江红。"],
+        ["可怜九月初三夜，露似真珠月似弓。"]
+      ],
+      note:["瑟瑟：碧色。","真珠：珍珠。"],
+      analysis:"傍晚到江夜即景，残阳、江色、露珠、新月次第入画，比喻新巧，语调轻松，是其晚年写景小诗的清婉一面。",
+      relation:"退居东都前后，观察细腻，心境趋于平和闲适。",
+      background:"白居易退居东都前后，傍晚江畔见残阳、露珠、新月，即景写成小诗。",
+      tags:["山水","绝句","闲适"]
+    },
+    {
+      year:831, title:"问刘十九", genre:"五言绝句",
+      lines:[
+        ["绿蚁新",["醅","pēi"],"酒，红泥小火炉。"],
+        ["晚来天欲雪，能饮一杯无？"]
+      ],
+      note:["绿蚁：新酿未滤、浮有绿色泡沫的酒。醅，未滤的酒。"],
+      analysis:"邀友小饮之作，炉火新酒、暮雪将临，家常亲切；二十字余味温厚，最能体现白诗浅切自然的风致。",
+      relation:"洛阳闲居时期，诗酒往还，生活安适淡泊。",
+      background:"白居易洛阳闲居，新酿将熟、暮雪欲临，邀友人刘十九小饮，作二十字书怀。",
+      tags:["闲适","友情","绝句","名篇"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 李商隐 ===================== */
+{
+  id:"lishangyin", name:"李商隐", era:"晚唐", life:"约813—约858",
+  desc:"字义山，号玉谿生。骈文与七律精工，无题诗缠绵深邈，身处牛李党争，一生沉沦下僚。",
+  tags:["婉约","无题诗","七律","用典","感伤","晚唐"],
+  bio:"怀州河内人，开成进士。早年受牛党令狐楚赏识，后入李党王茂元幕，娶其女，遂陷牛李党争夹缝，辗转各地幕府，官止于东川、秘书省校书郎一类僚属。诗深情绵邈，构思细密，与杜牧并称小李杜。",
+  events:[
+    {year:813, title:"生于怀州", text:"约生于河南荥阳，幼年丧父，刻苦自励，擅古文与骈俪。"},
+    {year:837, title:"开成进士", text:"经令狐绹荐举登第，次年入泾原节度使王茂元幕，娶王氏女。"},
+    {year:839, title:"卷入党争", text:"因出入牛李两党，遭双方猜忌，在朝不得志，屡任外职。"},
+    {year:848, title:"游幕桂州徐州", text:"先后赴桂管、徐州、梓州幕府，远离长安，职位卑下。"},
+    {year:858, title:"卒于郑州", text:"罢归闲居，抑郁而终，年约四十六。"}
+  ],
+  works:[
+    {
+      year:839, title:"乐游原", genre:"五言绝句",
+      lines:[["向晚意不适，驱车登古原。"],["夕阳无限好，只是近黄昏。"]],
+      note:["乐游原：长安城南登览高地。","不适：不舒快。"],
+      analysis:"登高遣愁，夕阳虽好已近黄昏，于写景中寄迟暮之悲与时代衰飒之感，二十字意境苍凉，传诵千古。",
+      relation:"在朝失意阶段，心绪抑郁，登高抒慨。",
+      background:"李商隐在朝失意，心绪抑郁，登长安城南乐游原遣愁，见夕阳近暮而兴迟暮之慨。",
+      tags:["咏怀","绝句","名篇","感伤"]
+    },
+    {
+      year:845, title:"夜雨寄北", genre:"七言绝句",
+      lines:[
+        ["君问归期未有期，巴山夜雨涨秋池。"],
+        ["何当共剪西窗烛，却话巴山夜雨时。"]
+      ],
+      note:["寄北：寄给北方的妻子（一说友人）。","何当：何时能够。"],
+      analysis:"羁旅巴蜀寄内之作，夜雨秋池写眼前孤寂，又预想他日重逢剪烛、回溯今夜，时空往复，情深语婉。",
+      relation:"漂泊幕府、与家人分离时期，思念远人。",
+      background:"李商隐漂泊巴蜀幕府，与家人远隔，秋夜雨涨秋池，寄诗北方妻子（一说友人）。",
+      tags:["相思","羁旅","绝句","名篇"]
+    },
+    {
+      year:848, title:"无题·相见时难别亦难", genre:"七言律诗",
+      lines:[
+        ["相见时难别亦难，东风无力百花残。"],
+        ["春蚕到死丝方尽，",["蜡","là"],"炬成灰泪始干。"],
+        ["晓镜但愁云鬓改，夜吟应觉月光寒。"],
+        ["蓬山此去无多路，青鸟殷勤为探看。"]
+      ],
+      note:["蜡炬：蜡烛。青鸟，神话中传信的使者。"],
+      analysis:"无题诗名篇，离别与相思至死方休，「春蚕」「蜡炬」一联痴情绵邈；意象朦胧、寄托遥深，可作爱情解，亦可作身世慨。",
+      relation:"党争夹缝中理想难申，诗中深怅亦含其人生孤愤。",
+      background:"李商隐沉沦党争、理想难申，以离别相思起兴，寄身世孤愤。",
+      tags:["无题","相思","七律","名篇","感伤"]
+    },
+    {
+      year:850, title:"锦瑟", genre:"七言律诗",
+      lines:[
+        ["锦瑟无端五十弦，一弦一柱思华年。"],
+        ["庄生晓梦迷蝴蝶，望帝春心托杜鹃。"],
+        ["沧海月明珠有泪，蓝田日暖玉生烟。"],
+        ["此情可待成追忆，只是当时已",["惘","wǎng"],"然。"]
+      ],
+      note:["锦瑟：绘有纹锦的瑟。无端，没来由。","望帝：古蜀帝，魂化杜鹃。"],
+      analysis:"纲领性代表作，庄生、望帝、珠泪、玉烟四典交织，追忆华年而恍迷离；主旨众说纷纭，正见其朦胧深邈、耐人寻味的艺术特质。",
+      relation:"晚年追忆平生，身世、情爱与怅惘熔于一炉。",
+      background:"李商隐晚年追忆平生，身世、情爱与怅惘交织，托瑟曲追忆华年。",
+      tags:["七律","咏怀","名篇","用典","感伤"]
+    },
+    {
+      year:851, title:"贾生", genre:"七言绝句",
+      lines:[
+        ["宣室求贤访逐臣，贾生才调更无伦。"],
+        ["可怜夜半虚前席，不问苍生问鬼神。"]
+      ],
+      note:["贾生：贾谊。宣室，汉未央宫正殿。","前席：移席向前，听得出神。"],
+      analysis:"借汉文帝召见贾谊史事，讥讽君王重鬼神而轻民生；托古讽今，笔锋峻峭，是其咏史绝句的代表。",
+      relation:"身处下僚、抱负难展，借史事抒写不遇之慨。",
+      background:"李商隐身处下僚、抱负难展，借汉文帝召见贾谊、不问民生之事，托古讽今。",
+      tags:["咏史","讽喻","绝句","名篇"]
+    },
+    {
+      year:855, title:"无题·昨夜星辰昨夜风", genre:"七言律诗",
+      lines:[
+        ["昨夜星辰昨夜风，画楼西畔桂堂东。"],
+        ["身无彩凤双飞翼，心有灵犀一点通。"],
+        ["隔座送钩春酒暖，分曹射覆蜡灯红。"],
+        ["嗟余听鼓应官去，走马兰台类转蓬。"]
+      ],
+      note:["灵犀：犀角感应相通，喻两心相契。","分曹：分组。射覆，古代游戏。"],
+      analysis:"追忆昨夜宴聚之遇，「身无」「心有」一隔一通，写尽相见无缘而心神已契；结尾自叹薄宦如蓬，情爱与身世并见。",
+      relation:"沉沦幕府、奔走应官阶段，恍惚怅惘之情。",
+      background:"李商隐沉沦幕府、奔走应官，追忆昨夜宴聚遇合，写相见无缘而心神已契。",
+      tags:["无题","相思","七律","名篇"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 杜牧 ===================== */
+{
+  id:"dumu", name:"杜牧", era:"晚唐", life:"803—约852",
+  desc:"字牧之，号樊川居士。七绝清丽俊爽，咏史好翻案议论，与李商隐并称小李杜，诗风华美而有风骨。",
+  tags:["咏史","七绝","边塞","写景","豪放","晚唐"],
+  bio:"京兆万年人，大和进士。秉刚直，有济世之志，历官淮南节度掌书记、黄州池州刺史、司勋员外郎，官终中书舍人。论文主张明节度、切当世，诗长于七绝，写景明快，咏史借古讽今、好作翻案；文有《阿房宫赋》，为晚唐大家。",
+  events:[
+    {year:803, title:"生于京兆", text:"京兆万年（今陕西西安），出为名相杜佑之孙，家学渊源。"},
+    {year:828, title:"大和进士", text:"登进士第，又登贤良方正科，入沈传师、牛僧孺幕府。"},
+    {year:833, title:"淮南掌书记", text:"在扬州任淮南节度掌书记，年少疏放，流连歌楼，有《遣怀》追记。"},
+    {year:842, title:"出守黄州", text:"受排挤外放，历黄州、池州、睦州刺史，咏史怀古多作于此时。"},
+    {year:848, title:"入朝为郎", text:"还朝任司勋员外郎，与同僚唱和，议论时政。"},
+    {year:852, title:"卒于长安", text:"迁中书舍人，归居樊川，卒年约五十，诗文辑为《樊川集》。"}
+  ],
+  works:[
+    {
+      year:842, title:"赤壁", genre:"七言绝句（咏史）",
+      lines:[
+        ["折戟沉沙铁未销，自将磨洗认前朝。"],
+        ["东风不与周郎便，铜雀春深锁二乔。"]
+      ],
+      note:["戟：古代兵器。销，锈蚀。","二乔：孙策大乔、周瑜小乔。"],
+      analysis:"黄州游赤壁借史抒怀，不从周瑜胜处着笔，反设东风不助、二乔被锁的翻案；以小见大，含蓄叹功业有幸，亦隐自负与不遇。",
+      relation:"外放黄州阶段，凭吊三国战场，借古事寄怀才不遇之慨。",
+      background:"杜牧外放黄州，游赤壁矶，凭吊三国战场，借东风假设翻案寄怀才不遇之慨。",
+      tags:["咏史","绝句","名篇","晚唐","怀古"]
+    },
+    {
+      year:848, title:"泊秦淮", genre:"七言绝句（讽喻）",
+      lines:[
+        ["烟笼寒水月笼沙，夜泊秦淮近酒家。"],
+        ["商女不知亡国恨，隔江犹唱《后庭花》。"]
+      ],
+      note:["秦淮：秦淮河。商女，歌女。","后庭花：陈后主《玉树后庭花》，亡国之音。"],
+      analysis:"夜泊秦淮闻歌，不责歌女而责听者；以亡国遗音讽当世沉酣，朦胧水色与沉痛感慨相融，晚唐讽喻绝唱。",
+      relation:"入朝前后途经金陵，眼见都市浮华，忧时局衰颓。",
+      background:"杜牧夜泊金陵秦淮河，闻歌女唱亡国遗音，感当世沉酣，作讽喻之诗。",
+      tags:["咏史","讽喻","绝句","名篇","晚唐"]
+    },
+    {
+      year:835, title:"寄扬州韩绰判官", genre:"七言绝句（怀友）",
+      lines:[
+        ["青山隐隐水迢迢，秋尽江南草未凋。"],
+        ["二十四桥明月夜，玉人何处教吹箫？"]
+      ],
+      note:["韩绰：杜牧同僚判官。玉人，指韩绰。","二十四桥：扬州名胜。"],
+      analysis:"告别扬州后寄友，青山秋水、月明桥夜，想象友人吹箫之乐；清丽迷蒙，怀友兼忆扬州旧游，风韵悠扬。",
+      relation:"离开扬州、入朝任职阶段，追忆幕府交游与江南风月。",
+      background:"杜牧离开扬州入朝，追忆幕府旧游与江南风月，寄诗同僚韩绰。",
+      tags:["怀友","写景","绝句","名篇","晚唐"]
+    },
+    {
+      year:830, title:"清明", genre:"七言绝句（即景）",
+      lines:[
+        ["清明时节雨纷纷，路上行人欲断魂。"],
+        ["借问酒家何处有？牧童遥指杏花村。"]
+      ],
+      note:["断魂：神情凄黯。","杏花村：杏花深处的村落。"],
+      analysis:"清明雨中行旅，行人凄黯、问路遥指，画面轻快中见惆怅；语言通俗自然，情景如画，传诵极广。",
+      relation:"早年漫游赴仕途中，春日羁旅即景。",
+      background:"杜牧春日漫游赴仕途中，遇清明雨，行旅凄黯，向牧童问路而作。",
+      tags:["写景","节令","绝句","名篇","晚唐"]
+    },
+    {
+      year:831, title:"秋夕", genre:"七言绝句（宫怨）",
+      lines:[
+        ["银烛秋光冷画屏，轻罗小扇扑流萤。"],
+        ["天阶夜色凉如水，坐看牵牛织女星。"]
+      ],
+      note:["天阶：宫殿台阶。小扇，秋扇，喻见弃。","牵牛织女：传说银河相隔的双星。"],
+      analysis:"深宫秋夜，烛屏冷光、扑扇流萤，卧看双星；不著怨字而孤寂幽怨自见，意境清寂含蓄，宫怨名篇。",
+      relation:"在朝观察宫廷生活，借宫怨写女子冷落与怀思。",
+      background:"杜牧观察宫廷生活，借深宫秋夜女子扑扇望星，写女子冷落与幽思。",
+      tags:["宫怨","写景","绝句","名篇","晚唐"]
+    },
+    {
+      year:840, title:"江南春", genre:"七言绝句（写景）",
+      lines:[
+        ["千里莺啼绿映红，水村山郭酒旗风。"],
+        ["南朝四百八十寺，多少楼台烟雨中。"]
+      ],
+      note:["山郭：山城。四百八十寺，极言寺院之多。"],
+      analysis:"江南春日广景，莺啼红绿、村郭旗风，收束于烟雨楼台；明丽中藏历史苍茫，写景与怀古一体，杜牧七绝代表。",
+      relation:"外放漫游江南阶段，览春日胜景，寄六朝兴亡之慨。",
+      background:"杜牧外放漫游江南，览莺啼红绿、烟雨楼台，寄六朝兴亡之慨。",
+      tags:["写景","怀古","绝句","名篇","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 温庭筠 ===================== */
+{
+  id:"wentingyun", name:"温庭筠", era:"晚唐", life:"约812—约866",
+  desc:"本名岐，字飞卿，花间词派鼻祖。诗词藻秾丽、密隐闺情，七律与乐府皆工，与李商隐并称温李，与韦庄并称温韦。",
+  tags:["花间派","婉约","闺情","词","七律","晚唐"],
+  bio:"太原祁人，才思敏捷，八叉手成八韵，人称温八叉。恃才不羁、好讥刺权贵，屡试不第，仕途失意，终官国子助教。精通音律，词多写闺阁情思，辞藻华美、声律谐婉，上承梁陈宫体，下启五代花间；诗亦工丽，与李商隐齐名。",
+  events:[
+    {year:812, title:"生于太原", text:"约生于太原祁县，唐初宰相温彦博之后，家世中落。"},
+    {year:830, title:"应试不第", text:"屡赴进士试，文思敏捷而恃才傲物，触怒考官权贵，久困场屋。"},
+    {year:850, title:"客游幕府", text:"往来江淮、岭南，依附幕府，多写闺情与行旅之作。"},
+    {year:859, title:"方城尉", text:"授方城尉，后迁国子助教，位卑而未展其才。"},
+    {year:866, title:"卒于长安", text:"失意以终，词七十余首辑入《金奁集》，诗存《温飞卿集》。"}
+  ],
+  works:[
+    {
+      year:855, title:"商山早行", genre:"五言律诗",
+      lines:[
+        ["晨起动征",["铎","duó"],"客行悲故乡。"],
+        ["鸡声茅店月，人迹板桥霜。"],
+        ["槲叶落山路，枳花明驿墙。"],
+        ["因思杜陵梦，",["凫","fú"],"雁满回塘。"]
+      ],
+      note:["征铎：车行铃铎。槲，落叶乔木。","杜陵：长安附近，作者旧居之地。凫，野鸭。"],
+      analysis:"早行名篇，鸡声、茅店、残月、板桥、霜迹全用名词叠缀，不用虚字而旅途孤况毕现；末忆故乡回塘，以梦境暖景反衬早行凄清。",
+      relation:"离开长安、客游辗转阶段，山路早行，羁旅思归。",
+      background:"温庭筠离开长安客游辗转，山行早发，鸡声茅店、残月板桥，羁旅思归。",
+      tags:["羁旅","写景","律诗","名篇","晚唐"]
+    },
+    {
+      year:850, title:"菩萨蛮·小山重叠金明灭", genre:"词（闺情·花间）",
+      lines:[
+        ["小山重叠金明灭，鬓云欲度香腮雪。"],
+        ["懒起画蛾眉，弄妆梳洗迟。"],
+        ["照花前后镜，花面交相映。"],
+        ["新帖绣罗",["襦","rú"],"双双金鹧鸪。"]
+      ],
+      note:["小山：屏风或眉式。金明灭，晨光闪烁。","罗襦：丝绸短袄。帖，绣贴。"],
+      analysis:"花间词鼻祖代表作，晨起梳妆逐层细写，鬓云香腮、花面相映，结以双鹧鸪反衬孤闺；辞秾意密，婉约工丽，开后世婉约词风。",
+      relation:"失意游幕、多代闺人抒写情思阶段，笔致细腻华美。",
+      background:"温庭筠失意游幕，多代闺人抒写情思，晨起梳妆细写，成此秾丽小词。",
+      tags:["词","闺情","婉约","名篇","晚唐","花间"]
+    },
+    {
+      year:852, title:"望江南·梳洗罢", genre:"词（怀远·小令）",
+      lines:[
+        ["梳洗罢，独倚望江楼。"],
+        ["过尽千帆皆不是，斜晖脉脉水悠悠。"],
+        ["肠断白",["蘋","pín"],"洲。"]
+      ],
+      note:["望江南：词牌，一作《梦江南》。脉脉，含情不语。","白蘋洲：生白蘋的水洲，泛指所思之地。"],
+      analysis:"登楼怀远，千帆过尽、斜晖流水，盼归之失望层层递进；短章清空含蓄，言情不尽，是唐词小令中的上品。",
+      relation:"客游独处、代思妇寄怀阶段，写望远之孤寂。",
+      background:"温庭筠客游独处，代思妇登楼望归，千帆过尽、斜晖流水，写望远孤寂。",
+      tags:["词","怀远","婉约","名篇","晚唐"]
+    },
+    {
+      year:858, title:"更漏子·玉炉香", genre:"词（闺夜）",
+      lines:[
+        ["玉炉香，红蜡泪，偏照画堂秋思。"],
+        ["眉翠薄，鬓云残，夜长衾枕寒。"],
+        ["梧桐树，三更雨，不道离情正苦。"],
+        ["一叶叶，一声声，空阶滴到明。"]
+      ],
+      note:["眉翠：螺黛画眉。衾，被子。","不道：不管、不顾。"],
+      analysis:"闺夜秋思，炉香蜡泪、衾寒鬓残，梧桐夜雨一叶叶滴到天明；声景交织，离愁绵长，白描与秾辞相融，温词经典。",
+      relation:"羁旅多愁、借闺怨写自身失意阶段，夜深抒怀。",
+      background:"温庭筠羁旅多愁，借闺中夜夜雨打梧桐，写自身失意与离愁。",
+      tags:["词","闺怨","婉约","名篇","晚唐"]
+    },
+    {
+      year:860, title:"苏武庙", genre:"七言律诗（咏史）",
+      lines:[
+        ["苏武魂销汉使前，古祠高树两茫然。"],
+        ["云边雁断胡天月，陇上羊归塞草烟。"],
+        ["回日楼台非甲帐，去时冠剑是丁年。"],
+        ["茂陵不见封侯印，空向秋波哭逝川。"]
+      ],
+      note:["甲帐：汉武帝御帐。丁年，壮年。","茂陵：汉武帝陵。逝川，奔流不返的岁月。"],
+      analysis:"凭吊苏武，雁月羊烟写异域孤忠，回日冠剑已改；末叹武帝不见、壮志空垂，咏史沉郁，见温诗七律工力与身世同感。",
+      relation:"暮年失意、追慕忠节古人阶段，借史事抒不遇与苍凉。",
+      background:"温庭筠暮年失意，途经苏武庙，凭吊忠节古人，借史事抒不遇与苍凉。",
+      tags:["咏史","律诗","名篇","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 韦庄 ===================== */
+{
+  id:"weizhuang", name:"韦庄", era:"晚唐", life:"约836—910",
+  desc:"字端己，花间派代表，与温庭筠并称温韦。词清丽疏朗、善用白描，长诗《秦妇吟》写战乱流离，后入蜀仕前蜀。",
+  tags:["花间派","婉约","怀古","白描","晚唐"],
+  bio:"京兆杜陵人，韦应物四世孙。早年屡试不第，值黄巢之乱流落江南，乾宁元年方登进士，后入蜀依附王建，官至前蜀宰相。诗多伤时怀乡，长篇叙事《秦妇吟》传诵一时；词承花间而清疏疏朗，情意真挚，与温庭筠齐名。",
+  events:[
+    {year:836, title:"生于杜陵", text:"约生于京兆杜陵，出身仕宦，家道渐落。"},
+    {year:880, title:"遭乱南奔", text:"黄巢入长安，辗转江南避乱，目睹兵燹流离，作《秦妇吟》。"},
+    {year:894, title:"乾宁进士", text:"迟暮方登进士第，入仕入朝，历佐幕府。"},
+    {year:901, title:"入蜀依王建", text:"使蜀后留任，前蜀开国后累官门下侍郎、宰相。"},
+    {year:910, title:"卒于成都", text:"晚年居蜀，存《浣花集》《浣花词》。"}
+  ],
+  works:[
+    {
+      year:887, title:"台城", genre:"七言绝句（怀古）",
+      lines:[
+        ["江雨霏霏江草齐，六朝如梦鸟空啼。"],
+        ["无情最是台城柳，依旧烟笼十里堤。"]
+      ],
+      note:["台城：金陵宫城，六朝旧都。","霏霏：细雨绵密貌。"],
+      analysis:"六朝兴亡如梦，唯台城柳依旧笼烟十里；以无情柳衬人事盛衰，春景凄迷，怀古苍凉，晚唐吊古名篇。",
+      relation:"避乱漫游金陵阶段，见南朝遗迹，伤今思古。",
+      background:"韦庄避乱漫游金陵，见六朝旧都台城遗迹，柳烟依旧，伤今思古。",
+      tags:["怀古","绝句","名篇","晚唐"]
+    },
+    {
+      year:890, title:"金陵图", genre:"七言绝句（题画）",
+      lines:[
+        ["谁谓伤心画不成，画人心逐世人情。"],
+        ["君看六幅南朝事，老木寒云满故城。"]
+      ],
+      note:["金陵图：咏南朝六幅画屏。","六幅：画面写南朝旧事。"],
+      analysis:"题画而寄兴亡：世人作画只逐俗情，老木寒云、故城萧瑟，正是伤心处；借画说史，冷笔藏慨。",
+      relation:"流连江南、感慨时局阶段，观南朝图卷有感。",
+      background:"韦庄流连江南，观咏南朝六幅画屏，借画说兴亡，冷笔藏慨。",
+      tags:["题画","怀古","绝句","名篇","晚唐"]
+    },
+    {
+      year:900, title:"菩萨蛮·人人尽说江南好", genre:"词（怀乡·花间）",
+      lines:[
+        ["人人尽说江南好，游人只合江南老。"],
+        ["春水碧于天，画船听雨眠。"],
+        ["垆边人似月，皓腕凝霜雪。"],
+        ["未老莫还乡，还乡须断肠。"]
+      ],
+      note:["垆：卖酒土台。垆边人，指酒家女子。","只合：只应、只该。"],
+      analysis:"上片江南春水画船、人物明丽，下片反说「未老莫还乡」，以留滞之乐反托乡思之深；白描疏朗，清而不秾，温韦之别可见。",
+      relation:"避乱客居江南、归乡无望阶段，于江南胜景中寄羁愁。",
+      background:"韦庄避乱客居江南、归乡无望，于江南春水画船中寄羁愁。",
+      tags:["词","怀乡","婉约","名篇","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 许浑 ===================== */
+{
+  id:"xuhun", name:"许浑", era:"晚唐", life:"约791—约858",
+  desc:"字用晦，润州丹阳人，世称许丁卯。专攻律体，偶对整密，多写怀古登临与水雨之景，「山雨欲来风满楼」传诵千古。",
+  tags:["律诗","怀古","登临","晚唐"],
+  bio:"润州丹阳人，移家京口丁卯涧，诗集因号《丁卯集》。大和进士，历官监察御史、睦州郢州刺史。一生不作古诗，专攻五律七律，对仗工整、声律纯熟；诗中多水、雨、秋风，写景苍凉，怀古尤有风神，与杜牧唱和颇多。",
+  events:[
+    {year:791, title:"生于丹阳", text:"约生于润州丹阳，后徙居京口丁卯涧。"},
+    {year:833, title:"大和进士", text:"登进士第，步入仕途，后入朝任监察御史。"},
+    {year:845, title:"出守外郡", text:"历睦州、郢州刺史，往来江南与京洛之间，登临怀古之作甚多。"},
+    {year:858, title:"归居丁卯涧", text:"晚岁退居京口，卒于乡，存《丁卯集》。"}
+  ],
+  works:[
+    {
+      year:840, title:"咸阳城东楼", genre:"七言律诗（登临怀古）",
+      lines:[
+        ["一上高城万里愁，",["蒹葭","jiān jiā"],"杨柳似汀洲。"],
+        ["溪云初起日沉阁，山雨欲来风满楼。"],
+        ["鸟下绿芜秦苑夕，蝉鸣黄叶汉宫秋。"],
+        ["行人莫问当年事，故国东来渭水流。"]
+      ],
+      note:["蒹葭：芦荻。汀洲，水中小洲。","绿芜：杂草。秦苑汉宫，秦汉旧都遗迹。"],
+      analysis:"首联以万里愁起，颔联「山雨欲来风满楼」写骤变之境，既为实景亦喻时局风雨；颈联秦汉宫苑荒凉，结以渭水东流，兴亡之慨苍凉含蓄，唐人登临名篇。",
+      relation:"在京登咸阳城楼，触目秦汉遗迹，感晚唐时局衰颓。",
+      background:"许浑在京登咸阳城楼，触目秦汉宫苑遗迹，感晚唐风雨欲来之局。",
+      tags:["怀古","登临","律诗","名篇","晚唐"]
+    },
+    {
+      year:835, title:"秋日赴阙题潼关驿楼", genre:"五言律诗（行旅）",
+      lines:[
+        ["红叶晚萧萧，长亭酒一瓢。"],
+        ["残云归太华，疏雨过中条。"],
+        ["树色随山迥，河声入海遥。"],
+        ["帝乡明日到，犹自梦渔樵。"]
+      ],
+      note:["太华：华山。中条，山名，在今山西。","帝乡：京城。渔樵，指山林隐逸之乐。"],
+      analysis:"赴京途中登驿楼，残云疏雨、树色河声，气象开阔；末句将到帝乡仍梦渔樵，于仕途中见隐逸之思，律对工稳而淡远。",
+      relation:"应试赴京、往来行旅阶段，驿楼即景抒怀。",
+      background:"许浑应试赴京、往来行旅，夜宿潼关驿楼，残云疏雨、树色河声，题壁抒怀。",
+      tags:["行旅","律诗","名篇","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 韩偓 ===================== */
+{
+  id:"hanwo", name:"韩偓", era:"晚唐", life:"约842—约923",
+  desc:"字致尧，号玉山樵人，香奁体开创者。诗多写闺情绮思，词藻秾丽、笔意含蓄；身历唐亡，后亦有感时抒怀之作。",
+  tags:["香奁体","闺情","婉约","晚唐"],
+  bio:"京兆万年人，李商隐表侄，十岁即席赋诗，商隐称「雏凤清于老凤声」。龙纪元年进士，召拜翰林学士、兵部侍郎，深受昭宗倚重；不肯依附梁王朱温，遭贬，唐亡后依闽主王审知而终。早年诗多艳情，编为《香奁集》，世称香奁体。",
+  events:[
+    {year:842, title:"生于万年", text:"约生于京兆万年，少颖悟，早受李商隐称赏。"},
+    {year:889, title:"龙纪进士", text:"登进士第，入佐幕府，渐受昭宗朝重用。"},
+    {year:901, title:"翰林学士", text:"入宫为翰林学士，掌制诏令，参与机务，遭权臣忌恨。"},
+    {year:904, title:"贬官外徙", text:"不肯附朱温，贬邓州司马，唐亡后辗转入闽。"},
+    {year:923, title:"卒于南安", text:"依王审知居泉州，晚年号玉山樵人，存《玉山樵人集》。"}
+  ],
+  works:[
+    {
+      year:880, title:"已凉", genre:"七言绝句（闺情）",
+      lines:[
+        ["碧阑干外绣帘垂，猩色屏风画折枝。"],
+        ["八尺龙须方锦褥，已凉天气未寒时。"]
+      ],
+      note:["龙须：龙须草所织席。猩色，猩红色。","折枝：花鸟画的折枝题材。"],
+      analysis:"通首布景：阑干绣帘、猩屏折枝、龙须锦褥，由外入内层层点染深闺；不着一字言情，而已凉未寒之际的闲绮思望尽在其中，香奁体代表作。",
+      relation:"早年游幕、临摹闺情阶段，秾丽含蓄为长。",
+      background:"韩偓早年游幕，临摹闺情，由深闺帘幕褥席层层布景，写凉未寒之际的闲绮情思。",
+      tags:["闺情","绝句","名篇","晚唐","香奁"]
+    },
+    {
+      year:881, title:"夜深", genre:"七言绝句（即景）",
+      lines:[
+        ["恻恻轻寒翦翦风，小梅飘雪杏花红。"],
+        ["夜深斜搭秋千索，楼阁朦胧烟雨中。"]
+      ],
+      note:["翦翦：风尖轻貌。飘雪，喻落梅如雪。","秋千索：秋千的绳索。"],
+      analysis:"轻寒风雨、梅雪杏红，结以朦胧烟雨楼阁秋千索；画面幽约迷离，不写人而人意自见，香奁七绝清新可诵。",
+      relation:"客居春夜、即景抒情阶段，笔致含蓄细腻。",
+      background:"韩偓客居春夜，帘幕轻寒、梅雪摇曳，即景写朦胧幽约之意。",
+      tags:["闺情","绝句","名篇","晚唐","香奁"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 罗隐 ===================== */
+{
+  id:"luoyin", name:"罗隐", era:"晚唐", life:"833—910",
+  desc:"字昭谏，号江东生。十上不第，诗多讽世讥时，七绝警峭通俗；咏物寄慨，笔锋犀利，晚年归吴越依钱镠。",
+  tags:["讽喻","咏物","绝句","晚唐"],
+  bio:"杭州新城人，本名横，屡试不第，改名隐。黄巢乱后避居九华山，光启三年归乡依吴越王钱镠，历钱塘令、给事中。诗以七绝见长，好作讥刺牢骚之语，语多警切，虽通俗而有锋芒，与陆龟蒙、皮日休同光启间以诗名。",
+  events:[
+    {year:833, title:"生于新城", text:"杭州新城，早慧能文，负才名。"},
+    {year:859, title:"十上不第", text:"累赴进士试皆落第，自嘲辗转科场二十余年。"},
+    {year:880, title:"避乱九华", text:"黄巢乱起，避乱隐居九华山，诗多感时讽世。"},
+    {year:887, title:"归依钱镠", text:"归乡佐吴越王钱镠，任钱塘令、司勋郎中、给事中。"},
+    {year:910, title:"卒于钱塘", text:"晚年居钱塘，年七十八，存《罗昭谏集》。"}
+  ],
+  works:[
+    {
+      year:870, title:"蜂", genre:"七言绝句（咏物）",
+      lines:[
+        ["不论平地与山尖，无限风光尽被占。"],
+        ["采得百花成蜜后，为谁辛苦为谁甜？"]
+      ],
+      note:["山尖：山峰。尽被占，言处处采花。","为谁辛苦：为谁辛苦奔忙。"],
+      analysis:"咏蜂而寓意：采百花成蜜却甘在他人；末句反问，借蜂讥劳者无获、坐享者居之，托物讽世，警切通俗，传诵广远。",
+      relation:"长期失意、察见世道不平阶段，借咏物写牢骚。",
+      background:"罗隐长期失意，察见世道不平，借蜜蜂采花成蜜、甘在他人，托物讽世。",
+      tags:["咏物","讽喻","绝句","名篇","晚唐"]
+    },
+    {
+      year:875, title:"自遣", genre:"七言绝句（抒怀）",
+      lines:[
+        ["得即高歌失即休，多愁多恨亦悠悠。"],
+        ["今朝有酒今朝醉，明日愁来明日愁。"]
+      ],
+      note:["得：得志。失即休，失志即罢。","悠悠：悠然漫不在意貌。"],
+      analysis:"失意自宽之辞，高歌休戚都付悠悠；「今朝有酒今朝醉」看似旷达，实为科场蹭蹬后的愤世自慰，语浅而情绪沉郁，晚唐名句。",
+      relation:"屡试落第、牢骚难平阶段，借饮酒自遣。",
+      background:"罗隐屡试落第、牢骚难平，借饮酒高歌自宽，作旷达语以排遣愤世之情。",
+      tags:["抒怀","绝句","名篇","晚唐"]
+    }
+  ]
+},
+/* ===================== 晚唐 · 皮日休 ===================== */
+{
+  id:"pirixiu", name:"皮日休", era:"晚唐", life:"约834—约902",
+  desc:"字袭美，号鹿门子，与陆龟蒙齐名皮陆。诗风奇朴兼济，多同情民瘼、咏史议论；尝参与黄巢起义，后不知所终。",
+  tags:["讽喻","咏史","写实","晚唐"],
+  bio:"襄阳人，居鹿门山。咸通八年进士，官苏州军事判官、太常博士，与陆龟蒙唱和。后陷黄巢军中，任翰林学士，起义失败后下落不明。诗文承袭白居易写实一路，好直陈民苦，咏史善作翻案议论，与陆龟蒙并称皮陆。",
+  events:[
+    {year:834, title:"生于襄阳", text:"约生于襄阳，早年隐读鹿门山，自号鹿门子。"},
+    {year:867, title:"咸通进士", text:"登进士第，入苏州幕府，与陆龟蒙交游唱和。"},
+    {year:880, title:"入京陷乱", text:"黄巢军下长安，入其幕，受任翰林学士。"},
+    {year:902, title:"下落不明", text:"义军败后，或谓被杀，或谓避隐，史载莫详。"}
+  ],
+  works:[
+    {
+      year:870, title:"汴河怀古二首·其二", genre:"七言绝句（咏史）",
+      lines:[
+        ["尽道隋亡为此河，至今千里赖通波。"],
+        ["若无水殿龙舟事，共禹论功不较多。"]
+      ],
+      note:["汴河：通济渠，大运河一段。水殿龙舟，指炀帝乘龙舟下江都奢游。","不较多：差不多、不相上下。"],
+      analysis:"众人皆罪运河亡隋，皮日休翻案：运河千里通波、利及后世，若无龙舟奢游，开凿之功可与大禹治水并称；议论持平而有新意，晚唐咏史绝句佳篇。",
+      relation:"游幕吴地、览运河遗迹阶段，借史事议论功过。",
+      background:"皮日休游幕吴地，览大运河汴河遗迹，翻案议论运河通波与隋亡之得失。",
+      tags:["咏史","绝句","名篇","晚唐"]
+    }
+  ]
+},
+{
+  id:"liuyong", name:"柳永", era:"北宋", life:"约984—约1053",
+  desc:"原名三变，字耆卿，世称柳七。婉约词巨擘，长调慢词开拓者，多写羁旅离愁与市井风情，流传甚广。",
+  tags:["婉约","慢词长调","羁旅","市井","北宋"],
+  bio:"崇安人，景祐进士。早年屡试不第，流连坊曲，为乐工歌妓填词；后改名永及第，官至屯田员外郎，世称柳屯田。精于铺叙，创制大量慢词，语言浅近谐俗，凡有井水处皆能歌柳词。",
+  events:[
+    {year:984, title:"生于崇安", text:"福建崇安，出身官宦，少年善为词曲，放荡不羁。"},
+    {year:1008, title:"失意坊曲", text:"屡试不第，流连汴京歌楼舞榭，与乐工歌伎往来，填词为生。"},
+    {year:1034, title:"景祐及第", text:"改名永后登进士第，历任睦州、余杭、定海等地小官。"},
+    {year:1050, title:"官屯田员外郎", text:"仕途终老下位，身后家无余财，群妓集资葬之。"}
+  ],
+  works:[
+    {
+      year:1025, title:"雨霖铃·寒蝉凄切", genre:"词（离别·长调）",
+      lines:[
+        ["寒蝉凄切，对长亭晚，骤雨初歇。"],
+        ["都门帐饮无绪，留恋处，兰舟催发。"],
+        ["执手相看泪眼，竟无语凝",["噎","yē"],"。"],
+        ["念去去，千里烟波，暮霭沉沉楚天阔。"],
+        ["多情自古伤离别，更那堪，冷落清秋节！"],
+        ["今宵酒醒何处？杨柳岸，晓风残月。"],
+        ["此去经年，应是良辰好景虚设。"],
+        ["便纵有千种风情，更与何人说？"]
+      ],
+      note:["凝噎：泣不成声。","经年：年复一年。"],
+      analysis:"别汴京所作，铺叙离别场面与别后遥想，「杨柳岸晓风残月」以清冷景语写尽孤旅；情景交融，慢词铺叙的典范，婉约代表作。",
+      relation:"仕途失意、流连坊曲时期，与心上人离别，羁旅与飘零之愁并写。",
+      background:"柳永仕途失意、流连坊曲，与心上人汴京惜别，写羁旅飘零之愁。",
+      tags:["词","送别","羁旅","名篇","婉约"]
+    },
+    {
+      year:1030, title:"望海潮·东南形胜", genre:"词（咏城·长调）",
+      lines:[
+        ["东南形胜，三吴都会，钱塘自古繁华。"],
+        ["烟柳画桥，风帘翠幕，参差十万人家。"],
+        ["云树绕堤沙，怒涛卷霜雪，天",["堑","qiàn"],"无涯。"],
+        ["市列珠玑，户盈罗绮，竞豪奢。"],
+        ["重湖叠",["巘","yǎn"],"清嘉，有三秋桂子，十里荷花。"],
+        ["羌管弄晴，菱歌泛夜，嬉嬉钓叟莲娃。"],
+        ["千骑拥高牙，乘醉听箫鼓，吟赏烟霞。"],
+        ["异日图将好景，归去凤池夸。"]
+      ],
+      note:["天堑：天然壕沟，指钱塘江。","叠巘：重叠的山峰。"],
+      analysis:"赠两浙转运使孙何之作，铺写钱塘湖山繁华与民生安乐，「三秋桂子，十里荷花」景致如画；慢词铺陈场面开阔，流传甚广。",
+      relation:"早年游幕江南，览名城风物，以词干谒赠人。",
+      background:"柳永早年游幕江南，作长调铺写钱塘繁华，以词干谒赠两浙转运使孙何。",
+      tags:["词","咏城","山水","名篇","长调"]
+    },
+    {
+      year:1034, title:"蝶恋花·伫倚危楼风细细", genre:"词（怀人）",
+      lines:[
+        ["伫倚危楼风细细，望极春愁，黯黯生天际。"],
+        ["草色烟光残照里，无言谁会凭阑意。"],
+        ["拟把疏狂图一醉，对酒当歌，强乐还无味。"],
+        ["衣带渐宽终不悔，为伊消得人憔悴。"]
+      ],
+      note:["危楼：高楼。强乐，勉强寻乐。","伊：她，亦指所思。"],
+      analysis:"怀人之作，上片登楼望远，下片借酒难消；末联写为思念而憔悴不悔，深情执着，王国维借以喻治学第二境，名句传诵。",
+      relation:"落拓江湖、情思郁积，词中愁思兼有身世与恋情。",
+      background:"柳永落拓江湖，情思郁积，登楼望远，为思念之人憔悴不悔。",
+      tags:["词","相思","名篇","婉约"]
+    },
+    {
+      year:1040, title:"八声甘州·对潇潇暮雨洒江天", genre:"词（羁旅·长调）",
+      lines:[
+        ["对潇潇暮雨洒江天，一番洗清秋。"],
+        ["渐霜风凄紧，关河冷落，残照当楼。"],
+        ["是处红衰翠减，",["苒苒","rǎn rǎn"],"物华休。"],
+        ["惟有长江水，无语东流。"],
+        ["不忍登高临远，望故乡渺邈，归思难收。"],
+        ["叹年来踪迹，何事苦淹留。"],
+        ["想佳人，妆楼",["颙","yóng"],"望，误几回、天际识归舟。"],
+        ["争知我，倚阑干处，正恁凝愁！"]
+      ],
+      note:["苒苒：渐渐。渺邈，遥远。","颙望：抬头凝望。恁，如此。"],
+      analysis:"羁旅秋怀名篇，江天霜风写尽寥落；又从对方妆楼遥望折笔，双向相思，沉郁苍凉，苏轼赏其「不减唐人高处」。",
+      relation:"外放任职、常年漂泊阶段，乡思与不遇交织。",
+      background:"柳永外放任职、常年漂泊，秋江羁旅中写乡思与不遇。",
+      tags:["词","羁旅","思乡","名篇","长调"]
+    },
+    {
+      year:1045, title:"鹤冲天·黄金榜上", genre:"词（抒怀）",
+      lines:[
+        ["黄金榜上，偶失龙头望。"],
+        ["明代暂遗贤，如何向。"],
+        ["未遂风云便，争不恣狂荡。"],
+        ["何须论得丧？"],
+        ["才子词人，自是白衣卿相。"],
+        ["烟花巷陌，依约丹青屏障。"],
+        ["幸有意中人，堪寻访。"],
+        ["且",["恁","nèn"],"偎红倚翠，风流事，平生畅。"],
+        ["青春都一饷。忍把浮名，换了浅斟低唱！"]
+      ],
+      note:["白衣卿相：无官服而才学居卿相之列。","一饷：片刻。"],
+      analysis:"落第后自抒愤懑，以白衣才子自居，把功名浮名换作词酒欢畅；狂放反叛，正是其潦倒不羁、贴近市井心态的自白。",
+      relation:"屡试不第时期，失意之中以放浪排解不平。",
+      background:"柳永屡试不第，落第后以白衣才子自居，放浪词酒，作此自抒愤懑。",
+      tags:["词","抒怀","愤懑","名篇"]
+    }
+  ]
+},
+/* ===================== 北宋 · 苏轼 ===================== */
+{
+  id:"sushi", name:"苏轼", era:"北宋", life:"1037—1101",
+  desc:"字子瞻，号东坡居士。宋词豪放派领袖，一生宦海浮沉，屡遭贬谪，豁达处逆境，诗文书画俱臻一流。",
+  tags:["豪放","宋词","豁达","贬谪","山水","书画"],
+  bio:"眉州眉山人，嘉祐进士。因新旧党争几度外放，通判杭州、知密州徐州湖州；乌台诗案贬黄州，再起复后又贬惠州、儋州，北归途中卒于常州。词开豪放一派，文为唐宋八大家，诗与书亦成家。",
+  events:[
+    {year:1037, title:"生于眉山", text:"四川眉山，出身书香门第，与父苏洵、弟苏辙合称「三苏」。"},
+    {year:1057, title:"嘉祐进士", text:"应试科举，文章为欧阳修所赏识，名动京师。"},
+    {year:1071, title:"通判杭州", text:"因与新法意见不合，自请外任，赴杭州通判任。"},
+    {year:1076, title:"知密州", text:"移知密州（今山东诸城），公务之余寄情词章。"},
+    {year:1079, title:"乌台诗案", text:"知湖州时被劾诗文谤讪，下御史台狱，几陷死罪。"},
+    {year:1080, title:"贬谪黄州", text:"出狱后责授黄州团练副使，垦荒东坡，自号东坡居士。"},
+    {year:1094, title:"再贬岭南", text:"新旧党翻覆，贬惠州；越四年再贬儋州（今海南）。"},
+    {year:1101, title:"北归卒于常州", text:"遇赦北归，病逝于常州，年六十六。"}
+  ],
+  works:[
+    {
+      year:1076, title:"水调歌头·明月几时有", genre:"词（中秋）",
+      lines:[
+        ["明月几时有？把酒问青天。"],
+        ["不知天上宫阙，今夕是何年。"],
+        ["我欲乘风归去，又恐琼楼玉宇，高处不胜寒。"],
+        ["起舞弄清影，何似在人间。"],
+        ["转朱阁，低",["绮","qǐ"],"户，照无眠。"],
+        ["不应有恨，何事长向别时圆？"],
+        ["人有悲欢离合，月有阴晴圆缺，此事古难全。"],
+        ["但愿人长久，千里共",["婵","chán"],"娟。"]
+      ],
+      note:["丙辰中秋，欢饮达旦，兼怀子由（苏辙）。","婵娟：指月亮。"],
+      analysis:"密州中秋怀念弟弟苏辙所作，由问天问月转入哲理与劝慰；超脱旷达而亲情深挚，咏月怀人词之冠。",
+      relation:"外放密州、与弟多年别离，中秋望月，于失意中自求解脱。",
+      background:"苏轼外放密州，与弟苏辙多年别离，丙辰中秋欢饮达旦，望月怀弟而作。",
+      tags:["词","中秋","怀人","名篇","豪放"]
+    },
+    {
+      year:1082, title:"念奴娇·赤壁怀古", genre:"词（怀古）",
+      lines:[
+        ["大江东去，浪淘尽，千古风流人物。"],
+        ["故垒西边，人道是，三国周郎赤壁。"],
+        ["乱石穿空，惊涛拍岸，卷起千堆雪。"],
+        ["江山如画，一时多少豪杰。"],
+        ["遥想公瑾当年，小乔初嫁了，雄姿英发。"],
+        ["羽扇",["纶","guān"],"巾，谈笑间，",["樯橹","qiáng lǔ"],"灰飞烟灭。"],
+        ["故国神游，多情应笑我，早生华发。"],
+        ["人生如梦，一尊还",["酹","lèi"],"江月。"]
+      ],
+      note:["赤壁：黄州赤鼻矶，借古战场怀古。","纶巾：青丝头巾。酹，把酒洒地祭奠。"],
+      analysis:"黄州游赤壁作，江景雄壮，追慕周瑜少年功业，反观自身华发，怀古与自慨交融；豪放词风的代表，境界阔大。",
+      relation:"贬谪黄州时期，功业无成而徜徉山水，借史事抒胸中块垒。",
+      background:"苏轼贬居黄州，游赤壁矶，追慕周瑜少年功业，反观自身华发，怀古自慨。",
+      tags:["词","怀古","咏史","名篇","豪放"]
+    },
+    {
+      year:1082, title:"定风波·莫听穿林打叶声", genre:"词（记事）",
+      lines:[
+        ["莫听穿林打叶声，何妨吟啸且徐行。"],
+        ["竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。"],
+        ["料峭春风吹酒醒，微冷，山头斜照却相迎。"],
+        ["回首向来萧瑟处，归去，也无风雨也无晴。"]
+      ],
+      note:["三月七日，沙湖道中遇雨，雨具先去，同行皆狼狈，余独不觉。","芒鞋：草鞋。"],
+      analysis:"途中遇雨小事，升华为人生态度：风雨不避、晴晦两忘。「也无风雨也无晴」写尽超然物外的豁达，是东坡精神写照。",
+      relation:"贬居黄州，逆境中涵养出的从容，与乌台诗案后的心境转变直接相关。",
+      background:"苏轼贬居黄州，三月七日沙湖道中遇雨，雨具先去，同行狼狈而独不觉，因事书怀。",
+      tags:["词","抒怀","豁达","名篇","贬谪"]
+    },
+    {
+      year:1082, title:"前赤壁赋（节选）", genre:"文赋",
+      lines:[
+        ["壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。"],
+        ["清风徐来，水波不兴。"],
+        ["白露横江，水光接天。纵一苇之所如，凌万顷之茫然。"],
+        ["……惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，"],
+        ["取之无禁，用之不竭，是造物者之无尽藏也，而吾与子之所共适。"]
+      ],
+      note:["既望：农历十六。一苇，喻小舟。","无尽藏（zàng）：佛家语，无穷宝藏。"],
+      analysis:"夜游赤壁，由客之人生短促之悲，转入水月与共的达观；江山风月人人可享，消解贬谪之愁，情理交融，文赋名篇。",
+      relation:"黄州贬所，于山水清风中安顿被贬的心境。",
+      background:"苏轼黄州贬所，七月既望夜游赤壁，由人生短促之悲转入水月共适之达观。",
+      tags:["文赋","山水","哲思","名篇"]
+    },
+    {
+      year:1095, title:"食荔枝", genre:"七言绝句",
+      lines:[
+        ["罗浮山下四时春，卢橘杨梅次第新。"],
+        ["日",["啖","dàn"],"荔枝三百颗，不辞长作岭南人。"]
+      ],
+      note:["啖：吃。岭南，指惠州一带。"],
+      analysis:"贬惠州而不作愁苦语，反以岭南风物为乐，随遇而安的性格跃然纸上；浅白轻快，见其逆境中的豁达。",
+      relation:"再贬岭南阶段，身处荒远而心境开朗，不以迁谪为意。",
+      background:"苏轼再贬岭南惠州，身处荒远而不以迁谪为意，反以荔枝风物为乐。",
+      tags:["绝句","岭南","闲适","豁达"]
+    },
+    {
+      year:1096, title:"临江仙·夜归临皋", genre:"词（抒怀）",
+      lines:[
+        ["夜饮东坡醒复醉，归来仿佛三更。"],
+        ["家童鼻息已雷鸣。敲门都不应，倚杖听江声。"],
+        ["长恨此身非我有，何时忘却营营？"],
+        ["夜阑风静",["縠","hú"],"纹平。小舟从此逝，江海寄余生。"]
+      ],
+      note:["临皋：黄州临皋亭。縠纹，细密如水纹。","营营：纷扰奔波。"],
+      analysis:"黄州夜醉归所作，敲门不应而听江声，由身世劳碌之叹生出归隐江海之想；旷达之下藏着失意与解脱的拉扯。",
+      relation:"贬居黄州时期，江湖之思与现实处境相互激荡。",
+      background:"苏轼贬居黄州，夜饮临皋归来，敲门不应而听江声，江湖归隐之思与现实处境激荡而成。",
+      tags:["词","抒怀","归隐","贬谪"]
+    }
+  ]
+},
+/* ===================== 南宋 · 朱敦儒 ===================== */
+{
+  id:"zhudunru", name:"朱敦儒", era:"南宋", life:"1081—1159",
+  desc:"字希真，号岩壑，洛阳人。词风清旷疏狂，承花间而疏朗；南渡后登楼伤怀，家国之思沉痛，有《樵歌》。",
+  tags:["婉约","疏狂","隐逸","南渡","家国","南宋"],
+  bio:"洛阳人，早年隐居林泉，不慕功名；靖康之变南渡，流落岭南；绍兴中应召入仕，历兵部郎中、两浙东路提点刑狱，晚退居嘉禾。词多写隐逸闲情与乱离感慨，语言清畅，自成一格。",
+  events:[
+    {year:1081, title:"生于洛阳", text:"洛阳人，早岁承平，放浪山水，志在烟霞。"},
+    {year:1127, title:"靖康南渡", text:"金兵破汴，仓皇南逃，流寓东南、两广一带，备尝乱离。"},
+    {year:1133, title:"应召入仕", text:"以荐补右迪功郎，后赐进士出身，历兵部郎中、提刑。"},
+    {year:1155, title:"退居嘉禾", text:"致仕后退居嘉禾，放歌自娱，晚境渐安。"},
+    {year:1159, title:"卒于嘉禾", text:"存《樵歌》三卷，词名清旷。"}
+  ],
+  works:[
+    {
+      year:1110, title:"鹧鸪天·西都作", genre:"词（小令·抒怀）",
+      lines:[
+        ["我是清都山水郎，天教分付与疏狂。"],
+        ["曾批给雨支风券，累上留云借月章。"],
+        ["诗万首，酒千",["觞","shāng"],"，几曾着眼看侯王。"],
+        ["玉楼金阙",["慵","yōng"],"归去，且插梅花醉洛阳。"]
+      ],
+      note:["清都：神话中天帝所居宫阙。分付：付与、委派。","觞：酒杯。慵：懒散。"],
+      analysis:"自称天帝署下山水郎，批风支雨、留云借月，疏狂傲岸；诗酒万首、几曾看侯王，末句插梅醉倒洛阳，隐逸风流与不羁性情跃然纸上。",
+      relation:"洛阳隐居、不慕功名阶段，写疏狂自适、笑傲王侯的襟抱。",
+      background:"朱敦儒洛阳隐居，不慕功名，自称山水郎，作此疏狂自适、笑傲王侯之词。",
+      tags:["词","抒怀","隐逸","名篇","南宋"]
+    },
+    {
+      year:1127, title:"相见欢·金陵城上西楼", genre:"词（小令·怀古伤乱）",
+      lines:[
+        ["金陵城上西楼，倚清秋。"],
+        ["万里夕阳垂地大江流。"],
+        ["中原乱，",["簪缨","zān yīng"],"散，几时收？"],
+        ["试",["倩","qìng"],"悲风吹泪过扬州。"]
+      ],
+      note:["簪缨：官宦显贵的冠饰，代指士大夫。","倩：请托、央求。"],
+      analysis:"西楼倚望，夕阳万里、大江奔流；中原沦丧、衣冠离散，何时收复？结句托悲风送泪越过扬州，清旷笔调中涌出沉国家之痛，短章而气象苍凉。",
+      relation:"靖康南渡、客居金陵阶段，登楼北望，伤乱怀归。",
+      background:"靖康之变后南渡，朱敦儒客居金陵，登西楼北望中原，伤乱怀归。",
+      tags:["词","家国","南渡","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 李清照 ===================== */
+{
+  id:"liqingzhao", name:"李清照", era:"南宋", life:"1084—约1155",
+  desc:"号易安居士，婉约词宗。前期闺秀闲雅，南渡后国破家亡、夫死飘零，词风由清丽转入凄怆。",
+  tags:["婉约","宋词","女性","南渡","离愁","家国"],
+  bio:"济南人，父李格非为文学家，夫赵明诚为金石学家。早年生活优裕，夫妇唱和、搜集金石；靖康之变南渡，明诚病逝，藏品散失，只身漂泊浙东浙西，晚年孤苦。词擅白描，语言清浅，人称「易安体」。",
+  events:[
+    {year:1084, title:"生于济南", text:"生于齐州章丘（今山东济南），书香世家，少年有才名。"},
+    {year:1101, title:"嫁赵明诚", text:"与太学生赵明诚成婚，夫妇志同道合，共藏金石书画。"},
+    {year:1127, title:"靖康南渡", text:"金兵南下，北宋灭亡，携藏品南迁，家国剧变。"},
+    {year:1129, title:"赵明诚卒", text:"明诚病逝建康，清照失去依靠，金石文物陆续散佚。"},
+    {year:1132, title:"漂泊浙东", text:"往来越州、杭州、金华一带，孑然一身，晚境凄凉。"},
+    {year:1155, title:"约卒于临安", text:"晚年居临安，著有《漱玉词》《金石录后序》。"}
+  ],
+  works:[
+    {
+      year:1107, title:"如梦令·常记溪亭日暮", genre:"小令",
+      lines:[
+        ["常记溪亭日暮，沉醉不知归路。"],
+        ["兴尽晚回舟，误入藕花深处。"],
+        ["争渡，争渡，惊起一滩鸥鹭。"]
+      ],
+      note:["争渡：奋力划渡。一滩，满滩。"],
+      analysis:"追忆早年郊游，酒醒晚归、误入荷塘，鸥鹭惊飞；画面明快活泼，少女游赏的兴致与灵动呼之欲出，是前期清丽风格。",
+      relation:"婚后居青州、生活优裕安定阶段，记忆中无忧无虑的时光。",
+      background:"李清照婚后居青州，生活优裕，追忆早年郊游溪亭、误入荷塘的无忧时光。",
+      tags:["词","记游","婉约","名篇","前期"]
+    },
+    {
+      year:1113, title:"一剪梅·红藕香残玉簟秋", genre:"词（怀人）",
+      lines:[
+        ["红藕香残玉",["簟","diàn"],"秋，轻解罗裳，独上兰舟。"],
+        ["云中谁寄锦书来？雁字回时，月满西楼。"],
+        ["花自飘零水自流，一种相思，两处闲愁。"],
+        ["此情无计可消除，才下眉头，却上心头。"]
+      ],
+      note:["玉簟：竹席美称。","锦书：书信，前秦苏蕙织锦回文诗寄夫。"],
+      analysis:"与丈夫别离时作，秋色清冷，相思两地同愁；「才下眉头，却上心头」把无形愁绪写得可感可触，婉约深细。",
+      relation:"前期夫妇短暂别离，闲愁清雅，尚非南渡后的沉哀。",
+      background:"李清照前期与丈夫赵明诚短暂别离，秋景中抒清雅闲愁。",
+      tags:["词","相思","婉约","名篇","前期"]
+    },
+    {
+      year:1117, title:"醉花阴·薄雾浓云愁永昼", genre:"词（重阳）",
+      lines:[
+        ["薄雾浓云愁永昼，瑞脑销金兽。"],
+        ["佳节又重阳，玉枕纱厨，半夜凉初透。"],
+        ["东篱把酒黄昏后，有暗香盈袖。"],
+        ["莫道不销魂，帘卷西风，人比黄花瘦。"]
+      ],
+      note:["瑞脑：香料。金兽，兽形铜香炉。","黄花：菊花。"],
+      analysis:"重阳怀夫之作，炉香消尽、凉意透枕，终日相思；末以「人比黄花瘦」绾合西风与菊花，形神俱现，传诵一时。",
+      relation:"独居思念远游的赵明诚，离愁含蓄，属前期闺怨。",
+      background:"赵明诚远游，李清照独居思之，重阳把酒，以篱下黄花写离愁。",
+      tags:["词","重阳","相思","婉约","前期"]
+    },
+    {
+      year:1129, title:"武陵春·风住尘香花已尽", genre:"词（伤乱）",
+      lines:[
+        ["风住尘香花已尽，日晚倦梳头。"],
+        ["物是人非事事休，欲语泪先流。"],
+        ["闻说双溪春尚好，也拟泛轻舟。"],
+        ["只恐双溪",["舴艋","zé měng"],"舟，载不动许多愁。"]
+      ],
+      note:["双溪：在今浙江金华。舴艋舟，小船。"],
+      analysis:"南渡丧夫之后作，物是人非、泪先于语；愁绪之重连小船都载不动，化抽象为具象，凄怆沉痛，与前期闲愁判若两极。",
+      relation:"明诚新丧、漂泊金华阶段，国破家亡之痛压于一身。",
+      background:"赵明诚新丧，李清照漂泊金华，国破家亡之痛压于一身，春日感怀。",
+      tags:["词","悲愁","婉约","名篇","南渡"]
+    },
+    {
+      year:1133, title:"声声慢·寻寻觅觅", genre:"词（悲秋）",
+      lines:[
+        ["寻寻觅觅，冷冷清清，凄凄惨惨",["戚","qī"],"戚。"],
+        ["乍暖还寒时候，最难将息。"],
+        ["三杯两盏淡酒，怎敌他、晚来风急？"],
+        ["雁过也，正伤心，却是旧时相识。"],
+        ["满地黄花堆积，憔悴损，如今有谁堪摘？"],
+        ["守着窗儿，独自怎生得黑？"],
+        ["梧桐更兼细雨，到黄昏、点点滴滴。"],
+        ["这次第，怎一个愁字了得！"]
+      ],
+      note:["将息：调养休息。次第，光景、情形。"],
+      analysis:"晚年孤苦之作，开篇十四叠字层层逼出悲境；淡酒、急风、过雁、残花、梧桐细雨，意象叠加，国破家亡的深愁以浅白口语倾泻，婉约词巅峰。",
+      relation:"南渡后孑然漂泊，晚年境况，是其后期凄怆风格的代表。",
+      background:"李清照南渡后孑然漂泊、晚景凄凉，秋晨孤居，写凄怆身世。",
+      tags:["词","悲秋","家国","婉约","名篇","南渡"]
+    },
+    {
+      year:1133, title:"夏日绝句", genre:"五言绝句",
+      lines:[["生当作人杰，死亦为鬼雄。"],["至今思项羽，不肯过江东。"]],
+      note:["项羽：楚汉相争兵败，无颜见江东父老，自刎乌江。"],
+      analysis:"借项羽宁死不屈，讽喻南宋朝廷偏安江南、不思恢复；五言短章气骨凛然，与婉约词作风格迥异，可见其家国气节。",
+      relation:"南渡之后痛感时局，借咏史抒发对朝廷怯懦的不平。",
+      background:"李清照南渡后感痛时局，借项羽宁死不渡江东之事，讽朝廷怯懦南逃。",
+      tags:["绝句","咏史","家国","名篇","南渡"]
+    }
+  ]
+},
+/* ===================== 南宋 · 张孝祥 ===================== */
+{
+  id:"zhangxiaoxiang", name:"张孝祥", era:"南宋", life:"1132—1170",
+  desc:"字安国，号于湖居士，历阳乌江人。豪放派上承苏轼、下启辛弃疾，词豪迈飘逸，《念奴娇·过洞庭》清空旷绝。",
+  tags:["豪放","爱国","长调","写景","旷达","南宋"],
+  bio:"历阳乌江人，绍兴二十四年状元，历抚州、平江知府，出知静江府兼广西安抚使，主张抗战恢复；遭谗罢官，后知潭州、荆南湖北路安抚使，早卒于芜湖。词风豪迈飘逸，兼擅写景抒怀，有《于湖集》。",
+  events:[
+    {year:1132, title:"生于历阳", text:"历阳乌江（今安徽和县）人，少有才思，应举有声。"},
+    {year:1154, title:"状元及第", text:"绍兴二十四年进士第一，授签书镇东军节度判官。"},
+    {year:1165, title:"知静江府", text:"出知静江府兼广西安抚使，在任颇有声绩。"},
+    {year:1166, title:"罢官北归", text:"遭谗言攻击罢官，北归途经洞庭湖，夜泛作《念奴娇》。"},
+    {year:1170, title:"卒于芜湖", text:"积劳早逝，年三十九，存《于湖词》。"}
+  ],
+  works:[
+    {
+      year:1166, title:"念奴娇·过洞庭", genre:"词（长调·抒怀）",
+      lines:[
+        ["洞庭青草，近中秋，更无一点风色。"],
+        ["玉鉴",["琼","qióng"],"田三万顷，着我",["扁","piān"],"舟一叶。"],
+        ["素月分辉，明河共影，表里俱澄澈。"],
+        ["悠然心会，妙处难与君说。"],
+        ["应念岭海经年，孤光自照，肝胆皆冰雪。"],
+        ["短发萧骚襟袖冷，稳泛沧浪空阔。"],
+        ["尽",["挹","yì"],"西江，细斟北斗，万象为宾客。"],
+        ["扣",["舷","xián"],"独啸，不知今夕何夕！"]
+      ],
+      note:["青草：青草湖，在洞庭湖南。明河：银河。","岭海：岭外两广。挹：舀取。"],
+      analysis:"罢官北归夜泛洞庭，玉鉴琼田、月映星河，表里澄澈；肝胆冰雪、襟袖生凉，乃以西江为酒、北斗为勺、万象为宾，胸襟旷绝，结句不知今夕何夕，豪放而清逸，于湖压卷。",
+      relation:"遭谗罢官、北归途中，借洞庭夜月明高洁胸怀，自写冰操。",
+      background:"张孝祥遭谗罢官北归，月夜泛舟洞庭，以澄澈湖光写高洁冰操。",
+      tags:["词","写景","旷达","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 辛弃疾 ===================== */
+{
+  id:"xinqiji", name:"辛弃疾", era:"南宋", life:"1140—1207",
+  desc:"字幼安，号稼轩。豪放词集大成者，力主抗金恢复，屡遭排挤退居江西，词慷慨悲凉，与苏轼并称苏辛。",
+  tags:["豪放","爱国","用典","感伤","退居","南宋"],
+  bio:"历城人，生于金人占领区，青年聚众起义，南归擒杀叛徒；历任江阴、建康、滁州等地帅臣，力陈恢复大计，却遭主和派排挤，两度闲居上饶带湖、铅山瓢泉，起用不久即卒。词题材广阔，雄沉而兼清丽。",
+  events:[
+    {year:1140, title:"生于济南", text:"济南历城，时家乡已陷金国，少年即怀恢复之志。"},
+    {year:1161, title:"起义南归", text:"聚众两万余起义，后率部南渡；于万军中擒杀叛徒张安国，名震朝野。"},
+    {year:1170, title:"历官地方", text:"任江阴签判、建康通判、滁州知州等，整饬军政，屡上抗金奏章。"},
+    {year:1182, title:"闲居带湖", text:"被劾落职，退居上饶带湖，自号稼轩居士，一住近二十年。"},
+    {year:1192, title:"再起再黜", text:"一度起知福州、绍兴，旋即罢官，归居铅山瓢泉。"},
+    {year:1207, title:"卒于铅山", text:"起用北伐未果，壮志难酬，赍志而殁，年六十八。"}
+  ],
+  works:[
+    {
+      year:1165, title:"水龙吟·登建康赏心亭", genre:"词（怀古抒怀）",
+      lines:[
+        ["楚天千里清秋，水随天去秋无际。"],
+        ["遥岑远目，献愁供恨，玉",["簪","zān"],"螺",["髻","jì"],"。"],
+        ["落日楼头，断鸿声里，江南游子。"],
+        ["把吴钩看了，栏杆拍遍，无人会，登临意。"],
+        ["休说鲈鱼堪",["脍","kuài"],"，尽西风，季鹰归未？"],
+        ["求田问舍，怕应羞见，刘郎才气。"],
+        ["可惜流年，忧愁风雨，树犹如此！"],
+        ["倩何人唤取，红巾翠袖，",["揾","wèn"],"英雄泪！"]
+      ],
+      note:["赏心亭：在建康下水门城上。","揾：擦拭。"],
+      analysis:"南归未久登亭之作，远山落日、断鸿吴钩写尽失意；用张翰、许汜二典明志不甘归隐求田，壮志无人理解，悲凉沉郁，豪放而不粗豪。",
+      relation:"南归后不受重用、抱负难伸阶段，登临抒慨。",
+      background:"辛弃疾南归后不受重用、抱负难伸，登建康赏心亭，登临抒慨。",
+      tags:["词","爱国","怀古","名篇","豪放"]
+    },
+    {
+      year:1182, title:"菩萨蛮·书江西造口壁", genre:"词（题壁）",
+      lines:[
+        ["郁孤台下清江水，中间多少行人泪。"],
+        ["西北望长安，可怜无数山。"],
+        ["青山遮不住，毕竟东流去。"],
+        ["江晚正愁余，山深闻",["鹧鸪","zhè gū"],"。"]
+      ],
+      note:["造口：在今江西万安。鹧鸪，鸣声似「行不得也哥哥」。"],
+      analysis:"重过江西题壁，行人遗泪、回望故都，青山遮不住江流而深林鹧鸪添愁；短章容量极大，家国之思与身世之感交融。",
+      relation:"调任江西、恢复无望阶段，途经当年金兵南下之地感怀。",
+      background:"辛弃疾调任江西，途经当年金兵南下之地，感恢复无望，题壁书怀。",
+      tags:["词","爱国","名篇","感伤"]
+    },
+    {
+      year:1186, title:"青玉案·元夕", genre:"词（元夕）",
+      lines:[
+        ["东风夜放花千树，更吹落，星如雨。"],
+        ["宝马雕车香满路。"],
+        ["凤箫声动，玉壶光转，一夜鱼龙舞。"],
+        ["蛾儿雪柳黄金缕，笑语盈盈暗香去。"],
+        ["众里寻他千百度，"],
+        ["蓦然回首，那人却在，灯火",["阑","lán"],"珊处。"]
+      ],
+      note:["元夕：元宵。阑珊，零落稀疏。","鱼龙舞：鱼形龙形灯舞。"],
+      analysis:"上片极写灯节繁华热闹，下片于人群千觅，忽见那人独立灯火冷落处；以孤高自况，热闹反衬孤寂，寄寓不随流俗的怀抱。",
+      relation:"闲居带湖时期，借元宵意中人写自守清高的心境。",
+      background:"辛弃疾闲居带湖，元宵夜观灯，借寻觅意中人写自守清高之心境。",
+      tags:["词","抒情","名篇","婉约","寄怀"]
+    },
+    {
+      year:1188, title:"破阵子·为陈同甫赋壮词以寄之", genre:"词（壮词）",
+      lines:[
+        ["醉里挑灯看剑，梦回吹角连营。"],
+        ["八百里分",["麾","huī"],"下",["炙","zhì"],"，五十弦翻塞外声，沙场秋点兵。"],
+        ["马作的卢飞快，弓如霹雳弦惊。"],
+        ["了却君王天下事，赢得生前身后名。"],
+        ["可怜白发生！"]
+      ],
+      note:["陈同甫：陈亮，主战派词人。的卢，名马。","麾下：部下。"],
+      analysis:"寄友陈亮之作，梦境中连营、点兵、冲锋、建功，豪情淋漓；结句「可怜白发生」跌回现实，壮志成空，悲壮之力贯篇。",
+      relation:"闲居罢官阶段，借醉梦追忆军旅与北伐理想，对照年华老去。",
+      background:"辛弃疾罢官闲居，寄与友人陈亮，醉梦里追忆军旅北伐理想，对照年华老去。",
+      tags:["词","爱国","名篇","豪放","感伤"]
+    },
+    {
+      year:1196, title:"永遇乐·京口北固亭怀古", genre:"词（怀古）",
+      lines:[
+        ["千古江山，英雄无觅，孙仲谋处。"],
+        ["舞榭歌台，风流总被，雨打风吹去。"],
+        ["斜阳草树，寻常巷陌，人道寄奴曾住。"],
+        ["想当年，金戈铁马，气吞万里如虎。"],
+        ["元嘉草草，封狼居胥，赢得仓皇北顾。"],
+        ["四十三年，望中犹记，烽火扬州路。"],
+        ["可堪回首，佛狸祠下，一片神鸦社鼓。"],
+        ["凭谁问：廉颇老矣，尚能饭否？"]
+      ],
+      note:["寄奴：南朝宋武帝刘裕小字。佛狸，北魏太武帝拓跋焘小字。","狼居胥：霍去病封山之事，喻北伐建功。"],
+      analysis:"晚年知镇江、谋划北伐时登亭怀古，用孙权、刘裕、刘义隆、廉颇数典，既赞英雄又诫冒进；老臣忧国、壮心未已，用典精严，稼轩七律压卷之作。",
+      relation:"晚年再起、面临北伐决策阶段，以史事进言，自比老将廉颇。",
+      background:"辛弃疾晚年再起，面临北伐决策，登京口北固亭，以史事进言，自比老将廉颇。",
+      tags:["词","怀古","爱国","名篇","豪放"]
+    },
+    {
+      year:1200, title:"西江月·夜行黄沙道中", genre:"词（田园）",
+      lines:[
+        ["明月别枝惊鹊，清风半夜鸣蝉。"],
+        ["稻花香里说丰年，听取蛙声一片。"],
+        ["七八个星天外，两三点雨山前。"],
+        ["旧时茅店社林边，路转溪桥忽见。"]
+      ],
+      note:["黄沙：上饶黄沙岭。","社林：土地庙周围的树林。"],
+      analysis:"闲居江西乡间夜行之作，鹊惊蝉鸣、稻香蛙声、疏星微雨，乡野生机盎然；清新明快，见其豪放之外的田园一面。",
+      relation:"退居带湖、瓢泉时期，流连乡间，暂得闲适。",
+      background:"辛弃疾退居带湖、瓢泉，夜行经黄沙道，乡间明月蝉鸣、蛙声一片，记闲适之景。",
+      tags:["词","田园","山水","名篇","闲适"]
+    }
+  ]
+},
+/* ===================== 南宋 · 陆游 ===================== */
+{
+  id:"luyou", name:"陆游", era:"南宋", life:"1125—1210",
+  desc:"字务观，号放翁。南宋存诗最多的爱国诗人，一生力主恢复，诗风沉郁悲壮，亦有闲适清婉之作。",
+  tags:["爱国","七律","写景","感伤","田园","南宋"],
+  bio:"越州山阴人，绍兴进士。曾任镇江、隆兴通判，入蜀为幕府参议，官至宝章阁待制；因主战屡遭罢黜，长期闲居山阴农村。诗近万首，题材广博，与尤袤、杨万里、范成大并称南宋四大家。",
+  events:[
+    {year:1125, title:"生于山阴", text:"生于淮上舟中，祖籍越州山阴（今浙江绍兴），幼年逢战乱流离。"},
+    {year:1158, title:"出仕临安", text:"赴福建、临安任职，坚持抗金主张，连上恢复之策。"},
+    {year:1170, title:"入蜀幕府", text:"溯江西下入川，任夔州通判、宣抚司干办公事，经历军旅生涯。"},
+    {year:1178, title:"东归遭黜", text:"离蜀东下，历南昌、严州，旋被劾罢官，归山阴故里。"},
+    {year:1190, title:"闲居乡园", text:"长期退居山阴三山乡，躬耕读书，作诗近万首，间游乡村。"},
+    {year:1210, title:"临终示儿", text:"抱病而终，年八十六，绝笔仍以北定中原为念。"}
+  ],
+  works:[
+    {
+      year:1172, title:"游山西村", genre:"七言律诗",
+      lines:[
+        ["莫笑农家腊酒浑，丰年留客足鸡",["豚","tún"],"。"],
+        ["山重水复疑无路，柳暗花明又一村。"],
+        ["箫鼓追随春社近，衣冠简朴古风存。"],
+        ["从今若许闲乘月，拄杖无时夜叩门。"]
+      ],
+      note:["山西村：山阴近郊村庄。豚，猪肉。","春社：立春后祭土地神之日。"],
+      analysis:"罢归乡中游村之作，农家款待、山水曲折、古风淳朴；「山重水复」一联既写行路之境，又含困境转通之理，千古名句。",
+      relation:"入蜀前后、往返乡园阶段，贴近农村生活，心境暂得安宁。",
+      background:"陆游入蜀前后往返乡园，贴近农村，山西村农家留客，记淳厚民风与山间春色。",
+      tags:["田园","写景","律诗","名篇"]
+    },
+    {
+      year:1175, title:"书愤", genre:"七言律诗",
+      lines:[
+        ["早岁那知世事艰，中原北望气如山。"],
+        ["楼船夜雪瓜洲渡，铁马秋风大散关。"],
+        ["塞上长城空自许，镜中衰鬓已先斑。"],
+        ["出师一表真名世，千载谁堪伯仲间！"]
+      ],
+      note:["书愤：抒写郁愤。堪，能称得上。","伯仲：不相上下。"],
+      analysis:"追忆壮年北伐抱负与边关战斗，而今鬓斑志落空；以诸葛亮《出师表》自况，沉郁苍凉，集中见其爱国主题与老杜律诗功力。",
+      relation:"罢官闲居、报国无门阶段，回望平生，悲愤难平。",
+      background:"陆游罢官闲居、报国无门，回望平生壮志，悲愤难平，题诗自慨。",
+      tags:["爱国","抒怀","律诗","名篇","感伤"]
+    },
+    {
+      year:1176, title:"十一月四日风雨大作（其二）", genre:"七言绝句",
+      lines:[
+        ["僵卧孤村不自哀，尚思为国",["戍","shù"],"轮台。"],
+        ["夜阑卧听风吹雨，铁马冰河入梦来。"]
+      ],
+      note:["戍：守卫。轮台，代指北方边疆。","夜阑：夜将尽。"],
+      analysis:"老病孤村而不自哀，心念边防；风雨声化入梦中铁马冰河，现实苍凉与梦境雄烈对照，爱国至老不衰。",
+      relation:"退居山阴、年老体衰阶段，壮志借梦境迸发。",
+      background:"陆游退居山阴，年老体衰，夜闻风雨，梦中犹思戍边卫国。",
+      tags:["爱国","绝句","名篇","感伤"]
+    },
+    {
+      year:1199, title:"沈园·其二", genre:"七言绝句",
+      lines:[
+        ["梦断香消四十年，沈园柳老不吹绵。"],
+        ["此身行作稽山土，犹吊遗踪一",["泫","xuàn"],"然。"]
+      ],
+      note:["沈园：绍兴园林，陆游与前妻唐琬重逢之地。","泫然：流泪貌。"],
+      analysis:"悼前妻唐琬之作，柳老绵稀、人将入土，凭吊遗踪仍自落泪；至老深情不减，与早年《钗头凤》一脉相承。",
+      relation:"闲居故里数十年，旧情难忘，重游沈园感怀。",
+      background:"陆游闲居故里数十年，旧情难忘，重游沈园，感唐氏旧事而作。",
+      tags:["爱情","悼亡","绝句","感伤"]
+    },
+    {
+      year:1200, title:"示儿", genre:"七言绝句",
+      lines:[
+        ["死去元知万事空，但悲不见九州同。"],
+        ["王师北定中原日，家祭无忘告乃翁。"]
+      ],
+      note:["元知：本来知道。乃翁，你们的父亲（诗人自指）。"],
+      analysis:"临终绝笔，知万事皆空而唯一悲国土未复；叮嘱家祭勿忘告捷，毕生爱国信念至死不渝，朴素沉痛，传诵千古。",
+      relation:"临终阶段，一生恢复之志凝成最后的嘱托。",
+      background:"陆游临终之际，一生北定中原之志凝成最后嘱托，留给儿孙。",
+      tags:["爱国","名篇","绝句","绝笔"]
+    },
+    {
+      year:1201, title:"临安春雨初霁", genre:"七言律诗",
+      lines:[
+        ["世味年来薄似纱，谁令骑马客京华。"],
+        ["小楼一夜听春雨，深巷明朝卖杏花。"],
+        ["矮纸斜行闲作草，晴窗细乳戏分茶。"],
+        ["素衣莫起风尘叹，犹及清明可到家。"]
+      ],
+      note:["霁：雨后天晴。细乳，品茶时浮起的白沫。","分茶：宋代泡茶技艺。"],
+      analysis:"再赴临安候任时作，「小楼一夜听春雨，深巷明朝卖杏花」明艳清新；于京华闲淡中暗藏宦游倦怠，清丽与怅惘并存。",
+      relation:"晚年再度出山、客居临安阶段，心情矛盾而乡思深切。",
+      background:"陆游晚年再度出山、客居临安，春雨初霁，心情矛盾而乡思深切。",
+      tags:["写景","律诗","名篇","闲适"]
+    }
+  ]
+},
+/* ===================== 南宋 · 陈亮 ===================== */
+{
+  id:"chenliang", name:"陈亮", era:"南宋", life:"1143—1194",
+  desc:"字同甫，号龙川，婺州永康人。政论家、爱国词人，词慷慨豪纵、议论纵横，与辛弃疾友善，有《龙川词》。",
+  tags:["豪放","爱国","政论","长调","南宋"],
+  bio:"婺州永康人，才气超迈，喜谈兵事；上《中兴五论》、再三上书力陈恢复大计，不为主用，两度被诬下狱。绍熙状元及第，授签书建康节度判官，未到任而卒。词风雄放议论，笔势磅礴。",
+  events:[
+    {year:1143, title:"生于永康", text:"婺州永康人，少有卓识，下笔纵横，喜言王霸大略。"},
+    {year:1169, title:"上中兴五论", text:"赴吏部上书，献《中兴五论》，奏入不报，杜门力学近十年。"},
+    {year:1178, title:"再陈恢复", text:"改名赴阙，十日内三上书，力主北伐，触忤主和派，愤而归。"},
+    {year:1185, title:"送章德茂使金", text:"章森出使金国，作《水调歌头》送行，壮汉使、斥屈辱。"},
+    {year:1194, title:"状元及第", text:"绍熙进士第一，授建康节度判官，旋卒，存《龙川集》。"}
+  ],
+  works:[
+    {
+      year:1185, title:"水调歌头·送章德茂大卿使虏", genre:"词（长调·送别寄慨）",
+      lines:[
+        ["不见南师久，",["谩","màn"],"说北群空。"],
+        ["当场只手，毕竟还我万夫雄。"],
+        ["自笑堂堂汉使，得似洋洋河水，依旧只流东？"],
+        ["且复",["穹","qióng"],"庐拜，会向",["藁","gǎo"],"街逢！"],
+        ["尧之都，舜之壤，禹之封。"],
+        ["于中应有，一个半个耻臣",["戎","róng"],"！"],
+        ["万里腥膻如许，千古英灵安在，磅礴几时通？"],
+        ["胡运何须问，",["赫","hè"],"日自当中！"]
+      ],
+      note:["北群空：谓国中无人才。穹庐：毡帐，代指金廷。","藁街：汉长安使馆区，喻终当克敌献俘。"],
+      analysis:"送使臣使金：先壮汉使只手万夫之雄，再斥甘为臣戎之辱；尧都舜壤、千古英灵，结句赫日中天，气势磅礴、议论纵横，爱国豪情喷薄而出，龙川压卷。",
+      relation:"隆兴和议后、力主恢复阶段，为友出使饯行寄慨，借送别写报国壮志。",
+      background:"隆兴和议后，陈亮力主恢复，为友人章德茂出使金国饯行，借送别寄报国壮志。",
+      tags:["词","爱国","送别","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 初唐 · 虞世南 ===================== */
+{
+  id:"yushinan", name:"虞世南", era:"初唐", life:"558—638",
+  desc:"字伯施，唐初十八学士、书法大家。诗咏物寄怀，清峻含蓄，《蝉》与骆宾王、李商隐咏蝉并称三绝。",
+  tags:["咏物","绝句","寄怀","名臣","初唐"],
+  bio:"越州余姚人，历仕陈、隋，入秦王府为参军，贞观间官秘书监，封永兴县子，人称虞永兴。博学能文，书法师法二王而自成一家，与欧阳询等并称唐初书家。",
+  events:[
+    {year:558, title:"生于余姚", text:"越州余姚人，自幼沉静好学，文章书法早有名声。"},
+    {year:618, title:"入唐参军", text:"归唐后为秦王李世民引为参军，入文学馆为十八学士之一。"},
+    {year:632, title:"官秘书监", text:"贞观间历官秘书监，封永兴县子，直谏敢言，深得太宗敬重。"},
+    {year:638, title:"卒年八十一", text:"卒于长安，赠礼部尚书，存诗一卷。"}
+  ],
+  works:[
+    {
+      year:627, title:"蝉", genre:"五言绝句",
+      lines:[
+        ["垂",["緌","ruí"],"饮清露，流响出疏桐。"],
+        ["居高声自远，非是",["藉","jiè"],"秋风。"]
+      ],
+      note:["垂緌：蝉头部伸出的触须，状如古人帽带下垂。","藉：凭借、依托。"],
+      analysis:"句句写蝉：饮露、疏桐、远声，末句明言居高声远、不借秋风；托物言志，自况品格高洁、声名出自本身，清峻含蓄，咏物名篇。",
+      relation:"贞观名臣从容论政阶段，借咏蝉寄寓清廉自守、不依外力的襟抱。",
+      background:"虞世南为贞观名臣，从容论政，借居高声远之蝉，寄清廉自守、不依外力的襟抱。",
+      tags:["咏物","绝句","寄怀","名篇","初唐"]
+    }
+  ]
+},
+/* ===================== 初唐 · 上官仪 ===================== */
+{
+  id:"shangguanyi", name:"上官仪", era:"初唐", life:"608?—665",
+  desc:"字游韶，唐高宗朝宰相。工五言，绮错婉媚，号「上官体」，对律诗定型有推动；《入朝洛堤步月》音韵清亮。",
+  tags:["上官体","台阁","绝句","应制","初唐"],
+  bio:"陕州陕县人，贞观进士，授弘文馆直学士；龙朔间拜相，承高宗命草诏废武后，得罪武则天，下狱死。诗好雕琢字句，绮丽工整，士大夫竞相仿效，称上官体。",
+  events:[
+    {year:608, title:"生于陕州", text:"陕州陕县人，幼好学，善属文。"},
+    {year:627, title:"进士及第", text:"贞观中举进士，入弘文馆直学士，常应制唱和。"},
+    {year:662, title:"拜相参政", text:"龙朔中迁西台侍郎、同东西台三品，为高宗朝宰相。"},
+    {year:665, title:"下狱赐死", text:"因草诏废武后得罪，被诬构陷，下狱而死。"}
+  ],
+  works:[
+    {
+      year:662, title:"入朝洛堤步月", genre:"五言绝句",
+      lines:[
+        [["脉","mò"],["脉","mò"],"广川流，驱马历长洲。"],
+        ["鹊飞山月曙，蝉噪野风秋。"]
+      ],
+      note:["广川：洛水。长洲：洛堤，百官候朝处。","曙：天刚亮。"],
+      analysis:"凌晨候朝洛堤，步月徐辔；洛水含情、鹊飞月晓、蝉噪风秋，二十字音韵清亮、雍容闲雅，见相臣风神与上官体清丽工整一路。",
+      relation:"拜相承恩、凌晨候朝阶段，即景抒怀，写出入朝路上的从容气度。",
+      background:"上官仪拜相承恩，凌晨候朝入朝，策马洛堤步月，即景写出入朝从容气度。",
+      tags:["即景","绝句","台阁","名篇","初唐"]
+    }
+  ]
+},
+/* ===================== 初唐 · 杨炯 ===================== */
+{
+  id:"yangjiong", name:"杨炯", era:"初唐", life:"650—693?",
+  desc:"华州华阴人，初唐四杰之一。边塞诗刚健昂扬，五律已有风骨，《从军行》写书生报国之志。",
+  tags:["初唐四杰","边塞","律诗","建功","初唐"],
+  bio:"华州华阴人，十岁举神童，授校书郎；迁詹事司直，因事出为盈川令，世称杨盈川。恃才傲物，与王勃、卢照邻、骆宾王并称四杰，诗以边塞、送别见长，辞藻宏丽而气骨较健。",
+  events:[
+    {year:650, title:"生于华阴", text:"华州华阴人，出身名门，自幼颖悟。"},
+    {year:659, title:"神童及第", text:"十岁举神童，待制弘文馆，少年即入仕途。"},
+    {year:680, title:"詹事司直", text:"迁太子詹事司直，身处东都，留意边塞战事。"},
+    {year:692, title:"出为盈川令", text:"坐事被贬授盈川令，在官以清廉著称。"},
+    {year:693, title:"卒于任上", text:"卒于盈川任所，存《盈川集》。"}
+  ],
+  works:[
+    {
+      year:680, title:"从军行", genre:"五言律诗（乐府旧题）",
+      lines:[
+        ["烽火照西京，心中自不平。"],
+        ["牙",["璋","zhāng"],"辞凤阙，铁骑绕龙城。"],
+        ["雪暗凋旗画，风多杂鼓声。"],
+        ["宁为百夫",["长","zhǎng"],"，胜作一书生。"]
+      ],
+      note:["西京：长安。牙璋：调兵符信，代指出征将帅。","龙城：敌方要塞。百夫长：下级军官。"],
+      analysis:"书生从军报国：边火心动、辞阙围龙城；雪暗旗凋、风急鼓壮，结句宁为百夫长、胜作书生，昂扬雄劲，见四杰中刚健一路，五律格律渐趋成熟。",
+      relation:"边患再起、渴望建功阶段，借乐府旧题写投笔从戎的壮志。",
+      background:"边患再起、世人渴望建功，杨炯借乐府旧题，写投笔从戎、赴边杀敌之志。",
+      tags:["边塞","爱国","律诗","名篇","初唐"]
+    }
+  ]
+},
+/* ===================== 初唐 · 王勃 ===================== */
+{
+  id:"wangbo", name:"王勃", era:"初唐", life:"650—约676",
+  desc:"字子安，初唐四杰之首。诗文清丽才思敏捷，扭转南朝绮靡余风，青年早逝，代表作《滕王阁序》传诵千古。",
+  tags:["初唐四杰","五言","送别","骈文","早慧"],
+  bio:"绛州龙门人，王通之孙，少年及第，授朝散郎；为沛王李贤侍读，因檄英王鸡被逐；客居蜀中，后任虢州参军，私杀官奴获罪，连累父亲贬交趾。往探父途中渡海，溺水惊悸而卒，年约二十七。诗风宏放清丽，与杨炯、卢照邻、骆宾王并称初唐四杰。",
+  events:[
+    {year:650, title:"生于龙门", text:"绛州龙门（今山西河津），出身儒学世家，六岁能文，人称神童。"},
+    {year:663, title:"对策及第", text:"不到二十岁应幽素科及第，授朝散郎，入沛王府侍读。"},
+    {year:666, title:"逐府入蜀", text:"作《檄英王鸡》触怒高宗，被逐出沛王府；南游巴蜀，交游山水。"},
+    {year:672, title:"虢州参军", text:"求补虢州参军，恃才傲物，又私杀藏匿的官奴，事发当诛，遇赦除名。"},
+    {year:675, title:"作滕王阁序", text:"往交趾省父，途经洪州，赴都督滕王阁宴，即席作《滕王阁序》。"},
+    {year:676, title:"渡海惊卒", text:"探父北归途中渡南海，溺水惊悸而亡，年约二十七。"}
+  ],
+  works:[
+    {
+      year:669, title:"送杜少府之任蜀州", genre:"五言律诗",
+      lines:[
+        ["城阙辅三秦，风烟望五津。"],
+        ["与君离别意，同是宦游人。"],
+        ["海内存知己，天涯若比邻。"],
+        ["无为在",["歧","qí"],"路，儿女共",["沾","zhān"],"巾。"]
+      ],
+      note:["少府：县尉。之任，赴任。蜀州，今四川崇州。","无为：不必、不要。沾巾，泪湿手巾。"],
+      analysis:"送别而不作悲戚语，「海内存知己，天涯若比邻」一扫离感伤，胸襟开阔、哲理旷达，是初唐律诗成熟的送别名篇。",
+      relation:"在蜀漫游、宦游失意时期，与同为奔走仕途的友人惜别，于别离中见少年英气。",
+      background:"王勃在蜀漫游、宦游失意，与同为奔走仕途的友人杜少府惜别，于别离中见英气。",
+      tags:["送别","友情","律诗","名篇","初唐"]
+    },
+    {
+      year:675, title:"滕王阁诗", genre:"七言古诗（附序）",
+      lines:[
+        ["滕王高阁临江渚，佩玉鸣鸾罢歌舞。"],
+        ["画栋朝飞南浦云，珠帘暮卷西山雨。"],
+        ["闲云潭影日悠悠，物换星移几度秋。"],
+        ["阁中帝子今何在？槛外长江空自流。"]
+      ],
+      note:["渚：水中小洲。帝子，指滕王李元婴。","槛：栏杆。"],
+      analysis:"《滕王阁序》后所系之诗，云影江水、物换星移，由繁华消逝转入宇宙永恒；序文骈俪铺陈，诗歌收束苍茫，少年手笔而气象阔大。",
+      relation:"省父途经洪州、即席作序的才名时刻，登临怀古，寄人生匆促之慨。",
+      background:"王勃省父途经洪州，洪州都督阎公于滕王阁设宴，王勃即席作序赋诗，登临怀古。",
+      tags:["怀古","登临","古诗","名篇","初唐"]
+    },
+    {
+      year:671, title:"山中", genre:"五言绝句",
+      lines:[
+        ["长江悲已滞，万里念将归。"],
+        ["况属高风晚，山山黄叶飞。"]
+      ],
+      note:["滞：滞留、久留。","况属：何况正当。"],
+      analysis:"客居巴蜀思归之作，长江万里、秋风黄叶，景与愁相融；二十字清寂苍凉，见初唐山水诗由绮靡向真率的转变。",
+      relation:"被逐入蜀、久客异乡阶段，登高望远而起归思。",
+      background:"王勃被逐入蜀、久客异乡，山中登高望远，起归思而作。",
+      tags:["羁旅","思乡","山水","绝句","初唐"]
+    },
+    {
+      year:668, title:"别薛华", genre:"五言律诗",
+      lines:[
+        ["送送多穷路，",["遑遑","huáng huáng"],"独问津。"],
+        ["悲凉千里道，凄断百年身。"],
+        ["心事同漂泊，生涯共苦辛。"],
+        ["无论去与住，俱是梦中人。"]
+      ],
+      note:["遑遑：匆惶不安。问津，问路，指出行。","去与住：离去的与留下的。"],
+      analysis:"与知己薛华离别，同病相怜、俱是漂泊；语沉意切，不写个人失意而悲慨互通，可见王勃五律的深挚一面。",
+      relation:"逐府离京、辗转客游时期，与友人同为仕途飘零之人。",
+      background:"王勃逐府离京、辗转客游，与友人薛华同为仕途飘零之人，临别赠诗。",
+      tags:["送别","友情","律诗","初唐"]
+    }
+  ]
+},
+/* ===================== 初唐 · 陈子昂 ===================== */
+{
+  id:"chenziang", name:"陈子昂", era:"初唐", life:"659—700",
+  desc:"字伯玉，提倡汉魏风骨，反对齐梁绮靡，古诗刚健质朴，《登幽州台歌》怀古苍凉，开盛唐先声。",
+  tags:["复古","风骨","怀古","古诗","政论"],
+  bio:"梓州射洪人，文明进士。历任麟台正字、右拾遗，直言敢谏；曾随武攸宜北征契丹，屡献奇计不被纳，登台作歌。后解官归乡，被县令段简诬害，死于狱中，年四十二。论诗主张骨气端翔，力扫南朝浮艳，上承汉魏，下启李杜。",
+  events:[
+    {year:659, title:"生于射洪", text:"梓州射洪（今四川射洪），豪侠任气，博览经史，早年折节读书。"},
+    {year:684, title:"文明进士", text:"入京应试及第，授麟台正字，渐得武则天赏识。"},
+    {year:696, title:"随军北征", text:"随建安王武攸宜北征契丹，屡进计策，反遭降职，郁郁不平。"},
+    {year:697, title:"登幽州台", text:"登台远眺，感怀古今不遇，作《登幽州台歌》《蓟丘览古》。"},
+    {year:698, title:"解官归乡", text:"以父老为名辞官归蜀，家居射洪，仍忧心时政。"},
+    {year:700, title:"冤死狱中", text:"被射洪令段简罗织罪名，下狱而卒，年四十二。"}
+  ],
+  works:[
+    {
+      year:697, title:"登幽州台歌", genre:"杂言古诗",
+      lines:[
+        ["前不见古人，后不见来者。"],
+        ["念天地之悠悠，独",["怆","chuàng"],"然而涕下！"]
+      ],
+      note:["幽州台：即燕昭王黄金台，在今北京。","怆然：悲伤凄恻貌。"],
+      analysis:"随军失意登古台所作，前怀古人、后望来者，天地悠悠而一己孤微；句式长短错落，怀古苍凉，是初唐挣脱绮靡、独抒怀抱的代表。",
+      relation:"北征献策不用、抱负受挫阶段，登台感怀不遇，孤愤与时空之慨并写。",
+      background:"陈子昂随武攸宜北征，献策不用、抱负受挫，登幽州台感怀不遇，孤愤与时空之慨并写。",
+      tags:["怀古","抒怀","名篇","古诗","初唐"]
+    },
+    {
+      year:697, title:"蓟丘览古·登幽州台（节选）", genre:"五言古诗",
+      lines:[
+        ["南登碣石馆，遥望黄金台。"],
+        ["丘陵尽乔木，昭王安在哉？"],
+        ["霸图今已矣，驱马复归来。"]
+      ],
+      note:["蓟丘：今北京德胜门外。黄金台，燕昭王招贤所筑。","昭工：燕昭王。"],
+      analysis:"《蓟丘览古》组诗之一，凭吊燕昭王招贤古迹，叹霸图已矣、贤才不遇；与《登幽州台歌》互为表里，借史事浇胸中块垒。",
+      relation:"同为北征途中怀古，痛感当世无识英主，知音难觅。",
+      background:"同为北征途中怀古，陈子昂痛感当世无识英主，知音难觅，题咏蓟丘古迹。",
+      tags:["咏史","怀古","古诗","初唐"]
+    },
+    {
+      year:687, title:"感遇·兰若生春夏（其三十四）", genre:"五言古诗",
+      lines:[
+        ["兰若生春夏，芊蔚何青青。"],
+        ["幽独空林色，朱蕤冒紫茎。"],
+        ["迟迟白日晚，",["袅袅","niǎo niǎo"],"秋风生。"],
+        ["岁华一摇落，芳意竟何成！"]
+      ],
+      note:["兰若：兰草与杜若，皆香草。芊蔚，茂盛。","蕤（ruí）：花下垂貌，此指花。"],
+      analysis:"《感遇》三十八首之一，以香草自比，幽林独秀而秋风摇落、芳意无成；托物言志，比兴继承《楚辞》，风骨朴素，体现其复古主张。",
+      relation:"在朝任拾遗、理想难伸阶段，借草木盛衰喻才志不展。",
+      background:"陈子昂在朝任拾遗、理想难伸，借兰若春夏芳华、秋风零落，喻才志不展。",
+      tags:["咏物","言志","古诗","初唐"]
+    },
+    {
+      year:693, title:"送别崔著作东征", genre:"五言律诗",
+      lines:[
+        ["金天方肃杀，白露始专征。"],
+        ["王师非乐战，之子慎佳兵。"],
+        ["海气侵南部，边风扫北平。"],
+        ["莫卖卢龙塞，归邀麟阁名。"]
+      ],
+      note:["专征：受命专掌征伐。佳兵，好用兵。","麟阁：麒麟阁，绘功臣之阁。"],
+      analysis:"送人东征而不作壮语，劝慎兵、戒邀功，议论沉挚；可见其为政清醒、反对穷兵黩武，骨力刚健而不浮艳。",
+      relation:"在朝直言时期，关注边事与将帅操守，于送别中寄政见。",
+      background:"陈子昂在朝直言，关注边事与将帅操守，送别东征友人崔著作，于别中寄政见。",
+      tags:["送别","边塞","律诗","初唐"]
+    }
+  ]
+},
+/* ===================== 五代十国 · 李璟 ===================== */
+{
+  id:"lijing", name:"李璟", era:"五代十国", life:"916—961",
+  desc:"字伯玉，南唐中主。词存数首而情致清深，与子李煜合称南唐二主，「小楼吹彻玉笙寒」传诵千古。",
+  tags:["婉约","令词","怀人","名篇","五代十国"],
+  bio:"徐州人，南唐烈祖李昪长子，943年嗣位；受后周威胁，削去帝号称国主，后迁都南昌。好读书、多才艺，常与冯延巳等饮宴赋诗。词存不多，情思真挚、语言不事雕琢，后人辑入《南唐二主词》。",
+  events:[
+    {year:916, title:"生于金陵", text:"南唐烈祖李昪长子，少年聪颖，好文辞。"},
+    {year:943, title:"嗣位南唐", text:"烈祖卒，即位为南唐国主，经营江南。"},
+    {year:958, title:"削号称臣", text:"受后周压力，去帝号，奉周正朔，国势渐蹙。"},
+    {year:961, title:"卒于南昌", text:"迁都洪州，旋卒，子李煜嗣位。"}
+  ],
+  works:[
+    {
+      year:955, title:"摊破浣溪沙·菡萏香销翠叶残", genre:"词（小令·秋思）",
+      lines:[
+        ["菡",["萏","dàn"],"香销翠叶残，西风愁起绿波间。"],
+        ["还与韶光共憔悴，不堪看。"],
+        ["细雨梦回鸡塞远，小楼吹彻玉笙寒。"],
+        ["多少泪珠何限恨，倚阑干。"]
+      ],
+      note:["菡萏：荷花。鸡塞，鸡鹿塞，泛指边塞。","吹彻：吹遍一支曲子。"],
+      analysis:"荷残西风、韶光憔悴，怀人而神驰边塞；细雨梦回、笙寒小楼，末以泪珠何限、独倚阑干收束，清寒沉郁，「小楼吹彻玉笙寒」为千古名句。",
+      relation:"南唐偏安、怀人念远阶段，秋日感怀寄边愁。",
+      background:"南唐偏安一隅，李璟秋日感怀，借菡萏香销写怀人念远与边愁。",
+      tags:["词","秋思","婉约","名篇","五代十国"]
+    }
+  ]
+},
+/* ===================== 五代十国 · 冯延巳 ===================== */
+{
+  id:"fengyansi", name:"冯延巳", era:"五代十国", life:"903—960",
+  desc:"字正中，南唐宰相。词承花间而堂庑特大，多写闲情春愁，深婉郁结，开北宋晏殊、欧阳修一路。",
+  tags:["婉约","闲情","令词","春愁","五代十国"],
+  bio:"广陵人，南唐烈祖时仕于元帅府，中主李璟朝累官至同平章事（宰相）。数度出镇又入相，身处南唐偏安小朝廷，词多无端闲愁与伤春之感，语言清丽、意境郁结，王国维称其「堂庑特大」，上承温庭筠、韦庄，下启北宋令词。",
+  events:[
+    {year:903, title:"生于广陵", text:"广陵（今江苏扬州）人，早有才名，工诗填词。"},
+    {year:937, title:"事南唐", text:"烈祖李昪镇金陵，用为掌书记，入南唐幕府。"},
+    {year:946, title:"拜相参政", text:"中主朝累迁中书侍郎、同平章事，位至宰相。"},
+    {year:960, title:"卒于金陵", text:"晚年数度罢相，存《阳春集》。"}
+  ],
+  works:[
+    {
+      year:950, title:"鹊踏枝·谁道闲情抛掷久", genre:"词（小令·春愁）",
+      lines:[
+        ["谁道闲情抛掷久？每到春来，惆怅还依旧。"],
+        ["日日花前常病酒，不辞镜里朱颜瘦。"],
+        ["河畔青",["芜","wú"],"堤上柳，为问新愁，何事年年有？"],
+        ["独立小桥风满袖，平林新月人归后。"]
+      ],
+      note:["闲情：无端愁绪。病酒，饮酒沉醉。","青芜：丛生青草。"],
+      analysis:"开篇反问闲愁抛舍不掉，春来惆怅依旧；花前病酒、朱颜消瘦，下片青芜堤柳惹起年年新愁，独立小桥、新月人归，景中见孤迥，郁结深婉，正中压卷。",
+      relation:"南唐为相、偏安多忧阶段，借伤春闲情写难言愁绪。",
+      background:"冯延巳在南唐为相，身处偏安多忧之局，借伤春闲情写难言愁绪。",
+      tags:["词","春愁","婉约","名篇","五代十国"]
+    }
+  ]
+},
+/* ===================== 五代十国 · 李煜 ===================== */
+{
+  id:"liyu", name:"李煜", era:"五代十国", life:"937—978",
+  desc:"字重光，南唐后主，世称李后主。亡国降宋后词风由绮靡转沉哀，真情直抒、境界阔大，后人称「千古词帝」。",
+  tags:["婉约","亡国之音","小令","抒情","名篇","五代十国"],
+  bio:"徐州人，南唐中主李璟第六子，嗣位时南唐已称臣于宋；在位十五年，国破降宋，封违命侯，相传被鸩杀。前期词写宫廷欢宴，后期身历家国沦丧，以血泪写故国之思，语言白描自然，一洗花间绮罗气，影响两宋词坛。",
+  events:[
+    {year:937, title:"生于金陵", text:"李璟第六子，生于金陵，名从嘉，后改煜。"},
+    {year:961, title:"嗣位金陵", text:"南唐已被迫奉宋正朔，岁贡称臣，苟安江南。"},
+    {year:975, title:"金陵城破", text:"宋军破城，李煜肉袒出降，被俘北上汴梁。"},
+    {year:978, title:"遇害汴梁", text:"封违命侯，郁郁不得意，相传被宋太宗鸩杀，年四十二。"}
+  ],
+  works:[
+    {
+      year:977, title:"虞美人·春花秋月何时了", genre:"词（小令·抒怀）",
+      lines:[
+        ["春花秋月何时了，往事知多少。"],
+        ["小楼昨夜又东风，故国不堪回首月明中。"],
+        ["雕栏玉砌应犹在，只是朱颜改。"],
+        ["问君能有几多愁，恰似一江春水向东流。"]
+      ],
+      note:["了：终了。雕栏玉砌，指南唐宫苑。"],
+      analysis:"亡国后囚居汴京所作，春花秋月永恒而人事已非；故国月明、朱颜憔悴，末以一江春水喻愁，泛滥无方，千古写愁名句，后主绝笔之一。",
+      relation:"降宋被囚阶段，回望南唐故国，抒家国沦丧之痛。",
+      background:"李煜降宋被囚，回望南唐故国，春花秋月触起家国沦丧之痛。",
+      tags:["词","抒怀","亡国","名篇","五代十国"]
+    },
+    {
+      year:976, title:"相见欢·无言独上西楼", genre:"词（小令·离愁）",
+      lines:[
+        ["无言独上西楼，月如钩。"],
+        ["寂寞梧桐深院锁清秋。"],
+        ["剪不断，理还乱，是离愁。"],
+        ["别是一般滋味在心头。"]
+      ],
+      note:["锁清秋：深院冷落如被秋色锁住。一般，一种。"],
+      analysis:"西楼孤月、梧桐深院，离愁如乱丝剪理不断；末句不直说愁，只道别是滋味，含蓄深婉，亡国闲愁寄于清秋小景。",
+      relation:"降宋幽居阶段，登楼排遣而愈添孤愁。",
+      background:"李煜降宋幽居，登西楼排遣而孤愁愈添，写清秋孤臣之悲。",
+      tags:["词","离愁","婉约","名篇","五代十国"]
+    },
+    {
+      year:978, title:"浪淘沙令·帘外雨潺潺", genre:"词（小令·感怀）",
+      lines:[
+        ["帘外雨潺潺，春意阑珊。"],
+        ["罗衾不耐五更寒。"],
+        ["梦里不知身是客，一晌贪欢。"],
+        ["独自莫凭栏，无限江山。"],
+        ["别时容易见时难。"],
+        ["流水落花春去也，天上人间。"]
+      ],
+      note:["阑珊：将尽。一晌，片刻。罗衾，丝被。"],
+      analysis:"夜雨春残、五更衾寒，梦中暂忘被俘、贪片刻欢娱；醒后凭栏念无限江山，别易会难，结以流水落花、天上人间，今昔悬隔，哀痛至极。",
+      relation:"被俘后期，暮春夜雨感怀，追念故国繁华。",
+      background:"李煜被俘后期，暮春夜雨感怀，梦中追念故国繁华，醒后倍觉凄楚。",
+      tags:["词","感怀","亡国","名篇","五代十国"]
+    }
+  ]
+},
+/* ===================== 宋初 · 林逋 ===================== */
+{
+  id:"linbu", name:"林逋", era:"宋初", life:"967—1028",
+  desc:"字君复，谥和靖先生。隐居西湖孤山，不娶不仕，梅妻鹤子，山水咏梅诗清淡幽远，为宋初隐逸诗人代表。",
+  tags:["隐逸","咏梅","山水","五言","孤高","宋初"],
+  bio:"钱塘人，少孤力学，恬淡好古。早年漫游江淮，四十后归隐杭州西湖孤山，二十年不入城市；植梅养鹤，客至则放鹤招舟，终身不娶不仕。真宗闻其名，赐粟帛。卒谥和靖先生。诗长于五律，写景清瘦幽逸，多写湖山闲趣。",
+  events:[
+    {year:967, title:"生于钱塘", text:"杭州钱塘，少孤力学，性情恬淡，布衣终身。"},
+    {year:990, title:"漫游江淮", text:"成年后往来于长江、淮水一带，访游交游，志趣渐定归隐。"},
+    {year:1000, title:"隐居孤山", text:"结庐西湖孤山，植梅蓄鹤，二十年不入城市，人称「梅妻鹤子」。"},
+    {year:1020, title:"赐粟受旌", text:"真宗闻其高节，赐粟帛；朝臣如范仲淹、梅尧臣皆与往还。"},
+    {year:1028, title:"卒于孤山", text:"终老隐居，年六十一，私谥和靖先生，墓在孤山北麓。"}
+  ],
+  works:[
+    {
+      year:1015, title:"山园小梅·其一", genre:"七言律诗",
+      lines:[
+        ["众芳摇落独暄妍，占尽风情向小园。"],
+        ["疏影横斜水清浅，暗香浮动月黄昏。"],
+        ["霜禽欲下先偷眼，粉蝶如知合断魂。"],
+        ["幸有微吟可相",["狎","xiá"],"，不须檀板共金樽。"]
+      ],
+      note:["暄妍：明媚鲜丽。狎，亲近。","檀板：檀木拍板，指歌宴；金樽，酒杯。"],
+      analysis:"咏梅千古绝唱，「疏影横斜水清浅，暗香浮动月黄昏」写梅之神清韵幽，不粘形貌；后人以「疏影」「暗香」为咏梅词牌，孤高淡远的人格与梅相融。",
+      relation:"孤山隐居、以梅为友阶段，咏梅即自况，写尽隐逸清节。",
+      background:"林逋隐居西湖孤山，以梅为友，咏梅即自况，写隐逸清节。",
+      tags:["咏梅","名篇","律诗","隐逸","宋初"]
+    },
+    {
+      year:1010, title:"长相思·吴山青", genre:"词（小令）",
+      lines:[
+        ["吴山青，越山青，两岸青山相送迎。谁知离别情？"],
+        ["君泪盈，妾泪盈，罗带同心结未成。江头潮已平。"]
+      ],
+      note:["同心结：以罗带打成的结，喻婚姻盟约。","潮已平：潮水涨平，舟将开行。"],
+      analysis:"林逋少见的言情小令，青山迎送、泪盈结未成，清丽而有民歌味；淡语深情，见其除隐逸诗外的婉约一面。",
+      relation:"隐居前后览江送别，借男女离情写山水间的惜别。",
+      background:"林逋隐居前后览江送别，借男女离情写山水间的惜别之意。",
+      tags:["词","送别","相思","小令","宋初"]
+    },
+    {
+      year:1018, title:"宿洞霄宫", genre:"五言律诗",
+      lines:[
+        ["秋山不可尽，秋思亦无垠。"],
+        ["碧涧流红叶，青林点白云。"],
+        ["凉阴一鸟下，落日乱蝉分。"],
+        ["此夜芭蕉雨，何人枕上闻。"]
+      ],
+      note:["洞霄宫：临安西南道观名。无垠，无边。","乱蝉分：蝉声断续散落。"],
+      analysis:"宿山观秋夜之作，涧叶林云、鸟下蝉分，对仗清巧；末句芭蕉夜雨留白，幽寂闲淡，典型的宋初山水五律。",
+      relation:"隐居杭州期间，游宿山林道观，心境闲适。",
+      background:"林逋隐居杭州期间，游宿山林道观，泉石松竹，心境闲适而作。",
+      tags:["山水","闲适","律诗","宋初"]
+    },
+    {
+      year:1022, title:"孤山寺端上人房写望", genre:"七言律诗",
+      lines:[
+        ["底处凭栏思眇然？孤山塔后阁西偏。"],
+        ["阴沉画轴林间寺，零落棋枰葑上田。"],
+        ["秋景有时飞独鸟，夕阳无事起寒烟。"],
+        ["迟留更爱吾庐近，只待重来看雪天。"]
+      ],
+      note:["上人：对僧人的尊称。葑（fēng）上田，水田如方格。","底处：何处。"],
+      analysis:"山寺眺望之作，林寺如画轴、田块如棋枰，独鸟寒烟点染秋意；末绾回自己近旁的茅庐，清寂中见居山之乐。",
+      relation:"孤山隐居时期，与僧邻往还，即景抒闲居之趣。",
+      background:"林逋孤山隐居，与僧端上人邻舍往还，即景抒闲居之趣。",
+      tags:["山水","隐逸","律诗","宋初"]
+    }
+  ]
+},
+/* ===================== 宋初 · 范仲淹 ===================== */
+{
+  id:"fanzhongyan", name:"范仲淹", era:"宋初", life:"989—1052",
+  desc:"字希文，谥文正。政治家、军事家、文学家，主持庆历新政，边塞词苍凉沉雄，散文《岳阳楼记》以天下为己任。",
+  tags:["爱国","忧民","散文","边塞","豪放","士风"],
+  bio:"苏州吴县人，大中祥符进士。历任西溪盐官、经略安抚副使，镇守西北抵御西夏；入朝主持庆历新政，整饬吏治，受挫复出，赴颍州途中病逝。为官刚直，讲学荐贤，文章诗词俱有风骨，「先天下之忧而忧」为其一生信念。",
+  events:[
+    {year:989, title:"生于吴县", text:"苏州吴县，两岁丧父，母改嫁，少年苦读，划粥断齑。"},
+    {year:1015, title:"祥符进士", text:"及第入仕，历任地方官，兴学校、恤民情，政声卓著。"},
+    {year:1040, title:"经略西北", text:"西夏犯边，出为陕西经略安抚副使，守延州，治军严明，西夏畏服。"},
+    {year:1043, title:"主持新政", text:"入朝为参知政事，上《答手诏条陈十事》，推行庆历新政。"},
+    {year:1045, title:"新政受挫", text:"受攻讦排挤，罢政出知邠州、邓州等地。"},
+    {year:1052, title:"卒于赴任途中", text:"调知颍州，行至徐州病逝，年六十四，谥文正。"}
+  ],
+  works:[
+    {
+      year:1040, title:"渔家傲·秋思", genre:"词（边塞）",
+      lines:[
+        ["塞下秋来风景异，衡阳雁去无留意。"],
+        ["四面边声连角起，千嶂里，长烟落日孤城闭。"],
+        ["浊酒一杯家万里，燕然未勒归无计。"],
+        ["羌管悠悠霜满地，人不寐，将军白发征夫泪。"]
+      ],
+      note:["燕然未勒：东汉窦宪破匈奴勒石燕然，此谓边功未立。","羌管：羌笛。"],
+      analysis:"镇守西北边塞所作，雁去、边声、千嶂孤城写尽荒寒；浊酒乡愁与功业未就交织，苍凉沉雄，开宋词边塞豪放先声。",
+      relation:"经略西北、抵御西夏阶段，亲临戍边，写将士久戍之苦与报国之志。",
+      background:"范仲淹经略西北、抵御西夏，亲临戍边，写将士久戍之苦与报国之志。",
+      tags:["词","边塞","爱国","名篇","豪放","宋初"]
+    },
+    {
+      year:1046, title:"岳阳楼记", genre:"散文（记）",
+      lines:[
+        ["庆历四年春，滕子京谪守巴陵郡。"],
+        ["……予观夫巴陵胜状，在洞庭一湖。"],
+        ["衔远山，吞长江，浩浩汤汤，横无际涯。"],
+        ["……不以物喜，不以己悲。"],
+        ["居庙堂之高则忧其民，处江湖之远则忧其君。"],
+        ["是进亦忧，退亦忧。然则何时而乐耶？"],
+        ["其必曰：先天下之忧而忧，后天下之乐而乐乎！"]
+      ],
+      note:["庆历四年：1044 年。巴陵郡，今湖南岳阳。","庙堂：代指朝廷。"],
+      analysis:"应滕子京嘱为重修岳阳楼作记，由洞庭阴晴两境转出「不以物喜、不以己悲」，终以先忧后乐立言；议论开阔，士大夫担当精神的千古名篇。",
+      relation:"新政受挫、谪居邓州时期，自身遭贬仍不以进退萦怀，借记勉励友人与自勉。",
+      background:"新政受挫，范仲淹谪居邓州，受友人滕子京嘱托为重修岳阳楼作记，以「先忧后乐」自勉勉人。",
+      tags:["散文","言志","名篇","忧民","宋初"]
+    },
+    {
+      year:1043, title:"苏幕遮·怀旧", genre:"词（秋怀）",
+      lines:[
+        ["碧云天，黄叶地，秋色连波，波上寒烟翠。"],
+        ["山映斜阳天接水，芳草无情，更在斜阳外。"],
+        ["黯乡魂，追旅思，夜夜除非，好梦留人睡。"],
+        ["明月楼高休独倚，酒入愁肠，化作相思泪。"]
+      ],
+      note:["黯乡魂：心绪黯然的思乡之情。旅思，羁旅愁思。"],
+      analysis:"边塞宦游思归之作，碧云黄叶、斜阳芳草境界阔远；「酒入愁肠，化作相思泪」柔情深婉，刚健之中见缠绵，与《渔家傲》互为表里。",
+      relation:"西北任职、远离家国阶段，秋景触发乡思与宦愁。",
+      background:"范仲淹西北任职、远离家国，秋景辽阔，触发乡思与宦愁。",
+      tags:["词","思乡","羁旅","名篇","宋初"]
+    },
+    {
+      year:1049, title:"岳阳楼·送友人", genre:"五言律诗（节选）",
+      lines:[
+        ["万古天敌列，平湖万里开。"],
+        ["湖光浮日月，山影偃楼台。"],
+        ["宦迹天涯远，交情岁晚深。"],
+        ["临岐更回首，征帆去不回。"]
+      ],
+      note:["偃：俯照、偃卧。临岐，临别路口。"],
+      analysis:"谪居往来送别之作，湖山壮阔而交情笃厚；尾联征帆不回见惜别沉挚，炼字稳重，见其律诗骨力。",
+      relation:"新政罢退、辗转外郡阶段，与友人同僚告别，身世浮沉之情并见。",
+      background:"新政罢退、辗转外郡，范仲淹与友人同僚告别，身世浮沉之情并见。",
+      tags:["送别","律诗","山水","宋初"]
+    }
+  ]
+},
+/* ===================== 宋初 · 晏殊 ===================== */
+{
+  id:"yanshu", name:"晏殊", era:"宋初", life:"991—1055",
+  desc:"字同叔，谥元献。太平宰相，承南唐余风，词风清婉俊丽、和明闲雅，闲雅中含光阴流转之慨，与欧并称晏欧。",
+  tags:["婉约","令词","闲雅宋初"],
+  bio:"抚州临川人，七岁能文，景德间以神童召试赐同进士，历知制诰、翰林学士、集贤殿大学士，官至同平章事兼枢密使。生活优裕而词不写俗艳，多即景抒怀、感时伤春，语言匀圆清丽，上承冯延巳，为宋初词坛领袖。",
+  events:[
+    {year:991, title:"生于临川", text:"抚州临川，早慧能文，乡里称神童。"},
+    {year:1005, title:"神童赐第", text:"真宗以神童召试，赐同进士出身，入朝为馆阁校勘。"},
+    {year:1027, title:"翰林学士", text:"累迁知制诰、翰林学士，两朝侍从，深得宠遇。"},
+    {year:1042, title:"拜相枢辅", text:"进同平章事兼枢密使，位至宰辅，奖掖欧阳修、范仲淹等人。"},
+    {year:1055, title:"卒于京师", text:"以疾归京师，卒年六十五，谥元献，存《珠玉词》。"}
+  ],
+  works:[
+    {
+      year:1040, title:"浣溪沙·一曲新词酒一杯", genre:"词（小令·感怀）",
+      lines:[
+        ["一曲新词酒一杯，去年天气旧亭台。夕阳西下几时回？"],
+        ["无可奈何花落去，似曾相识燕归来。小园香径独徘徊。"]
+      ],
+      note:["似曾相识：旧燕重来，喻旧事可追而难再。","香径：落花飘香的园中小路。"],
+      analysis:"去年亭台、今时新词，花落燕归，写春光与年华并逝；「无可奈何」「似曾相识」天然奇偶，怅惘而不悲苦，闲雅中见深婉，晏词代表作。",
+      relation:"居相位、优游台阁阶段，闲中即景，感时光流转之慨。",
+      background:"晏殊居相位、优游台阁，闲中饮酒听歌，感时光流转、旧欢难再。",
+      tags:["词","感怀","婉约","名篇","宋初"]
+    },
+    {
+      year:1035, title:"蝶恋花·槛菊愁烟", genre:"词（秋怀）",
+      lines:[
+        ["槛菊愁烟兰泣露，罗幕轻寒，燕子双飞去。"],
+        ["明月不谙离恨苦，斜光到晓穿朱户。"],
+        ["昨夜西风凋碧树，独上高楼，望尽天涯路。"],
+        ["欲寄彩笺兼尺素，山长水阔知何处？"]
+      ],
+      note:["谙：通晓、懂得。彩笺尺素，皆指书信。","凋碧树：秋风吹落树叶。"],
+      analysis:"菊愁兰泣、双燕斜月，由闺中寥落转入高楼远望；「独上高楼，望尽天涯路」境界开阔，与深婉离恨相融，令词名篇。",
+      relation:"侍从京官、秋夜怀人阶段，写离别相思与望远之思。",
+      background:"晏殊侍从京官，秋夜怀人，写离别相思与望远之思。",
+      tags:["词","怀远","婉约","名篇","宋初"]
+    }
+  ]
+},
+/* ===================== 宋初 · 宋祁 ===================== */
+{
+  id:"songqi", name:"宋祁", era:"宋初", life:"998—1061",
+  desc:"字子京，谥景文，与兄宋庠并称二宋。与欧阳修合修《新唐书》，词工丽俊逸，因「红杏枝头春意闹」得名「红杏尚书」。",
+  tags:["婉约令词","工丽宋初"],
+  bio:"安州安陆人，后徙开封雍丘。天圣二年与兄庠同登进士，历史馆修撰、翰林学士承旨，与欧阳修合修《新唐书》，书成进工部尚书。文名与兄齐，世称二宋；诗词工丽，令词流丽，长于即景言情。",
+  events:[
+    {year:998, title:"生于安陆", text:"安州安陆人，后徙居雍丘，少年能文。"},
+    {year:1024, title:"天圣同榜", text:"与兄宋庠同登进士第，同入馆阁，时号二宋。"},
+    {year:1045, title:"预修新唐书", text:"受诏与欧阳修同修《新唐书》，任史馆修撰多年。"},
+    {year:1060, title:"工部尚书", text:"书成进工部尚书，迁翰林学士承旨。"},
+    {year:1061, title:"卒于京师", text:"年六十四，谥景文，存《景文集》。"}
+  ],
+  works:[
+    {
+      year:1045, title:"玉楼春·春景", genre:"词（令词·春游）",
+      lines:[
+        ["东城渐觉风光好，縠皱波纹迎客棹。"],
+        ["绿杨烟外晓寒轻，红杏枝头春意闹。"],
+        ["浮生长恨欢娱少，肯爱千金轻一笑。"],
+        ["为君持酒劝斜阳，且向花间留晚照。"]
+      ],
+      note:["縠皱：皱纱，喻水波。棹，船桨，代指船。","肯爱：岂肯吝惜。"],
+      analysis:"上片春水绿杨、红杏闹春，着一「闹」字使花繁春色跃然纸上；下片叹欢娱少、劝斜阳留照，明丽中含及时行乐之慨，工丽流美，宋祁压卷之作。",
+      relation:"馆阁清职、春日游宴阶段，即景抒怀，工于炼字。",
+      background:"宋祁供职馆阁，春日游宴，即景抒怀，工于「红杏枝头春意闹」之炼字。",
+      tags:["词","春景","婉约","名篇","宋初"]
+    }
+  ]
+},
+/* ===================== 中唐 · 韩愈 ===================== */
+{
+  id:"hanyu", name:"韩愈", era:"中唐", life:"768—824",
+  desc:"字退之，世称韩昌黎。古文运动领袖，诗奇崛险怪、以文为诗，名列唐宋八大家，与孟郊并称韩孟。",
+  tags:["古文运动","奇崛","五言","议论","酬唱","中唐"],
+  bio:"河阳人，郡望昌黎，贞元进士。屡佐幕府，入监察御史，因谏言贬阳山令；随裴度平淮西，迁刑部侍郎；又因谏迎佛骨贬潮州刺史，晚年官至吏部侍郎。倡导古文、排斥佛老，诗笔力雄大，好发议论、押险韵，开中唐奇险一派。",
+  events:[
+    {year:768, title:"生于河阳", text:"河南河阳（今孟州），三岁丧父，由兄嫂抚育，刻苦勤学。"},
+    {year:792, title:"贞元进士", text:"登进士第，三试博学宏词科不入，辗转宣武、徐州幕府。"},
+    {year:803, title:"贬阳山令", text:"任监察御史，上疏极论宫市与天旱民困，触怒权臣，贬连州阳山令。"},
+    {year:817, title:"从平淮西", text:"随宰相裴度征讨淮西吴元济，任行军司马，功迁刑部侍郎。"},
+    {year:819, title:"谏迎佛骨", text:"上《论佛骨表》谏迎凤翔佛指骨，触怒宪宗，贬潮州刺史。"},
+    {year:824, title:"卒于长安", text:"官至吏部侍郎，卒于长安，年五十七，谥文。"}
+  ],
+  works:[
+    {
+      year:806, title:"左迁至蓝关示侄孙湘", genre:"七言律诗",
+      lines:[
+        ["一封朝奏九重天，夕贬潮州路八千。"],
+        ["欲为圣明除弊事，肯将衰朽惜残年！"],
+        ["云横秦岭家何在？雪拥蓝关马不前。"],
+        ["知汝远来应有意，好收吾骨",["瘴","zhàng"],"江边。"]
+      ],
+      note:["左迁：贬官。蓝关，在今陕西蓝田。","瘴江：南方瘴疠之地的江河，指潮州。"],
+      analysis:"谏迎佛骨被贬途中作，朝奏夕贬、雪拥马前，忠而获罪的悲愤与垂老之慨并见；「云横秦岭」一联沉雄苍凉，是其七律名篇。",
+      relation:"直接对应贬潮州际遇：刚直进言遭祸，途中蓝关对侄孙倾诉失意。",
+      background:"韩愈上《论佛骨表》谏迎佛骨，遭贬潮州，行至蓝关，对侄孙韩湘倾诉失意。",
+      tags:["贬谪","抒怀","律诗","名篇","中唐"]
+    },
+    {
+      year:801, title:"山石", genre:"七言古诗",
+      lines:[
+        ["山石",["荦","luò"],"确行径微，黄昏到寺蝙蝠飞。"],
+        ["升堂坐阶新雨足，芭蕉叶大栀子肥。"],
+        ["僧言古壁佛画好，以火来照所见稀。"],
+        ["铺床拂席置羹饭，疏粝亦足饱我饥。"],
+        ["夜深静卧百虫绝，清月出岭光入扉。"],
+        ["天明独去无道路，出入高下穷烟霏。"],
+        ["山红涧碧纷烂漫，时见松枥皆十围。"],
+        ["当流赤足踏涧石，水声激激风吹衣。"],
+        ["人生如此自可乐，岂必局束为人",["鞿","jī"],"？"],
+        ["嗟哉吾党二三子，安得至老不更归。"]
+      ],
+      note:["荦确：山石险峻不平。疏粝，粗米饭。","鞿：马缰绳，此指受人牵制。"],
+      analysis:"记山寺一夜游踪，按时间顺序写暮色、夜月、晨雾与涧行，写景真切；末由游山之乐归于归隐，以文为诗、章法散文，韩古风中的清健一面。",
+      relation:"仕途奔波、暂得游憩时期，于山寺独处中见挣脱束缚之愿。",
+      background:"韩愈仕途奔波，暂得游憩，夜宿山寺，于独处清景中见挣脱束缚之愿。",
+      tags:["山水","游记","古诗","中唐"]
+    },
+    {
+      year:810, title:"春雪", genre:"七言绝句",
+      lines:[
+        ["新年都未有芳华，二月初惊见草芽。"],
+        ["白雪却嫌春色晚，故穿庭树作飞花。"]
+      ],
+      note:["芳华：春花。庭树，院中之树。"],
+      analysis:"初春见雪作，白雪嫌春迟、穿树飞花，拟人新巧；浅白轻快，见韩诗偶有的灵动一面。",
+      relation:"在朝任职、公务余暇赏春，奇思妙想。",
+      background:"韩愈在朝任职，公务余暇赏春，见白雪穿庭作飞花，奇思成篇。",
+      tags:["写景","绝句","早春","中唐"]
+    },
+    {
+      year:805, title:"调张籍（节选）", genre:"五言古诗",
+      lines:[
+        ["李杜文章在，光焰万丈长。"],
+        ["不知群儿愚，那用故谤伤！"],
+        ["蚍蜉撼大树，可笑不自量。"],
+        ["伊我生其后，举颈遥相望。"]
+      ],
+      note:["调：调侃、赠答。张籍，韩愈诗友。","蚍蜉：大蚂蚁。"],
+      analysis:"论诗名作，力赞李白杜甫诗文光焰，斥浅薄谤伤如蚍蜉撼树；「蚍蜉撼大树」成千古成语，可见其推崇前贤、立论雄阔。",
+      relation:"贬谪后与诗友往还、倡导诗文复古阶段，借赠答申明诗学主张。",
+      background:"韩愈贬谪后与诗友往还、倡导诗文复古，借赠答张籍申明其诗学主张。",
+      tags:["论诗","五言","名篇","中唐"]
+    },
+    {
+      year:819, title:"八月十五夜赠张功曹（节选）", genre:"七言古诗",
+      lines:[
+        ["纤云四卷天无河，清风吹空月舒波。"],
+        ["沙平水息声影绝，一杯相属君当歌。"],
+        ["君歌声酸辞且苦，不能听终泪如雨。"],
+        ["……洞庭连天九疑高，蛟龙出没猩鼯号。"],
+        ["迁者追回流者还，涤瑕荡垢清朝班。"]
+      ],
+      note:["张功曹：张署，韩愈同年友人。属（zhǔ），劝酒。","九疑：九嶷山。"],
+      analysis:"贬谪途中与友人夜饮赠答，由月色清景转入贬地荒远与同病相怜；跌宕起伏，古风铺叙中见韩愈笔力。",
+      relation:"南方贬谪往返阶段，与遭逐友人相互慰藉。",
+      background:"韩愈南方贬谪往返，与遭逐友人张署相互慰藉，中秋赠诗。",
+      tags:["贬谪","酬唱","古诗","中唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 刘禹锡 ===================== */
+{
+  id:"liuyuxi", name:"刘禹锡", era:"中唐", life:"772—842",
+  desc:"字梦得，世称刘宾客。参与永贞革新失败屡遭贬谪，诗豪健警拔，怀古诗沉郁，竹枝词富民歌风。",
+  tags:["贬谪","怀古","民歌","七律","豪健","中唐"],
+  bio:"彭城人，贞元进士。与王叔文、柳宗元等参与永贞革新，失败贬连州、朗州、夔州、和州近二十余年；晚年归洛阳，官至太子宾客。诗精警开朗，怀古绝唱与民歌竹枝并存，与柳宗元并称刘柳，与白居易并称刘白。",
+  events:[
+    {year:772, title:"生于嘉兴", text:"嘉兴（今浙江），祖籍彭城，自幼好学，留心当世之务。"},
+    {year:793, title:"贞元进士", text:"登进士第，又登博学宏词科，入为监察御史。"},
+    {year:805, title:"永贞革新", text:"参与王叔文集团革新朝政，失败后贬连州刺史，途中再贬朗州司马。"},
+    {year:821, title:"转任夔州和州", text:"历夔州、和州刺史，在楚地民歌中汲取养分，作竹枝词。"},
+    {year:826, title:"归洛阳任职", text:"奉召回朝，历苏州、汝州刺史，晚居洛阳，与白居易唱和。"},
+    {year:842, title:"卒于洛阳", text:"官检校礼部尚书、太子宾客，卒于洛阳，年七十一。"}
+  ],
+  works:[
+    {
+      year:826, title:"酬乐天扬州初逢席上见赠", genre:"七言律诗",
+      lines:[
+        ["巴山楚水凄凉地，二十三年弃置身。"],
+        ["怀旧空吟闻笛赋，到乡翻似烂柯人。"],
+        ["沉舟侧畔千帆过，病树前头万木春。"],
+        ["今日听君歌一曲，暂凭杯酒长精神。"]
+      ],
+      note:["酬：酬答。乐天，白居易。","烂柯人：王质伐木观棋，斧柄已烂，喻世事变迁。"],
+      analysis:"北归答谢白居易之作，二十三年贬谪尽在句中；「沉舟侧畔千帆过，病树前头万木春」以衰朽自况而见新境，豁达警拔，一扫感伤，是其七律压卷。",
+      relation:"长期贬谪、初返京城阶段，与白氏相逢唱和，于失意中见倔强与旷达。",
+      background:"刘禹锡长期贬谪初返京城，与白居易扬州相逢，白氏赠诗，刘作酬答，于失意中见旷达。",
+      tags:["贬谪","酬赠","律诗","名篇","中唐"]
+    },
+    {
+      year:824, title:"西塞山怀古", genre:"七言律诗",
+      lines:[
+        ["王濬楼船下益州，金陵王气黯然收。"],
+        ["千寻铁锁沉江底，一片降幡出石头。"],
+        ["人世几回伤往事，山形依旧枕寒流。"],
+        ["今逢四海为家日，故垒萧萧芦荻秋。"]
+      ],
+      note:["西塞山：今湖北大冶长江边。王濬，西晋伐吴名将。","石头：石头城，今南京。"],
+      analysis:"沿江登临怀古，由晋吴兴亡写人世更迭、山形依旧；末归于四海一家而故垒萧瑟，史论沉郁雄浑，被推为怀古七律极品。",
+      relation:"外任往返、途经江防要塞阶段，借史事感慨割据兴亡。",
+      background:"刘禹锡外任往返，途经江防要塞西塞山，借王濬灭吴史事感慨割据兴亡。",
+      tags:["怀古","咏史","律诗","名篇","中唐"]
+    },
+    {
+      year:822, title:"竹枝词·杨柳青青江水平", genre:"乐府民歌（七绝）",
+      lines:[
+        ["杨柳青青江水平，闻郎江上唱歌声。"],
+        ["东边日出西边雨，道是无晴却有晴。"]
+      ],
+      note:["竹枝词：巴地民歌，刘禹锡仿作。","晴：谐「情」，双关。"],
+      analysis:"仿夔州民歌之作，女子闻歌会意，以天气晴雨双关情意；语言清新、谐音巧妙，富水乡情歌气息，见其向民间文学取材的一面。",
+      relation:"贬谪夔州时期，深入楚地民歌，学习俚歌俗调。",
+      background:"刘禹锡贬谪夔州，深入楚地，仿当地民歌俚调作竹枝词。",
+      tags:["民歌","情歌","绝句","名篇","中唐"]
+    },
+    {
+      year:827, title:"乌衣巷", genre:"七言绝句（怀古诗）",
+      lines:[
+        ["朱雀桥边野草花，乌衣巷口夕阳斜。"],
+        ["旧时王谢堂前燕，飞入寻常百姓家。"]
+      ],
+      note:["乌衣巷：金陵东晋望族王、谢所居。","朱雀桥：秦淮河桥名。"],
+      analysis:"《金陵五题》之一，野草夕阳、堂燕易主，不着议论而豪门兴衰自见；小景寓大慨，语言含蓄，怀古诗传诵最广者之一。",
+      relation:"北归后凭吊六朝旧迹，借世家没落寄世事沧桑之叹。",
+      background:"刘禹锡北归后凭吊六朝旧迹，乌衣巷王谢旧宅沦为寻常百姓家，寄世事沧桑。",
+      tags:["怀古","绝句","名篇","中唐"]
+    },
+    {
+      year:816, title:"秋词·其一", genre:"七言绝句",
+      lines:[
+        ["自古逢秋悲寂寥，我言秋日胜春朝。"],
+        ["晴空一鹤排云上，便引诗情到碧霄。"]
+      ],
+      note:["寂寥：冷落萧条。排云，冲破云层。"],
+      analysis:"朗州贬所咏秋，一反悲秋传统，鹤飞冲天引诗情上九霄；豪迈爽朗，正是刘禹锡屡贬不屈的性格写照。",
+      relation:"贬谪朗州阶段，处境困顿而意气不折，借秋景抒旷达。",
+      background:"刘禹锡贬谪朗州，处境困顿而意气不折，一反悲秋，借秋景抒旷达。",
+      tags:["咏秋","言志","绝句","名篇","中唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 柳宗元 ===================== */
+{
+  id:"liuzongyuan", name:"柳宗元", era:"中唐", life:"773—819",
+  desc:"字子厚，世称柳河东。古文运动中坚，山水游记与寓言精刻幽峭，诗清峻澄淡，与韩愈并称韩柳。",
+  tags:["山水游记","寓言","五言","贬谪","清峻","中唐"],
+  bio:"河东人，贞元进士。参与永贞革新，失败贬永州司马，放浪山水、著书立论；后移柳州刺史，兴利除弊，卒于任上。文列为唐宋八大家，山水游记「永州八记」成就最高；诗长于五言，幽峭明净，善以清幽写孤愤。",
+  events:[
+    {year:773, title:"生于长安", text:"祖籍河东，生于长安，少精敏善文，早年即有名。"},
+    {year:793, title:"贞元进士", text:"及第入仕，累迁监察御史里行，参与王叔文革新。"},
+    {year:805, title:"贬永州司马", text:"革新失败，贬永州（今湖南零陵）司马，居十年，探幽山水，写下《永州八记》。"},
+    {year:815, title:"召回再贬柳州", text:"一度奉诏还京，旋即出为柳州刺史，吏治惠民。"},
+    {year:819, title:"卒于柳州", text:"卒于柳州任所，年四十七，归葬万年。"}
+  ],
+  works:[
+    {
+      year:809, title:"江雪", genre:"五言绝句",
+      lines:[
+        ["千山鸟飞绝，万径人踪灭。"],
+        ["孤舟蓑笠翁，独钓寒江雪。"]
+      ],
+      note:["蓑笠：蓑衣斗笠。踪，足迹。"],
+      analysis:"贬居永州作，千山万径、寒江孤舟，天地一尘不染；孤高渔翁实乃自画像，幽寂中见不屈的清傲，五言绝句千古绝唱。",
+      relation:"永州贬谪、身处荒远时期，借雪中独钓写孤愤与自持。",
+      background:"柳宗元永州贬谪、身处荒远，雪中寒江独钓，以孤舟老翁写孤愤与自持。",
+      tags:["山水","咏怀","绝句","名篇","中唐"]
+    },
+    {
+      year:810, title:"渔翁", genre:"七言古诗",
+      lines:[
+        ["渔翁夜傍西岩宿，晓汲清湘燃楚竹。"],
+        ["烟销日出不见人，",["欸","ǎi"],"乃一声山水绿。"],
+        ["回看天际下中流，岩上无心云相逐。"]
+      ],
+      note:["欸乃：摇橹声，一说山歌节拍。","无心：云随意飘移，暗用陶渊明「云无心以出岫」。"],
+      analysis:"永州山水诗，汲湘燃竹、欸乃山绿，渔人飘然与山水相忘；清逸幽淡，末句云逐人流，寓归隐不著痕迹。",
+      relation:"贬居永州、放浪山水阶段，于自然中排遣政治失意。",
+      background:"柳宗元贬居永州，放浪山水，于渔翁晨出暮宿的自然中排遣政治失意。",
+      tags:["山水","隐逸","古诗","名篇","中唐"]
+    },
+    {
+      year:808, title:"登柳州城楼寄漳汀封连四州", genre:"七言律诗",
+      lines:[
+        ["城上高楼接大荒，海天愁思正茫茫。"],
+        ["惊风乱",["飐","zhǎn"],"芙蓉水，密雨斜侵",["薜荔","bì lì"],"墙。"],
+        ["岭树重遮千里目，江流曲似九回肠。"],
+        ["共来百越文身地，犹自音书滞一乡。"]
+      ],
+      note:["飐：风吹颤动。薜荔，攀援蔓生植物。","百越：岭南少数民族聚居地。"],
+      analysis:"初到柳州登楼寄同贬四友之作，惊风密雨、岭树江流，愁思茫茫与身世漂泊交融；对仗精工，情景俱深，贬谪七律名篇。",
+      relation:"再贬柳州、与革新同志天各一方阶段，登高望乡、思念同难友人。",
+      background:"柳宗元再贬柳州，与革新同党漳、汀、封、连四州刺史天各一方，登高望乡，遥寄同难友人。",
+      tags:["贬谪","酬寄","律诗","名篇","中唐"]
+    },
+    {
+      year:805, title:"饮酒（节选）", genre:"五言古诗",
+      lines:[
+        ["今夕少愉乐，起坐开清尊。"],
+        ["举觞酹先酒，为我驱忧烦。"],
+        ["须臾心自殊，顿觉天地暄。"],
+        ["连山忽破翳，浩荡浮中原。"]
+      ],
+      note:["酹（lèi）：以酒洒地祭奠。翳，阴云遮蔽。"],
+      analysis:"初贬永州借酒抒怀，由驱烦到心胸豁然；写景阔大而末仍归孤冷，可见其于苦闷中力求自解的心情。",
+      relation:"永贞革新失败、初遭贬逐阶段，忧愤难平而借酒排遣。",
+      background:"永贞革新失败，柳宗元初遭贬逐，忧愤难平，借酒排遣。",
+      tags:["饮酒","抒怀","古诗","中唐"]
+    },
+    {
+      year:813, title:"溪居", genre:"五言古诗",
+      lines:[
+        ["久为簪组累，幸此南夷谪。"],
+        ["闲依农圃邻，偶似山林客。"],
+        ["晓耕翻露草，夜",["榜","bàng"],"响多溪石。"],
+        ["来往不逢人，长歌楚天碧。"]
+      ],
+      note:["簪组：官宦冠带，代指仕途。榜，划船。"],
+      analysis:"永州愚溪新居之作，「幸谪」是反话，表面闲淡躬耕、长歌自适，字里行间仍藏贬居孤愤；清峻中见无奈。",
+      relation:"永州谪居、躬耕田园时期，以闲适口吻写不得志。",
+      background:"柳宗元永州谪居，躬耕田园，表面写溪居闲适，实则寓不得志。",
+      tags:["田园","贬谪","古诗","中唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 孟郊 贾岛（苦吟组） ===================== */
+{
+  id:"mengjiao_jiadao", name:"孟郊 · 贾岛", era:"中唐", life:"751—814 / 779—843",
+  desc:"「郊寒岛瘦」苦吟两家。孟郊拙于宦达、长于苦吟，贾岛推敲炼字、僻涩清寒，代表中唐苦吟诗风。",
+  tags:["苦吟","五言","寒瘦","炼字","穷愁","中唐"],
+  bio:"孟郊字东野，湖州武康人，贞元进士，仅任溧阳尉、水陆转运判官，一生清贫，与韩愈交厚；贾岛字浪仙，范阳人，初为僧，还俗屡试不第，官长江主簿、普州司仓，世称贾长江。二人皆耽于炼字，境僻语刻，苏轼评「郊寒岛瘦」，为韩孟诗派中坚。",
+  events:[
+    {year:751, title:"孟郊生", text:"孟郊生于湖州武康，早年屡试不第，旅居河南，贫困潦倒。"},
+    {year:779, title:"贾岛生", text:"贾岛生于范阳，早年落发为僧，法名无本，后以诗谒韩愈。"},
+    {year:796, title:"孟郊及第", text:"四十六岁方登进士第，有「春风得意马蹄疾」之句；与韩愈、张籍唱和。"},
+    {year:810, title:"贾岛还俗", text:"贾岛谒见韩愈，令其还俗赴举，然终身未第，沉沦下僚。"},
+    {year:814, title:"孟郊卒", text:"赴兴元参谋任，途中暴疾而卒，年六十四，诗多写穷愁苦寒。"},
+    {year:843, title:"贾岛卒", text:"卒于普州司仓任上，年六十五，传世诗多五律，推敲炼字著称。"}
+  ],
+  works:[
+    {
+      year:796, title:"登科后（孟郊）", genre:"七言绝句",
+      lines:[
+        ["昔日龌龊不足夸，今朝放荡思无涯。"],
+        ["春风得意马蹄疾，一日看尽长安花。"]
+      ],
+      note:["龌龊：处境窘迫。放荡，无拘无束。","登科：进士及第。"],
+      analysis:"四十六岁及第后狂喜之作，与平日苦吟寒酸判若两人；「春风得意马蹄疾」写尽金榜题名的轻快，孟郊集中少有的明朗篇章。",
+      relation:"久困科场、一朝登第阶段，压抑多年的情绪喷涌而出。",
+      background:"孟郊久困科场，四十六岁一朝登第，压抑多年的情绪喷涌而出。",
+      tags:["抒怀","绝句","名篇","中唐","孟郊"]
+    },
+    {
+      year:800, title:"游子吟（孟郊）", genre:"五言古诗",
+      lines:[
+        ["慈母手中线，游子身上衣。"],
+        ["临行密密缝，意恐迟迟归。"],
+        ["谁言寸草心，报得三春晖。"]
+      ],
+      note:["寸草心：小草般微弱的心意。三春晖，春天阳光，喻母爱。"],
+      analysis:"咏母爱的千古名篇，以缝衣细节写深恩，寸草春晖喻难报万一；语言朴素真挚，不事雕琢，是孟郊苦吟之外最温润的一面。",
+      relation:"中年宦游、辞别老母阶段，于穷愁中体悟亲情。",
+      background:"孟郊中年宦游、辞别老母，于穷愁中体悟母爱深厚，作此颂母之诗。",
+      tags:["亲情","咏怀","古诗","名篇","中唐","孟郊"]
+    },
+    {
+      year:806, title:"秋怀（其二，孟郊）", genre:"五言古诗",
+      lines:[
+        ["秋月颜色冰，老客志气单。"],
+        ["冷露滴梦破，峭风梳骨寒。"],
+        ["席上印病文，肠中转愁盘。"],
+        ["虚名蔽不悟，天地长路宽。"]
+      ],
+      note:["老客：久居异乡之人。病文，病卧压出的席纹。","愁盘：愁肠盘曲难解。"],
+      analysis:"写穷秋病卧之苦寒，露冷风骨、愁肠盘转，造语刻瘦；「郊寒」典型，见其苦吟诗境的清冷一面。",
+      relation:"落拓长安、贫病交加阶段，以寒景写潦倒心境。",
+      background:"孟郊落拓长安、贫病交加，以寒灯秋景写潦倒心境。",
+      tags:["穷愁","古诗","中唐","孟郊"]
+    },
+    {
+      year:810, title:"题李凝幽居（贾岛）", genre:"五言律诗",
+      lines:[
+        ["闲居少邻并，草径入荒园。"],
+        ["鸟宿池边树，僧敲月下门。"],
+        ["过桥分野色，移石动云根。"],
+        ["暂去还来此，幽期不负言。"]
+      ],
+      note:["邻并：邻居。云根，山石，古人云触石而生。","幽期：约好的归隐之期。"],
+      analysis:"「推敲」典故所出：贾岛于驴上吟得「僧推/敲月下门」，韩愈定「敲」字。幽居清幽，炼字精严，对仗工整，贾五律代表。",
+      relation:"还寻常谒、苦吟切磋阶段，一字未安，见其炼字癖好。",
+      background:"贾岛还寻常谒、苦吟切磋，骑驴访李凝幽居，一字未安，反复推敲炼字。",
+      tags:["隐逸","律诗","名篇","中唐","贾岛"]
+    },
+    {
+      year:820, title:"忆江上吴处士（贾岛）", genre:"五言律诗",
+      lines:[
+        ["闽国扬帆去，蟾蜍亏复团。"],
+        ["秋风生渭水，落叶满长安。"],
+        ["此地聚会夕，当时雷雨寒。"],
+        ["兰桡殊未返，消息海云端。"]
+      ],
+      note:["蟾蜍：月亮。兰桡（ráo），木兰舟，代指友人行船。"],
+      analysis:"忆别友人之作，「秋风生渭水，落叶满长安」气象苍凉壮阔，与贾岛僻窄印象不同；怀人情深，句法锤炼而浑成。",
+      relation:"长安交游、友人远宦阶段，秋景触发思念。",
+      background:"贾岛长安交游，友人吴处士远宦江上，秋景触发思念。",
+      tags:["送别","怀人","律诗","名篇","中唐","贾岛"]
+    },
+    {
+      year:830, title:"寻隐者不遇（贾岛）", genre:"五言绝句",
+      lines:[
+        ["松下问童子，言师采药去。"],
+        ["只在此山中，云深不知处。"]
+      ],
+      note:["童子：隐者弟子。云深，山中云雾迷蒙。"],
+      analysis:"一问一答，山云缥缈、隐者不遇；二十字余韵悠然，于清淡中见幽远，是贾岛传诵最广的绝句。",
+      relation:"晚年游走山林、寻访隐逸阶段，清淡笔意与苦吟锻炼相融。",
+      background:"贾岛晚年游走山林，寻访隐逸道士不遇，松下问童子，以清淡笔意记此一行。",
+      tags:["隐逸","绝句","名篇","中唐","贾岛"]
+    }
+  ]
+},
+/* ===================== 中唐 · 李贺 ===================== */
+{
+  id:"lihe", name:"李贺", era:"中唐", life:"约790—约817",
+  desc:"字长吉，号昌谷。宗室后裔，世称诗鬼，长吉体开创者；想象奇诡、色彩浓烈、意象幽冷，浪漫主义独树一帜。",
+  tags:["浪漫主义","长吉体","奇诡","乐府","中唐"],
+  bio:"河南福昌昌谷人，唐宗室远支。因父名晋肃，「晋」「进」同音，被讥为不得举进士，仕途断绝。曾官奉礼郎，位卑职冷，长年体弱多病，抑郁苦吟，二十七岁早卒。诗熔铸楚辞、汉乐府与齐梁艳藻，造境幽冷奇幻，炼字惊人，与李白、李商隐并称三李。",
+  events:[
+    {year:790, title:"生于昌谷", text:"约生于河南福昌昌谷，李唐宗室远支，家世已衰，聪慧早慧。"},
+    {year:805, title:"避嫌不第", text:"以父名晋肃避讳，被不得应进士举，仕途之门由此关闭。"},
+    {year:810, title:"入仕奉礼郎", text:"授奉礼郎，位卑禄薄，在长安困顿多年，备感屈抑。"},
+    {year:813, title:"辞归昌谷", text:"因病弱与失意辞归故里，整理诗作，多抒孤愤。"},
+    {year:817, title:"早卒", text:"病逝昌谷，年仅二十七，存《昌谷集》。"}
+  ],
+  works:[
+    {
+      year:810, title:"雁门太守行", genre:"七言乐府（边塞）",
+      lines:[
+        ["黑云压城城欲摧，甲光向日金鳞开。"],
+        ["角声满天秋色里，塞上燕脂凝夜紫。"],
+        ["半卷红旗临易水，霜重鼓寒声不起。"],
+        ["报君黄金台上意，提携玉龙为君死。"]
+      ],
+      note:["燕脂：胭脂，喻战地凝血之色。玉龙，剑的代称。","黄金台：燕昭王招贤台，用招贤报主之意。"],
+      analysis:"首句黑云压城写敌军压境之势，次句甲光金鳞写守军昂扬；角声秋色、夜紫霜寒，色彩与声息交织，结以死战报主。想象奇诡、画面浓烈，长吉体代表。",
+      relation:"居长安、仕途屈抑阶段，借边塞征战写抱负与不甘沉沦。",
+      background:"李贺居长安、仕途屈抑，借边塞征战的金戈血战，写抱负与不甘沉沦。",
+      tags:["边塞","乐府","名篇","中唐","浪漫"]
+    },
+    {
+      year:810, title:"李凭箜篌引", genre:"七言古诗（乐歌）",
+      lines:[
+        ["吴丝蜀桐张高秋，空山凝云颓不流。"],
+        ["江娥啼竹素女愁，李凭中国弹箜篌。"],
+        ["昆山玉碎凤凰叫，芙蓉泣露香兰笑。"],
+        ["十二门前融冷光，二十三丝动紫皇。"],
+        ["女娲炼石补天处，石破天惊逗秋雨。"],
+        ["梦入神山教神妪，老鱼跳波瘦蛟舞。"],
+        ["吴质不眠倚桂树，露脚斜飞湿寒兔。"]
+      ],
+      note:["箜篌：古弦乐器。神妪，传说中善乐的神女。","吴质：即吴刚，传说伐桂之人。露脚，飞露。"],
+      analysis:"写箜篌之声，玉碎凤叫、泣露香兰、石破天惊逗秋雨，一连串奇诡意象贯通天人；通感与想象极致，摹写音乐千古名篇。",
+      relation:"在长安听梨园名手演奏，逞才铺陈，见其乐府造境之工。",
+      background:"李贺在长安听梨园名手李凭弹箜篌，逞才铺陈乐声造境，写成乐府名篇。",
+      tags:["音乐","古体","名篇","中唐","浪漫"]
+    },
+    {
+      year:813, title:"致酒行", genre:"七言古诗（咏怀）",
+      lines:[
+        ["零落栖迟一杯酒，主人奉觞客长寿。"],
+        ["主父西游困不归，家人折断门前柳。"],
+        ["吾闻马周昔作新丰客，天荒地老无人识。"],
+        ["空将笺上两行书，直犯龙颜请恩泽。"],
+        ["我有迷魂招不得，雄鸡一声天下白。"],
+        ["少年心事当",["拏","ná"],"云，谁念幽寒坐呜呃。"]
+      ],
+      note:["拏云：上干云霄，言壮志凌云。呜呃，悲叹声。","主父、马周：皆困于下位而后遇明君的古人。"],
+      analysis:"失意受酒劝慰，先引古人遇合为宽解，转而自陈迷魂难招、壮志拏云；「雄鸡一声天下白」于困顿中迸出希望，悲慨与壮气交织。",
+      relation:"辞归前后、怀才不遇阶段，醉中抒胸中积郁。",
+      background:"李贺辞归前后、怀才不遇，醉中受主人慰藉，抒胸中积郁。",
+      tags:["咏怀","古体","名篇","中唐","言志"]
+    },
+    {
+      year:816, title:"马诗二十三首·其五", genre:"五言绝句（咏物）",
+      lines:[
+        ["大漠沙如雪，燕山月似钩。"],
+        ["何当金络脑，快走踏清秋。"]
+      ],
+      note:["金络脑：黄金笼头，指良马受重用。","燕山：北方边山。"],
+      analysis:"以骏马自况，沙雪月钩写边地清秋，盼披金络、驰骋疆场；二十字写尽不遇之慨与建功之志，咏物寄怀典型。",
+      relation:"暮年病归、抱负难展阶段，借马抒怀才不遇。",
+      background:"李贺暮年病归、抱负难展，借千里马未遇伯乐，抒怀才不遇。",
+      tags:["咏物","绝句","名篇","中唐","言志"]
+    }
+  ]
+},
+/* ===================== 北宋 · 欧阳修 ===================== */
+{
+  id:"ouyangxiu", name:"欧阳修", era:"北宋", life:"1007—1072",
+  desc:"字永叔，号醉翁、六一居士。北宋文坛领袖，诗文词兼擅，山水记游疏朗，婉约词深致，奖掖后学。",
+  tags:["文坛领袖","散文","婉约","山水","醉翁","北宋"],
+  bio:"吉州永丰人，天圣进士。历官馆阁校勘、知滁州、扬州、颍州，官至参知政事；因支持新政、直言敢谏屡遭外放。倡导古文，领导北宋诗文革新，苏洵苏轼苏辙、王安石、曾巩皆出其门。诗风平易疏朗，词承南唐深婉，散文为唐宋八大家之一。",
+  events:[
+    {year:1007, title:"生于绵州", text:"吉安永丰，生于绵州（今四川绵阳），四岁丧父，母郑氏画荻教子。"},
+    {year:1030, title:"天圣进士", text:"及第入仕，入朝为馆阁校勘，因替范仲淹辩护被贬夷陵。"},
+    {year:1036, title:"贬谪夷陵", text:"作《与高司谏书》被贬峡州夷陵令，后移乾州、滑州。"},
+    {year:1045, title:"知滁州", text:"新政受挫外放滁州，自号醉翁，作《醉翁亭记》。"},
+    {year:1054, title:"归朝主文", text:"还朝知制诰、翰林学士，主持贡举，革新文风，奖掖苏轼等人。"},
+    {year:1072, title:"卒于颍州", text:"退居颍州西湖，卒于汝阴，年六十六，谥文忠。"}
+  ],
+  works:[
+    {
+      year:1045, title:"醉翁亭记（节选）", genre:"散文（记）",
+      lines:[
+        ["环滁皆山也。其西南诸峰，林壑尤美。"],
+        ["望之蔚然而深秀者，琅琊也。"],
+        ["山行六七里，渐闻水声潺潺，而泻出于两峰之间者，酿泉也。"],
+        ["峰回路转，有亭翼然临于泉上者，醉翁亭也。"],
+        ["……醉翁之意不在酒，在乎山水之间也。"],
+        ["山水之乐，得之心而寓之酒也。"]
+      ],
+      note:["滁：滁州，今安徽滁州。翼然，鸟展翅貌。","意：情趣，非指饮酒。"],
+      analysis:"滁州山水记游名篇，以二十一个「也」字层层铺展，由山而泉而亭而人；「醉翁之意不在酒」写寄情山水、与民同游的旷达，散文平易自然的典范。",
+      relation:"新政失败外放滁州阶段，虽处贬谪而能乐民之乐，自号醉翁。",
+      background:"新政失败，欧阳修外放滁州，虽处贬谪而能与民同乐，自号醉翁，作记得亭游之乐。",
+      tags:["散文","山水","名篇","北宋","记游"]
+    },
+    {
+      year:1056, title:"蝶恋花·庭院深深深几许", genre:"词（闺怨）",
+      lines:[
+        ["庭院深深深几许，杨柳堆烟，帘幕无重数。"],
+        ["玉勒雕鞍游冶处，楼高不见章台路。"],
+        ["雨横风狂三月暮，门掩黄昏，无计留春住。"],
+        ["泪眼问花花不语，乱红飞过秋千去。"]
+      ],
+      note:["玉勒雕鞍：华贵马具，指贵游公子。","章台路：代指冶游之所。"],
+      analysis:"闺怨名篇，深院杨柳、黄昏风雨写幽闭凄清；末二句泪眼问花、乱红飞过，痴情无告，意境浑融，李清照极赏此首。",
+      relation:"在朝主文时期，沿南唐婉约一路写男女幽恨，与山水散文风格不同。",
+      background:"欧阳修在朝主文，沿南唐婉约一路，写深闺女子幽恨，与其山水散文风格不同。",
+      tags:["词","闺怨","婉约","名篇","北宋"]
+    },
+    {
+      year:1037, title:"戏答元珍", genre:"七言律诗",
+      lines:[
+        ["春风疑不到天涯，二月山城未见花。"],
+        ["残雪压枝犹有橘，冻雷惊笋欲抽芽。"],
+        ["夜闻归雁生乡思，病入新年感物华。"],
+        ["曾是洛阳花下客，野芳虽晚不须嗟。"]
+      ],
+      note:["元珍：丁宝臣，字元珍，欧阳修同僚。","物华：美好景物。"],
+      analysis:"贬夷陵所作，山城春迟、残雪冻雷，于荒寒中见橘笋生意；末以曾赏洛阳名花自解，不须嗟晚，贬谪而不消沉。",
+      relation:"初贬夷陵、谪居山城阶段，借早春物候抒乡思与自宽。",
+      background:"欧阳修初贬夷陵、谪居山城，借早春物候抒乡思与自宽，戏答友人丁宝臣。",
+      tags:["贬谪","写景","律诗","北宋"]
+    },
+    {
+      year:1040, title:"画眉鸟", genre:"七言绝句",
+      lines:[
+        ["百啭千声随意移，山花红紫树高低。"],
+        ["始知锁向金笼听，不及林间自在啼。"]
+      ],
+      note:["啭：鸟鸣婉转。金笼，华贵鸟笼。"],
+      analysis:"咏画眉以寄意，林间自在啼远胜金笼禁锢；借禽鸟写对自由的向往，语言浅白，含仕途感慨。",
+      relation:"仕途奔波、向往外放自在阶段，咏物寓志。",
+      background:"欧阳修仕途奔波，向往外放自在，以笼中鸟与山林鸟对比咏物寓志。",
+      tags:["咏物","言志","绝句","北宋"]
+    },
+    {
+      year:1071, title:"采桑子·轻舟短棹西湖好", genre:"词（闲适）",
+      lines:[
+        ["轻舟短棹西湖好，绿水逶迤，芳草长堤，隐隐笙歌处处随。"],
+        ["无风水面琉璃滑，不觉船移，微动涟漪，惊起沙禽掠岸飞。"]
+      ],
+      note:["西湖：颍州西湖。逶迤，曲折绵延。","琉璃滑：水面明净如琉璃。"],
+      analysis:"退居颍州西湖组词之一，轻舟绿水、长堤笙歌，沙禽掠岸，景清境闲；晚年闲适心境与疏朗词笔相融。",
+      relation:"晚年退居颍州阶段，悠游湖山，心境平和。",
+      background:"欧阳修晚年退居颍州，悠游西湖湖山，心境平和，记湖上佳趣。",
+      tags:["词","山水","闲适","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 王安石 ===================== */
+{
+  id:"wanganshi", name:"王安石", era:"北宋", life:"1021—1086",
+  desc:"字介甫，号半山。熙宁变法宰相，诗文瘦劲刚峭，咏史议论精警，唐宋八大家之一。",
+  tags:["政治家","变法","咏史","绝句","刚峭","北宋"],
+  bio:"抚州临川人，庆历进士。历任地方官，上万言书倡改革；熙宁间两度拜相，推行青苗、免役等新法，遭守旧派激烈反对，晚年退居江宁半山园。散文说理峭拔，诗精严瘦劲，咏史绝句好翻案立意，词亦清健。",
+  events:[
+    {year:1021, title:"生于临川", text:"抚州临川（今江西抚州），少好读书，过目不忘。"},
+    {year:1042, title:"庆历进士", text:"及第签书淮南判官，历任鄞县、舒州、常州，政绩有声。"},
+    {year:1058, title:"上万言书", text:"入朝任度支判官，上《言事书》主张改革，名动朝野。"},
+    {year:1070, title:"拜相变法", text:"参知政事、同中书门下平章事，推行熙宁新法，整饬财兵。"},
+    {year:1076, title:"罢相退居", text:"新法受阻，二度罢相，退居江宁半山园，由政论转入山水小诗。"},
+    {year:1086, title:"卒于江宁", text:"元祐更化、新法尽废，忧愤而卒，年六十六，封荆国公。"}
+  ],
+  works:[
+    {
+      year:1054, title:"登飞来峰", genre:"七言绝句",
+      lines:[
+        ["飞来山上千寻塔，闻说鸡鸣见日升。"],
+        ["不畏浮云遮望眼，自缘身在最高层。"]
+      ],
+      note:["千寻：极言塔高。自缘，只因为。"],
+      analysis:"早年登高抒怀，「不畏浮云遮望眼，自缘身在最高层」见眼界高远、不避非议的政治襟抱；与后来苏轼「不识庐山真面目」各成一格，咏怀名句。",
+      relation:"入仕早期、抱负方展阶段，登高言志，自信坚毅。",
+      background:"王安石入仕早期、抱负方展，登杭州飞来峰高塔，登高言志，自信坚毅。",
+      tags:["咏怀","绝句","名篇","北宋","言志"]
+    },
+    {
+      year:1061, title:"明妃曲·其一", genre:"七言古诗",
+      lines:[
+        ["明妃初出汉宫时，泪湿春风鬓脚垂。"],
+        ["低徊顾影无颜色，尚得君王不自持。"],
+        ["归来却怪丹青手，入眼平生几曾有？"],
+        ["意态由来画不成，当时枉杀毛延寿。"],
+        ["一去心知更不归，可怜着尽汉宫衣。"],
+        ["咫尺长门闭阿娇，人生失意无南北。"]
+      ],
+      note:["明妃：王昭君。丹青手，画师，指毛延寿。","长门：汉宫名，阿娇幽居之处。"],
+      analysis:"咏昭君翻出新意：不咎画师而叹「人生失意无南北」，见解精警；咏史名作，欧阳修、司马光皆有和章。",
+      relation:"入朝议政、识见锐利时期，借古事发不遇与识人之感。",
+      background:"王安石入朝议政、识见锐利，借王昭君出塞事，发不遇与识人之感。",
+      tags:["咏史","古诗","名篇","北宋"]
+    },
+    {
+      year:1077, title:"泊船瓜洲", genre:"七言绝句",
+      lines:[
+        ["京口瓜洲一水间，钟山只隔数重山。"],
+        ["春风又绿江南岸，明月何时照我还。"]
+      ],
+      note:["瓜洲：今江苏扬州南。钟山，南京紫金山。","绿：吹绿，作动词。"],
+      analysis:"退居江宁途经瓜洲作，「春风又绿江南岸」「绿」字锤炼成名例；春景归思交织，于刚峭外见深情，七绝典范。",
+      relation:"罢相退居、往返江宁途中，眷恋山林与退隐心境。",
+      background:"王安石罢相退居，往返江宁途中泊船瓜洲，眷恋江南山色，寄退隐心境。",
+      tags:["写景","思乡","绝句","名篇","北宋"]
+    },
+    {
+      year:1079, title:"书湖阴先生壁·其一", genre:"七言绝句",
+      lines:[
+        ["茅檐长扫净无苔，花木成畦手自栽。"],
+        ["一水护田将绿绕，两山排",["闼","tà"],"送青来。"]
+      ],
+      note:["畦：田园分区。排闼，推门。","湖阴先生：杨德逢，王安石邻里。"],
+      analysis:"题邻人壁之作，净畦花木、山水拟人，「排闼送青」造语新奇；晚年山居幽趣，炼字精工而画面清润。",
+      relation:"退居江宁半山园阶段，与邻里往还，赏田园清景。",
+      background:"王安石退居江宁半山园，与邻里湖阴先生往还，赏其田园清景而题壁。",
+      tags:["山水","田园","绝句","北宋"]
+    },
+    {
+      year:1084, title:"桂枝香·金陵怀古", genre:"词（怀古）",
+      lines:[
+        ["登临送目，正故国晚秋，天气初肃。"],
+        ["千里澄江似练，翠峰如簇。"],
+        ["归帆去棹残阳里，背西风，酒旗斜矗。"],
+        ["彩舟云淡，星河鹭起，画图难足。"],
+        ["念往昔，繁华竞逐，叹门外楼头，悲恨相续。"],
+        ["千古凭高对此，谩嗟荣辱。"],
+        ["六朝旧事随流水，但寒烟衰草凝绿。"],
+        ["至今商女，时时犹唱，后庭遗曲。"]
+      ],
+      note:["故国：金陵，六朝旧都。如簇，山峰攒聚。","门外楼头：杜牧诗谓隋军已临门外，陈后主犹与妃嫔楼头作乐。"],
+      analysis:"金陵怀古词，江练峰簇写景壮阔，六朝兴亡议论沉郁；东坡见之叹为「野狐精」，宋词怀古名篇，笔法刚健。",
+      relation:"晚年退居江宁、凭吊六朝旧都阶段，借兴亡寄政治与历史感慨。",
+      background:"王安石晚年退居江宁，凭吊六朝旧都金陵，借兴亡寄政治与历史感慨。",
+      tags:["词","怀古","名篇","北宋","豪放"]
+    }
+  ]
+},
+/* ===================== 北宋 · 黄庭坚 ===================== */
+{
+  id:"huangtingjian", name:"黄庭坚", era:"北宋", life:"1045—1105",
+  desc:"字鲁直，号山谷道人。江西诗派宗主，诗瘦硬奇拗、脱胎换骨，与苏轼并称苏黄，书法宋四家之一。",
+  tags:["江西诗派","瘦硬","用典","炼字","贬谪","北宋"],
+  bio:"洪州分宁人，治平进士。入苏轼门下，为苏门四学士之首；历官国子监教授、国史编修，因新旧党争两遭贬谪，黔州、戎州安置，卒于宜州。诗讲法度、重炼字夺胎，开创江西诗派；词疏朗，行书与苏轼、米芾、蔡襄并称宋四家。",
+  events:[
+    {year:1045, title:"生于分宁", text:"洪州分宁（今江西修水），自幼警悟，读书数过成诵。"},
+    {year:1067, title:"治平进士", text:"及第授叶县尉，任国子监教授，诗文为苏轼所知赏。"},
+    {year:1085, title:"入京编修", text:"入朝为馆职，参与《神宗实录》编修，与苏门唱和。"},
+    {year:1095, title:"贬黔州", text:"修史被劾，除名贬涪州、黔州安置，辗转西南。"},
+    {year:1102, title:"再贬宜州", text:"党禁再起，除名羁管宜州（今广西宜山），困顿而居。"},
+    {year:1105, title:"卒于宜州", text:"贬所病逝，年六十一；诗名身后为江西诗派宗主。"}
+  ],
+  works:[
+    {
+      year:1080, title:"寄黄几复", genre:"七言律诗",
+      lines:[
+        ["我居北海君南海，寄雁传书谢不能。"],
+        ["桃李春风一杯酒，江湖夜雨十年灯。"],
+        ["持家但有四立壁，治病不",["蕲","qí"],"三折肱。"],
+        ["想见读书头已白，隔溪猿哭瘴溪藤。"]
+      ],
+      note:["黄几复：黄介，山谷同窗。蕲，求。","三折肱：古谓多次断臂即成良医，喻阅历深。"],
+      analysis:"寄友名篇，「桃李春风一杯酒，江湖夜雨十年灯」以昔欢今孤对照，意象凝练、句法奇警；用典化熟为生，见江西诗派瘦硬本色。",
+      relation:"在朝任官、与友人天各一方阶段，怀想故人清苦好学。",
+      background:"黄庭坚在朝任官，与友人黄几复天各一方，怀想故人清苦好学，寄诗抒怀。",
+      tags:["酬寄","律诗","名篇","北宋","友情"]
+    },
+    {
+      year:1102, title:"雨中登岳阳楼望君山·其一", genre:"七言绝句",
+      lines:[
+        ["投荒万死鬓毛斑，生入瞿塘",["滟滪","yàn yù"],"关。"],
+        ["未到江南先一笑，岳阳楼上对君山。"]
+      ],
+      note:["投荒：贬谪荒远之地。滟滪堆，瞿塘峡口险石。"],
+      analysis:"遇赦北归登岳阳楼作，万死投荒而后生还，先对君山一笑；劫后余生的庆幸与旷达，瘦劲中见豪情，七绝名作。",
+      relation:"黔州戎州贬后遇赦北归阶段，久历艰险而胸襟一转。",
+      background:"黄庭坚黔州、戎州贬后遇赦北归，途经洞庭君山，久历艰险而胸襟一转。",
+      tags:["贬谪","写景","绝句","名篇","北宋"]
+    },
+    {
+      year:1104, title:"清平乐·春归何处", genre:"词（惜春）",
+      lines:[
+        ["春归何处？寂寞无行路。"],
+        ["若有人知春去处，唤取归来同住。"],
+        ["春无踪迹谁知？除非问取黄鹂。"],
+        ["百啭无人能解，因风飞过蔷薇。"]
+      ],
+      note:["无行路：不留行迹。啭，鸟鸣婉转。"],
+      analysis:"惜春奇思，问春唤春、托问黄鹂，语浅意新；末随鸟过蔷薇，余韵悠然，见山谷词轻快疏朗一面。",
+      relation:"贬居宜州、心境寂寞阶段，借惜春抒时光与身世之慨。",
+      background:"黄庭坚贬居宜州，心境寂寞，借惜春不见春，抒时光与身世之慨。",
+      tags:["词","惜春","名篇","北宋"]
+    },
+    {
+      year:1099, title:"次韵黄斌老所画横竹（节选）", genre:"七言古诗",
+      lines:[
+        ["酒浇胸次不能平，吐出苍竹岁峥嵘。"],
+        ["卧龙偃",["蹇","jiǎn"],"雷不惊，公与此君俱忘形。"],
+        ["……枝枝叶叶不相乱，一一可赋《淇》《《猗》。"]
+      ],
+      note:["胸次：胸中。偃蹇，高踞不屈貌。","此君：竹的代称。"],
+      analysis:"题画竹之作，以竹之峥嵘偃蹇写画家胸中不平；咏物拟人，骨力刚劲，见山谷诗重炼字、重寄托的特点。",
+      relation:"西南贬谪、胸中块垒难平阶段，借题画竹抒倔强之气。",
+      background:"黄庭坚西南贬谪、胸中块垒难平，次韵题黄斌老所画横竹，借竹抒倔强之气。",
+      tags:["题画","咏物","古诗","北宋"]
+    },
+    {
+      year:1086, title:"双井茶送子瞻", genre:"七言古诗（节选）",
+      lines:[
+        ["人间风日不到处，天上玉堂森宝书。"],
+        ["想见东坡旧居士，挥毫百",["斛","hú"],"泻明珠。"],
+        ["我家江南摘云腴，落",["硙","wèi"],"霏霏雪不如。"],
+        ["为公唤起黄州梦，独载扁舟向五湖。"]
+      ],
+      note:["云腴：茶叶美称。硙（wèi），小石磨，落硙即磨茶成末。","五湖：范蠡泛舟归隐之地。"],
+      analysis:"以家乡双井茶赠苏轼，由茶忆及东坡黄州旧游，勉其功成身退；诗格清健，用事贴切，见苏门酬唱风气。",
+      relation:"京师任馆职、与苏轼交游唱和阶段。",
+      background:"黄庭坚京师任馆职，与苏轼交游唱和，以家乡双井茶相赠并寄诗。",
+      tags:["酬赠","古诗","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 秦观 ===================== */
+{
+  id:"qinguan", name:"秦观", era:"北宋", life:"1049—1100",
+  desc:"字少游，号淮海居士。苏门四学士之一，婉约词大家，情致凄迷深婉，长调铺叙，词心细密。",
+  tags:["婉约","宋词","感伤","长调","贬谪","北宋"],
+  bio:"高邮人，元丰进士。经苏轼荐举入朝，任秘书省正字、国史院编修；新党执政后坐党籍，历贬杭州、处州、郴州、横州、雷州，北归途中卒于藤州。词多写情爱与迁谪哀愁，语言清丽，意境凄黯，被尊为婉约正宗，诗亦清丽。",
+  events:[
+    {year:1049, title:"生于高邮", text:"扬州高邮，少豪俊，好大兵之略，后折节读书。"},
+    {year:1078, title:"拜识苏轼", text:"赴徐州谒苏轼，以《黄楼赋》见称，列为苏门学士。"},
+    {year:1085, title:"元丰进士", text:"登第授定海主簿，后入朝为秘书省正字、编修。"},
+    {year:1094, title:"坐党南迁", text:"新党执政，列为元祐党人，出为杭州通判，再贬处州、郴州。"},
+    {year:1099, title:"远贬雷州", text:"编管横州、雷州，身处岭南荒远，心境凄苦。"},
+    {year:1100, title:"卒于藤州", text:"遇赦北归，行至藤州游光华亭，醉逝，年五十二。"}
+  ],
+  works:[
+    {
+      year:1097, title:"踏莎行·郴州旅舍", genre:"词（贬谪长调）",
+      lines:[
+        ["雾失楼台，月迷津渡，桃源望断无寻处。"],
+        ["可堪孤馆闭春寒，杜鹃声里斜阳暮。"],
+        ["驿寄梅花，鱼传尺素，",["砌","qì"],"成此恨无重数。"],
+        ["郴江幸自绕郴山，为谁流下潇湘去？"]
+      ],
+      note:["津渡：渡口。幸自，本自。","尺素：书信。"],
+      analysis:"贬郴州旅舍作，楼台津渡迷没、孤馆斜阳，愁恨层层砌成；末郴江流水设问，写尽迁客流落无依，秦观词凄婉压卷，苏轼绝爱末二句。",
+      relation:"坐党南迁、羁旅郴州阶段，身困荒馆，乡思与贬愁交织。",
+      background:"秦观坐党南迁，羁旅郴州，身困荒馆，乡思与贬愁交织，题于旅舍。",
+      tags:["词","贬谪","婉约","名篇","北宋"]
+    },
+    {
+      year:1087, title:"鹊桥仙·纤云弄巧", genre:"词（七夕）",
+      lines:[
+        ["纤云弄巧，飞星传恨，银汉迢迢暗度。"],
+        ["金风玉露一相逢，便胜却人间无数。"],
+        ["柔情似水，佳期如梦，忍顾鹊桥归路。"],
+        ["两情若是久长时，又岂在朝朝暮暮。"]
+      ],
+      note:["银汉：银河。金风，秋风。","忍顾：怎忍回头看。"],
+      analysis:"咏七夕牛女，不落悲离别调，「两情若是久长时，又岂在朝朝暮暮」翻出高远爱情观；清丽议论兼得，婉约词千古名篇。",
+      relation:"在朝任职、与友人倡和阶段，借古神话写深情与旷达。",
+      background:"秦观在朝任职，借牛郎织女七夕神话，写深情不渝与相逢旷达。",
+      tags:["词","爱情","名篇","婉约","北宋"]
+    },
+    {
+      year:1090, title:"满庭芳·山抹微云", genre:"词（长调）",
+      lines:[
+        ["山抹微云，天连衰草，画角声断谯门。"],
+        ["暂停征",["棹","zhào"],"聊共引离尊。"],
+        ["多少蓬莱旧事，空回首，烟霭纷纷。"],
+        ["斜阳外，寒鸦万点，流水绕孤村。"],
+        ["销魂，当此际，香囊暗解，罗带轻分。"],
+        ["谩赢得，青楼薄幸名存。"],
+        ["此去何时见也，襟袖上，空惹啼痕。"],
+        ["伤情处，高城望断，灯火已黄昏。"]
+      ],
+      note:["谯门：城鼓楼。征棹，远行之船。","谩：空、徒然。"],
+      analysis:"送别长调，微云衰草、寒鸦孤村铺写离境；「山抹微云」一时传诵，苏轼称其「抹」字工。情辞凄婉，长调铺叙典范。",
+      relation:"入仕前后、往来吴越送别阶段，缠绵别情。",
+      background:"秦观入仕前后，往来吴越送别，缠绵别情入词。",
+      tags:["词","送别","婉约","名篇","北宋"]
+    },
+    {
+      year:1099, title:"南乡子·妙手写徽真", genre:"词（题画像）",
+      lines:[
+        ["妙手写徽真，水剪双眸点绛唇。"],
+        ["疑是昔年窥宋玉，东邻，只露墙头一半身。"],
+        ["往事已酸辛，谁记当年翠黛",["颦","pín"],"？"],
+        ["尽道有些堪恨处，无情，任是无情也动人。"]
+      ],
+      note:["徽真：崔徽的写真画像。东邻，宋玉《登徒子好色赋》东邻女窥墙。","翠黛颦：画眉蹙眉。"],
+      analysis:"题崔徽画像之作，眼波唇色、东邻半墙写其神貌，用典灵巧；末「任是无情也动人」赞画中人风韵，清婉精工。",
+      relation:"贬谪岭南、忆旧怀人阶段，借画像写旧欢难再。",
+      background:"秦观贬谪岭南，忆旧怀人，借一幅女子画像写旧欢难再。",
+      tags:["词","咏物","婉约","北宋"]
+    },
+    {
+      year:1080, title:"春日五首·其一", genre:"七言绝句",
+      lines:[
+        ["一夕轻雷落万丝，霁光浮瓦碧参差。"],
+        ["有情芍药含春泪，无力蔷薇卧晓枝。"]
+      ],
+      note:["万丝：春雨。霁光，雨后晴光。","春泪：雨珠。"],
+      analysis:"写雨后庭园，芍药含泪、蔷薇卧枝，花皆有情态；诗风清丽纤弱，与词心一致，元好问戏称「女郎诗」，正见其细腻。",
+      relation:"早年游学、闲居咏物阶段，体察春晨细微景致。",
+      background:"秦观早年游学闲居，体察春晨细微景致，成此咏春小诗。",
+      tags:["写景","绝句","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 梅尧臣 ===================== */
+{
+  id:"meiyaochen", name:"梅尧臣", era:"北宋", life:"1002—1060",
+  desc:"字圣俞，世称宛陵先生，宋诗开山之一。主张平淡写实，古硬清朴，与欧阳修倡诗文革新，多写民生与山水，开宋诗面目。",
+  tags:["写实","平淡","山水","宋诗革新","北宋"],
+  bio:"宣州宣城人，宣城古称宛陵。以荫补河南主簿，五十岁方赐同进士，历国子监直讲、尚书都官员外郎，参与修《新唐书》。与欧阳修交厚，为诗文革新中坚；反对西昆体浮靡，诗主张「意新语工」，写民生疾苦、山野闲趣，风格古硬平淡，被视为宋诗前驱。",
+  events:[
+    {year:1002, title:"生于宣城", text:"宣州宣城人，世称宛陵先生。"},
+    {year:1030, title:"主簿河南", text:"以荫入仕，历州县僚属，长期沉沦下僚，多察民生疾苦。"},
+    {year:1051, title:"赐同进士", text:"受仁宗召试赐同进士出身，入为国子监直讲。"},
+    {year:1060, title:"卒于京", text:"参与编修《新唐书》，迁都官员外郎，卒于京师。"}
+  ],
+  works:[
+    {
+      year:1041, title:"鲁山山行", genre:"五言律诗（山水）",
+      lines:[
+        ["适与野情",["惬","qiè"],"千山高复低。"],
+        ["好峰随处改，幽径独行迷。"],
+        ["霜落熊升树，林空鹿饮溪。"],
+        ["人家在何许？云外一声鸡。"]
+      ],
+      note:["惬：心满意足。何许，何处。","熊升树：熊爬上树。"],
+      analysis:"山行即景，好峰随步换形、幽径独行迷路，霜落熊升、林空鹿饮，末以云外一声鸡点出人家；平淡中见新巧，状难写之景如在目前，梅五律代表作。",
+      relation:"外任州县、游览豫西山水阶段，写山野闲趣。",
+      background:"梅尧臣外任州县，游览豫西鲁山山水，写山野闲行之趣。",
+      tags:["山水","律诗","名篇","北宋"]
+    },
+    {
+      year:1040, title:"陶者", genre:"五言绝句（写实）",
+      lines:[
+        ["陶尽门前土，屋上无片瓦。"],
+        ["十指不沾泥，鳞鳞居大厦。"]
+      ],
+      note:["陶者：制瓦的匠人。鳞鳞，形容瓦片层叠如鱼鳞。","大厦：华屋。"],
+      analysis:"前两句写匠人烧尽门前土、自家却无片瓦，后两句写十指不沾泥者高居大厦；二十字以对比揭贫富悬殊，质直冷峻，梅诗写实一面的典型。",
+      relation:"长期基层任职、体察民生阶段，为下层劳动者代言。",
+      background:"梅尧臣长期基层任职，体察民生，为烧陶瓦而无屋可居的下层劳动者代言。",
+      tags:["写实","民生","绝句","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 苏舜钦 ===================== */
+{
+  id:"sushunqin", name:"苏舜钦", era:"北宋", life:"1008—1048",
+  desc:"字子美，与梅尧臣并称苏梅。诗豪健俊爽，长于写景抒怀；因进奏院事件被除名，退居苏州沧浪亭，诗作清雄兼闲适。",
+  tags:["豪健","写景","闲适","宋诗革新","北宋"],
+  bio:"梓州铜山人，居开封。景祐进士，召为集贤校理、监进奏院。因奏祠神用故纸钱事被劾除名，退居苏州，筑沧浪亭，读书吟咏以终。与梅尧臣同倡诗文革新，诗风豪健奔放，写景每含清旷之气，文亦简劲。",
+  events:[
+    {year:1008, title:"生于开封", text:"梓州铜山籍，生长京师，少慷慨有大志。"},
+    {year:1034, title:"景祐进士", text:"登第，授光禄寺主簿，历任县令、大理评事。"},
+    {year:1044, title:"进奏院除名", text:"监进奏院，因用祠祭旧钱宴客被劾除名，废居吴中。"},
+    {year:1045, title:"筑沧浪亭", text:"退居苏州，买地筑亭名沧浪，寄情山水，诗多闲适清旷。"},
+    {year:1048, title:"复官而卒", text:"起为湖州长史，未赴任而卒，年四十一。"}
+  ],
+  works:[
+    {
+      year:1045, title:"淮中晚泊犊头", genre:"七言绝句（行旅）",
+      lines:[
+        ["春阴垂野草青青，时有幽花一树明。"],
+        ["晚泊孤舟古祠下，满川风雨看潮生。"]
+      ],
+      note:["犊头：淮河边地名。","古祠：岸边旧祠。"],
+      analysis:"春阴野草、幽花一树明，泊舟古祠下看满川风雨潮生；前句明丽，后句苍劲，孤舟风雨中见胸次开阔，苏七绝清雄代表作。",
+      relation:"遭废南下、舟行淮河阶段，风雨晚泊即景抒怀。",
+      background:"苏舜钦遭废南下，舟行淮河，风雨晚泊犊头村，即景抒怀。",
+      tags:["行旅","写景","绝句","名篇","北宋"]
+    },
+    {
+      year:1048, title:"夏意", genre:"七言绝句（闲适）",
+      lines:[
+        ["别院深深夏",["簟","diàn"],"清，石榴开遍透帘明。"],
+        ["树阴满地日当午，梦觉流莺时一声。"]
+      ],
+      note:["簟：竹席。流莺，啼莺。","别院：偏院。"],
+      analysis:"深院夏簟、榴花透帘、满地树阴，梦醒时一声流莺；以动衬静，写夏日闲居幽凉之境，沧浪亭闲适诗风典型。",
+      relation:"退居苏州沧浪亭、闲居读书阶段，夏昼即景。",
+      background:"苏舜钦退居苏州沧浪亭，闲居读书，夏昼清幽，即景成篇。",
+      tags:["闲适","写景","绝句","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 周邦彦 ===================== */
+{
+  id:"zhoubangyan", name:"周邦彦", era:"北宋", life:"1056—1121",
+  desc:"字美成，号清真居士，格律派宗主。精通音律，词律谨严、典雅秾丽，长调善铺叙勾勒，王国维称为词中老杜。",
+  tags:["婉约","格律派","长调","羁旅","北宋"],
+  bio:"钱塘人。早年入太学，献《汴都赋》擢太学正，后历庐州教授、溧水知县，徽宗朝提举大晟府，制词定律。词多闺情羁旅、咏物写景，格律精严、章法回环，善融化唐人诗句，为南宋格律派所宗，有《片玉词》。",
+  events:[
+    {year:1056, title:"生于钱塘", text:"钱塘（今杭州）人，少疏隽，涉猎书史。"},
+    {year:1079, title:"献赋擢官", text:"入太学，上《汴都赋》赞颂京城，神宗异之，擢太学正。"},
+    {year:1090, title:"外任州县", text:"出为庐州教授、溧水知县，往来江南，羁旅怀古之作多。"},
+    {year:1116, title:"提举大晟府", text:"还朝掌大晟府，审定词乐、创制新调。"},
+    {year:1121, title:"卒于南京", text:"徙知顺昌府，卒于南京（今河南商丘），赠宣奉大夫。"}
+  ],
+  works:[
+    {
+      year:1093, title:"苏幕遮·燎沉香", genre:"词（小令·羁旅怀乡）",
+      lines:[
+        ["燎沉香，消",["溽","rù"],"暑。鸟雀呼晴，侵晓窥檐语。"],
+        ["叶上初阳干宿雨，水面清圆，一一风荷举。"],
+        ["故乡遥，何日去？家住吴门，久作长安旅。"],
+        ["五月渔郎相忆否？小楫轻舟，梦入芙蓉浦。"]
+      ],
+      note:["溽暑：闷热潮湿的暑气。吴门，苏州，代指江南家乡。","宿雨：昨夜的雨。芙蓉浦，荷塘。"],
+      analysis:"上片写夏晴荷塘，「一一风荷举」曲尽荷茎舒展之态；下片由景入情，久旅长安、梦归吴门，清疏流动，是清真词中少有的清新短章。",
+      relation:"久客汴京、思归江南阶段，见夏荷牵动乡思。",
+      background:"周邦彦久客汴京，思归江南，见夏荷明润牵动乡思。",
+      tags:["词","怀乡","婉约","名篇","北宋"]
+    },
+    {
+      year:1100, title:"蝶恋花·早行", genre:"词（送别）",
+      lines:[
+        ["月皎惊乌栖不定，更漏将残，辘轳牵金井。"],
+        ["唤起两眸清炯炯，泪花落枕红绵冷。"],
+        ["执手霜风吹鬓影。去意",["徊","huái"],"徨，别语愁难听。"],
+        ["楼上阑干横斗柄，露寒人远鸡相应。"]
+      ],
+      note:["更漏：计时滴漏。辘轳，井上汲水器。","徊徨：迟疑不安。斗柄，北斗柄。"],
+      analysis:"写破晓送别，乌惊漏残、唤起清眸、泪枕红绵，执手霜风、别语难听，结以露寒人远鸡声相应；层次细密，情景宛然，清真短令工力。",
+      relation:"客中送别、羁旅怅惘阶段，写清晨离别情景。",
+      background:"周邦彦客中送别，写清晨离别、霜月马蹄的羁旅怅惘。",
+      tags:["词","送别","婉约","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 晏几道 ===================== */
+{
+  id:"yanjidao", name:"晏几道", era:"北宋", life:"1038—1110",
+  desc:"字叔原，号小山，晏殊幼子。四公子而能落拓自守，词工丽深婉，多追忆旧欢，情致凄丽，为婉约令词名家。",
+  tags:["婉约","令词","追忆","北宋"],
+  bio:"抚州临川人，晏殊第七子。以荫入仕，任开封府推官，寡交游、不事权贵，晚年家道零落。词承其父而更深情近于沉郁，多写对歌女旧欢的追忆与闲愁，语言精工，情真意切，有《小山词》。",
+  events:[
+    {year:1038, title:"生于临川", text:"晏殊幼子，生长相门，早岁承平，与父之宾从唱游。"},
+    {year:1065, title:"任颍昌许田镇", text:"以荫入仕，辗转地方僚属，不附权贵。"},
+    {year:1095, title:"开封府推官", text:"在朝任开封府推官，后渐失意退居。"},
+    {year:1110, title:"卒于京师", text:"家道中落而不改其志，存《小山词》。"}
+  ],
+  works:[
+    {
+      year:1080, title:"临江仙·梦后楼台高锁", genre:"词（小令·追忆）",
+      lines:[
+        ["梦后楼台高锁，酒醒帘幕低垂。去年春恨却来时。"],
+        ["落花人独立，微雨燕双飞。"],
+        ["记得小苹初见，两重心字罗衣。琵琶弦上说相思。"],
+        ["当时明月在，曾照彩云归。"]
+      ],
+      note:["小苹：歌女名。心字罗衣，衣领屈曲如心字。","彩云：喻美人，借指小苹。"],
+      analysis:"梦后酒醒、楼台人去，落花微雨间独立；追记初见时心字罗衣、琵琶诉情，末以当时明月仍在、彩云已远收束。旧情如梦，凄丽悠远，小山压卷。",
+      relation:"家道零落、追忆旧欢阶段，为歌女写下怀思。",
+      background:"晏几道家道零落，追忆旧欢，为曾相识的歌女写下怀思。",
+      tags:["词","追忆","婉约","名篇","北宋"]
+    },
+    {
+      year:1078, title:"鹧鸪天·彩袖殷勤捧玉钟", genre:"词（小令·重逢）",
+      lines:[
+        ["彩袖殷勤捧玉钟，当年拚却醉颜红。"],
+        ["舞低杨柳楼心月，歌尽桃花扇底风。"],
+        ["从别后，忆相逢，几回魂梦与君同。"],
+        ["今宵剩把银釭照，犹恐相逢是梦中。"]
+      ],
+      note:["拚却：甘愿、不惜。玉钟，酒杯。","银釭：银灯。剩，尽、终竟。"],
+      analysis:"上片追忆当年宴聚欢歌，舞低月、歌尽风；下片别后魂梦相牵，真见反疑是梦。悲欢往复、词心深婉，末句直用杜甫语意而自然，小山名篇。",
+      relation:"暮年与旧欢重逢阶段，追忆离合，写惊逢如梦之感。",
+      background:"晏几道暮年与旧欢重逢，追忆往日离合，写惊逢如梦之感。",
+      tags:["词","爱情","婉约","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 张先 ===================== */
+{
+  id:"zhangxian", name:"张先", era:"北宋", life:"990—1078",
+  desc:"字子野，乌程人。长于小令慢词，工于炼字，因三处「影」句得名「张三影」；词清婉妍丽，多闲情赠别。",
+  tags:["婉约","令词","炼字","北宋"],
+  bio:"湖州乌程人，天圣八年进士，历嘉禾、余杭判官，官至都官郎中。早年与晏殊、欧阳修交游，年寿极高，享年八十九。词承南唐风致，善于捕捉景物光影，以「三影」警句知名，小令流丽，长调已开铺叙先声。",
+  events:[
+    {year:990, title:"生于乌程", text:"湖州乌程人，少负才名。"},
+    {year:1030, title:"天圣进士", text:"登进士第，入仕为地方幕职。"},
+    {year:1040, title:"嘉禾小倅", text:"任嘉禾掾属，因病不赴府会，名作即成于此时。"},
+    {year:1078, title:"卒于吴兴", text:"以都官郎中致仕，年八十九，存《安陆词》。"}
+  ],
+  works:[
+    {
+      year:1040, title:"天仙子·水调数声持酒听", genre:"词（小令·伤春）",
+      lines:[
+        ["水调数声持酒听，午醉醒来愁未醒。送春春去几时回？"],
+        ["临晚镜，伤流景，往事后期空记省。"],
+        ["沙上并禽池上暝，云破月来花弄影。"],
+        ["重重帘幕密遮灯，风不定，人初静，明日落红应满径。"]
+      ],
+      note:["后期：日后的约期。记省，记在心里。","弄影：花影在月光下摇曳。"],
+      analysis:"持酒听歌、醉醒愁在，伤年华与往事；「云破月来花弄影」着一「弄」字，使月花枝影摇曳生姿，千古警句；末落风定花残，伤春幽约，张先代表作。",
+      relation:"郡署闲居、感时伤春阶段，即景抒怀。",
+      background:"张先郡署闲居，伤春感时，夜半酒醒，临水听曲，即景抒怀。",
+      tags:["词","伤春","婉约","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 贺铸 ===================== */
+{
+  id:"hezhu", name:"贺铸", era:"北宋", life:"1052—1125",
+  desc:"字方回，号庆湖遗老。将家子而文风豪宕，词刚柔两兼；《青玉案》以闲愁三喻得名，人称「贺梅子」。",
+  tags:["婉约","咏物","杂言","北宋"],
+  bio:"卫州人，唐相贺知章后裔，娶宗室女。豪侠尚气，长身长不满六尺，眉目耸拔。历官临城尉、泗州通判，晚年退居苏州横塘。词风时而秾丽、时而悲壮，七言歌长近于苏轼；以《青玉案》末三句写闲愁，世称贺梅子。",
+  events:[
+    {year:1052, title:"生于卫州", text:"卫州共城人，出自将家，喜谈世事，侠气自任。"},
+    {year:1078, title:"入仕武职", text:"以荫授右班殿直，由武弁入仕，转监临城酒税。"},
+    {year:1090, title:"改官入文", text:"改文职，历临城尉、补代右选，交游黄庭坚、苏轼。"},
+    {year:1110, title:"退居横塘", text:"以宣义郎致仕，居苏州横塘，筑藏书阁。"},
+    {year:1125, title:"卒于社山", text:"卒于常州，年七十四，存《东山词》。"}
+  ],
+  works:[
+    {
+      year:1095, title:"青玉案·凌波不过横塘路", genre:"词（小令·闲愁）",
+      lines:[
+        ["凌波不过横塘路，但目送，芳尘去。"],
+        ["锦瑟华年谁与度？月桥花院，琐窗朱户，只有春知处。"],
+        ["飞云冉冉蘅皋暮，彩笔新题断肠句。"],
+        ["若问闲情都几许？一川烟草，满城风絮，梅子黄时雨。"]
+      ],
+      note:["凌波：轻盈步态。横塘，苏州贺铸居处。","蘅皋：生香草的水边高地。"],
+      analysis:"上片目送佳人远去、华年独处；下片以彩笔断肠自况，末三句叠烟草、风絮、梅雨三种迷惘景象，把抽象闲愁铺成漫天接地，比喻空灵，「梅子黄时雨」名句，贺铸压卷。",
+      relation:"退居苏州、闲居怅惘阶段，借比兴写闲愁身世。",
+      background:"贺铸退居苏州、闲居怅惘，借凌波美人与一川烟草，写闲愁身世。",
+      tags:["词","闲愁","婉约","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 杨万里 ===================== */
+{
+  id:"yangwanli", name:"杨万里", era:"南宋", life:"1127—1206",
+  desc:"字廷秀，号诚斋。诚斋体开创者，诗活泼自然、捕捉自然一瞬间的灵动，语言口语化，与范成大、陆游、尤袤称南宋四大家。",
+  tags:["诚斋体","写景","绝句","活泼","田园","南宋"],
+  bio:"吉州吉水人，绍兴进士。历官零陵丞、常州、广东提点刑狱，入朝为东宫官、秘书监；主张抗金，刚直敢言，晚年退居吉水，忧愤而卒。初学江西诗派，后焚稿自创「诚斋体」，以轻快灵动的绝句写山水田园、日常风物，构思新巧，善用口语。",
+  events:[
+    {year:1127, title:"生于吉水", text:"江西吉水，恰逢靖康之变，早年即感于国势。"},
+    {year:1154, title:"绍兴进士", text:"及第授赣州司户，后调零陵丞，受张浚勉励。"},
+    {year:1170, title:"历官外放", text:"知常州、广东提点刑狱，平盗安民，所至有声。"},
+    {year:1189, title:"奉使接伴", text:"为秘书监，曾充金国接伴使，见中原残破。"},
+    {year:1190, title:"退居乡里", text:"不满朝政与韩侂胄用事，辞归吉水，闲居十余年。"},
+    {year:1206, title:"忧愤而卒", text:"闻韩侂胄贸然北伐、国势日危，忧愤不食而卒，年八十。"}
+  ],
+  works:[
+    {
+      year:1184, title:"小池", genre:"七言绝句",
+      lines:[
+        ["泉眼无声惜细流，树阴照水爱晴柔。"],
+        ["小荷才露尖尖角，早有蜻蜓立上头。"]
+      ],
+      note:["泉眼：泉口。晴柔，晴日柔媚。"],
+      analysis:"诚斋体代表作，小池细流、晴柔树阴、小荷蜻蜓，捕捉初夏一瞬生机；拟人新巧，语言轻快，画面鲜活。",
+      relation:"外放任职、闲游郊园阶段，观察自然细微动态。",
+      background:"杨万里外放任职，闲游郊园，察小池蜻蜓立角等细微动态，写成绝句。",
+      tags:["写景","绝句","名篇","南宋","田园"]
+    },
+    {
+      year:1184, title:"宿新市徐公店", genre:"七言绝句",
+      lines:[
+        ["篱落疏疏一径深，树头新绿未成阴。"],
+        ["儿童急走追黄蝶，飞入菜花无处寻。"]
+      ],
+      note:["新市：今浙江德清。未成阴，树叶尚未浓密成荫。"],
+      analysis:"旅途客店所见，篱径新绿、儿童追蝶，黄蝶没入菜花；童稚天真与乡野春色相映，灵动有趣，诚斋写景典型。",
+      relation:"出外观游、途经乡村阶段，捕捉民间生活小景。",
+      background:"杨万里出外观游，途经新市徐公店，篱落菜花、儿童追蝶，捕捉乡村小景。",
+      tags:["田园","写景","绝句","名篇","南宋"]
+    },
+    {
+      year:1176, title:"晓出净慈寺送林子方", genre:"七言绝句",
+      lines:[
+        ["毕竟西湖六月中，风光不与四时同。"],
+        ["接天莲叶无穷碧，映日荷花别样红。"]
+      ],
+      note:["净慈寺：杭州西湖寺院。林子方，作者友人。","别样红：格外红艳。"],
+      analysis:"西湖送友，不写别情而盛赞六月荷塘；碧叶红花、接天映日，色彩明丽，对仗舒展，杨万里传诵最广的七绝。",
+      relation:"在杭任职、送别友人阶段，即景写西湖盛景。",
+      background:"杨万里在杭任职，清晨出净慈寺送别友人林子方，即景写西湖六月盛景。",
+      tags:["写景","送别","绝句","名篇","南宋"]
+    },
+    {
+      year:1192, title:"插秧歌", genre:"七言乐府",
+      lines:[
+        ["田夫抛秧田妇接，小儿拔秧大儿插。"],
+        ["笠是兜",["鍪","móu"],"蓑是甲，雨从头上湿到胛。"],
+        ["唤渠朝餐歇半霎，低头折腰只不答。"],
+        ["秧根未牢莳未匝，照管鹅儿与雏鸭。"]
+      ],
+      note:["兜鍪：头盔。胛，肩胛。莳，栽插；匝，遍。"],
+      analysis:"江南农忙插秧歌，夫妇长幼分工、雨湿犹作，口语入诗，劳动场面真切活泼；见诚斋体贴近民生的一面。",
+      relation:"退居乡里、观察农家农事阶段，以轻快笔调写田园劳作。",
+      background:"杨万里退居乡里，观察农家插秧劳作，以轻快笔调写田园农事。",
+      tags:["田园","乐府","民生","南宋"]
+    },
+    {
+      year:1195, title:"闲居初夏午睡起·其一", genre:"七言绝句",
+      lines:[
+        ["梅子留酸软齿牙，芭蕉分绿与窗纱。"],
+        ["日长睡起无情思，闲看儿童捉柳花。"]
+      ],
+      note:["无情思：没情绪、慵懒。","分绿：芭蕉绿色映上窗纱。"],
+      analysis:"闲居午睡后作，梅酸、蕉绿、柳花儿童，写初夏慵懒闲趣；情思细腻，动静相宜，诚斋闲适风致。",
+      relation:"退居吉水、闲居度日阶段，赏日常小景以自遣。",
+      background:"杨万里退居吉水闲居，初夏午睡乍醒，赏日常小景以自遣。",
+      tags:["闲适","写景","绝句","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 范成大 ===================== */
+{
+  id:"fanchengda", name:"范成大", era:"南宋", life:"1126—1193",
+  desc:"字致能，号石湖居士。田园诗集大成，使金纪行诗关注中原，清新厚重，南宋四大家之一。",
+  tags:["田园","民生","使金","绝句","组诗","南宋"],
+  bio:"苏州吴县人，绍兴进士。历任处州、静江知府，官至参知政事；曾充出使金国祈请使，不畏强权，全节而归。晚年退居苏州石湖。诗题材广博，《四时田园杂兴》六十首写农家四季劳作与苦乐，与使金纪行诗并称，风格清润厚重。",
+  events:[
+    {year:1126, title:"生于吴县", text:"苏州吴县，生于两宋之际，家境清寒。"},
+    {year:1154, title:"绍兴进士", text:"及第授户曹参军，历任地方官，兴修水利。"},
+    {year:1170, title:"出使金国", text:"以资政殿大学士使金，交涉陵寝与归正人事，不屈而还。"},
+    {year:1175, title:"执政参知政事", text:"入朝拜参知政事，旋遭劾罢，外放帅广、蜀。"},
+    {year:1186, title:"退居石湖", text:"归苏州石湖别墅，耦耕田园，作《四时田园杂兴》。"},
+    {year:1193, title:"卒于石湖", text:"卒，年六十八，谥文穆。"}
+  ],
+  works:[
+    {
+      year:1186, title:"四时田园杂兴·昼出耘田夜绩麻", genre:"七言绝句（田园组诗）",
+      lines:[
+        ["昼出耘田夜绩麻，村庄儿女各当家。"],
+        ["童孙未解供耕织，也傍桑阴学种瓜。"]
+      ],
+      note:["绩麻：搓麻线。各当家，各担一职。","未解：还不会。"],
+      analysis:"《四时田园杂兴》夏日篇，男女昼夜劳作、幼童也学种瓜；农家勤朴与天伦并见，田园诗中最具生活气息者之一。",
+      relation:"退居石湖、亲历乡园农务阶段，观察记录农家日常。",
+      background:"范成大退居石湖，亲历乡园农务，观察记录农家日夜劳作日常。",
+      tags:["田园","民生","绝句","名篇","南宋"]
+    },
+    {
+      year:1186, title:"四时田园杂兴·梅子金黄杏子肥", genre:"七言绝句（田园组诗）",
+      lines:[
+        ["梅子金黄杏子肥，麦花雪白菜花稀。"],
+        ["日长篱落无人过，惟有蜻蜓蛱蝶飞。"]
+      ],
+      note:["篱落：篱笆。蛱蝶，蝴蝶一类。"],
+      analysis:"夏日田园静物，果麦花菜、篱落蝶飞，农忙时节人迹少见；色彩鲜净，以静景写农忙，石湖田园名篇。",
+      relation:"退居石湖、夏日村居阶段，写生乡野风物。",
+      background:"范成大退居石湖，夏日村居，写生乡野风物与农事。",
+      tags:["田园","写景","绝句","南宋"]
+    },
+    {
+      year:1170, title:"州桥", genre:"七言绝句（使金纪行）",
+      lines:[
+        ["州桥南北是天街，父老年年等驾回。"],
+        ["忍泪失声询使者，几时真有六军来？"]
+      ],
+      note:["州桥：汴京天汉桥。六军，指南宋朝廷大军。","使者：作者自指。"],
+      analysis:"出使金国过故都汴京作，遗民父老忍泪追问王师何时北来；短章沉痛，中原之思与遗民之望俱见，使金诗代表作。",
+      relation:"奉使金国、亲历沦陷故都阶段，触景伤怀，记录遗民心声。",
+      background:"范成大奉使金国，亲历沦陷故都汴京，州桥遗民垂泪，触景伤怀，记其心声。",
+      tags:["爱国","纪行","绝句","名篇","南宋"]
+    },
+    {
+      year:1170, title:"双庙", genre:"七言绝句（使金吊古）",
+      lines:[
+        ["平地孤城寇若林，两公犹解障妖",["祲","jìn"],"。"],
+        ["大梁襟带洪河险，谁遣神州陆地沉？"]
+      ],
+      note:["双庙：祀张巡、许远，安史之乱死守睢阳者。妖祲，妖氛、叛军。","大梁：汴京，襟带洪河，以黄河为天险。"],
+      analysis:"使金途中凭吊忠烈，先赞张巡许远以孤城蔽遮江淮；转而诘问：汴京有黄河天险，为何神州陆地沉陷？吊古伤今，诘斥朝廷误国，沉郁精警。",
+      relation:"北行中原、凭吊前代忠节阶段，借古事抒恢复之慨与亡国之痛。",
+      background:"范成大北行中原，凭吊前代忠节祠庙，借古事抒恢复之慨与亡国之痛。",
+      tags:["怀古","爱国","绝句","名篇","南宋"]
+    },
+    {
+      year:1182, title:"忆秦娥·楼阴缺", genre:"词（闺怨）",
+      lines:[
+        ["楼阴缺，阑干影卧东厢月。"],
+        ["东厢月，一天风露，杏花如雪。"],
+        ["隔烟催漏金",["虬","qiú"],"咽，罗帏暗淡灯花结。"],
+        ["灯花结，片时春梦，江南天阔。"]
+      ],
+      note:["金虬（qiú）：漏壶上铜制龙头。灯花结，灯芯余烬蜷曲如花。"],
+      analysis:"闺情小词，月影楼阑、风露杏花，清寒幽约；语言含蓄，见范成大词清润一格，与其田园诗相映。",
+      relation:"外任或退居期间，抒写闺怨闲愁。",
+      background:"范成大外任或退居期间，抒写闺中女子月夜闲愁。",
+      tags:["词","婉约","闺怨","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 姜夔 ===================== */
+{
+  id:"jiangkui", name:"姜夔", era:"南宋", life:"约1155—约1221",
+  desc:"字尧章，号白石道人。格律词派代表，清空骚雅，多自度曲，善创调、精音律，以江西诗法入词。",
+  tags:["婉约","格律","自度曲","清雅","羁旅","南宋"],
+  bio:"饶州鄱阳人，布衣终身。往来鄂、皖、苏、浙，依名士张鉴、范成大等为客，居吴兴白石洞天。精通音律，工诗词书法，词多记游、怀旧、咏物，不践实迹而意境空灵，用健笔写柔情，开清空一派；诗承江西诗派而脱去凡俗。",
+  events:[
+    {year:1155, title:"生于鄱阳", text:"饶州鄱阳（今江西鄱阳），幼随父宦居汉阳。"},
+    {year:1176, title:"游扬州", text:"淮南漂泊，过扬州作《扬州慢》，怀金兵劫后荒凉。"},
+    {year:1180, title:"依居湖州", text:"识诗人萧德藻，以侄女妻之，往来江淮吴越，布衣交游。"},
+    {year:1186, title:"客范成大门", text:"访苏州石湖，与范成大唱和，作《暗香》《疏影》咏梅。"},
+    {year:1200, title:"往来金陵", text:"依张鉴居吴兴、金陵，生活清客，屡试不第。"},
+    {year:1221, title:"卒于临安", text:"约卒于临安，布衣终身，词集《白石道人歌曲》传世。"}
+  ],
+  works:[
+    {
+      year:1176, title:"扬州慢·淮左名都", genre:"词（自度曲·怀古）",
+      lines:[
+        ["淮左名都，竹西佳处，解鞍少驻初程。"],
+        ["过春风十里，尽荠麦青青。"],
+        ["自胡马窥江去后，废池乔木，犹厌言兵。"],
+        ["渐黄昏，清角吹寒，都在空城。"],
+        ["杜郎俊赏，算而今，重到须惊。"],
+        ["纵豆蔻词工，青楼梦好，难赋深情。"],
+        ["二十四桥仍在，波心荡，冷月无声。"],
+        ["念桥边红药，年年知为谁生？"]
+      ],
+      note:["淮左：淮南东路。杜郎，杜牧。","胡马窥江：指金兵南侵。"],
+      analysis:"初过扬州自度曲，名城劫后荠麦空城、清角冷月；以杜牧旧游反衬今日荒凉，清空沉郁，白石词压卷之作，黍离之悲。",
+      relation:"漂泊淮南、亲历战乱旧城阶段，怀古伤今，寄托家国苍凉。",
+      background:"姜夔漂泊淮南，途经战乱残破的扬州，怀古伤今，填此自度曲寄家国苍凉。",
+      tags:["词","怀古","名篇","南宋","黍离"]
+    },
+    {
+      year:1187, title:"暗香·旧时月色", genre:"词（自度曲·咏梅）",
+      lines:[
+        ["旧时月色，算几番照我，梅边吹笛？"],
+        ["唤起玉人，不管清寒与攀摘。"],
+        ["何逊而今渐老，都忘却，春风词笔。"],
+        ["但怪得，竹外疏花，香冷入瑶席。"],
+        ["江国，正寂寂，叹寄与路遥，夜雪初积。"],
+        ["翠尊易泣，红萼无言耿相忆。"],
+        ["长记曾携手处，千树压，西湖寒碧。"],
+        ["又片片，吹尽也，几时见得？"]
+      ],
+      note:["何逊：南朝诗人，曾作《咏早梅》，白石自比。","红萼：红梅。"],
+      analysis:"应范成大命咏梅自度曲，梅边月色、玉人攀摘，今昔离合寄于梅枝；清空中见幽约，与《疏影》并称咏梅双璧。",
+      relation:"客居石湖、与范成大唱和阶段，咏梅怀人，感身世漂泊。",
+      background:"姜夔客居石湖，与范成大唱和，咏梅怀人，感自身漂泊。",
+      tags:["词","咏梅","名篇","南宋","清雅"]
+    },
+    {
+      year:1187, title:"疏影·苔枝缀玉", genre:"词（自度曲·咏梅）",
+      lines:[
+        ["苔枝缀玉，有翠禽小小，枝上同宿。"],
+        ["客里相逢，篱角黄昏，无言自倚修竹。"],
+        ["昭君不惯胡沙远，但暗忆，江南江北。"],
+        ["想佩环，月夜归来，化作此花幽独。"],
+        ["犹记深宫旧事，那人正睡里，飞近蛾绿。"],
+        ["莫似春风，不管盈盈，早与安排金屋。"],
+        ["还教一片随波去，又却怨，玉龙哀曲。"],
+        ["等恁时，重觅幽香，已入小窗横幅。"]
+      ],
+      note:["苔枝：苔梅。佩环，杜甫咏昭君环佩归来。","蛾绿：女子眉。"],
+      analysis:"咏梅另一首，以昭君、寿阳公主典故写梅之幽独孤洁；化用唐诗，意境朦胧清空，与《暗香》相配，格律精严。",
+      relation:"石湖咏梅酬唱阶段，借梅品寄托清操与身世。",
+      background:"石湖咏梅酬唱之作，姜夔借梅品寄托清操与身世飘零之感。",
+      tags:["词","咏梅","南宋","清雅"]
+    },
+    {
+      year:1191, title:"念奴娇·闹红一舸", genre:"词（荷花）",
+      lines:[
+        ["闹红一舸，记来时，尝与鸳鸯为侣。"],
+        ["三十六陂人未到，水佩风裳无数。"],
+        ["翠叶吹凉，玉容消酒，更洒菰蒲雨。"],
+        ["嫣然摇动，冷香飞上诗句。"],
+        ["日暮，青盖亭亭，情人不见，争忍凌波去。"],
+        ["只恐舞衣寒易落，愁入西风南浦。"],
+        ["高柳垂阴，老鱼吹浪，留我花间住。"],
+        ["田田多少，几回沙际归路。"]
+      ],
+      note:["闹红：盛开的荷花。三十六陂，泛指荷塘。","水佩风裳：荷叶荷花为佩裳。"],
+      analysis:"咏荷花自度曲，水佩风裳、冷香诗句，荷花如凌波情人；清空骚雅，设想灵动，见白石咏物不粘不脱。",
+      relation:"客游江南、赏荷塘阶段，以词记清景与幽思。",
+      background:"姜夔客游江南赏荷塘，以词记夏日清景与幽思。",
+      tags:["词","咏物","荷花","南宋"]
+    },
+    {
+      year:1186, title:"除夜自石湖归苕溪·其一", genre:"七言绝句",
+      lines:[
+        ["细草穿沙雪半销，吴宫烟冷水迢迢。"],
+        ["梅花竹里无人见，一夜吹香过石桥。"]
+      ],
+      note:["苕溪：今浙江湖州。石湖，苏州近郊。","吹香：梅香随风飘过。"],
+      analysis:"除夕归苕溪舟中作，雪消沙草、烟水迢迢，竹梅暗香过桥；清寒幽远，诗境如词，白石诗清秀代表。",
+      relation:"离石湖归途、岁暮漂泊阶段，夜舟记清景。",
+      background:"姜夔辞别石湖归途，岁暮夜舟东下苕溪，记江上清冷月色与漂泊之感。",
+      tags:["写景","绝句","南宋","清雅"]
+    }
+  ]
+},
+/* ===================== 南宋 · 文天祥 ===================== */
+{
+  id:"wentianxiang", name:"文天祥", era:"南宋", life:"1236—1283",
+  desc:"字宋瑞，号文山。爱国民族英雄，丞相募兵抗元，兵败被俘不屈，殉国大都，诗沉悲壮烈，正气浩然。",
+  tags:["爱国","气节","绝笔","律诗","殉国","南宋"],
+  bio:"吉州庐陵人，宝祐状元。历官赣州知州，元兵南下，募勤王兵入卫；拜右丞相，出使元营被扣，脱险后起兵东南，转战粤赣，兵败被俘。囚于大都三年，不屈，从容就义。诗学杜甫，后期作品记录亡国与殉节之志，《正气歌》《过零丁洋》光照史册。",
+  events:[
+    {year:1236, title:"生于庐陵", text:"吉州庐陵（今江西吉安），家世书香，少有大志。"},
+    {year:1256, title:"宝祐状元", text:"集英殿及第第一，授宁海军节度判官，直言敢谏。"},
+    {year:1275, title:"募兵勤王", text:"元军迫临安，任赣州知州，散尽家资募义军入卫。"},
+    {year:1276, title:"出使被扣", text:"拜右丞相，赴元营谈判被拘，于镇江脱险，转战温州、福建、广东。"},
+    {year:1278, title:"兵败被俘", text:"在五岭坡兵败被俘，元军胁降，誓死不屈，押解北上。"},
+    {year:1283, title:"大都就义", text:"囚大都兵马司三年，作《正气歌》，从容殉国，年四十七。"}
+  ],
+  works:[
+    {
+      year:1279, title:"过零丁洋", genre:"七言律诗",
+      lines:[
+        ["辛苦遭逢起一经，干戈寥落四周星。"],
+        ["山河破碎风飘絮，身世浮沉雨打萍。"],
+        ["惶恐滩头说惶恐，零丁洋里叹零丁。"],
+        ["人生自古谁无死？留取丹心照汗青。"]
+      ],
+      note:["起一经：以经书科举入仕。汗青，史册。","四周星：四周年。"],
+      analysis:"被俘过零丁洋拒元将招降作，山河身世、滩洋地名双关惶恐零丁；末联丹心照汗青，舍生取义千古浩歌，爱国诗压卷。",
+      relation:"兵败被俘、押解过零丁洋阶段，以诗明志，誓死不降。",
+      background:"文天祥兵败被俘，押解途中过零丁洋，以诗明志，誓死不降。",
+      tags:["爱国","律诗","名篇","南宋","绝笔"]
+    },
+    {
+      year:1281, title:"正气歌（节选）", genre:"五言古诗",
+      lines:[
+        ["天地有正气，杂然赋流形。"],
+        ["下则为河岳，上则为日星。"],
+        ["于人曰浩然，沛乎塞苍冥。"],
+        ["皇路当清夷，含和吐明庭。"],
+        ["时穷节乃见，一一垂丹青。"],
+        ["……顾此耿耿存，仰视浮云白。"],
+        ["哲人日已远，典刑在夙昔。"],
+        ["风檐展书读，古道照颜色。"]
+      ],
+      note:["流形：赋形于万物。丹青，画像史册。","典刑：典范榜样。"],
+      analysis:"囚大都狱中作，以天地正气贯串历代忠烈，历数时穷节见之士；浩然悲壮，气节与诗格并立，民族正气千古名篇。",
+      relation:"囚禁大都、威逼利诱不屈阶段，狱中抒怀抱，以先贤自励。",
+      background:"文天祥囚禁大都，威逼利诱不屈，狱中抒怀抱，以前代先贤自励。",
+      tags:["爱国","古诗","名篇","南宋","气节"]
+    },
+    {
+      year:1275, title:"扬子江", genre:"七言绝句",
+      lines:[
+        ["几日随风北海游，回从扬子大江头。"],
+        ["臣心一片磁针石，不指南方不肯休。"]
+      ],
+      note:["磁针石：指南针。南方，指南宋朝廷。"],
+      analysis:"赴阙勤王途中作，以磁针石喻忠心所向，必指南宋；比喻坚贞明快，丹心可见，其诗集即名《指南录》。",
+      relation:"起兵勤王、奔赴行在阶段，途中明志。",
+      background:"文天祥起兵勤王、奔赴行在，舟行扬子江中，途中明志。",
+      tags:["爱国","绝句","名篇","南宋","言志"]
+    },
+    {
+      year:1279, title:"金陵驿·其一", genre:"七言律诗",
+      lines:[
+        ["草合离宫转夕晖，孤云飘泊复何依？"],
+        ["山河风景元无异，城郭人民半已非。"],
+        ["满地芦花和我老，旧家燕子傍谁飞？"],
+        ["从今别却江南路，化作啼鹃带血归。"]
+      ],
+      note:["草合：荒草长满。啼鹃，蜀帝魂化杜鹃，啼血。","别却江南：被俘北去，告别江南故土。"],
+      analysis:"被俘北行过金陵作，风景无异而人民半非，芦花燕子寄慨；末誓死后魂化啼鹃归江南，悲壮缠绵，亡国之痛深沉。",
+      relation:"押解北上、辞别江南阶段，留恋故国，誓以魂魄归乡。",
+      background:"文天祥押解北上，辞别江南，留恋故国，誓以魂魄南归。",
+      tags:["爱国","律诗","名篇","南宋","感伤"]
+    },
+    {
+      year:1276, title:"指南录后序（节选）", genre:"散文（序）",
+      lines:[
+        ["予自度不得脱，则直前诟虏帅失信，数吕师孟叔侄为逆。"],
+        ["……呜呼！予之及于死者，不知其几矣！"],
+        ["死生，昼夜事也。死而死矣，而境界危恶，层见错出，非人世所堪。"],
+        ["痛定思痛，痛何如哉！"]
+      ],
+      note:["诟：斥骂。数，列举罪状。","境界危恶：处境艰险。"],
+      analysis:"自编诗集《指南录》后序，记出使被扣、九死一生的经历；叙述悲愤交加，「痛定思痛」见忠贞与艰危，散文正气名篇。",
+      relation:"脱险南归、重集勤王诗作阶段，追叙危亡遭遇，明志存史。",
+      background:"文天祥脱险南归，重集勤王诗作，追叙危亡遭遇，明志存史。",
+      tags:["散文","爱国","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 初唐 · 骆宾王 ===================== */
+{
+  id:"luobinwang", name:"骆宾王", era:"初唐", life:"约627—约684",
+  desc:"字观光，初唐四杰之一。咏物托志整炼精工，赠别怀古带侠气，《讨武曌檄》檄文气盛千古。",
+  tags:["初唐四杰","咏物","怀古","檄文","侠气"],
+  bio:"婺州义乌人，少善属文，七岁能诗。历任道王属官、奉礼郎、长安主簿；上疏言事获罪下狱。光宅元年随徐敬业扬州起兵反武后，作《代李敬业讨武曌檄》，兵败后不知所终，一说被杀，一说落发为僧。诗风整炼，咏物、赠别皆有寄托。",
+  events:[
+    {year:634, title:"咏鹅早慧", text:"相传七岁即景作《咏鹅》，白绿红三色相映，鹅态天真。"},
+    {year:678, title:"上疏下狱", text:"因事获罪下狱，狱中作《在狱咏蝉》，以蝉自况。"},
+    {year:684, title:"檄书兵败", text:"随徐敬业起兵扬州，作《讨武曌檄》；敬业败，宾王下落不明。"}
+  ],
+  works:[
+    {
+      year:634, title:"咏鹅", genre:"五言古诗",
+      lines:[
+        ["鹅，鹅，鹅，曲项向天歌。"],
+        ["白毛浮绿水，红掌拨清波。"]
+      ],
+      note:["曲项：弯着脖子。掌，鹅掌。"],
+      analysis:"相传七岁所作，白毛、绿水、红掌三色相映，鹅群拨水之态活泼天真，是传诵最广的咏物小诗。",
+      relation:"幼年早慧阶段，即景写鹅，已见四杰少年才气。",
+      background:"骆宾王幼年早慧，即景见池中白鹅游水，赋此小诗，已见少年才气。",
+      tags:["咏物","童年","名篇","初唐"]
+    },
+    {
+      year:678, title:"在狱咏蝉", genre:"五言律诗",
+      lines:[
+        ["西陆蝉声唱，南冠客思深。"],
+        ["不堪",["玄鬓","xuán bìn"],"影，来对白头吟。"],
+        ["露重飞难进，风多响易沉。"],
+        ["无人信高洁，谁为表",["予","yú"],"心。"]
+      ],
+      note:["西陆：秋天。南冠，囚犯。","玄鬓：指蝉，玄色鬓影。予心，我心。"],
+      analysis:"下狱所作，以蝉自况；露重风多喻处境艰危，无人信高洁寄一腔孤愤。五律托物言志，沉痛含蓄，是初唐咏物律诗代表。",
+      relation:"上疏获罪、囹圄自明阶段，借蝉抒怀，表白清白。",
+      background:"骆宾王上疏获罪下狱，囹圄自明，借蝉高吟表白清白无辜。",
+      tags:["咏物","抒怀","律诗","初唐"]
+    },
+    {
+      year:680, title:"于易水送人一绝", genre:"五言绝句",
+      lines:[
+        ["此地别燕丹，壮士",["发","fà"],"冲冠。"],
+        ["昔时人已",["没","mò"],"，今日水犹寒。"]
+      ],
+      note:["易水：燕太子丹送别荆轲处。","发冲冠：头发竖起，极言怒愤。没，通「殁」。"],
+      analysis:"送别而吊古，借荆轲刺秦事写慷慨悲壮；末句「水犹寒」融史情于景，二十字苍凉有侠气。",
+      relation:"宦游途经易水阶段，送别怀古，借古人寄不平之慨。",
+      background:"骆宾王宦游途经易水，送别友人并怀古荆轲，借古人寄不平之慨。",
+      tags:["送别","怀古","绝句","初唐"]
+    }
+  ]
+},
+/* ===================== 初唐 · 卢照邻 ===================== */
+{
+  id:"luzhaolin", name:"卢照邻", era:"初唐", life:"约635—约689",
+  desc:"字升之，号幽忧子，初唐四杰之一。七言歌行铺陈富丽，《长安古意》写都市繁华声色，为初唐七古名篇。",
+  tags:["初唐四杰","七言歌行","都市","咏史"],
+  bio:"范阳人，授邓王府典签，王府藏书丰富，浏览甚博；后迁新都尉，染风疾，久病不衰。仕途失意，又为恶疾所苦，不堪其痛，自沉颍水而卒。歌行长于铺叙，辞采富丽，与王勃、杨炯、骆宾王并称四杰。",
+  events:[
+    {year:635, title:"生于范阳", text:"范阳（今河北涿州）人，少年好学，善属文。"},
+    {year:660, title:"邓王府典签", text:"授邓王李元裕典签，博览王府藏书，文名日起。"},
+    {year:676, title:"新都尉染疾", text:"任新都尉，不久风疾发作，辞官久病。"},
+    {year:689, title:"沉颍水卒", text:"恶疾不堪其苦，自沉颍水而终。"}
+  ],
+  works:[
+    {
+      year:668, title:"长安古意（节选）", genre:"七言古诗",
+      lines:[
+        ["长安大道连狭斜，青牛白马七香车。"],
+        ["玉辇纵横过主第，金鞭络绎向侯家。"],
+        ["龙衔宝盖承朝日，凤吐流苏带晚霞。"],
+        ["百丈游丝争绕树，一群娇鸟共啼花。"]
+      ],
+      note:["狭斜：小巷。主第、侯家，王侯宅第。","流苏：车马、仪仗上的垂饰。"],
+      analysis:"长篇七言歌行开端，铺写长安大道、车马侯第的繁华声色；辞采富丽、铺陈绵密，见初唐歌行由六朝骈俪转向叙事铺陈的变化。",
+      relation:"初入长安、游宦名都阶段，睹京城豪奢而作。",
+      background:"卢照邻初入长安游宦名都，睹京城车马豪奢，作长篇歌行铺写盛时风物。",
+      tags:["都市","古诗","名篇","初唐"]
+    },
+    {
+      year:678, title:"九月九日登玄武山旅眺", genre:"七言绝句",
+      lines:[
+        ["九月九日眺山川，归心归望积风烟。"],
+        ["他乡共酌金花酒，万里同悲鸿雁天。"]
+      ],
+      note:["金花酒：菊花酒。","鸿雁天：雁南飞的秋日。"],
+      analysis:"重阳旅眺思乡，山川风烟、鸿雁南归，他乡同饮菊花酒而万里同悲；四句清婉，见四杰歌行之外的羁旅一面。",
+      relation:"宦游巴蜀、久病去官阶段，重阳旅思。",
+      background:"卢照邻宦游巴蜀、久病去官，重阳旅眺玄武山，羁旅思乡而作。",
+      tags:["羁旅","思乡","绝句","初唐"]
+    },
+    {
+      year:670, title:"送二兄入蜀", genre:"五言绝句",
+      lines:[
+        ["关山客子路，花柳帝王城。"],
+        ["此中一分手，相顾怜无声。"]
+      ],
+      note:["相顾：相视。怜，感伤。"],
+      analysis:"送别短章，关山行旅路与花柳帝王城对举，临歧相顾无言，语淡情深；二十字写手足离别之怆。",
+      relation:"游宦途中，送别兄长入蜀。",
+      background:"卢照邻游宦途中，送别兄长入蜀，手足惜别之情入诗。",
+      tags:["送别","友情","绝句","初唐"]
+    }
+  ]
+},
+/* ===================== 盛唐 · 王之涣 ===================== */
+{
+  id:"wangzhihuan", name:"王之涣", era:"盛唐", life:"688—742",
+  desc:"字季凌，绝句圣手。登临、边塞皆气象开阔，存诗虽少，《登鹳雀楼》《凉州词》皆为千古名篇。",
+  tags:["盛唐","绝句","边塞","登临","名篇"],
+  bio:"晋阳（今山西太原）人，后徙绛郡。少豪侠倜傥，击剑饮酒，折节读书。曾为冀州衡水主簿，被诬去官，家居十五年；晚补文安尉，卒于任上。与王昌龄、高适唱交好，存诗六首，多为七言、五言绝句，边塞登临境界高远。",
+  events:[
+    {year:688, title:"生于晋阳", text:"祖籍晋阳，少年豪侠，不喜进趋。"},
+    {year:726, title:"游边作凉州词", text:"北游边塞，见孤城高山、戍卒思乡，作《凉州词》。"},
+    {year:742, title:"卒于文安尉", text:"晚补文安县尉，到官不久卒，年五十五。"}
+  ],
+  works:[
+    {
+      year:723, title:"登鹳雀楼", genre:"五言绝句",
+      lines:[
+        ["白日依山尽，黄河入海流。"],
+        ["欲穷千里目，更上一层楼。"]
+      ],
+      note:["鹳雀楼：在今山西永济，前临黄河。","穷：尽。"],
+      analysis:"登楼望远，前两句铺展壮阔河山，后两句由景入理，境界层层向上；二十字含进取哲理，是唐人登高绝唱。",
+      relation:"北游登临阶段，高瞻远瞩，抒向上之志。",
+      background:"王之涣北游登临蒲州鹳雀楼，高瞻远眺，抒向上进取之志。",
+      tags:["登临","写景","哲理","绝句","名篇","盛唐"]
+    },
+    {
+      year:726, title:"凉州词二首·其一", genre:"七言绝句",
+      lines:[
+        ["黄河远上白云间，一片孤城万",["仞","rèn"],"山。"],
+        ["羌笛何须怨杨柳，春风不度玉门关。"]
+      ],
+      note:["仞：八尺为一仞。","杨柳：指《折杨柳》送别曲。玉门关，边塞关隘。"],
+      analysis:"边塞绝唱，孤城高山见戍边孤寒，羌笛怨别而春风不到；语壮而情悲，是盛唐边塞诗的代表之作。",
+      relation:"游边入幕阶段，写戍卒思乡与边地荒寒。",
+      background:"王之涣游边入幕，写戍卒思乡与边地荒寒，作凉州边塞曲。",
+      tags:["边塞","羁旅","绝句","名篇","盛唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 韦应物 ===================== */
+{
+  id:"weiyingwu", name:"韦应物", era:"中唐", life:"737—792",
+  desc:"山水田园清淡闲雅，上承王孟，与柳宗元并称韦柳。写景幽远，怀人深婉，诗风澄澈平和。",
+  tags:["中唐","山水田园","写景","怀人","冲淡"],
+  bio:"京兆长安人，出身京兆韦氏。早年任侠放荡，逢天宝乱后折节读书。历任洛阳丞、京兆府功曹、滁州刺史、江州刺史、苏州刺史，世称韦苏州。诗学王维、孟浩然，山水田园清淡闲雅，部分篇章反映民瘼，为中唐山水大家。",
+  events:[
+    {year:737, title:"生于长安", text:"出身京兆韦氏，少时豪侠不羁。"},
+    {year:783, title:"滁州刺史", text:"出为滁州刺史，闲居游赏，作《滁州西涧》。"},
+    {year:787, title:"江州刺史", text:"移任江州，诗风渐归冲淡。"},
+    {year:791, title:"苏州刺史", text:"晚任苏州刺史，世称韦苏州。"}
+  ],
+  works:[
+    {
+      year:784, title:"滁州西涧", genre:"七言绝句",
+      lines:[
+        ["独怜幽草涧边生，上有黄鹂深树鸣。"],
+        ["春潮带雨晚来急，野渡无人舟自横。"]
+      ],
+      note:["滁州：今安徽滁州。西涧，在滁州城西。"],
+      analysis:"山水写景名篇，幽草、黄鹂、春潮、野渡淡远静谧；末句「舟自横」见悠然不竞，正是王孟韦柳一路的冲淡胸襟。",
+      relation:"滁州刺史任上，闲居游赏，写涧边春色。",
+      background:"韦应物任滁州刺史，闲居游赏涧边春色，独怜幽草，即景成篇。",
+      tags:["山水","写景","绝句","名篇","中唐"]
+    },
+    {
+      year:780, title:"逢雪宿芙蓉山主人", genre:"五言绝句",
+      lines:[
+        ["日暮苍山远，天寒白屋贫。"],
+        ["柴门闻犬吠，风雪夜归人。"]
+      ],
+      note:["白屋：茅屋，贫家所居。芙蓉山，山名。"],
+      analysis:"投宿雪夜所见，苍山白屋、犬吠人归，以清寒之景写羁旅；白描简净，意境幽远。",
+      relation:"宦游漂泊途中，雪夜投宿山家。",
+      background:"韦应物宦游漂泊途中，雪夜投宿山家，见闻荒寒村居而作。",
+      tags:["羁旅","山水","写景","绝句","中唐"]
+    },
+    {
+      year:790, title:"秋夜寄邱员外", genre:"五言绝句",
+      lines:[
+        ["怀君",["属","zhǔ"],"秋夜，散步咏凉天。"],
+        ["空山松子落，幽人应未眠。"]
+      ],
+      note:["属：适逢。邱员外，名丹，隐居苏州。","幽人：指邱丹。"],
+      analysis:"秋夜怀人，由己之思人遥想对方未眠；松子落空山，幽淡清远，曲尽两地相思之致。",
+      relation:"闲居苏州时期，寄怀隐居友人。",
+      background:"韦应物闲居苏州，秋夜寄怀隐居友人邱丹，遥念相忆。",
+      tags:["怀人","山水","绝句","中唐"]
+    },
+    {
+      year:782, title:"淮上喜会梁州故人", genre:"五言律诗",
+      lines:[
+        ["江汉曾为客，相逢每醉还。"],
+        ["浮云一别后，流水十年间。"],
+        ["欢笑情如旧，萧疏鬓已斑。"],
+        ["何因不归去？淮上有秋山。"]
+      ],
+      note:["梁州：一作梁川。","流水：比喻岁月如流。"],
+      analysis:"久别重逢之作，「浮云一别后，流水十年间」以浮云流水写聚散倏忽，情景兼到；旧情如旧而鬓已斑，末句以淮上秋山收束倦游之意。",
+      relation:"宦游淮上，与久别故人相逢，感十年聚散。",
+      background:"韦应物宦游淮上，与久别十年的梁州故人相逢，感聚散浮沉而作。",
+      tags:["怀人","交游","律诗","中唐"]
+    },
+    {
+      year:785, title:"赋得暮雨送李胄", genre:"五言律诗",
+      lines:[
+        ["楚江微雨里，建业暮钟时。"],
+        ["漠漠帆来重，冥冥鸟去迟。"],
+        ["海门深不见，浦树远含滋。"],
+        ["相送情无限，沾襟比散丝。"]
+      ],
+      note:["李胄：一作李曹。建业，今南京。","散丝：雨丝，喻泪。"],
+      analysis:"暮雨送别，帆重鸟迟、浦树含滋，雨景与别情交融；末句泪散丝，含蓄沉挚，是韦应物五律送别名篇。",
+      relation:"任上送别友人，江雨暮钟中抒离情。",
+      background:"韦应物任上送别友人李胄，江雨暮钟之中，抒临江别情。",
+      tags:["送别","写景","律诗","中唐"]
+    },
+    {
+      year:788, title:"寄李儋元锡", genre:"七言律诗",
+      lines:[
+        ["去年花里逢君别，今日花开又一年。"],
+        ["世事茫茫难自料，春愁黯黯独成眠。"],
+        ["身多疾病思田里，邑有流亡愧俸钱。"],
+        ["闻道欲来相问讯，西楼望月几回圆。"]
+      ],
+      note:["李儋、元锡：皆为韦应物好友。","邑有流亡：辖境有百姓流离失所。"],
+      analysis:"寄怀友人，叹世事茫茫、身多疾病；「邑有流亡愧俸钱」见地方官对民生的自责，是中唐写忧民与自愧的名句。",
+      relation:"外任刺史时期，多病思归，对民瘼常怀愧疚，寄诗盼友相见。",
+      background:"韦应物外任刺史，多病思归，对民瘼常怀愧疚，寄诗盼与友人李儋、元锡相见。",
+      tags:["怀人","忧民","律诗","名篇","中唐"]
+    }
+  ]
+},
+/* ===================== 中唐 · 元稹 ===================== */
+{
+  id:"yuanzhen", name:"元稹", era:"中唐", life:"779—831",
+  desc:"字微之，与白居易交好唱和，号元白。悼亡言情深挚动人，绝句怀古含蓄凝练，诗风浅切。",
+  tags:["中唐","悼亡","爱情","怀古","元白"],
+  bio:"河南洛阳人，北魏宗室后裔。贞元明经及第，历任秘书省校书郎、左拾遗、监察御史、翰林学士，官至武昌军节度使。与白居易志趣相投，诗唱和甚多，世称元白；所作新乐府讽喻时事，悼亡、言情诗尤深婉真挚。",
+  events:[
+    {year:779, title:"生于洛阳", text:"洛阳人，北魏宗室之后，少孤力学。"},
+    {year:809, title:"监察御史", text:"任监察御史，分务东台，直言不避权贵。"},
+    {year:815, title:"贬通州司马", text:"政见受挫，贬通州司马，与白居易诗书往还。"},
+    {year:831, title:"卒于武昌", text:"卒于武昌军节度使任所，年五十三。"}
+  ],
+  works:[
+    {
+      year:809, title:"离思五首·其四", genre:"七言绝句",
+      lines:[
+        ["曾经沧海难为水，除却巫山不是云。"],
+        ["取次花丛懒回顾，半缘修道半缘君。"]
+      ],
+      note:["巫山云：用宋玉《高唐赋》巫山神女事。","取次：经过、路过。"],
+      analysis:"悼亡言情名篇，以沧海、巫山喻感情之深，历久不移；后二句花心懒顾，半缘道心半缘君，深婉真挚，见不可替代之情。",
+      relation:"悼念亡妻韦丛时期，写不可替代的深情。",
+      background:"元稹悼念亡妻韦丛，以沧海巫山喻其不可替代的深情。",
+      tags:["悼亡","爱情","绝句","名篇","中唐"]
+    },
+    {
+      year:811, title:"遣悲怀三首·其二", genre:"七言律诗",
+      lines:[
+        ["昔日戏言身后意，今朝都到眼前来。"],
+        ["衣裳已施行看尽，针线犹存未忍开。"],
+        ["尚想旧情怜婢仆，也曾因梦送钱财。"],
+        ["诚知此恨人人有，贫贱夫妻百事哀。"]
+      ],
+      note:["身后意：关于死后的设想。","行看尽：眼看将完。施，施舍。"],
+      analysis:"悼亡七律，由遗物、婢仆、梦境琐事发哀思；「贫贱夫妻百事哀」一语沉痛，语近情遥，是唐人悼亡诗的代表。",
+      relation:"韦丛亡后居家悼忆，贫贱共苦而中道别离。",
+      background:"韦丛亡后居家悼忆，念贫贱共苦而中道别离，作悲怀之诗。",
+      tags:["悼亡","律诗","名篇","中唐"]
+    },
+    {
+      year:800, title:"菊花", genre:"七言绝句",
+      lines:[
+        ["秋丛绕舍似陶家，遍绕篱边日渐斜。"],
+        ["不是花中偏爱菊，此花开尽更无花。"]
+      ],
+      note:["陶家：指陶渊明爱菊。斜，旧读 xiá。"],
+      analysis:"咏菊抒怀，绕篱赏菊，末二句翻出「此花开尽更无花」，见菊之晚节，亦含自许之意。",
+      relation:"早年读书闲居阶段，咏菊寄意。",
+      background:"元稹早年读书闲居，咏秋菊凌霜寄意。",
+      tags:["咏物","抒怀","绝句","中唐"]
+    },
+    {
+      year:810, title:"行宫", genre:"五言绝句",
+      lines:[
+        ["寥落古行宫，宫花寂寞红。"],
+        ["白头宫女在，闲坐说玄宗。"]
+      ],
+      note:["行宫：皇帝出巡所居宫室。","玄宗：唐玄宗李隆基。"],
+      analysis:"二十字写尽盛唐盛衰，红花白头两相映照，宫女闲说旧朝，含蓄凝练，含无限沧桑之慨。",
+      relation:"行役过旧行宫，感开天盛世已逝。",
+      background:"元稹行役过旧行宫，宫女白头，感开天盛世已逝，作短章寄慨。",
+      tags:["怀古","忧时","绝句","名篇","中唐"]
+    }
+  ]
+},
+/* ===================== 南宋 · 蒋捷 ===================== */
+{
+  id:"jiangjie", name:"蒋捷", era:"南宋", life:"约1245—1305后",
+  desc:"字胜欲，号竹山，宋末四大家之一。词悲凉清俊、造语奇巧，多身世之感与故国之思，有《竹山词》。",
+  tags:["南宋","宋词","遗民","抒怀","清空"],
+  bio:"阳羡（今江苏宜兴）人。咸淳十年进士。宋亡后隐居不仕，以遗民终老。与周密、王沂孙、张炎并称宋末四大家。词风悲凉清俊，造语奇巧，于咏物、羁旅、抒怀诸作中寄身世与黍离之悲，在宋季词坛独标一格。",
+  events:[
+    {year:1245, title:"生于阳羡", text:"常州宜兴人，出身望族。"},
+    {year:1274, title:"咸淳进士", text:"咸淳十年登进士第，入仕未久。"},
+    {year:1279, title:"宋亡不仕", text:"南宋灭亡，漂泊江南，隐居不仕。"},
+    {year:1305, title:"晚年卒", text:"以遗民终老，词集名《竹山词》。"}
+  ],
+  works:[
+    {
+      year:1280, title:"虞美人·听雨", genre:"词（抒怀）",
+      lines:[
+        ["少年听雨歌楼上，红烛昏罗帐。"],
+        ["壮年听雨客舟中，江阔云低、断雁叫西风。"],
+        ["而今听雨僧庐下，鬓已星星也。"],
+        ["悲欢离合总无情，一任阶前、点滴到天明。"]
+      ],
+      note:["断雁：失群孤雁。","星星：鬓发斑白如星。"],
+      analysis:"以听雨串起少年、壮年、暮年三境，由绮欢到飘零再到孤寂，三幅画面写尽一生沧桑；结句一任阶前点滴，悲凉清俊，寄寓黍离之悲。",
+      relation:"宋亡后漂泊困顿阶段，借听雨总结身世。",
+      background:"宋亡后蒋捷漂泊困顿，借少年、壮年、晚年三段听雨，总结一生身世。",
+      tags:["词","抒怀","名篇","南宋"]
+    },
+    {
+      year:1285, title:"一剪梅·舟过吴江", genre:"词（羁旅）",
+      lines:[
+        ["一片春愁待酒浇。江上舟摇，楼上帘招。"],
+        ["秋娘渡与泰娘桥，风又飘飘，雨又萧萧。"],
+        ["何日归家洗客袍？银字笙调，心字香烧。"],
+        ["流光容易把人抛，红了樱桃，绿了芭蕉。"]
+      ],
+      note:["帘招：酒旗招展。客袍，游子衣袍。","心字香：篆成心字形的熏香。"],
+      analysis:"舟行思归之作，烟雨舟帆写漂泊；末句红绿对照，把时光流逝化为可感形象，炼字新警，是宋末名词。",
+      relation:"宋亡后飘流江南途中，倦游思归、叹年华老去。",
+      background:"蒋捷宋亡后飘流江南途中，舟过吴江，倦游思归，叹年华老去。",
+      tags:["词","羁旅","抒怀","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 曾巩 ===================== */
+{
+  id:"zenggong", name:"曾巩", era:"北宋", life:"1019—1083",
+  desc:"字子固，世称南丰先生，唐宋八大家之一。文平正典重，诗风清健熨帖，咏物寄怀每含讽喻与哲理。",
+  tags:["北宋","唐宋八大家","古文","咏物","绝句"],
+  bio:"建昌军南丰（今江西南丰）人，嘉祐二年进士。历任太平州司法参军、越州通判，知齐、襄、洪、福、明、沧等州，晚年召入史馆修撰。为文宗法欧阳修，平正典重，列唐宋八大家；诗不尚奇巧，清和熨帖，间见俊快开阔之作。",
+  events:[
+    {year:1019, title:"生于南丰", text:"江西南丰人，幼敏慧，十二岁能文。"},
+    {year:1057, title:"嘉祐进士", text:"与苏轼兄弟同榜登第，入仕为司法参军。"},
+    {year:1072, title:"历知外郡", text:"辗转通判、知州诸任，悉心民事，吏治称善。"},
+    {year:1083, title:"史馆修撰", text:"晚年入史馆，判太常寺，不久卒于江宁。"}
+  ],
+  works:[
+    {
+      year:1060, title:"咏柳", genre:"七言绝句",
+      lines:[
+        ["乱条犹未变初黄，倚得东风势便狂。"],
+        ["解把飞花蒙日月，不知天地有清霜。"]
+      ],
+      note:["初黄：柳芽初萌微黄。","飞花：柳絮。"],
+      analysis:"咏柳而寄讽喻，柳絮倚风狂舞、欲蒙日月，末句点出天地自有清霜；托物讥刺趋时张狂之士，寄意含蓄。",
+      relation:"家居授徒或外任期间，咏柳寄讽。",
+      background:"曾巩家居授徒或外任期间，见柳絮倚风狂舞，咏柳寄讽趋时张狂之士。",
+      tags:["咏物","讽喻","绝句","名篇","北宋"]
+    },
+    {
+      year:1062, title:"城南二首·其一", genre:"七言绝句",
+      lines:[
+        ["雨过横塘水满堤，乱山高下路东西。"],
+        ["一番桃李花开尽，惟有青青草色齐。"]
+      ],
+      note:["横塘：池塘名。"],
+      analysis:"雨后城南即景，桃李开尽而草色青青；于花开花落中见坚稳常青之意，景理相生，清和熨帖。",
+      relation:"居乡观游，写初夏雨后物色。",
+      background:"曾巩居乡观游，初夏雨后城南水满草齐，即景写物色。",
+      tags:["写景","哲理","绝句","北宋"]
+    },
+    {
+      year:1065, title:"西楼", genre:"七言绝句",
+      lines:[
+        ["海浪如云去却回，北风吹起数声雷。"],
+        ["朱楼四面钩疏箔，卧看千山急雨来。"]
+      ],
+      note:["钩疏箔：卷起竹帘。"],
+      analysis:"急雨将至之景，云浪风雷交作，卧看千山雨来；笔力开阔，见从容旷达，是南丰七绝的俊快一面。",
+      relation:"外任途中登楼遇雨，即景抒怀。",
+      background:"曾巩外任途中登西楼，遇急雨将至，卧看千山云浪，即景抒怀。",
+      tags:["写景","抒怀","绝句","北宋"]
+    }
+  ]
+},
+/* ===================== 北宋 · 苏辙 ===================== */
+{
+  id:"suzhe", name:"苏辙", era:"北宋", life:"1039—1112",
+  desc:"字子由，号颍滨遗老，唐宋八大家之一。文汪洋澹泊，词写兄弟骨肉之情，真挚质朴，不事夸饰。",
+  tags:["北宋","唐宋八大家","兄弟","词","律诗"],
+  bio:"眉州眉山人，苏轼之弟。嘉祐二年与兄同登进士，又同中制科。历任签书南京判官、户部侍郎、尚书右丞、门下侍郎；新旧党争中屡遭外贬，晚居颍昌。诗文汪洋澹泊，为唐宋八大家之一；寄怀长兄之作情真意切。",
+  events:[
+    {year:1039, title:"生于眉山", text:"四川眉山人，与兄苏轼同受家学。"},
+    {year:1057, title:"同登进士", text:"嘉祐二年与兄苏轼同榜及第。"},
+    {year:1077, title:"徐州中秋", text:"与兄一别七年，徐州团聚，泛舟共过中秋。"},
+    {year:1112, title:"卒于颍昌", text:"晚年退居颍昌，号颍滨遗老，年七十四。"}
+  ],
+  works:[
+    {
+      year:1061, title:"怀渑池寄子瞻兄", genre:"七言律诗",
+      lines:[
+        ["相携话别郑原上，共道长途怕雪泥。"],
+        ["归骑还寻大梁陌，行人已度古崤西。"],
+        ["曾为县吏民知否？旧宿僧房壁共题。"],
+        ["遥想独游佳味少，无言骓马但鸣嘶。"]
+      ],
+      note:["渑池：在今河南渑池。","雪泥：后来苏轼《和子由渑池怀旧》引申为「雪泥鸿爪」。"],
+      analysis:"寄怀长兄，追述昔年同行，雪泥僧壁皆成往事；结句遥想独游，兄弟眷念情见乎词。苏轼《和子由渑池怀旧》即因此诗而作。",
+      relation:"离京赴官途中，寄诗兄轼，追怀同游。",
+      background:"苏辙离京赴官途中，寄诗其兄苏轼，追怀昔日兄弟同游渑池旧事。",
+      tags:["怀人","兄弟","律诗","名篇","北宋"]
+    },
+    {
+      year:1077, title:"水调歌头·徐州中秋", genre:"词（寄怀）",
+      lines:[
+        ["离别一何久，七度过中秋。"],
+        ["去年东武今夕，明月不胜愁。"],
+        ["岂意彭城山下，同泛清河古汴，船上载凉州。"],
+        ["鼓吹助清赏，鸿雁起汀洲。"],
+        ["坐中客，翠羽帔，紫绮裘。"],
+        ["素娥无赖，西去曾不为人留。"],
+        ["今夜清尊对客，明夜孤帆水驿，依旧照离忧。"],
+        ["但恐同王粲，相对永登楼。"]
+      ],
+      note:["彭城：徐州。素娥，月亮。","王粲：东汉末避乱客居，作《登楼赋》。"],
+      analysis:"与兄徐州七年方聚，中秋泛舟欢宴，明日又别；不作东坡词的旷达，只以质朴文字铺写聚散，兄弟情深真挚可感。",
+      relation:"熙宁十年徐州中秋，与苏轼团聚，临别作词寄慨。",
+      background:"熙宁十年中秋，苏辙与苏轼团聚徐州，临别之际，作词寄手足离合之慨。",
+      tags:["词","兄弟","中秋","名篇","北宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 叶绍翁 ===================== */
+{
+  id:"yeshaoweng", name:"叶绍翁", era:"南宋", life:"生卒不详",
+  desc:"字嗣宗，号靖逸，江湖派诗人。工七绝，写园林节物与羁旅，语淡意远，《游园不值》脍炙人口。",
+  tags:["南宋","江湖派","七绝","写景","羁旅"],
+  bio:"本姓李，后嗣龙泉（今浙江丽水）叶氏。约宋宁宗嘉定前后在世，曾居官，师事真德秀，后隐居西湖之滨。江湖派诗人，长于七言绝句，多写园林节物、羁旅秋夜，构思新巧而韵味清远，有《靖逸小集》。",
+  events:[
+    {year:1190, title:"生于龙泉", text:"本姓李，后嗣叶氏，籍贯龙泉。"},
+    {year:1220, title:"居官交游", text:"居官与士人交游，问学于真德秀。"},
+    {year:1240, title:"隐居西湖", text:"晚隐钱塘西湖之滨，以诗自适。"}
+  ],
+  works:[
+    {
+      year:1225, title:"游园不值", genre:"七言绝句",
+      lines:[
+        ["应怜屐齿印苍苔，小扣柴扉久不开。"],
+        ["春色满园关不住，一枝红杏出墙来。"]
+      ],
+      note:["屐齿：木屐底的齿。小扣，轻敲。"],
+      analysis:"游园不遇而春色自露，红杏出墙写满园生机；由小景见春意难掩，构思新巧，是宋人七绝名篇。",
+      relation:"春日访友不遇，即景得句。",
+      background:"叶绍翁春日访友不遇，柴扉久叩不开，忽见红杏出墙，即景得句。",
+      tags:["写景","节物","绝句","名篇","南宋"]
+    },
+    {
+      year:1230, title:"夜书所见", genre:"七言绝句",
+      lines:[
+        ["萧萧梧叶送寒声，江上秋风动客情。"],
+        ["知有儿童",["挑","tiǎo"],"促织，夜深篱落一灯明。"]
+      ],
+      note:["挑促织：拨弄蟋蟀。篱落，篱笆。"],
+      analysis:"秋夜客中闻梧叶秋风，见儿童挑促织、篱落灯火；以儿童天真反衬客居羁旅之思，清婉可诵。",
+      relation:"客居他乡秋夜，写所见所感。",
+      background:"叶绍翁客居他乡秋夜，闻梧叶秋风，见儿童挑促织、篱落灯火，书此所见。",
+      tags:["羁旅","秋夜","绝句","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 戴复古 ===================== */
+{
+  id:"daifugu", name:"戴复古", era:"南宋", life:"1167—1248后",
+  desc:"字式之，号石屏，江湖派重要诗人。布衣浪游，诗兼晚唐诗风与江西锤炼，部分篇章写兵后民生与家国之忧。",
+  tags:["南宋","江湖派","布衣","现实","爱国"],
+  bio:"台州黄岩（今浙江台州）人，一生不仕，浪游江湖，晚归隐居，年八十余。曾从陆游学诗，诗受晚唐诗风影响，兼具江西诗派锤炼；写景明快工致，又有关心民瘼、感怀恢复之作，为江湖派大家，有《石屏诗集》。",
+  events:[
+    {year:1167, title:"生于黄岩", text:"浙江黄岩人，少孤力学。"},
+    {year:1200, title:"浪游江湖", text:"南北漫游，交游唱和，布衣终老。"},
+    {year:1230, title:"归乡隐居", text:"晚归南塘石屏山，自号石屏樵隐。"}
+  ],
+  works:[
+    {
+      year:1215, title:"江村晚眺", genre:"七言绝句",
+      lines:[
+        ["江头落日照平沙，潮退渔船阁岸斜。"],
+        ["白鸟一双临水立，见人惊起入芦花。"]
+      ],
+      note:["阁：搁，搁浅。"],
+      analysis:"江村晚景，落日平沙、渔船白鸟，动静相生；人来鸟惊入芦花，白描明快，画面鲜活，见江湖诗人写景工致。",
+      relation:"浪游江乡途中，晚眺即景。",
+      background:"戴复古浪游江乡途中，傍晚登眺，落日照平沙、白鸟入芦花，即景记之。",
+      tags:["写景","山水","绝句","南宋"]
+    },
+    {
+      year:1210, title:"淮村兵后", genre:"七言绝句",
+      lines:[
+        ["小桃无主自开花，烟草茫茫带晚鸦。"],
+        ["几处败垣围故井，向来一一是人家。"]
+      ],
+      note:["败垣：残墙。向来，从前。"],
+      analysis:"兵后乡村，桃花自开、烟草晚鸦，故井败垣；以无人村落写战乱残破，末句今昔对照，寄民生与丧乱之慨。",
+      relation:"途经兵燹之后的村落，目击民瘼。",
+      background:"戴复古途经兵燹之后的村落，目击民瘼，写战乱残破与今昔对照。",
+      tags:["现实","忧民","绝句","名篇","南宋"]
+    },
+    {
+      year:1220, title:"江阴浮远堂", genre:"七言绝句",
+      lines:[
+        ["横冈下瞰大江流，浮远堂前万里愁。"],
+        ["最苦无山遮望眼，淮南极目尽神州。"]
+      ],
+      note:["浮远堂：在江阴。神州，指中原沦陷之地。"],
+      analysis:"登堂望远，大江万里愁来；无山遮眼、极目中原，于登临中寄恢复无望之悲，是江湖派中少见的爱国名篇。",
+      relation:"南游江阴登堂，北望中原抒愤。",
+      background:"戴复古南游江阴，登浮远堂北望中原，山河千里，抒恢复无望之愤。",
+      tags:["登临","爱国","绝句","名篇","南宋"]
+    }
+  ]
+},
+/* ===================== 南宋 · 王沂孙 ===================== */
+{
+  id:"wangyisun", name:"王沂孙", era:"南宋", life:"约1230—1291后",
+  desc:"字圣与，号碧山、中仙，宋末四大家之一。工咏物词，寄托遥深，以咏蝉、咏新月诸作最知名，寄遗民沧桑之慨。",
+  tags:["南宋","宋词","咏物","遗民","清空"],
+  bio:"会稽（今浙江绍兴）人，号碧山、中仙、玉笥山人。宋末词家，与周密、张炎、蒋捷并称宋末四大家。入元后曾为庆元路学正。词长于咏物，寄托遥深，托物写身世与家国之慨，意格幽冷，有《碧山乐府》（花外集）。",
+  events:[
+    {year:1230, title:"生于会稽", text:"浙江绍兴人，宋末名家。"},
+    {year:1270, title:"结社唱和", text:"宋末与周密、张炎等结社咏物，传诵一时。"},
+    {year:1291, title:"入元以后", text:"宋亡后曾为庆元路学正，词多遗民之思。"}
+  ],
+  works:[
+    {
+      year:1279, title:"齐天乐·蝉", genre:"词（咏物）",
+      lines:[
+        ["一襟余恨宫魂断，年年翠阴庭树。"],
+        ["乍咽凉柯，还移暗叶，重把离愁深诉。"],
+        ["西窗过雨。怪瑶佩流空，玉筝调柱。"],
+        ["镜暗妆残，为谁娇鬓尚如许。"],
+        ["铜仙铅泪似洗，叹携盘去远，难贮零露。"],
+        ["病翼惊秋，枯形阅世，消得斜阳几度。"],
+        ["余音更苦。甚独抱清商，顿成凄楚。"],
+        ["谩想薰风，柳丝千万缕。"]
+      ],
+      note:["宫魂：齐后死后化蝉之事。","铜仙铅泪：用李贺《金铜仙人辞汉歌》。清商，秋声。"],
+      analysis:"咏蝉而寄家国之慨，宫魂、铜仙、病翼枯形，蝉与人合一；凄清幽怨，托咏物以写遗民沧桑，是宋末咏物词代表。",
+      relation:"宋亡前后，以咏蝉自况，寄遗身世之感。",
+      background:"宋亡前后，王沂孙以咏蝉自况，宫魂铜仙、病翼枯形，寄遗民身世之感。",
+      tags:["词","咏物","遗民","名篇","南宋"]
+    }
+  ]}
+];
+
+/* =====================================================================
+   时代风格小结：common 同代共性；diff 各家风格差异对照
+===================================================================== */
+const ERA_NOTES = {
+  "初唐":{
+    common:"齐梁绮靡余风未脱，诗风由铺陈藻饰转向刚健明朗；五律渐成，开始抒写情志与怀抱，为盛唐高峰蓄势。",
+    diff:[
+      ["虞世南","名臣书家，咏物绝句托言高洁，清峻含蓄，以蝉自况。"],
+      ["上官仪","上官体绮错婉媚，台阁应制工整，步月候朝音韵清亮。"],
+      ["杨炯","四杰之一，边塞五律刚健昂扬，写书生报国的英风壮志。"],
+      ["王勃","四杰之首，五律清丽宏放，送别与怀人一气流转，少年英气。"],
+      ["陈子昂","力主汉魏风骨，古诗寄怀怀古，苍凉刚劲，反对浮艳，开复古先声。"],
+      ["骆宾王","四杰之一，咏物托志整炼，赠别怀古带侠气，檄书气盛千古。"],
+      ["卢照邻","四杰之一，七言歌行铺陈富丽，《长安古意》写都市繁华声色。"]
+    ]
+  },
+  "盛唐":{
+    common:"国力鼎盛、气象开阔，名家各造其极：浪漫豪放与写实沉郁并行，山水、边塞、送别、咏怀诸体俱备，是古典诗歌的高峰。",
+    diff:[
+      ["李白","浪漫主义诗仙，想象奇绝、飘逸豪放，借饮酒山水写傲岸与失意。"],
+      ["杜甫","现实主义诗圣，记时代动荡与生民疾苦，格律精深，沉郁厚重。"],
+      ["王维","山水田园诗佛，诗中有画，清空禅意，隐逸冲淡。"],
+      ["王昌龄","七绝圣手，边塞清刚豪迈，送别宫怨皆含蓄隽永。"],
+      ["刘长卿","五言长城，山水羁旅清淡洗练，幽淡中带迁谪凄清。"],
+      ["高适","边塞大家，七古沉雄苍劲，送别赠答亦有风骨。"],
+      ["岑参","边塞大家，歌行瑰丽奔放，西域奇景声色奔放。"],
+      ["孟浩然","王孟田园先驱，五律冲淡自然，语淡味长。"],
+      ["崔颢","晚岁风骨清峻，登临怀古苍凉，七律天然高古。"],
+      ["王之涣","绝句圣手，登临边塞气象开阔，《登鹳雀楼》《凉州词》皆名篇。"]
+    ]
+  },
+  "中唐":{
+    common:"经安史之乱后由盛转衰，诗风分化明显：或直面现实、讽喻民生，或转向内心山水与苦吟锤炼，题材与手法都更趋多样。",
+    diff:[
+      ["白居易","新乐府写实，浅切平易，为民发声，晚年转向闲适。"],
+      ["韩愈","奇崛险怪、以文为诗，笔力雄大，好发议论。"],
+      ["刘禹锡","警拔豪健，怀古沉郁，又取民歌竹枝之清新。"],
+      ["柳宗元","山水幽峭明净，以清景写孤愤，五言精严。"],
+      ["孟郊 · 贾岛","郊寒岛瘦苦吟一派，境僻语刻，炼字精到，多写穷愁。"],
+      ["李贺","长吉体奇诡幽冷，想象浓烈、色彩幽艳，浪漫自辟一途。"],
+      ["韦应物","山水田园清淡闲雅，王孟韦柳一路，写景幽远，怀人深婉。"],
+      ["元稹","与白居易号元白，悼亡言情深挚，绝句怀古含蓄凝练。"]
+    ]
+  },
+  "晚唐":{
+    common:"国势颓微、士人失意，诗风转向感伤与秾丽；咏史好议论翻案，闺情婉约工致，善用典、炼字面，意境或朦胧或清俊。",
+    diff:[
+      ["李商隐","无题诗缠绵深邈，七律精工、用典朦胧，情致与孤愤交织。"],
+      ["杜牧","七绝清丽俊爽，咏史好作翻案议论，写景明快，华美而有风骨。"],
+      ["温庭筠","花间词派鼻祖，闺情秾丽绵密、声律谐婉，诗亦工丽密隐。"],
+      ["韦庄","花间疏朗一派，白写真情，清而不秾，吊古诗寄兴亡之慨。"],
+      ["许浑","专攻律体，偶对整密，登临怀古多水雨秋风，苍凉含蓄。"],
+      ["韩偓","香奁体开创者，深闺绮思秾丽含蓄，布景见情。"],
+      ["罗隐","十上不第，七绝警峭通俗，咏物抒怀多讥世牢骚。"],
+      ["皮日休","皮陆齐名，奇朴兼济，同情民瘼，咏史善作翻案议论。"]
+    ]
+  },
+  "五代十国":{
+    common:"唐亡至宋兴之间的分裂时期，诗坛让位于小令；词承花间余绪，由宫廷绮艳转向个人情思，亡国之哀与闲愁春恨交织，为两宋词繁荣埋下伏笔。",
+    diff:[
+      ["李璟","南唐中主，存词清深真挚，怀人秋思清寒沉郁，与李煜合称二主。"],
+      ["冯延巳","宰相词人，闲情春愁深婉郁结，堂庑特大，下启北宋令词。"],
+      ["李煜","南唐后主，亡国后血泪写故国之思，白描自然、境界阔大，千古词帝。"]
+    ]
+  },
+  "宋初":{
+    common:"承晚唐五代余绪，稍后酝酿诗文革新；或隐逸山水，或以名臣立言，或为台阁令词，诗风词风渐趋冲淡、刚健与闲雅分流。",
+    diff:[
+      ["林逋","隐逸山林，梅妻鹤子，咏梅山水清淡幽远。"],
+      ["范仲淹","名臣气节，边塞苍凉沉雄，散文以天下为己任。"],
+      ["晏殊","太平宰相，令词清婉闲雅，工丽中含光阴流转之慨。"],
+      ["宋祁","二宋之一，词工丽俊逸，炼字新警，春景流美。"]
+    ]
+  },
+  "北宋":{
+    common:"诗文革新完成，古文与近体诗、慢词并盛；议论入诗、才学为诗，词由婉约向豪放拓展，各家面目鲜明。",
+    diff:[
+      ["欧阳修","文坛领袖，散文山水疏朗，词承南唐婉约，奖掖后学。"],
+      ["王安石","政治家诗瘦劲刚峭，咏史绝句好翻案、见识见。"],
+      ["黄庭坚","江西诗派宗主，瘦硬奇拗、脱胎换骨，重炼字用典。"],
+      ["秦观","婉约大家，长调铺叙，情致凄迷深婉。"],
+      ["柳永","慢词开拓者，羁旅离愁与市井风情，铺叙通俗。"],
+      ["苏轼","豪放领袖，旷达豁达，诗文词书画俱臻一流。"],
+      ["梅尧臣","宋诗开山，平淡写实，古硬清朴，贴近民生与山野。"],
+      ["苏舜钦","诗豪健俊爽，写景清旷，废居沧浪后多闲适之音。"],
+      ["周邦彦","格律派宗主，词律谨严典雅，长调铺叙勾勒，善融唐句。"],
+      ["晏几道","小山词深婉凄丽，多追忆旧欢，令词情真意切。"],
+      ["张先","三影名家，工于炼字，小令清婉妍丽，开长调先声。"],
+      ["贺铸","刚柔两兼，豪侠有气，闲愁三喻空灵，人称贺梅子。"],
+      ["曾巩","南丰先生，文平正典重，诗清健熨帖，咏物寄怀含讽喻与哲理。"],
+      ["苏辙","唐宋八大家之一，文汪洋澹泊，寄怀长兄，词质朴真挚。"]
+    ]
+  },
+  "南宋":{
+    common:"家国南渡、恢复无望，爱国与身世之痛贯穿始终；诗有田园诚斋、清新写景，词分豪放沉雄与清空骚雅，悲壮与闲适并存。",
+    diff:[
+      ["朱敦儒","词风清旷疏狂，隐逸自适，南渡登楼伤乱，短章苍凉。"],
+      ["李清照","婉约词宗，前期清丽闲雅，南渡后凄怆深沉。"],
+      ["张孝祥","豪放先声，上承苏轼，洞庭夜月清空旷绝，胸襟冰雪。"],
+      ["辛弃疾","豪放集大成，爱国沉郁，用典雄阔，间见田园清新。"],
+      ["陆游","爱国律诗沉悲壮烈，兼擅田园闲适，临终不忘恢复。"],
+      ["陈亮","政论入词，慷慨豪纵，送使寄慨，议论磅礴而爱国气盛。"],
+      ["杨万里","诚斋体活泼自然，捕捉自然一瞬，口语灵动。"],
+      ["范成大","田园诗与使金纪行并重，关切民生与中原遗民。"],
+      ["姜夔","格律词派，清空骚雅，自度曲咏物，意境空灵。"],
+      ["文天祥","爱国殉节，诗沉悲壮烈，正气浩然，见绝笔丹心。"],
+      ["蒋捷","宋末四大家，悲凉清俊造语奇巧，听雨、舟行写身世与故国之思。"],
+      ["叶绍翁","江湖派七绝名家，园林节物与羁旅秋夜，语淡意远。"],
+      ["戴复古","江湖大家，布衣浪游，写景明快，间写兵后民生与家国之慨。"],
+      ["王沂孙","宋末四大家，咏物词寄托遥深，幽冷清空，寄遗民沧桑。"]
+    ]
+  }
+};
+
+/* =====================================================================
+   视图与路由
+===================================================================== */
+const app = document.getElementById("app");
+let state = { view:"home", poetId:null, era:null, q:"", tag:"全部", carousel:0, lastQ:"", tagCollapsed:true, glossaryCollapsed:true, autoRead:false };
+
+const ERAS = ["初唐","盛唐","中唐","晚唐","五代十国","宋初","北宋","南宋"];
+const ALL_TAGS = [...new Set(POETS.flatMap(p=>p.tags))];
+
+/* ===== 体裁与标签解释表 ===== */
+const GLOSSARY = [
+  {group:"诗体", items:[
+    ["古诗（古体诗）","不受近体诗平仄、对仗束缚，篇幅长短自由，押韵较宽，古风、歌行皆属此类。"],
+    ["乐府","原为汉代官署采集、配乐演唱的歌诗，沿用古题或自拟新题，多写社会现实与民间风情。"],
+    ["新乐府","白居易、元稹倡导的新题乐府，即事名篇、不袭旧题，直刺时事民生。"],
+    ["绝句","四句一首，短小凝练；每句五字为五绝，七字为七绝。"],
+    ["律诗","八句一首，格律严整，讲究平仄、对仗、押韵；五字为五律，七字为七律。"],
+    ["七古","七言古体诗，篇幅较长，不遵守律诗的黏对规矩。"],
+    ["杂言","句子长短错落、句式自由，多属古体歌行。"]
+  ]},
+  {group:"词与文", items:[
+    ["词","配乐歌唱的韵文，句子长短不齐，又称长短句。"],
+    ["小令 / 令词","篇幅较短的词，凝练轻灵，多写即景抒情。"],
+    ["长调 / 慢词","篇幅较长、节奏舒缓的词，铺叙展开、层次细密，柳永、周邦彦一路。"],
+    ["骈文","讲究四六对仗、声律用典的文体，如《滕王阁序》。"],
+    ["散文 / 古文","散句单行、不讲对仗的文章；古文运动即提倡恢复秦汉散体文风。"]
+  ]},
+  {group:"风格流派", items:[
+    ["豪放","词风雄阔慷慨、境界开阔，苏轼、辛弃疾一路。"],
+    ["婉约","词风柔美含蓄，多写离愁闺情，柳永、李清照一路。"],
+    ["现实主义","直面现实、反映民生疾苦，杜甫、白居易一路。"],
+    ["浪漫主义","想象奇瑰、情感奔放、气势飘逸，李白一路。"],
+    ["边塞","写西北边塞风光、军旅生活与建功壮志。"],
+    ["山水田园","描摹山水田园，寄寓隐逸闲适之趣。"],
+    ["花间派","五代词派，秾丽绵密、多写闺情，温庭筠、韦庄一路。"],
+    ["格律派","词重音律典雅、章法严谨，周邦彦、姜夔一路。"],
+    ["江西诗派","宋诗流派，主张脱胎换骨、瘦硬炼字，黄庭坚为宗主。"],
+    ["苦吟","反复推敲字句、境僻语刻，孟郊、贾岛一路。"],
+    ["诚斋体","杨万里诗风，活泼自然、口语灵动，捕捉自然一瞬。"],
+    ["长吉体","李贺诗风，奇诡幽冷、想象浓烈、色彩幽艳。"],
+    ["上官体","上官仪一派，绮错婉媚、工致应制。"],
+    ["风骨 / 复古","陈子昂提倡汉魏风骨，反对齐梁浮艳，刚健寄怀。"],
+    ["沉郁","风格深沉厚重，忧愤郁结。"],
+    ["平淡","宋诗一路，语淡味朴、贴近山野民生，梅尧臣一路。"],
+    ["闲适","冲淡安逸、随缘自适。"]
+  ]},
+  {group:"题材内容", items:[
+    ["送别","离别赠行之作。"],
+    ["羁旅 / 行旅","漂泊他乡、行役途中的愁思。"],
+    ["登临","登高望远、临览古迹，即景抒怀。"],
+    ["怀古 / 咏史","凭吊历史古迹、人物，议论兴亡得失。"],
+    ["咏物","描摹物象，托物言志寄怀。"],
+    ["宫怨","宫妃失宠之怨。"],
+    ["闺情","闺中女子情思。"],
+    ["离愁","离别相思之愁。"],
+    ["爱国 / 家国","忧念国事、志在恢复。"],
+    ["隐逸 / 隐居 / 退居","归隐山林、不慕功名。"],
+    ["迁谪 / 贬谪","遭贬外放后的失意感慨。"],
+    ["寄怀","借景物、事件寄托怀抱。"],
+    ["追忆","追怀旧友、旧欢与往事。"],
+    ["咏梅","咏写梅花。"],
+    ["春愁","伤春惜春之情。"],
+    ["亡国之音","亡国后哀痛故国的作品。"],
+    ["怀人","怀念远人。"],
+    ["写景","摹绘自然景物。"],
+    ["民生 / 忧民","关切百姓疾苦。"],
+    ["应制","奉皇帝命所作的应酬歌功之作。"],
+    ["酬唱","友人相互赠答唱和。"],
+    ["寓言","借故事寄寓道理。"],
+    ["组诗","同一主题下若干首相互配合的诗篇。"],
+    ["绝笔","临终前所作。"],
+    ["气节 / 殉国","坚守气节、以身殉国。"],
+    ["闲情","无端闲愁与闲散情怀。"]
+  ]}
+];
+
+function hashRoute(){
+  const h = location.hash.replace("#/","");
+  if(!h){ state.view="home"; state.poetId=null; state.era=null; }
+  else if(h.startsWith("poet/")){ state.view="poet"; state.poetId=h.slice(5); }
+  else if(h.startsWith("era/")){ state.view="era"; state.era=decodeURIComponent(h.slice(4)); }
+  render();
+}
+function goHome(){ location.hash="#/"; }
+function openPoet(id){ location.hash="#/poet/"+id; }
+function openEra(e){ location.hash="#/era/"+encodeURIComponent(e); }
+
+function render(){
+  cancelSpeech();
+  if(state.view!=="home") state.autoRead=false;
+  if(state.view==="home") renderHome();
+  else if(state.view==="era") renderEra();
+  else renderPoet();
+  window.scrollTo({top:0});
+}
+
+/* ===== 拼音片段渲染：字符串原样；[字,拼音] 转 ruby ===== */
+function renderFrag(frag){
+  if(Array.isArray(frag)){
+    const [ch, py] = frag;
+    if(py) return `<ruby>${ch}<rt>${py}</rt></ruby>`;
+    return ch;
+  }
+  return frag;
+}
+function renderLine(line){ return line.map(renderFrag).join(""); }
+function plainLine(line){ return line.map(f=>Array.isArray(f)?f[0]:f).join(""); }
+
+/* ===== 语音朗读 ===== */
+function cancelSpeech(){ if(window.speechSynthesis) window.speechSynthesis.cancel(); }
+function speakWork(p, w, btn, onEnd){
+  const synth = window.speechSynthesis;
+  if(!synth) return;
+  synth.cancel();
+  const text = `${w.title}，${p.era}，${p.name}。` + w.lines.map(plainLine).join("，");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-CN"; u.rate = 0.95;
+  const zh = synth.getVoices().find(v=>/zh|中文|Chinese/i.test((v.lang||"")+(v.name||"")));
+  if(zh) u.voice = zh;
+  const done = ()=>{ if(btn) btn.textContent="🔊"; if(onEnd) onEnd(); };
+  u.onend = done;
+  u.onerror = done;
+  synth.speak(u);
+  if(btn) btn.textContent="🔊";
+}
+
+/* ===== 首页 ===== */
+function renderHome(){
+  let currentPool = [];
+  app.innerHTML = `
+    <section class="hero">
+      <h1>诗词流年</h1>
+      <p>生平大事为经，系年作品为纬；读懂诗人之词，读懂诗词中人。</p>
+    </section>
+
+    <div class="era-axis" id="eraAxis"></div>
+
+    <div class="toolbar">
+      <div class="filter-toggle ${state.glossaryCollapsed?"collapsed":""}" id="glossaryToggle">
+        <span>体裁标签</span><span class="arrow">${state.glossaryCollapsed?"▴":"▾"}</span>
+      </div>
+      <div class="search-box">
+        <span class="icon">🔍</span>
+        <input id="searchInput" placeholder="搜诗人、作品、题材，如：李白 / 赤壁 / 思乡">
+      </div>
+      <div class="filter-toggle ${state.tagCollapsed?"collapsed":""}" id="filterToggle">
+        <span>题材标签</span><span class="arrow">${state.tagCollapsed?"▴":"▾"}</span>
+      </div>
+      <div class="filters ${state.tagCollapsed?"hidden":""}" id="tagFilter"></div>
+    </div>
+
+    <div class="glossary-body ${state.glossaryCollapsed?"hidden":""}" id="glossaryBody"></div>
+
+    <div id="result"></div>
+  `;
+
+  // 时代轴
+  const axis = document.getElementById("eraAxis");
+  axis.innerHTML = ERAS.map(e=>{
+    const n = POETS.filter(p=>p.era===e).length;
+    return `<button data-era="${e}" class="${state.era===e?"active":""}">
+      <span class="ea-name">${e}</span>
+      <span class="ea-range">${eraRange(e)}</span>
+      <span class="ea-count">${n} 家</span>
+    </button>`;
+  }).join("");
+  axis.querySelectorAll("button").forEach(b=>b.onclick=()=>openEra(b.dataset.era));
+
+  const input = document.getElementById("searchInput");
+  input.value = state.q;
+  input.addEventListener("input", e=>{ state.q=e.target.value; state.carousel=0; renderCarousel(); });
+
+  const tagBox = document.getElementById("tagFilter");
+  tagBox.innerHTML = ["全部",...ALL_TAGS].map(t=>
+    `<button class="chip ${state.tag===t?"active":""}" data-tag="${t}">${t}</button>`).join("");
+  tagBox.querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.tag=b.dataset.tag; state.carousel=0; render(); });
+
+  const filterToggle = document.getElementById("filterToggle");
+  filterToggle.onclick=()=>{
+    state.tagCollapsed=!state.tagCollapsed;
+    tagBox.classList.toggle("hidden", state.tagCollapsed);
+    filterToggle.classList.toggle("collapsed", state.tagCollapsed);
+    filterToggle.querySelector(".arrow").textContent=state.tagCollapsed?"▴":"▾";
+  };
+
+  const glossaryBody = document.getElementById("glossaryBody");
+  glossaryBody.innerHTML = GLOSSARY.map(g=>`
+    <div class="glossary-group">
+      <h4>${g.group}</h4>
+      ${g.items.map(([t,d])=>`<div class="gl-item"><span class="gl-term">${t}</span><span class="gl-def">${d}</span></div>`).join("")}
+    </div>`).join("");
+  const glossaryToggle = document.getElementById("glossaryToggle");
+  glossaryToggle.onclick=()=>{
+    state.glossaryCollapsed=!state.glossaryCollapsed;
+    glossaryBody.classList.toggle("hidden", state.glossaryCollapsed);
+    glossaryToggle.classList.toggle("collapsed", state.glossaryCollapsed);
+    glossaryToggle.querySelector(".arrow").textContent=state.glossaryCollapsed?"▴":"▾";
+  };
+
+  renderCarousel();
+
+  function advance(){
+    if(!state.autoRead || !currentPool.length) return;
+    state.carousel = (state.carousel+1)%currentPool.length;
+    renderCarousel();
+  }
+
+  function buildPool(){
+    const q = state.q.trim().toLowerCase();
+    const pool=[];
+    POETS.forEach(p=>{
+      if(state.tag!=="全部" && !p.tags.includes(state.tag)) return;
+      const poetHay=[p.name,p.desc,p.bio,...p.tags].join(" ").toLowerCase();
+      const poetMatch = !q || poetHay.includes(q);
+      p.works.forEach(w=>{
+        const workHay=[w.title,w.genre,...(w.tags||[])].join(" ").toLowerCase();
+        const workMatch = !q || workHay.includes(q);
+        if(poetMatch || workMatch) pool.push({poet:p,work:w});
+      });
+    });
+    return pool;
+  }
+
+  function renderCarousel(){
+    cancelSpeech();
+    const box = document.getElementById("result");
+    currentPool = buildPool();
+    const pool = currentPool;
+    if(!pool.length){ box.innerHTML=`<div class="empty">没有找到匹配的诗人或作品，换个关键词试试。</div>`; state.autoRead=false; return; }
+    if(state.q !== state.lastQ){
+      state.lastQ = state.q;
+      const q = state.q.trim().toLowerCase();
+      const idx = q ? pool.findIndex(o=>o.work.title.toLowerCase().includes(q)) : -1;
+      state.carousel = idx>=0 ? idx : 0;
+    }
+    if(state.carousel<0 || state.carousel>=pool.length) state.carousel=0;
+    const {poet:p, work:w}=pool[state.carousel];
+    box.innerHTML = `
+      <section class="carousel">
+        <button class="car-btn" id="carPrev">‹ 上一首</button>
+        <div class="car-card">
+          <div class="car-main">
+            <div class="car-meta">
+              <span class="car-genre">${w.genre}</span>
+              <span class="car-year">约 ${w.year} 年</span>
+            </div>
+            <div class="car-title-row">
+              <div class="car-title">${w.title}</div>
+              <button class="car-play" id="carPlay" title="朗读 / 连续播放">🔊</button>
+            </div>
+            <div class="car-author" onclick="openPoet('${p.id}')">${p.era} · ${p.name}</div>
+            <div class="car-text">${w.lines.map(l=>`<p>${renderLine(l)}</p>`).join("")}</div>
+          </div>
+          <div class="car-tags">${(w.tags||[]).map(t=>`<span>${t}</span>`).join("")}</div>
+        </div>
+        <button class="car-btn" id="carNext">下一首 ›</button>
+      </section>
+      <div class="car-indicator">${state.carousel+1} / ${pool.length}</div>`;
+    document.getElementById("carPrev").onclick=()=>{ state.carousel=(state.carousel-1+pool.length)%pool.length; renderCarousel(); };
+    document.getElementById("carNext").onclick=()=>{ advance(); };
+    const playBtn = document.getElementById("carPlay");
+    const synth = window.speechSynthesis;
+    playBtn.onclick=()=>{
+      if(!synth) return;
+      if(state.autoRead || synth.speaking || synth.pending){
+        state.autoRead=false; cancelSpeech(); playBtn.textContent="🔊";
+      } else {
+        state.autoRead=true;
+        speakWork(p,w,playBtn, advance);
+      }
+    };
+    if(state.autoRead){
+      const p2=p, w2=w;
+      setTimeout(()=>speakWork(p2,w2,document.getElementById("carPlay"), advance), 150);
+    }
+  }
+}
+
+function eraRange(e){
+  const map={"初唐":"618—712","盛唐":"712—765","中唐":"766—835","晚唐":"836—907","五代十国":"907—960","宋初":"960—1020","北宋":"1021—1127","南宋":"1127—1279"};
+  return map[e]||"";
+}
+
+/* ===== 时代对比页 ===== */
+function renderEra(){
+  const e = state.era;
+  const list = POETS.filter(p=>p.era===e);
+  if(!list.length){ goHome(); return; }
+  const note = ERA_NOTES[e];
+
+  app.innerHTML = `
+    <section class="era-compare-head">
+      <button class="back" onclick="goHome()">← 返回诗人总览</button>
+      <h1>${e} <span class="eh-num">${eraRange(e)}</span> · ${list.length} 家</h1>
+    </section>
+    ${note?`
+    <section class="era-note">
+      <h3>${e}诗风概述</h3>
+      <p class="note-common">${note.common}</p>
+      <div class="note-diff">
+        ${note.diff.map(d=>`<div class="d-item"><b>${d[0]}</b>：${d[1]}</div>`).join("")}
+      </div>
+    </section>`:""}
+    <div class="compare-grid">
+      ${list.map(p=>`
+        <div class="compare-card">
+          <div class="cc-top" onclick="openPoet('${p.id}')">
+            <span class="pname">${p.name}</span>
+            <span class="plife">${p.life}</span>
+          </div>
+          <p class="cc-style">${p.desc}</p>
+          <div class="cc-rep">
+            <h4>代表作（系年）</h4>
+            ${p.works.slice(0,4).map(w=>`
+              <div class="rep-item" onclick="openPoet('${p.id}')">
+                ${w.title}<span class="rep-year">${w.year}</span>
+              </div>`).join("")}
+          </div>
+          <div class="ptags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+        </div>`).join("")}
+    </div>
+  `;
+}
+
+/* ===== 诗人页 ===== */
+function renderPoet(){
+  const p = POETS.find(x=>x.id===state.poetId);
+  if(!p){ goHome(); return; }
+
+  const nodes = [
+    ...p.events.map(ev=>({type:"event", year:ev.year, ev})),
+    ...p.works.map(w=>({type:"work", year:w.year, work:w}))
+  ].sort((a,b)=>a.year-b.year);
+
+  const peers = POETS.filter(x=>x.era===p.era && x.id!==p.id);
+
+  app.innerHTML = `
+    <section class="poet-banner">
+      <button class="back" onclick="goHome()">← 返回${p.era}对比</button>
+      <h1>${p.name}</h1>
+      <div class="meta">${p.life} · ${p.era} · 存诗 / 词 ${p.works.length} 首（样板）</div>
+      <p class="bio">${p.bio}</p>
+      <div class="bio-tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      ${peers.length?`<div class="bio-tags" style="margin-top:10px">
+        <span style="color:var(--accent-2)">同时代：</span>
+        ${peers.map(x=>`<span style="cursor:pointer;border:1px solid var(--line)" onclick="openPoet('${x.id}')">${x.name}</span>`).join("")}
+      </div>`:""}
+    </section>
+
+    <div class="timeline">
+      ${nodes.map(n=> n.type==="event" ? eventNode(n.ev) : workNode(n.work)).join("")}
+    </div>
+  `;
+}
+
+function eventNode(ev){
+  return `
+    <div class="tl-node event">
+      <div class="tl-year">${ev.year} 年</div>
+      <div class="tl-event-title">${ev.title}</div>
+      <div class="tl-event-text">${ev.text}</div>
+    </div>`;
+}
+
+function workNode(w){
+  return `
+    <div class="tl-node">
+      <div class="tl-year">${w.year} 年 · 创作系年</div>
+      <div class="work">
+        <div class="work-head">
+          <span class="wtitle">${w.title}</span>
+          <span class="wgenre">${w.genre}</span>
+          <span class="wyear">约 ${w.year} 年</span>
+        </div>
+        <div class="poem-text">${w.lines.map(l=>`<p>${renderLine(l)}</p>`).join("")}</div>
+        <div class="work-section">
+          <h4>注释</h4>
+          <ul>${w.note.map(n=>`<li>${n}</li>`).join("")}</ul>
+        </div>
+        ${w.background?`<div class="work-section">
+          <h4>创作背景</h4>
+          <p>${w.background}</p>
+        </div>`:""}
+        <div class="work-section">
+          <h4>赏析</h4>
+          <p>${w.analysis}</p>
+        </div>
+        <div class="work-section">
+          <h4>与人生际遇的关联</h4>
+          <p>${w.relation}</p>
+        </div>
+        <div class="wtags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      </div>
+    </div>`;
+}
+
+window.addEventListener("hashchange", hashRoute);
+hashRoute();
+</script>
+</body>
+</html>
