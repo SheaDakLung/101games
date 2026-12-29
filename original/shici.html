@@ -4574,7 +4574,7 @@ const ERA_NOTES = {
    视图与路由
 ===================================================================== */
 const app = document.getElementById("app");
-let state = { view:"home", poetId:null, era:null, q:"", tag:"全部", carousel:0, lastQ:"", tagCollapsed:true, glossaryCollapsed:true, autoRead:false };
+let state = { view:"home", poetId:null, era:null, q:"", tag:"全部", carousel:-1, lastQ:"", tagCollapsed:true, glossaryCollapsed:true, autoRead:false };
 
 const ERAS = ["初唐","盛唐","中唐","晚唐","五代十国","宋初","北宋","南宋"];
 const ALL_TAGS = [...new Set(POETS.flatMap(p=>p.tags))];
@@ -4805,7 +4805,7 @@ function renderHome(){
       const idx = q ? pool.findIndex(o=>o.work.title.toLowerCase().includes(q)) : -1;
       state.carousel = idx>=0 ? idx : 0;
     }
-    if(state.carousel<0 || state.carousel>=pool.length) state.carousel=0;
+    if(state.carousel<0 || state.carousel>=pool.length) state.carousel=Math.floor(Math.random()*pool.length);
     const {poet:p, work:w}=pool[state.carousel];
     box.innerHTML = `
       <section class="carousel">
@@ -4829,7 +4829,7 @@ function renderHome(){
       </section>
       <div class="car-indicator">${state.carousel+1} / ${pool.length}</div>`;
     document.getElementById("carPrev").onclick=()=>{ state.carousel=(state.carousel-1+pool.length)%pool.length; renderCarousel(); };
-    document.getElementById("carNext").onclick=()=>{ advance(); };
+    document.getElementById("carNext").onclick=()=>{ state.carousel=(state.carousel+1)%pool.length; renderCarousel(); };
     const playBtn = document.getElementById("carPlay");
     const synth = window.speechSynthesis;
     playBtn.onclick=()=>{
