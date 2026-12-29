@@ -37,6 +37,14 @@ body{
   color:var(--ink);
   line-height:1.55;
 }
+/* 甲骨文暗纹背景：龟甲裂纹 + 象形简笔，低透明度铺底 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221440%22%20height%3D%22900%22%20viewBox%3D%220%200%201440%20900%22%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%238a7d66%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20180%20L240%20160%20L480%20190%20L720%20150%20L960%20185%20L1200%20155%20L1440%20180%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20360%20L260%20340%20L500%20375%20L740%20335%20L980%20370%20L1220%20340%20L1440%20360%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20540%20L220%20560%20L460%20530%20L700%20565%20L940%20535%20L1180%20560%20L1440%20540%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20720%20L250%20700%20L490%20730%20L730%20695%20L970%20725%20L1210%20700%20L1440%20720%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M180%200%20L160%20220%20L195%20440%20L155%20660%20L180%20900%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M420%200%20L440%20200%20L410%20430%20L450%20650%20L420%20900%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M660%200%20L640%20230%20L675%20450%20L635%20670%20L660%20900%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M900%200%20L920%20210%20L890%20440%20L930%20660%20L900%20900%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M1140%200%20L1120%20240%20L1155%20460%20L1115%20680%20L1140%20900%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%236b6154%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2228%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%224%22%20fill%3D%22%236b6154%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M1320%20100%20A30%2030%200%201%200%201320%20160%20A22%2022%200%201%201%201320%20100%22%2F%3E%3Ccircle%20cx%3D%221308%22%20cy%3D%22130%22%20r%3D%223.5%22%20fill%3D%22%236b6154%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M1080%20780%20L1110%20730%20L1140%20780%20L1160%20750%20L1190%20790%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M160%20760%20L160%20710%20M160%20720%20L138%20750%20M160%20720%20L182%20752%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M130%20420%20L130%20360%20M130%20380%20L108%20360%20M130%20380%20L152%20360%20M130%20420%20L112%20448%20M130%20420%20L148%20448%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%221248%22%20y%3D%22380%22%20width%3D%2252%22%20height%3D%2234%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M1248%20397%20L1300%20397%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M720%20120%20L720%20170%20M700%20130%20L688%20150%20M740%20130%20L752%20150%20M704%20160%20L694%20178%20M736%20160%20L746%20178%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M130%20600%20L130%20560%20M112%20580%20L130%20556%20L148%20580%20M118%20600%20L130%20584%20L142%20600%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  background-size:cover;background-position:center;
+  opacity:.08;
+}
+header,main{position:relative;z-index:1}
 .serif{font-family:"Noto Serif SC","Songti SC",serif}
 
 /* ---------- 顶部导航 ---------- */
@@ -117,12 +125,13 @@ main{max-width:960px;margin:0 auto;padding:6px 20px 12px;height:calc(100vh - 130
 
 /* 古今异义对照 */
 .ancient-modern{margin:10px 0;padding:10px 14px;border:1px dashed var(--seal-soft);border-radius:12px;background:#fdf6f4}
-.am-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.am-cell{flex:1;min-width:160px}
+.am-row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.am-cell{flex:0 1 auto;min-width:0}
 .am-label{font-size:12px;letter-spacing:2px;margin-bottom:2px}
 .am-label.old{color:var(--seal)}
 .am-label.new{color:var(--ink-soft)}
 .am-cell .val{font-weight:600;font-size:15px;line-height:1.4}
+.ancient-modern .am-cell .val{white-space:nowrap}
 .am-arrow{align-self:center;color:var(--gold);font-size:18px}
 .tag.am{color:var(--seal);border-color:var(--seal-soft)}
 
@@ -352,6 +361,9 @@ const WORK_DATES = {
   "庄子·胠箧":         "战国 · 《庄子》外篇",
   "木兰诗":            "南北朝 · 乐府民歌",
   "礼记·学记":         "西汉 · 戴圣编纂《礼记》",
+  "行路难":            "唐 · 李白",
+  "项羽本纪":          "西汉 · 司马迁《史记》",
+  "水调歌头":          "北宋 · 苏轼",
 };
 
 /* 词条字段：
@@ -537,7 +549,7 @@ const WORDS = [
   },
   {
     id:17, zi:"虽然", py:"suī rán", pos:"连词", group:"common",
-    ancient:"虽然这样（“虽”虽然，“然”这样）", modern:"表转折连词",
+    ancient:"虽然如此，即使这样", modern:"表转折连词",
     senses:[
       {meaning:"虽然如此，即使这样"},
     ],
@@ -1105,7 +1117,9 @@ const WORDS = [
     examples:[
       {src:"邹忌修八尺有余。", trans:"邹忌身高八尺多。", where:"《战国策·邹忌讽齐王纳谏》"},
       {src:"乃重修岳阳楼。", trans:"于是重新修建岳阳楼。", where:"范仲淹《岳阳楼记》"}
-    ]
+    ],
+    ancient:"长（身高）；修建，整治",
+    modern:"修理，修建；整治"
   },
   {
     id:66, zi:"善", py:"shàn", pos:"形容词/动词", group:"people",
@@ -1117,7 +1131,9 @@ const WORDS = [
     examples:[
       {src:"陈康肃公善射。", trans:"陈康肃公擅长射箭。", where:"欧阳修《卖油翁》"},
       {src:"善哉，吾请无攻宋矣。", trans:"好啊，我不再攻打宋国了。", where:"《墨子·公输》"}
-    ]
+    ],
+    ancient:"好，好的；擅长；友好，亲善",
+    modern:"善良，慈善；擅长"
   },
   {
     id:67, zi:"亡", py:"wáng", pos:"动词", group:"people",
@@ -1129,7 +1145,9 @@ const WORDS = [
     examples:[
       {src:"今亡亦死，举大计亦死。", trans:"如今逃跑也是死，发动起义也是死。", where:"司马迁《史记·陈涉世家》"},
       {src:"诸侯之所亡，与战败而亡者。", trans:"诸侯所丧失的土地，与战败而丧失的土地相比。", where:"苏洵《六国论》"}
-    ]
+    ],
+    ancient:"逃跑，逃亡；丧失，灭亡；丢失",
+    modern:"死亡；灭亡，丧失"
   },
   {
     id:68, zi:"属", py:"shǔ / zhǔ", pos:"动词/名词", group:"common",
@@ -1141,7 +1159,9 @@ const WORDS = [
     examples:[
       {src:"忠之属也。", trans:"这是尽心办事一类的事。", where:"《左传·曹刿论战》"},
       {src:"属予作文以记之。", trans:"嘱托我写一篇文章来记述这件事。", where:"范仲淹《岳阳楼记》"}
-    ]
+    ],
+    ancient:"类，辈；嘱托，嘱咐（zhǔ）；隶属，归属",
+    modern:"隶属，归属；家属，亲属"
   },
   {
     id:69, zi:"遗", py:"yí / wèi", pos:"动词", group:"people",
@@ -1152,7 +1172,9 @@ const WORDS = [
     examples:[
       {src:"以光先帝遗德。", trans:"来发扬光大先帝遗留下来的美德。", where:"诸葛亮《出师表》"},
       {src:"使人遗赵王书。", trans:"派人送给赵王一封信。", where:"司马迁《史记·廉颇蔺相如列传》"}
-    ]
+    ],
+    ancient:"遗留，留下；赠送，给予（wèi）",
+    modern:"遗留，留下；遗失，遗漏"
   },
   {
     id:70, zi:"易", py:"yì", pos:"动词", group:"people",
@@ -1163,7 +1185,9 @@ const WORDS = [
     examples:[
       {src:"愿以十五城请易璧。", trans:"愿意用十五座城交换宝玉。", where:"司马迁《史记·廉颇蔺相如列传》"},
       {src:"寡人欲以五百里之地易安陵。", trans:"我想用方圆五百里的土地交换安陵。", where:"《战国策·唐雎不辱使命》"}
-    ]
+    ],
+    ancient:"交换，换取；更替，改变",
+    modern:"交换；容易，不难"
   },
   {
     id:71, zi:"坐", py:"zuò", pos:"动词/名词", group:"people",
@@ -1175,7 +1199,9 @@ const WORDS = [
     examples:[
       {src:"置之坐上。", trans:"把它放在座位上。", where:"司马迁《史记·鸿门宴》"},
       {src:"坐盗。", trans:"犯了偷窃的罪。", where:"《晏子春秋·晏子使楚》"}
-    ]
+    ],
+    ancient:"坐下，坐席；座位（通“座”）；因……获罪",
+    modern:"坐下；座位"
   },
   {
     id:72, zi:"致", py:"zhì", pos:"动词", group:"people",
@@ -1186,7 +1212,9 @@ const WORDS = [
     ],
     examples:[
       {src:"无从致书以观。", trans:"没有办法得到书来阅读。", where:"宋濂《送东阳马生序》"}
-    ]
+    ],
+    ancient:"取得，得到；招致，招纳；达到",
+    modern:"达到；招致；给予，送达"
   },
   {
     id:73, zi:"治", py:"zhì", pos:"动词", group:"people",
@@ -1196,7 +1224,9 @@ const WORDS = [
     ],
     examples:[
       {src:"不治将益深。", trans:"不医治的话，病情将会更加严重。", where:"《韩非子·扁鹊见蔡桓公》"}
-    ]
+    ],
+    ancient:"医治；治理，管理",
+    modern:"医治；治理，管理"
   },
   {
     id:74, zi:"安", py:"ān", pos:"形容词/代词", group:"common",
@@ -1207,7 +1237,9 @@ const WORDS = [
     examples:[
       {src:"君子食无求饱，居无求安。", trans:"君子吃饭不要求饱足，居住不要求安适。", where:"《论语·学而》"},
       {src:"然后知生于忧患而死于安乐也。", trans:"这样以后才知道忧患使人存活、安逸使人灭亡。", where:"《孟子·得道多助》"}
-    ]
+    ],
+    ancient:"安适，安逸；怎么，哪里",
+    modern:"安定，安适；怎么，哪里"
   },
   {
     id:75, zi:"被", py:"bèi / pī", pos:"动词", group:"people",
@@ -1218,7 +1250,9 @@ const WORDS = [
     examples:[
       {src:"将军身被坚执锐。", trans:"将军亲自穿着坚固的铠甲、拿着锐利的武器。", where:"司马迁《史记·陈涉世家》"},
       {src:"忠而被谤。", trans:"忠心耿耿却遭到诽谤。", where:"司马迁《史记·屈原列传》"}
-    ]
+    ],
+    ancient:"遭受，蒙受；通“披”，穿着（pī）",
+    modern:"遭受；介词，表被动"
   },
   {
     id:76, zi:"本", py:"běn", pos:"名词/形容词", group:"thing",
@@ -1228,7 +1262,9 @@ const WORDS = [
     ],
     examples:[
       {src:"臣本布衣。", trans:"我本来是个平民。", where:"诸葛亮《出师表》"}
-    ]
+    ],
+    ancient:"草木的根，根本；本来，原来",
+    modern:"根本，本源；本来"
   },
   {
     id:77, zi:"朝", py:"zhāo / cháo", pos:"名词/动词", group:"time",
@@ -1239,7 +1275,9 @@ const WORDS = [
     examples:[
       {src:"朝服衣冠。", trans:"早晨穿戴好衣帽。", where:"《战国策·邹忌讽齐王纳谏》"},
       {src:"皆朝于齐。", trans:"都到齐国来朝见。", where:"《战国策·邹忌讽齐王纳谏》"}
-    ]
+    ],
+    ancient:"早晨（zhāo）；朝见，朝廷（cháo）",
+    modern:"早晨；朝廷，朝代"
   },
   {
     id:78, zi:"城", py:"chéng", pos:"名词", group:"thing",
@@ -1249,7 +1287,9 @@ const WORDS = [
     ],
     examples:[
       {src:"城非不高也。", trans:"城墙不是不高。", where:"《孟子·得道多助》"}
-    ]
+    ],
+    ancient:"城墙；城市，城邑",
+    modern:"城市；城墙"
   },
   {
     id:79, zi:"殆", py:"dài", pos:"形容词", group:"common",
@@ -1260,7 +1300,9 @@ const WORDS = [
     ],
     examples:[
       {src:"思而不学则殆。", trans:"只思考却不学习，就会疑惑不解。", where:"《论语·为政》"}
-    ]
+    ],
+    ancient:"疑惑，不解；危险；大概，恐怕",
+    modern:"危险；大概，恐怕"
   },
   {
     id:80, zi:"质", py:"zhì", pos:"名词", group:"thing",
@@ -1271,7 +1313,9 @@ const WORDS = [
     ],
     examples:[
       {src:"黑质而白章。", trans:"黑色的底子上长着白色的花纹。", where:"柳宗元《捕蛇者说》"}
-    ]
+    ],
+    ancient:"质地，底子；人质，抵押；质问，责问",
+    modern:"质地，底子；质问，责问"
   },
   {
     id:81, zi:"少", py:"shǎo / shào", pos:"形容词", group:"people",
@@ -1282,6 +1326,158 @@ const WORDS = [
     ],
     examples:[
       {src:"陈涉少时，尝与人佣耕。", trans:"陈涉年轻的时候，曾经同别人一起被雇佣耕作。", where:"司马迁《史记·陈涉世家》"}
+    ],
+    ancient:"数量小，不多；年轻（shào）；稍微，略微",
+    modern:"数量小，不多；年轻"
+  },
+  {
+    id:82, zi:"克", py:"kè", pos:"动词", group:"people",
+    ancient:"战胜，攻破", modern:"克制，克服",
+    senses:[
+      {meaning:"战胜，攻破"},
+      {meaning:"能够"}
+    ],
+    examples:[
+      {src:"既克，公问其故。", trans:"已经战胜齐军，庄公询问取胜的缘故。", where:"《左传·曹刿论战》"}
+    ]
+  },
+  {
+    id:83, zi:"乘", py:"chéng / shèng", pos:"动词/名词", group:"people",
+    ancient:"驾车；兵车（shèng）", modern:"乘坐",
+    senses:[
+      {meaning:"驾车，乘坐"},
+      {meaning:"凭借，利用"},
+      {meaning:"兵车（读 shèng）"}
+    ],
+    examples:[
+      {src:"致万乘之势，序八州而朝同列。", trans:"达到拥有万辆兵车的权势，招致八州来归而使六国同列朝见。", where:"贾谊《过秦论》"}
+    ]
+  },
+  {
+    id:84, zi:"胜", py:"shèng / shēng", pos:"动词/形容词", group:"thing",
+    ancient:"尽；承受", modern:"胜利，胜出",
+    senses:[
+      {meaning:"尽，全部"},
+      {meaning:"承受，经得起"},
+      {meaning:"胜利，胜出"}
+    ],
+    examples:[
+      {src:"刑人如恐不胜。", trans:"处罚人唯恐不能用尽酷刑。", where:"司马迁《史记·鸿门宴》"}
+    ]
+  },
+  {
+    id:85, zi:"济", py:"jì", pos:"动词", group:"people",
+    ancient:"渡河；成就", modern:"救济，补益",
+    senses:[
+      {meaning:"渡河，渡水"},
+      {meaning:"成就，成功"},
+      {meaning:"救助，接济"}
+    ],
+    examples:[
+      {src:"直挂云帆济沧海。", trans:"挂上云帆，横渡沧海。", where:"李白《行路难》"}
+    ]
+  },
+  {
+    id:86, zi:"购", py:"gòu", pos:"动词", group:"thing",
+    ancient:"悬赏征求", modern:"购买",
+    senses:[
+      {meaning:"悬赏捉拿、征求"},
+      {meaning:"购买"}
+    ],
+    examples:[
+      {src:"吾闻汉购我头千金。", trans:"我听说汉王用千金悬赏我的头颅。", where:"司马迁《史记·项羽本纪》"}
+    ]
+  },
+  {
+    id:87, zi:"拜", py:"bài", pos:"动词", group:"people",
+    ancient:"授予官职；拜见", modern:"行礼祝贺",
+    senses:[
+      {meaning:"授予官职"},
+      {meaning:"拜见，谒见"}
+    ],
+    examples:[
+      {src:"拜臣郎中。", trans:"授予我郎中的官职。", where:"李密《陈情表》"}
+    ]
+  },
+  {
+    id:88, zi:"除", py:"chú", pos:"动词/名词", group:"people",
+    ancient:"任命授职；台阶", modern:"去掉，清除",
+    senses:[
+      {meaning:"任命，授职"},
+      {meaning:"台阶"},
+      {meaning:"清除，去掉"}
+    ],
+    examples:[
+      {src:"除臣洗马。", trans:"任命我为太子洗马。", where:"李密《陈情表》"}
+    ]
+  },
+  {
+    id:89, zi:"谪", py:"zhé", pos:"动词", group:"people",
+    ancient:"贬官，流放", modern:"谴责",
+    senses:[
+      {meaning:"被罚贬官"},
+      {meaning:"流放，远调"}
+    ],
+    examples:[
+      {src:"谪守巴陵郡。", trans:"被贬官到岳州做知州。", where:"范仲淹《岳阳楼记》"}
+    ]
+  },
+  {
+    id:90, zi:"望", py:"wàng", pos:"动词/名词", group:"time",
+    ancient:"远看；农历十五；埋怨", modern:"盼望，希望",
+    senses:[
+      {meaning:"远看，眺望"},
+      {meaning:"望日，农历每月十五"},
+      {meaning:"埋怨，责怪"}
+    ],
+    examples:[
+      {src:"七月既望。", trans:"七月十六日（望日的第二天）。", where:"苏轼《赤壁赋》"}
+    ]
+  },
+  {
+    id:91, zi:"期", py:"qī / jī", pos:"名词/动词", group:"time",
+    ancient:"一周年（jī）；约定", modern:"日期，期望",
+    senses:[
+      {meaning:"一周年（读 jī）"},
+      {meaning:"约定，约定的期限"},
+      {meaning:"期望"}
+    ],
+    examples:[
+      {src:"期年之后。", trans:"满一年以后。", where:"《战国策·邹忌讽齐王纳谏》"}
+    ]
+  },
+  {
+    id:92, zi:"素", py:"sù", pos:"名词/副词", group:"thing",
+    ancient:"白色；向来，平素", modern:"朴素，素净",
+    senses:[
+      {meaning:"白色的生绢"},
+      {meaning:"平素，向来"}
+    ],
+    examples:[
+      {src:"素善留侯张良。", trans:"平素与留侯张良交好。", where:"司马迁《史记·鸿门宴》"}
+    ]
+  },
+  {
+    id:93, zi:"把", py:"bǎ", pos:"动词", group:"people",
+    ancient:"握持，端着", modern:"介词，把",
+    senses:[
+      {meaning:"握持，端着"},
+      {meaning:"把守，握住"}
+    ],
+    examples:[
+      {src:"把酒问青天。", trans:"端起酒杯询问青天。", where:"苏轼《水调歌头》"}
+    ]
+  },
+  {
+    id:94, zi:"引", py:"yǐn", pos:"动词", group:"people",
+    ancient:"拉开弓；导引；后退", modern:"引导，引用",
+    senses:[
+      {meaning:"拉开弓"},
+      {meaning:"导引，率领"},
+      {meaning:"后退，避开"}
+    ],
+    examples:[
+      {src:"引车避匿。", trans:"掉转车子回避躲藏。", where:"司马迁《史记·廉颇蔺相如列传》"}
     ]
   },
 ];
