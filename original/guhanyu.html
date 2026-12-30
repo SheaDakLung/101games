@@ -109,6 +109,7 @@ main{max-width:960px;margin:0 auto;padding:6px 20px 12px;height:calc(100vh - 130
 .detail{height:100%;display:flex;flex-direction:column}
 .detail .big{font-size:40px;font-weight:900;letter-spacing:8px;line-height:1.1}
 .detail .meta{color:var(--ink-soft);font-size:15px;margin:4px 0 10px}
+.detail .big .py{font-size:15px;letter-spacing:0;vertical-align:middle;color:var(--ink-soft)}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px;color:var(--ink-soft);margin-right:6px}
 .tag.pos{color:var(--seal);border-color:var(--seal-soft)}
 
@@ -1838,8 +1839,8 @@ function openParticle(id){
   box.innerHTML = `
     <div class="card">
       <div class="detail">
-        <div class="big serif">${p.word} <button class="speak" onclick="speak('${p.word}')">🔊</button></div>
-        <div class="meta"><span class="py">${p.py}</span><span class="tag pos">${p.pos}</span></div>
+        <div class="big serif">${p.word} <span class="py">${p.py}</span> <button class="speak" onclick="speak('${p.word}')">🔊</button></div>
+        <div class="meta"><span class="tag pos">${p.pos}</span></div>
         <div class="section-label">用 法</div>
         <div class="examples">${usageHtml}</div>
         <div class="pager"><button onclick="renderParticles()">← 返回虚词列表</button><span></span></div>
